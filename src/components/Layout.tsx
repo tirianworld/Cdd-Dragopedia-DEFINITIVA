@@ -3,10 +3,9 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   Flame, Users, MapPin, Calendar, Sparkles, Shield, Heart, Gem, PawPrint,
   Menu, X, Search, FilePlus, Network, Compass, HelpCircle, BookOpen, SlidersHorizontal, Database, MessageSquare, Book,
-  ChevronDown, Wand2, Layers, Home, GripVertical, ArrowLeft
+  ChevronDown, Wand2, Layers, Home, GripVertical
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { OfflineIndicator } from "./OfflineIndicator";
 import { TarotLogo } from "./TarotLogo";
 import { TarotChatbot } from "./TarotChatbot";
 import { ScribeRadio } from "./ScribeRadio";
@@ -62,18 +61,6 @@ export function Layout({ children }: LayoutProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
-  const currentPath = (location.pathname + location.search + location.hash).toLowerCase();
-  const isSpellbook = 
-    currentPath.includes("spellbook") || 
-    currentPath.includes("hechizos") || 
-    currentPath.includes("conjuros");
-  const isDiario = 
-    currentPath.includes("diario") || 
-    currentPath.includes("cazador") ||
-    currentPath.includes("hunter");
-  const isGrafo = 
-    currentPath.includes("grafo");
-  const showTopBackButton = isSpellbook || isDiario || isGrafo;
   const { mergedCategories, reorderCategories } = useCategories();
   const { currentLang, setLanguage, languages, t } = useLanguage();
   const { isVisualEditMode, showToast } = useVisualEditor();
@@ -140,6 +127,67 @@ export function Layout({ children }: LayoutProps) {
 
   const [isReorderModalOpen, setIsReorderModalOpen] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
+  const [zenMode, setZenMode] = useState(false);
+
+  // Sync Zen Reading Mode from ArticleView and allow Escape to exit
+  React.useEffect(() => {
+    const handleZenEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ enabled: boolean }>).detail;
+      if (detail && typeof detail.enabled === "boolean") {
+        setZenMode(detail.enabled);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && zenMode) {
+        setZenMode(false);
+        window.dispatchEvent(new CustomEvent("dragopedia-zen-mode", { detail: { enabled: false } }));
+      }
+    };
+    window.addEventListener("dragopedia-zen-mode", handleZenEvent);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("dragopedia-zen-mode", handleZenEvent);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [zenMode]);
+
+  // Reset Zen Mode when leaving an article route & reset document.title dynamically by route
+  React.useEffect(() => {
+    const p = location.pathname;
+    const isArticleRoute =
+      p.startsWith("/articulo/") ||
+      p.startsWith("/articulos/") ||
+      p.startsWith("/wiki/") ||
+      p.startsWith("/tomo/") ||
+      p.startsWith("/tomos/") ||
+      p.startsWith("/entry/") ||
+      p.startsWith("/post/") ||
+      p.startsWith("/p/");
+
+    if (!isArticleRoute && zenMode) {
+      setZenMode(false);
+    }
+
+    if (p === "/" || p === "/dragopedia" || p === "/dracopedia") {
+      document.title = "Dragopedia | El Libro de Tarot";
+    } else if (p === "/grafo" || p === "/grafos") {
+      document.title = "Atlas de Grafos | Dragopedia";
+    } else if (p === "/mundo") {
+      document.title = "Explorar Mundo | Dragopedia";
+    } else if (p === "/spellbook" || p === "/hechizos" || p === "/libro-de-hechizos") {
+      document.title = "Libro de Hechizos | Dragopedia";
+    } else if (p === "/buscar") {
+      document.title = "Buscar | Dragopedia";
+    } else if (p === "/nuevo") {
+      document.title = "Nuevo Artículo | Dragopedia";
+    } else if (p === "/tarot-ai") {
+      document.title = "Escriba de Tarot AI | Dragopedia";
+    } else if (p === "/diario") {
+      document.title = "Diario del Cazador | Dragopedia";
+    } else if (p === "/dm-sanctum" || p === "/dm") {
+      document.title = "DM Sanctum | Dragopedia";
+    }
+  }, [location.pathname]);
 
   React.useEffect(() => {
     try {
@@ -404,7 +452,8 @@ export function Layout({ children }: LayoutProps) {
       )}
 
       {/* Top sticky header */}
-      <header className="sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-md w-full">
+      <header className="sticky top-0 z-50 border-b border-border/70 bg-card/80 backdrop-blur-xl shadow-lg shadow-black/20 w-full relative">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
         <div className="flex items-center h-14 px-4 sm:px-6 justify-between gap-4 w-full">
           
           {/* Logo & Toggle */}
@@ -416,12 +465,12 @@ export function Layout({ children }: LayoutProps) {
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
 
-            <Link to="/" className="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+            <Link to="/" className="group flex items-center gap-2.5 hover:opacity-95 transition-all">
               <EditableText
                 textKey="nav.brand"
                 defaultValue="DRAGOPEDIA"
                 label="Nombre / Marca del Sitio"
-                className="font-heading font-bold text-base tracking-wider text-foreground"
+                className="font-heading font-bold text-base tracking-[0.22em] text-foreground group-hover:text-primary transition-colors"
               />
             </Link>
           </div>
@@ -450,11 +499,11 @@ export function Layout({ children }: LayoutProps) {
                       id="language-selector-btn"
                       type="button"
                       onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                      className="h-8 px-3 flex items-center justify-between gap-1.5 text-xs font-medium bg-secondary/65 border border-border rounded-lg text-foreground hover:bg-secondary/90 transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary/45"
+                      className="h-8 px-3 flex items-center justify-between gap-2 text-xs font-medium bg-secondary/50 border border-border/80 rounded-lg text-foreground hover:border-primary/40 hover:bg-secondary/80 transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary/45"
                     >
-                      <span className="flex items-center gap-1.5">
-                        <span className="text-sm select-none leading-none">{activeLanguage.flag}</span>
-                        <span>{activeLanguage.name}</span>
+                      <span className="flex items-center gap-2">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">{activeLanguage.code}</span>
+                        <span className="hidden sm:inline text-foreground/90">{activeLanguage.name}</span>
                       </span>
                       <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ${langDropdownOpen ? "rotate-180" : ""}`} />
                     </button>
@@ -472,7 +521,7 @@ export function Layout({ children }: LayoutProps) {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 8, scale: 0.95 }}
                             transition={{ duration: 0.12 }}
-                            className="absolute right-0 mt-1.5 w-44 max-h-72 overflow-y-auto bg-card border border-border rounded-xl shadow-xl z-50 py-1 focus:outline-none"
+                            className="absolute right-0 mt-1.5 w-44 max-h-72 overflow-y-auto bg-card/95 backdrop-blur-xl border border-border rounded-xl shadow-2xl z-50 py-1 focus:outline-none"
                           >
                             {languages.map((l) => {
                               const isSelected = l.code === currentLang;
@@ -484,12 +533,12 @@ export function Layout({ children }: LayoutProps) {
                                     setLanguage(l.code);
                                     setLangDropdownOpen(false);
                                   }}
-                                  className={`w-full px-3 py-2 text-left text-xs font-medium flex items-center gap-2.5 transition-colors hover:bg-secondary/70 ${
+                                  className={`w-full px-3 py-2 text-left text-xs font-medium flex items-center justify-between transition-colors hover:bg-secondary/70 cursor-pointer ${
                                     isSelected ? "text-primary bg-primary/10" : "text-foreground"
                                   }`}
                                 >
-                                  <span className="text-sm select-none leading-none">{l.flag}</span>
                                   <span>{l.name}</span>
+                                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{l.code}</span>
                                 </button>
                               );
                             })}
@@ -501,26 +550,6 @@ export function Layout({ children }: LayoutProps) {
                 );
               })()}
             </div>
-
-            {/* Botón de volver exclusivo para Spellbook, Diario del Cazador y Compendio de Grafos, a la derecha del todo */}
-            {showTopBackButton && (
-              <button
-                type="button"
-                id="top-back-btn"
-                onClick={() => {
-                  if (window.history.state && window.history.state.idx > 0) {
-                    navigate(-1);
-                  } else {
-                    navigate("/");
-                  }
-                }}
-                className="h-8 w-8 flex items-center justify-center rounded-lg bg-secondary/80 hover:bg-secondary border border-border text-foreground hover:text-primary hover:border-primary/50 transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary/45 shadow-xs shrink-0"
-                title={t("Volver a la Dragopedia") || "Volver"}
-                aria-label={t("Volver a la Dragopedia") || "Volver"}
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-            )}
           </div>
 
         </div>
@@ -533,21 +562,19 @@ export function Layout({ children }: LayoutProps) {
       <div className="flex flex-1 w-full relative">
         
         {/* Navigation Sidebar (Desktop + Mobile overlay) */}
-        {mobileMenuOpen && (
+        {mobileMenuOpen && !zenMode && (
           <div 
             className="fixed inset-0 top-14 z-40 bg-black/60 backdrop-blur-xs lg:hidden animate-in fade-in"
             onClick={() => setMobileMenuOpen(false)}
           />
         )}
+        {!zenMode && (
         <aside className={`
           ${mobileMenuOpen 
             ? "fixed top-14 left-0 bottom-0 z-50 w-72 sm:w-80 bg-card/95 border-r border-border shadow-2xl overflow-y-auto p-4 sm:p-5 block animate-in slide-in-from-left duration-200" 
             : "hidden"
           }
-          ${isFullWidthPage 
-            ? "lg:hidden" 
-            : "lg:block lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] w-72 shrink-0 border-r border-border overflow-y-auto p-4 sm:p-5 bg-card/45 backdrop-blur-md"
-          }
+          lg:block lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] w-72 shrink-0 border-r border-border overflow-y-auto p-4 sm:p-5 bg-card/45 backdrop-blur-md
         `}>
           <div className="space-y-6">
             
@@ -560,13 +587,12 @@ export function Layout({ children }: LayoutProps) {
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setHomeCollapsed(prev => !prev); } }}
                 className="px-3 py-1 flex items-center justify-between cursor-pointer select-none rounded-md hover:bg-secondary/35 transition-colors group"
               >
-                <div className="flex items-center gap-1.5">
-                  <Home className="h-3 w-3 text-primary/80 shrink-0" />
+                <div className="flex items-center gap-2">
                   <EditableText
                     textKey="nav.section.home"
                     defaultValue={t("Home")}
                     label="Sección Home"
-                    className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground transition-colors"
+                    className="text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground/80 group-hover:text-foreground transition-colors"
                   />
                 </div>
                 <button
@@ -582,47 +608,56 @@ export function Layout({ children }: LayoutProps) {
                 </button>
               </div>
 
-              <div
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                  homeCollapsed
-                    ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    : "grid-rows-[1fr] opacity-100"
-                }`}
-              >
-                <div className="overflow-hidden min-h-0">
-                  <div className="space-y-1 pt-1">
-                    <Link
-                      to="/"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                        location.pathname === "/" 
-                          ? "bg-primary/10 text-primary border border-primary/15" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <BookOpen className="h-4 w-4 shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.inicio"
-                        defaultValue={t("Inicio")}
-                        label="Menú Inicio"
-                      />
-                    </Link>
+              <AnimatePresence initial={false}>
+                {!homeCollapsed && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-1 pt-0.5">
+                      <Link
+                        to="/"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`relative flex items-center gap-3 px-3 py-2 text-xs font-heading font-semibold uppercase tracking-[0.12em] rounded-lg transition-all ${
+                          location.pathname === "/" || location.pathname === "/dragopedia" || location.pathname === "/dracopedia"
+                            ? "text-primary" 
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        {(location.pathname === "/" || location.pathname === "/dragopedia" || location.pathname === "/dracopedia") && (
+                          <motion.span
+                            layoutId="sidebar-active-pill"
+                            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                            className="absolute inset-0 rounded-lg bg-primary/12 border border-primary/25 shadow-sm shadow-primary/5 pointer-events-none"
+                          />
+                        )}
+                        <span className="relative z-10">
+                          <EditableText
+                            textKey="nav.menu.inicio"
+                            defaultValue={t("Inicio")}
+                            label="Menú Inicio"
+                          />
+                        </span>
+                      </Link>
 
-                    <Link
-                      to="/nuevo"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-md transition-all bg-primary/15 text-primary hover:bg-primary/25 border border-primary/20 shadow-sm shadow-primary/5"
-                    >
-                      <FilePlus className="h-4 w-4 shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.nuevo"
-                        defaultValue={t("Nuevo artículo")}
-                        label="Menú Nuevo Artículo"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
+                      <Link
+                        to="/nuevo"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="aaa-shimmer-btn flex items-center gap-3 px-3 py-2 text-xs font-heading font-bold uppercase tracking-[0.12em] rounded-lg transition-all bg-primary/15 text-primary hover:bg-primary/25 border border-primary/25 shadow-sm shadow-primary/10"
+                      >
+                        <EditableText
+                          textKey="nav.menu.nuevo"
+                          defaultValue={t("Nuevo artículo")}
+                          label="Menú Nuevo Artículo"
+                        />
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Tarot AI Section */}
@@ -634,15 +669,14 @@ export function Layout({ children }: LayoutProps) {
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTarotAiCollapsed(prev => !prev); } }}
                 className="px-3 py-1 flex items-center justify-between cursor-pointer select-none rounded-md hover:bg-secondary/35 transition-colors group"
               >
-                <div className="flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 text-primary shrink-0" />
+                <div className="flex items-center gap-2">
                   <EditableText
                     textKey="nav.section.tarotAI"
                     defaultValue={t("Tarot AI")}
                     label="Sección Tarot AI"
-                    className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground transition-colors"
+                    className="text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground/80 group-hover:text-foreground transition-colors"
                   />
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-primary/10 text-primary border border-primary/20">
+                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-primary/10 text-primary border border-primary/20 tracking-wider">
                     IA
                   </span>
                 </div>
@@ -655,55 +689,55 @@ export function Layout({ children }: LayoutProps) {
                   title={tarotAiCollapsed ? "Expandir sección Tarot AI" : "Minimizar sección Tarot AI"}
                   className="p-0.5 rounded text-muted-foreground/60 hover:text-foreground hover:bg-secondary/60 transition-colors"
                 >
-                  <ChevronDown className={`h-3 w-3 transition-transform duration-300 ease-in-out ${tarotAiCollapsed ? "-rotate-90" : "rotate-0"}`} />
+                  <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${tarotAiCollapsed ? "-rotate-90" : "rotate-0"}`} />
                 </button>
               </div>
 
-              <div
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                  tarotAiCollapsed
-                    ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    : "grid-rows-[1fr] opacity-100"
-                }`}
-              >
-                <div className="overflow-hidden min-h-0">
-                  <div className="space-y-1 pt-1">
-                    <Link
-                      to="/tarot-ai"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-md transition-all ${
-                        location.pathname === "/tarot-ai"
-                          ? "bg-primary/20 text-primary border border-primary/30"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <TarotLogo className="h-4 w-4 text-primary shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.tarotAI"
-                        defaultValue={t("Escriba de Tarot AI")}
-                        label="Menú Tarot AI"
-                      />
-                    </Link>
+              <AnimatePresence initial={false}>
+                {!tarotAiCollapsed && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-1 pt-0.5">
+                      <Link
+                        to="/tarot-ai"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-semibold uppercase tracking-[0.1em] rounded-lg transition-all ${
+                          location.pathname === "/tarot-ai"
+                            ? "bg-primary/20 text-primary border border-primary/30 shadow-sm shadow-primary/10"
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        <EditableText
+                          textKey="nav.menu.tarotAI"
+                          defaultValue={t("Escriba de Tarot AI")}
+                          label="Menú Tarot AI"
+                        />
+                      </Link>
 
-                    <Link
-                      to="/tarot-chat"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-md transition-all ${
-                        location.pathname === "/tarot-chat"
-                          ? "bg-primary/20 text-primary border border-primary/30 animate-pulse-slow"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <MessageSquare className="h-4 w-4 text-primary shrink-0 animate-pulse" />
-                      <EditableText
-                        textKey="nav.menu.tarotChat"
-                        defaultValue={t("Chat con Tarot AI")}
-                        label="Menú Chat AI"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
+                      <Link
+                        to="/tarot-chat"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-semibold uppercase tracking-[0.1em] rounded-lg transition-all ${
+                          location.pathname === "/tarot-chat"
+                            ? "bg-primary/20 text-primary border border-primary/30 shadow-sm shadow-primary/10"
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        <EditableText
+                          textKey="nav.menu.tarotChat"
+                          defaultValue={t("Chat con Tarot AI")}
+                          label="Menú Chat AI"
+                        />
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Aplicaciones Section */}
@@ -715,13 +749,12 @@ export function Layout({ children }: LayoutProps) {
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setAppsCollapsed(prev => !prev); } }}
                 className="px-3 py-1 flex items-center justify-between cursor-pointer select-none rounded-md hover:bg-secondary/35 transition-colors group"
               >
-                <div className="flex items-center gap-1.5">
-                  <Layers className="h-3 w-3 text-primary/80 shrink-0" />
+                <div className="flex items-center gap-2">
                   <EditableText
                     textKey="nav.section.applications"
                     defaultValue={t("Aplicaciones")}
                     label="Sección Aplicaciones"
-                    className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground transition-colors"
+                    className="text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground/80 group-hover:text-foreground transition-colors"
                   />
                 </div>
                 <button
@@ -733,109 +766,106 @@ export function Layout({ children }: LayoutProps) {
                   title={appsCollapsed ? "Expandir sección Aplicaciones" : "Minimizar sección Aplicaciones"}
                   className="p-0.5 rounded text-muted-foreground/60 hover:text-foreground hover:bg-secondary/60 transition-colors"
                 >
-                  <ChevronDown className={`h-3 w-3 transition-transform duration-300 ease-in-out ${appsCollapsed ? "-rotate-90" : "rotate-0"}`} />
+                  <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${appsCollapsed ? "-rotate-90" : "rotate-0"}`} />
                 </button>
               </div>
 
-              <div
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                  appsCollapsed
-                    ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    : "grid-rows-[1fr] opacity-100"
-                }`}
-              >
-                <div className="overflow-hidden min-h-0">
-                  <div className="space-y-1 pt-1">
-                    <Link
-                      to="/grafo"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                        location.pathname === "/grafo" || location.pathname === "/grafos"
-                          ? "bg-primary/10 text-primary border border-primary/15" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <Network className="h-4 w-4 shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.grafo"
-                        defaultValue={t("Grafo del mundo")}
-                        label="Menú Grafo del Mundo"
-                      />
-                    </Link>
-
-                    <Link
-                      to="/mundo"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                        location.pathname === "/mundo" 
-                          ? "bg-primary/10 text-primary border border-primary/15" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <Compass className="h-4 w-4 shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.mundo"
-                        defaultValue={t("Explorar Mundo")}
-                        label="Menú Mapa Mundo"
-                      />
-                    </Link>
-
-                    <Link
-                      to="/spellbook"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-md transition-all ${
-                        location.pathname === "/spellbook" || location.pathname === "/hechizos" || location.pathname === "/libro-de-hechizos"
-                          ? "bg-primary/20 text-primary border border-primary/30 shadow-sm shadow-primary/5" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <Wand2 className="h-4 w-4 text-primary shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.spellbook"
-                        defaultValue={t("Libro de Hechizos")}
-                        label="Menú Libro de Hechizos"
-                      />
-                    </Link>
-
-                    <Link
-                      to="/diario"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 text-sm font-semibold rounded-md transition-all ${
-                        location.pathname === "/diario" 
-                          ? "bg-primary/20 text-primary border border-primary/30" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                      }`}
-                    >
-                      <Book className="h-4 w-4 text-primary shrink-0" />
-                      <EditableText
-                        textKey="nav.menu.diario"
-                        defaultValue={t("Diario del Cazador")}
-                        label="Menú Diario Cazador"
-                      />
-                    </Link>
-
-
-                    {isVisualEditMode && (
+              <AnimatePresence initial={false}>
+                {!appsCollapsed && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-1 pt-0.5">
                       <Link
-                        to="/filtros"
+                        to="/grafo"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                          location.pathname === "/filtros" 
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-medium uppercase tracking-[0.1em] rounded-lg transition-colors ${
+                          location.pathname === "/grafo" || location.pathname === "/grafos"
                             ? "bg-primary/10 text-primary border border-primary/15" 
-                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
                         }`}
                       >
-                        <SlidersHorizontal className="h-4 w-4 shrink-0" />
                         <EditableText
-                          textKey="nav.menu.filtros"
-                          defaultValue={t("Gestión de Filtros")}
-                          label="Menú Gestión de Filtros"
+                          textKey="nav.menu.grafo"
+                          defaultValue={t("Grafo del mundo")}
+                          label="Menú Grafo del Mundo"
                         />
                       </Link>
-                    )}
-                  </div>
-                </div>
-              </div>
+
+                      <Link
+                        to="/mundo"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-medium uppercase tracking-[0.1em] rounded-lg transition-colors ${
+                          location.pathname === "/mundo" 
+                            ? "bg-primary/10 text-primary border border-primary/15" 
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        <EditableText
+                          textKey="nav.menu.mundo"
+                          defaultValue={t("Explorar Mundo")}
+                          label="Menú Mapa Mundo"
+                        />
+                      </Link>
+
+                      <Link
+                        to="/spellbook"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-medium uppercase tracking-[0.1em] rounded-lg transition-all ${
+                          location.pathname === "/spellbook" || location.pathname === "/hechizos" || location.pathname === "/libro-de-hechizos"
+                            ? "bg-primary/20 text-primary border border-primary/30 shadow-sm shadow-primary/5" 
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        <EditableText
+                          textKey="nav.menu.spellbook"
+                          defaultValue={t("Libro de Hechizos")}
+                          label="Menú Libro de Hechizos"
+                        />
+                      </Link>
+
+                      <Link
+                        to="/diario"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-medium uppercase tracking-[0.1em] rounded-lg transition-all ${
+                          location.pathname === "/diario" 
+                            ? "bg-primary/20 text-primary border border-primary/30" 
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        <EditableText
+                          textKey="nav.menu.diario"
+                          defaultValue={t("Diario del Cazador")}
+                          label="Menú Diario Cazador"
+                        />
+                      </Link>
+
+                      {isVisualEditMode && (
+                        <Link
+                          to="/filtros"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                            location.pathname === "/filtros" 
+                              ? "bg-primary/10 text-primary border border-primary/15" 
+                              : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                          }`}
+                        >
+                          <SlidersHorizontal className="h-4 w-4 shrink-0" />
+                          <EditableText
+                            textKey="nav.menu.filtros"
+                            defaultValue={t("Gestión de Filtros")}
+                            label="Menú Gestión de Filtros"
+                          />
+                        </Link>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Categories list with minimize functionality & tree subcategories */}
@@ -867,234 +897,243 @@ export function Layout({ children }: LayoutProps) {
                     title={categoriesCollapsed ? "Expandir categorías de lore" : "Minimizar categorías de lore"}
                     className="p-1 rounded text-muted-foreground/60 hover:text-foreground hover:bg-secondary/60 transition-colors"
                   >
-                    <ChevronDown className={`h-3 w-3 transition-transform duration-300 ease-in-out ${categoriesCollapsed ? "-rotate-90" : "rotate-0"}`} />
+                    <ChevronDown className={`h-3 w-3 transition-transform duration-200 ${categoriesCollapsed ? "-rotate-90" : "rotate-0"}`} />
                   </button>
                 </div>
               </div>
               
-              <div
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                  categoriesCollapsed
-                    ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    : "grid-rows-[1fr] opacity-100"
-                }`}
-              >
-                <div className="overflow-hidden min-h-0">
-                  <div className="space-y-0.5 pt-1">
-                    {rootCategories.map((cat) => {
-                      const Icon = cat.icon;
-                      const catKey = cat.id || cat.slug;
-                      const subcats = getSubcategories(cat);
-                      const hasSubcategories = subcats.length > 0;
-                      const isExpanded = !!expandedCategories[cat.id] || !!expandedCategories[cat.slug];
-                      const isParentActive = location.pathname === `/categoria/${cat.slug}`;
-                      const hasActiveChild = subcats.some((s) => location.pathname === `/categoria/${s.slug}`);
-                      const isDraggingRoot =
-                        isVisualEditMode &&
-                        draggedSidebarItem?.type === "root" &&
-                        draggedSidebarItem.id === catKey;
-                      const isDragOverRoot =
-                        isVisualEditMode &&
-                        dragOverSidebarItem?.type === "root" &&
-                        dragOverSidebarItem.id === catKey &&
-                        draggedSidebarItem?.id !== catKey;
+              <AnimatePresence initial={false}>
+                {!categoriesCollapsed && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-0.5 pt-0.5">
+                  {rootCategories.map((cat) => {
+                    const Icon = cat.icon;
+                    const catKey = cat.id || cat.slug;
+                    const subcats = getSubcategories(cat);
+                    const hasSubcategories = subcats.length > 0;
+                    const isExpanded = !!expandedCategories[cat.id] || !!expandedCategories[cat.slug];
+                    const isParentActive = location.pathname === `/categoria/${cat.slug}`;
+                    const hasActiveChild = subcats.some((s) => location.pathname === `/categoria/${s.slug}`);
+                    const isDraggingRoot =
+                      isVisualEditMode &&
+                      draggedSidebarItem?.type === "root" &&
+                      draggedSidebarItem.id === catKey;
+                    const isDragOverRoot =
+                      isVisualEditMode &&
+                      dragOverSidebarItem?.type === "root" &&
+                      dragOverSidebarItem.id === catKey &&
+                      draggedSidebarItem?.id !== catKey;
 
-                      return (
-                        <div key={cat.slug} className="space-y-0.5">
-                          <div
-                            draggable={isVisualEditMode}
-                            onDragStart={(e) => handleRootDragStart(catKey, e)}
-                            onDragOver={(e) => handleRootDragOver(catKey, e)}
-                            onDragLeave={() => {
-                              if (dragOverSidebarItem?.id === catKey) {
-                                setDragOverSidebarItem(null);
+                    return (
+                      <div key={cat.slug} className="space-y-0.5">
+                        <div
+                          draggable={isVisualEditMode}
+                          onDragStart={(e) => handleRootDragStart(catKey, e)}
+                          onDragOver={(e) => handleRootDragOver(catKey, e)}
+                          onDragLeave={() => {
+                            if (dragOverSidebarItem?.id === catKey) {
+                              setDragOverSidebarItem(null);
+                            }
+                          }}
+                          onDrop={(e) => handleRootDrop(catKey, e)}
+                          onDragEnd={handleSidebarDragEnd}
+                          title={isVisualEditMode ? "Mantén pulsado y arrastra para reordenar esta categoría" : undefined}
+                          className={`flex items-center group rounded-md transition-all ${
+                            isDraggingRoot ? "opacity-40 border border-dashed border-primary/60 bg-primary/5" : ""
+                          } ${
+                            isDragOverRoot && dragOverSidebarItem?.position === "before"
+                              ? "border-t-2 border-t-primary bg-primary/10"
+                              : isDragOverRoot && dragOverSidebarItem?.position === "after"
+                              ? "border-b-2 border-b-primary bg-primary/10"
+                              : ""
+                          }`}
+                        >
+                          <Link
+                            to={`/categoria/${cat.slug}`}
+                            draggable={false}
+                            onClick={(e) => {
+                              if (isSidebarDraggingRef.current) {
+                                e.preventDefault();
+                                return;
                               }
+                              setMobileMenuOpen(false);
                             }}
-                            onDrop={(e) => handleRootDrop(catKey, e)}
-                            onDragEnd={handleSidebarDragEnd}
-                            title={isVisualEditMode ? "Mantén pulsado y arrastra para reordenar esta categoría" : undefined}
-                            className={`flex items-center group rounded-md transition-all ${
-                              isDraggingRoot ? "opacity-40 border border-dashed border-primary/60 bg-primary/5" : ""
-                            } ${
-                              isDragOverRoot && dragOverSidebarItem?.position === "before"
-                                ? "border-t-2 border-t-primary bg-primary/10"
-                                : isDragOverRoot && dragOverSidebarItem?.position === "after"
-                                ? "border-b-2 border-b-primary bg-primary/10"
-                                : ""
-                            }`}
+                            className={`relative flex-1 flex items-center justify-between px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                              isParentActive 
+                                ? "text-primary" 
+                                : hasActiveChild
+                                ? "text-foreground font-medium bg-secondary/30"
+                                : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
+                            } ${isVisualEditMode ? "hover:ring-1 hover:ring-primary/60 cursor-grab active:cursor-grabbing" : ""}`}
                           >
-                            <Link
-                              to={`/categoria/${cat.slug}`}
-                              draggable={false}
-                              onClick={(e) => {
-                                if (isSidebarDraggingRef.current) {
-                                  e.preventDefault();
-                                  return;
-                                }
-                                setMobileMenuOpen(false);
-                              }}
-                              className={`flex-1 flex items-center justify-between px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                                isParentActive 
-                                  ? "bg-primary/10 text-primary border border-primary/20" 
-                                  : hasActiveChild
-                                  ? "text-foreground font-medium bg-secondary/30"
-                                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
-                              } ${isVisualEditMode ? "hover:ring-1 hover:ring-primary/60 cursor-grab active:cursor-grabbing" : ""}`}
-                            >
-                              <span className="flex items-center gap-2.5 truncate">
-                                {isVisualEditMode && (
-                                  <GripVertical className="h-3.5 w-3.5 text-muted-foreground/50 group-hover:text-primary shrink-0 -ml-1 transition-colors" />
-                                )}
-                                <Icon className="h-4 w-4 shrink-0" style={{ color: cat.color }} />
-                                <span className="truncate">{cat.name}</span>
-                              </span>
+                            {isParentActive && (
+                              <motion.span
+                                layoutId="sidebar-active-pill"
+                                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                                className="absolute inset-0 rounded-md bg-primary/12 border border-primary/25 pointer-events-none"
+                              />
+                            )}
+                            <span className="flex items-center gap-2.5 truncate relative z-10">
                               {isVisualEditMode && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    setEditingCategory(cat);
-                                  }}
-                                  className="text-[9px] text-primary/90 bg-primary/15 hover:bg-primary/25 px-1.5 py-0.5 rounded cursor-pointer"
-                                >
-                                  Editar
-                                </button>
+                                <GripVertical className="h-3.5 w-3.5 text-muted-foreground/50 group-hover:text-primary shrink-0 -ml-1 transition-colors" />
                               )}
-                            </Link>
-
-                            {hasSubcategories && (
+                              <span className="w-1.5 h-1.5 rounded-full shrink-0 opacity-80" style={{ backgroundColor: cat.color }} />
+                              <span className="truncate tracking-wide">{cat.name}</span>
+                            </span>
+                            {isVisualEditMode && (
                               <button
                                 type="button"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   e.stopPropagation();
-                                  setExpandedCategories((prev) => ({
-                                    ...prev,
-                                    [cat.id]: !isExpanded,
-                                    [cat.slug]: !isExpanded,
-                                  }));
+                                  setEditingCategory(cat);
                                 }}
-                                title={isExpanded ? `Contraer subcategorías de ${cat.name}` : `Expandir subcategorías de ${cat.name}`}
-                                className="p-1.5 ml-0.5 rounded-md text-muted-foreground/60 hover:text-foreground hover:bg-secondary/60 transition-colors"
+                                className="text-[9px] text-primary/90 bg-primary/15 hover:bg-primary/25 px-1.5 py-0.5 rounded cursor-pointer"
                               >
-                                <ChevronDown
-                                  className={`h-3 w-3 transition-transform duration-300 ease-in-out ${
-                                    isExpanded ? "rotate-0 text-foreground/80" : "-rotate-90"
-                                  }`}
-                                />
+                                Editar
                               </button>
                             )}
-                          </div>
+                          </Link>
 
-                          {/* Subcategorías anidadas con línea guía de árbol y animación fluida */}
                           {hasSubcategories && (
-                            <div
-                              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                                !isExpanded
-                                  ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                                  : "grid-rows-[1fr] opacity-100"
-                              }`}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setExpandedCategories((prev) => ({
+                                  ...prev,
+                                  [cat.id]: !isExpanded,
+                                  [cat.slug]: !isExpanded,
+                                }));
+                              }}
+                              title={isExpanded ? `Contraer subcategorías de ${cat.name}` : `Expandir subcategorías de ${cat.name}`}
+                              className="p-1.5 ml-0.5 rounded-md text-muted-foreground/60 hover:text-foreground hover:bg-secondary/60 transition-colors"
                             >
-                              <div className="overflow-hidden min-h-0">
-                                <div className="relative ml-4 pl-3.5 border-l border-border/40 space-y-0.5 py-0.5 mt-0.5">
-                                  {subcats.map((subcat) => {
-                                    const SubIcon = subcat.icon;
-                                    const subKey = subcat.id || subcat.slug;
-                                    const isSubActive = location.pathname === `/categoria/${subcat.slug}`;
-                                    const isDraggingSub =
-                                      isVisualEditMode &&
-                                      draggedSidebarItem?.type === "sub" &&
-                                      draggedSidebarItem.id === subKey;
-                                    const isDragOverSub =
-                                      isVisualEditMode &&
-                                      dragOverSidebarItem?.type === "sub" &&
-                                      dragOverSidebarItem.id === subKey &&
-                                      draggedSidebarItem?.id !== subKey;
-
-                                    return (
-                                      <div
-                                        key={subcat.slug}
-                                        draggable={isVisualEditMode}
-                                        onDragStart={(e) => handleSubDragStart(subKey, catKey, e)}
-                                        onDragOver={(e) => handleSubDragOver(subKey, catKey, e)}
-                                        onDragLeave={() => {
-                                          if (dragOverSidebarItem?.id === subKey) {
-                                            setDragOverSidebarItem(null);
-                                          }
-                                        }}
-                                        onDrop={(e) => handleSubDrop(subKey, cat, e)}
-                                        onDragEnd={handleSidebarDragEnd}
-                                        title={
-                                          isVisualEditMode
-                                            ? `Mantén pulsado y arrastra para reordenar dentro de ${cat.name}`
-                                            : undefined
-                                        }
-                                        className={`rounded-md transition-all ${
-                                          isDraggingSub
-                                            ? "opacity-40 border border-dashed border-primary/60 bg-primary/5"
-                                            : ""
-                                        } ${
-                                          isDragOverSub && dragOverSidebarItem?.position === "before"
-                                            ? "border-t-2 border-t-primary bg-primary/10"
-                                            : isDragOverSub && dragOverSidebarItem?.position === "after"
-                                            ? "border-b-2 border-b-primary bg-primary/10"
-                                            : ""
-                                        }`}
-                                      >
-                                        <Link
-                                          to={`/categoria/${subcat.slug}`}
-                                          draggable={false}
-                                          onClick={(e) => {
-                                            if (isSidebarDraggingRef.current) {
-                                              e.preventDefault();
-                                              return;
-                                            }
-                                            setMobileMenuOpen(false);
-                                          }}
-                                          className={`flex items-center justify-between px-2.5 py-1 text-xs font-medium rounded-md transition-colors group ${
-                                            isSubActive
-                                              ? "bg-primary/10 text-primary border border-primary/20 font-semibold"
-                                              : "text-muted-foreground hover:text-foreground hover:bg-secondary/35"
-                                          } ${isVisualEditMode ? "hover:ring-1 hover:ring-primary/60 cursor-grab active:cursor-grabbing" : ""}`}
-                                        >
-                                          <span className="flex items-center gap-2 truncate">
-                                            {isVisualEditMode && (
-                                              <GripVertical className="h-3 w-3 text-muted-foreground/50 group-hover:text-primary shrink-0 -ml-1 transition-colors" />
-                                            )}
-                                            <SubIcon
-                                              className="h-3.5 w-3.5 shrink-0"
-                                              style={{ color: subcat.color || cat.color }}
-                                            />
-                                            <span className="truncate">{subcat.name}</span>
-                                          </span>
-                                          {isVisualEditMode && (
-                                            <button
-                                              type="button"
-                                              onClick={(e) => {
-                                                e.preventDefault();
-                                                e.stopPropagation();
-                                                setEditingCategory(subcat);
-                                              }}
-                                              className="text-[8.5px] text-primary/90 bg-primary/15 hover:bg-primary/25 px-1.5 py-0.5 rounded cursor-pointer"
-                                            >
-                                              Editar
-                                            </button>
-                                          )}
-                                        </Link>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            </div>
+                              <ChevronDown
+                                className={`h-3 w-3 transition-transform duration-200 ${
+                                  isExpanded ? "rotate-0 text-foreground/80" : "-rotate-90"
+                                }`}
+                              />
+                            </button>
                           )}
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+
+                        {/* Subcategorías anidadas con línea guía de árbol y animación de despliegue */}
+                        <AnimatePresence initial={false}>
+                          {hasSubcategories && isExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="relative ml-4 pl-3.5 border-l border-primary/25 space-y-0.5 py-0.5">
+                            {subcats.map((subcat) => {
+                              const SubIcon = subcat.icon;
+                              const subKey = subcat.id || subcat.slug;
+                              const isSubActive = location.pathname === `/categoria/${subcat.slug}`;
+                              const isDraggingSub =
+                                isVisualEditMode &&
+                                draggedSidebarItem?.type === "sub" &&
+                                draggedSidebarItem.id === subKey;
+                              const isDragOverSub =
+                                isVisualEditMode &&
+                                dragOverSidebarItem?.type === "sub" &&
+                                dragOverSidebarItem.id === subKey &&
+                                draggedSidebarItem?.id !== subKey;
+
+                              return (
+                                <div
+                                  key={subcat.slug}
+                                  draggable={isVisualEditMode}
+                                  onDragStart={(e) => handleSubDragStart(subKey, catKey, e)}
+                                  onDragOver={(e) => handleSubDragOver(subKey, catKey, e)}
+                                  onDragLeave={() => {
+                                    if (dragOverSidebarItem?.id === subKey) {
+                                      setDragOverSidebarItem(null);
+                                    }
+                                  }}
+                                  onDrop={(e) => handleSubDrop(subKey, cat, e)}
+                                  onDragEnd={handleSidebarDragEnd}
+                                  title={
+                                    isVisualEditMode
+                                      ? `Mantén pulsado y arrastra para reordenar dentro de ${cat.name}`
+                                      : undefined
+                                  }
+                                  className={`rounded-md transition-all ${
+                                    isDraggingSub
+                                      ? "opacity-40 border border-dashed border-primary/60 bg-primary/5"
+                                      : ""
+                                  } ${
+                                    isDragOverSub && dragOverSidebarItem?.position === "before"
+                                      ? "border-t-2 border-t-primary bg-primary/10"
+                                      : isDragOverSub && dragOverSidebarItem?.position === "after"
+                                      ? "border-b-2 border-b-primary bg-primary/10"
+                                      : ""
+                                  }`}
+                                >
+                                  <Link
+                                    to={`/categoria/${subcat.slug}`}
+                                    draggable={false}
+                                    onClick={(e) => {
+                                      if (isSidebarDraggingRef.current) {
+                                        e.preventDefault();
+                                        return;
+                                      }
+                                      setMobileMenuOpen(false);
+                                    }}
+                                    className={`flex items-center justify-between px-2.5 py-1 text-xs font-medium rounded-md transition-colors group ${
+                                      isSubActive
+                                        ? "bg-primary/10 text-primary border border-primary/20 font-semibold"
+                                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/35"
+                                    } ${isVisualEditMode ? "hover:ring-1 hover:ring-primary/60 cursor-grab active:cursor-grabbing" : ""}`}
+                                  >
+                                    <span className="flex items-center gap-2 truncate">
+                                      {isVisualEditMode && (
+                                        <GripVertical className="h-3 w-3 text-muted-foreground/50 group-hover:text-primary shrink-0 -ml-1 transition-colors" />
+                                      )}
+                                      <span
+                                        className="w-1 h-1 rounded-full shrink-0 opacity-75"
+                                        style={{ backgroundColor: subcat.color || cat.color }}
+                                      />
+                                      <span className="truncate">{subcat.name}</span>
+                                    </span>
+                                    {isVisualEditMode && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+                                          setEditingCategory(subcat);
+                                        }}
+                                        className="text-[8.5px] text-primary/90 bg-primary/15 hover:bg-primary/25 px-1.5 py-0.5 rounded cursor-pointer"
+                                      >
+                                        Editar
+                                      </button>
+                                    )}
+                                  </Link>
+                                </div>
+                              );
+                            })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Help & About Footer */}
@@ -1117,20 +1156,27 @@ export function Layout({ children }: LayoutProps) {
 
           </div>
         </aside>
+        )}
 
         {/* Primary Page Content */}
         <main className="flex-1 min-w-0 bg-transparent relative z-10 w-full">
-          <div className="w-full">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full"
+          >
             {children}
-          </div>
+          </motion.div>
         </main>
 
         {/* Global Tarot AI Chatbot Widget */}
-        <TarotChatbot />
+        {!zenMode && <TarotChatbot />}
 
 
         {/* Global Ambient Fantasy Radio */}
-        <ScribeRadio />
+        {!zenMode && <ScribeRadio />}
 
         {/* Secret Visual Editor Floating HUD */}
         <VisualEditorHUD />
@@ -1140,9 +1186,6 @@ export function Layout({ children }: LayoutProps) {
           isOpen={isReorderModalOpen}
           onClose={() => setIsReorderModalOpen(false)}
         />
-
-        {/* Indicador de estado de conexión PWA */}
-        <OfflineIndicator />
       </div>
     </div>
   );

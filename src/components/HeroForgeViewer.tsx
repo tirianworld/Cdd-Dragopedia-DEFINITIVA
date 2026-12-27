@@ -141,7 +141,7 @@ export function HeroForgeViewer({ data }: HeroForgeViewerProps) {
                   viewMode === "3d" ? "bg-amber-500 text-zinc-950 shadow-sm" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🎮 3D
+                3D
               </button>
               <button
                 type="button"
@@ -150,7 +150,7 @@ export function HeroForgeViewer({ data }: HeroForgeViewerProps) {
                   viewMode === "card" ? "bg-amber-500 text-zinc-950 shadow-sm" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🖼️ Ficha
+                Ficha
               </button>
             </div>
 
@@ -293,7 +293,7 @@ export function HeroForgeViewer({ data }: HeroForgeViewerProps) {
             <div className="flex items-start justify-between border-b border-border pb-3">
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-wider text-amber-400 flex items-center gap-1">
-                  🛡️ Hero Forge 3D • Inspección Tridimensional
+                  Hero Forge 3D • Inspección Tridimensional
                 </span>
                 <h3 className="font-heading font-bold text-2xl text-foreground">{name}</h3>
                 {raceClass && <p className="text-xs text-amber-400 font-medium">{raceClass}</p>}

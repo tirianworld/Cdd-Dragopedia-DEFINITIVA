@@ -1,12 +1,13 @@
-import { useEffect, useState, useMemo, useRef, useCallback } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
+import { motion } from "motion/react";
 import { WikiArticle } from "../types";
 import { getCategoryIcon } from "./Layout";
 import { ArticleCard } from "./ArticleCard";
 import { 
   Search, ArrowLeft, BookOpen, Layers, ExternalLink, GitFork, 
   ChevronUp, ChevronDown, Minimize2, Maximize2, LayoutGrid, ListFilter, X, Plus,
-  Edit3, Check, Palette, Sparkles, FolderPlus, FileText, Star, CheckCircle2, RotateCcw
+  Edit3, Check, Palette, Sparkles, FolderPlus, FileText
 } from "lucide-react";
 import { TarotLogo } from "./TarotLogo";
 import { useCategories, getGitHubAuthHeaders } from "../context/CategoryContext";
@@ -15,13 +16,13 @@ import { useUIContent } from "../context/UIContentContext";
 import { AVAILABLE_ICONS, ICON_MAP, getAllArticleCategories, getCategoryForArticleInSection } from "../utils/categoryHelper";
 import { CategoryQuickEditModal } from "./webbuilder/CategoryQuickEditModal";
 import { syncFetch, getCachedArticles, setCachedArticles } from "../utils/syncArticles";
-import { getSafeImageUrl, handleImageErrorWithFallback } from "../utils/imageUrl";
+import { EditableBannerWrapper } from "./EditableBannerWrapper";
 
 export function CategoryView() {
   const { slug } = useParams<{ slug: string }>();
   const { mergedCategories, addCategory, assignArticlesToCategory } = useCategories();
   const { isVisualEditMode, showToast } = useVisualEditor();
-  const { getText, setMultipleTexts, resetText } = useUIContent();
+  const { getText } = useUIContent();
   const currentCategory = mergedCategories.find((c) => c.slug === slug);
 
   // Modal state for creating a new subcategory directly on this category page
@@ -42,14 +43,18 @@ export function CategoryView() {
   const [assignSearchQuery, setAssignSearchQuery] = useState("");
   const [assignCategoryFilter, setAssignCategoryFilter] = useState<string>("all");
   const [assigningArticleId, setAssigningArticleId] = useState<string | null>(null);
-
-  // Estados para Artículos Destacados (minimizados por defecto)
-  const [isFeaturedModalOpen, setIsFeaturedModalOpen] = useState(false);
-  const [featuredSearchQuery, setFeaturedSearchQuery] = useState("");
-  const [isFeaturedMinimized, setIsFeaturedMinimized] = useState(true);
-  const [tempFeaturedIds, setTempFeaturedIds] = useState<string[]>([]);
   const Icon = currentCategory ? currentCategory.icon : BookOpen;
   const themeColor = currentCategory ? currentCategory.color : "#a0a0a0";
+
+  useEffect(() => {
+    if (currentCategory?.name) {
+      document.title = `${currentCategory.name} | Dragopedia`;
+    }
+  }, [currentCategory?.name]);
+  const bannerKey = (currentCategory?.slug || slug || "categoria").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+  const savedBannerUrl = getText(`banner.image.${bannerKey}`, "").trim();
+  const hasSavedCustomBanner = Boolean(savedBannerUrl) && !savedBannerUrl.includes("banner_personajes_cristales");
+  const hasCustomBanner = hasSavedCustomBanner;
 
   // Detección de Subcategorías directas (solo 1 nivel debajo de la categoría actual)
   const subcategories = useMemo(() => {
@@ -290,7 +295,7 @@ export function CategoryView() {
 
       if (isDown && subcatRowRef.current < maxSubcatRowRef.current) {
         e.preventDefault();
-        if (now - lastSubcatWheelTimeRef.current > 150) {
+        if (now - lastSubcatWheelTimeRef.current > 240) {
           lastSubcatWheelTimeRef.current = now;
           setSubcatRow((r) => {
             const next = Math.min(r + 1, maxSubcatRowRef.current);
@@ -303,7 +308,7 @@ export function CategoryView() {
 
       if (isUp && subcatRowRef.current > 0) {
         e.preventDefault();
-        if (now - lastSubcatWheelTimeRef.current > 150) {
+        if (now - lastSubcatWheelTimeRef.current > 240) {
           lastSubcatWheelTimeRef.current = now;
           setSubcatRow((r) => {
             const next = Math.max(r - 1, 0);
@@ -494,7 +499,7 @@ export function CategoryView() {
       if (alreadyInTarget) {
         showToast(`Artículo "${article.title}" desvinculado de ${targetCat.name}.`, "info");
       } else {
-        showToast(`✨ "${article.title}" guardado en ${targetCat.name}.`, "success");
+        showToast(`"${article.title}" guardado en ${targetCat.name}.`, "success");
       }
     } catch (err: any) {
       showToast("Error al asignar artículo: " + (err.message || err), "error");
@@ -511,7 +516,6 @@ export function CategoryView() {
     setSelCriatura("");
     setSelectedSubcategory("all"); // Reset subcategory filter when changing category
     setSubcatRow(0);
-    setIsFeaturedMinimized(true); // Minimizados por defecto
 
     // Check cached articles first
     const cached = getCachedArticles();
@@ -615,146 +619,10 @@ export function CategoryView() {
     (s) => s.slug === selectedSubcategory || s.id === selectedSubcategory
   );
 
-  // Alcance actual para artículos destacados (categoría o subcategoría seleccionada)
-  const activeScopeSlug = useMemo(() => {
-    if (selectedSubcategory !== "all" && activeSubcategoryObj) {
-      return activeSubcategoryObj.slug;
-    }
-    return currentCategory?.slug || slug || "categoria";
-  }, [selectedSubcategory, activeSubcategoryObj, currentCategory, slug]);
-
-  const featuredStorageKey = `category.featured.${activeScopeSlug.toLowerCase().replace(/[^a-z0-9_-]/g, "_")}`;
-  const customFeaturedRaw = getText(featuredStorageKey, "");
-
-  // Artículos que pertenecen al alcance actual (categoría o subcategoría seleccionada)
-  const categoryScopeArticles = useMemo(() => {
-    if (!Array.isArray(articles)) return [];
-    if (selectedSubcategory !== "all" && activeSubcategoryObj) {
-      return articles.filter((a) => doesArticleMatchCategory(a, activeSubcategoryObj.name, activeSubcategoryObj.slug));
-    }
-    return articles;
-  }, [articles, selectedSubcategory, activeSubcategoryObj]);
-
-  // Helper para obtener la marca de tiempo más reciente de creación o actualización
-  const getArticleDateScore = (art: WikiArticle): number => {
-    if (art.created_date) {
-      const t = new Date(art.created_date).getTime();
-      if (!isNaN(t) && t > 0) return t;
-    }
-    if (art.updated_date) {
-      const t = new Date(art.updated_date).getTime();
-      if (!isNaN(t) && t > 0) return t;
-    }
-    const m = art.id?.match(/\d{10,}/);
-    if (m) {
-      const t = parseInt(m[0], 10);
-      if (!isNaN(t) && t > 0) return t;
-    }
-    return 0;
-  };
-
-  // Selección de artículos destacados para mostrar (los más nuevos de la categoría/subcategoría)
-  const featuredArticles = useMemo(() => {
-    if (!categoryScopeArticles.length) return [];
-
-    let pinnedIds: string[] = [];
-    if (customFeaturedRaw) {
-      try {
-        const parsed = JSON.parse(customFeaturedRaw);
-        if (Array.isArray(parsed)) pinnedIds = parsed.map(String);
-      } catch {
-        pinnedIds = customFeaturedRaw.split(",").map((s) => s.trim()).filter(Boolean);
-      }
-    }
-
-    const pinnedList: WikiArticle[] = [];
-
-    // 1. Artículos fijados manualmente por el usuario en esta categoría/subcategoría (si los hay)
-    if (pinnedIds.length > 0) {
-      const idMap = new Map<string, WikiArticle>();
-      for (const a of categoryScopeArticles) {
-        if (a.id) idMap.set(a.id, a);
-        if (a.slug) idMap.set(a.slug, a);
-      }
-      for (const pid of pinnedIds) {
-        const found = idMap.get(pid);
-        if (found && !pinnedList.some((x) => x.id === found.id)) {
-          pinnedList.push(found);
-        }
-      }
-    }
-
-    // 2. Artículos de esta categoría o subcategoría ordenados estrictamente por los más nuevos
-    const newestCandidates = categoryScopeArticles
-      .filter((a) => !pinnedList.some((x) => x.id === a.id))
-      .sort((a, b) => getArticleDateScore(b) - getArticleDateScore(a));
-
-    return [...pinnedList, ...newestCandidates].slice(0, 4);
-  }, [categoryScopeArticles, customFeaturedRaw]);
-
-  const openFeaturedModal = () => {
-    setTempFeaturedIds(featuredArticles.map((a) => a.id));
-    setFeaturedSearchQuery("");
-    setIsFeaturedModalOpen(true);
-  };
-
-  const handleToggleFeaturedId = (id: string) => {
-    setTempFeaturedIds((prev) => 
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  };
-
-  const handleSaveFeatured = async () => {
-    try {
-      await setMultipleTexts({ [featuredStorageKey]: JSON.stringify(tempFeaturedIds) });
-      showToast("✨ Artículos destacados actualizados para esta sección.", "success");
-      setIsFeaturedModalOpen(false);
-    } catch {
-      showToast("Error al guardar destacados.", "error");
-    }
-  };
-
-  const handleResetFeatured = async () => {
-    try {
-      await resetText(featuredStorageKey);
-      showToast("Destacados restablecidos a la selección automática.", "info");
-      setIsFeaturedModalOpen(false);
-    } catch {
-      showToast("Error al restablecer destacados.", "error");
-    }
-  };
-
   const NewSubSelectedIcon = ICON_MAP[newSubIcon] || ICON_MAP.Sparkles || BookOpen;
 
-  // Constantes de cuadrícula para que siempre se vean exactamente 2 filas completas
-  const ARTICLE_CARD_HEIGHT = 380;
-  const ARTICLE_GAP = 24; // gap-6
-  const DEFAULT_ROW_STEP = ARTICLE_CARD_HEIGHT + ARTICLE_GAP; // 404px
-
-  // Detección de columnas y altura para mostrar exactamente 2 filas enteras con desplazamiento ultrasuave
+  // Detección de columnas y altura para mostrar exactamente 2 filas enteras a la vez
   const [articleCols, setArticleCols] = useState<number>(3);
-  const [articleCardHeight, setArticleCardHeight] = useState(ARTICLE_CARD_HEIGHT);
-  const [measuredRowStep, setMeasuredRowStep] = useState<number | null>(null);
-  const [articleRow, setArticleRow] = useState(0);
-  const articleRowRef = useRef(0);
-  const maxArticleRowRef = useRef(0);
-  const lastRowAdvanceTimeRef = useRef(0);
-  const wheelAccumulatorRef = useRef(0);
-  const lastWheelTimeRef = useRef(0);
-
-  // Físicas táctiles continuas con rAF (segundo orden, spring con amortiguación placentera)
-  const currentYRef = useRef(0);
-  const targetRowRef = useRef(0);
-  const targetYRef = useRef(0);
-  const velocityRef = useRef(0);
-  const lastBounceTimeRef = useRef(0);
-  const animFrameRef = useRef<number | null>(null);
-  const isAnimatingRef = useRef(false);
-  const rowStepRef = useRef(DEFAULT_ROW_STEP);
-
-  const articleScrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const articleGridRef = useRef<HTMLDivElement | null>(null);
-
   useEffect(() => {
     const updateCols = () => {
       if (window.innerWidth < 768) {
@@ -771,287 +639,38 @@ export function CategoryView() {
   }, []);
 
   const totalArticleRows = Math.ceil(sortedArticles.length / articleCols);
-  const maxArticleRow = Math.max(0, totalArticleRows - 2);
-  maxArticleRowRef.current = maxArticleRow;
+  const [twoRowsHeight, setTwoRowsHeight] = useState<number | null>(null);
+  const articleGridRef = useRef<HTMLDivElement | null>(null);
 
-  const articleGap = ARTICLE_GAP;
-  const articleRowStep = measuredRowStep && measuredRowStep > 100
-    ? measuredRowStep
-    : (articleCardHeight + articleGap);
-
-  // Mantener rowStepRef al día
-  useEffect(() => {
-    rowStepRef.current = articleRowStep;
-    targetYRef.current = targetRowRef.current * articleRowStep;
-    if (!isAnimatingRef.current) {
-      currentYRef.current = targetYRef.current;
-      if (articleGridRef.current) {
-        articleGridRef.current.style.transform = `translate3d(0, -${targetYRef.current.toFixed(2)}px, 0)`;
-      }
-    }
-  }, [articleRowStep]);
-
-  // Medir la altura de tarjeta y la separación real exacta para que el contenedor encaje siempre 2 filas completas
+  // Medir la altura exacta para que SIEMPRE se vean 2 filas enteras sin recortes
   useEffect(() => {
     if (!articleGridRef.current) return;
-    const updateMeasurements = () => {
+    const updateHeight = () => {
       const grid = articleGridRef.current;
       if (!grid) return;
       const cards = Array.from(grid.children) as HTMLElement[];
       if (cards.length === 0) return;
 
-      const firstCard = cards[0];
-      if (firstCard && firstCard.offsetHeight > 0) {
-        const h = firstCard.offsetHeight;
-        setArticleCardHeight((prev) => (prev === h ? prev : h));
-
-        // Si hay una segunda fila, obtener la distancia exacta entre filas
-        if (cards.length > articleCols && cards[articleCols]) {
-          const step = cards[articleCols].offsetTop - firstCard.offsetTop;
-          if (step > 0) {
-            setMeasuredRowStep((prev) => (prev === step ? prev : step));
-          }
+      if (cards.length > articleCols * 2) {
+        const row2Card = cards[articleCols] || cards[1];
+        if (row2Card && row2Card.offsetTop !== undefined) {
+          const row2Bottom = row2Card.offsetTop + row2Card.offsetHeight;
+          setTwoRowsHeight(row2Bottom + 12);
+          return;
         }
       }
+      setTwoRowsHeight(null);
     };
 
-    updateMeasurements();
-    const ro = new ResizeObserver(updateMeasurements);
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
     ro.observe(articleGridRef.current);
-    window.addEventListener("resize", updateMeasurements);
+    window.addEventListener("resize", updateHeight);
     return () => {
       ro.disconnect();
-      window.removeEventListener("resize", updateMeasurements);
+      window.removeEventListener("resize", updateHeight);
     };
   }, [sortedArticles.length, articleCols]);
-
-  // Motor de física táctil elástica (spring physics con amortiguación viva y placentera, sin tirones)
-  const animateToRow = useCallback((newRow: number, immediate: boolean = false, initialVelocity: number = 0) => {
-    const maxRow = maxArticleRowRef.current;
-    const clampedRow = Math.max(0, Math.min(maxRow, newRow));
-    targetRowRef.current = clampedRow;
-    articleRowRef.current = clampedRow;
-    targetYRef.current = clampedRow * rowStepRef.current;
-    setArticleRow(clampedRow);
-
-    if (initialVelocity !== 0) {
-      velocityRef.current = initialVelocity;
-    }
-
-    if (immediate) {
-      if (animFrameRef.current !== null) {
-        cancelAnimationFrame(animFrameRef.current);
-        animFrameRef.current = null;
-      }
-      isAnimatingRef.current = false;
-      velocityRef.current = 0;
-      currentYRef.current = targetYRef.current;
-      if (articleGridRef.current) {
-        articleGridRef.current.style.transform = `translate3d(0, -${targetYRef.current.toFixed(2)}px, 0)`;
-      }
-      return;
-    }
-
-    if (isAnimatingRef.current) {
-      // El bucle de física ya está activo; redirige la aceleración y velocidad suavemente al nuevo objetivo
-      return;
-    }
-
-    isAnimatingRef.current = true;
-    let lastTime = performance.now();
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.032);
-      lastTime = now;
-
-      const target = targetYRef.current;
-      const current = currentYRef.current;
-      let vel = velocityRef.current;
-
-      // Dinámica de muelle reactiva y placentera ("juice" con micro-overshoot suave y orgánico)
-      const k = 160;   // Rigidez: respuesta inmediata al giro o clic
-      const c = 20.5;  // Amortiguación: settle suave sin oscilaciones molestas
-      const diff = current - target;
-      const springForce = -k * diff;
-      const dampingForce = -c * vel;
-      const accel = springForce + dampingForce;
-
-      vel += accel * dt;
-      let nextY = current + vel * dt;
-
-      velocityRef.current = vel;
-      currentYRef.current = nextY;
-
-      // Anclaje final exacto al objetivo con precisión absoluta
-      if (Math.abs(nextY - target) < 0.15 && Math.abs(vel) < 0.8) {
-        currentYRef.current = target;
-        velocityRef.current = 0;
-        if (articleGridRef.current) {
-          articleGridRef.current.style.transform = `translate3d(0, -${target.toFixed(2)}px, 0)`;
-        }
-        isAnimatingRef.current = false;
-        animFrameRef.current = null;
-        return;
-      }
-
-      if (articleGridRef.current) {
-        articleGridRef.current.style.transform = `translate3d(0, -${nextY.toFixed(2)}px, 0)`;
-      }
-
-      animFrameRef.current = requestAnimationFrame(tick);
-    };
-
-    animFrameRef.current = requestAnimationFrame(tick);
-  }, []);
-
-  // Cancelar rAF al desmontar
-  useEffect(() => {
-    return () => {
-      if (animFrameRef.current !== null) {
-        cancelAnimationFrame(animFrameRef.current);
-      }
-    };
-  }, []);
-
-  // Si cambia el total de filas, asegurar que no sobrepase el nuevo máximo
-  useEffect(() => {
-    if (targetRowRef.current > maxArticleRow) {
-      animateToRow(maxArticleRow, true);
-    }
-  }, [maxArticleRow, animateToRow]);
-
-  // Restablecer a la fila inicial al cambiar de categoría o aplicar filtros
-  useEffect(() => {
-    wheelAccumulatorRef.current = 0;
-    animateToRow(0, true);
-  }, [slug, selectedSubcategory, filterQuery, sortBy, animateToRow]);
-
-  // Altura exacta para contener siempre exactamente 2 filas completas sin recortar tarjetas ni asomar filas siguientes
-  const effectiveCardHeight = articleCardHeight || ARTICLE_CARD_HEIGHT;
-  const articleContainerHeight =
-    totalArticleRows <= 1
-      ? effectiveCardHeight + 8
-      : effectiveCardHeight * 2 + articleGap + 8;
-
-  // Gestor nativo no pasivo para desplazamiento ultrasuave fila por fila por rueda y táctil
-  useEffect(() => {
-    const el = articleScrollContainerRef.current;
-    if (!el) return;
-
-    const onWheel = (e: WheelEvent) => {
-      // Bloquear de forma absoluta el scroll del resto de la web mientras el cursor esté aquí
-      e.preventDefault();
-      e.stopPropagation();
-
-      const maxRow = maxArticleRowRef.current;
-      if (maxRow <= 0) return;
-
-      const isDown = e.deltaY > 0;
-      const isUp = e.deltaY < 0;
-      const curRow = targetRowRef.current;
-      const now = performance.now();
-
-      // Efecto elástico de rebote táctil en los extremos (rubber-band bounce muy placentero)
-      if ((curRow <= 0 && isUp) || (curRow >= maxRow && isDown)) {
-        if (now - lastBounceTimeRef.current > 160) {
-          lastBounceTimeRef.current = now;
-          const bounceImpulse = isUp ? -85 : 85;
-          velocityRef.current += bounceImpulse;
-          if (!isAnimatingRef.current) {
-            animateToRow(curRow);
-          }
-        }
-        wheelAccumulatorRef.current = 0;
-        return;
-      }
-
-      if (now - lastWheelTimeRef.current > 200) {
-        wheelAccumulatorRef.current = 0;
-      }
-      lastWheelTimeRef.current = now;
-
-      wheelAccumulatorRef.current += e.deltaY;
-
-      // Umbral equilibrado (40px) y cooldown de 170ms para avanzar fila a fila con respuesta inmediata y sedosa
-      const THRESHOLD = 40;
-
-      if (Math.abs(wheelAccumulatorRef.current) >= THRESHOLD) {
-        if (now - lastRowAdvanceTimeRef.current >= 170) {
-          lastRowAdvanceTimeRef.current = now;
-          const direction = wheelAccumulatorRef.current > 0 ? 1 : -1;
-          wheelAccumulatorRef.current = 0;
-
-          const next = Math.max(0, Math.min(maxRow, targetRowRef.current + direction));
-          if (next !== targetRowRef.current) {
-            const impulse = direction > 0 ? 110 : -110;
-            animateToRow(next, false, impulse);
-          }
-        }
-      }
-    };
-
-    let touchStartY: number | null = null;
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchStartY === null) return;
-      const maxRow = maxArticleRowRef.current;
-      if (maxRow <= 0) return;
-
-      const deltaY = touchStartY - e.touches[0].clientY;
-      const curRow = targetRowRef.current;
-
-      if (Math.abs(deltaY) > 26) {
-        e.preventDefault();
-        e.stopPropagation();
-        const now = performance.now();
-        if (now - lastRowAdvanceTimeRef.current >= 170) {
-          lastRowAdvanceTimeRef.current = now;
-          const direction = deltaY > 0 ? 1 : -1;
-          touchStartY = e.touches[0].clientY;
-          const next = Math.max(0, Math.min(maxRow, curRow + direction));
-          if (next !== curRow) {
-            const impulse = direction > 0 ? 110 : -110;
-            animateToRow(next, false, impulse);
-          }
-        }
-      }
-    };
-    const onTouchEnd = () => {
-      touchStartY = null;
-    };
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      const maxRow = maxArticleRowRef.current;
-      if (maxRow <= 0) return;
-      if (e.key === "ArrowDown" || e.key === "PageDown") {
-        if (targetRowRef.current < maxRow) {
-          e.preventDefault();
-          animateToRow(targetRowRef.current + 1, false, 110);
-        }
-      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-        if (targetRowRef.current > 0) {
-          e.preventDefault();
-          animateToRow(targetRowRef.current - 1, false, -110);
-        }
-      }
-    };
-
-    el.addEventListener("wheel", onWheel, { passive: false });
-    el.addEventListener("touchstart", onTouchStart, { passive: true });
-    el.addEventListener("touchmove", onTouchMove, { passive: false });
-    el.addEventListener("touchend", onTouchEnd, { passive: true });
-    el.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      el.removeEventListener("wheel", onWheel);
-      el.removeEventListener("touchstart", onTouchStart);
-      el.removeEventListener("touchmove", onTouchMove);
-      el.removeEventListener("touchend", onTouchEnd);
-      el.removeEventListener("keydown", onKeyDown);
-    };
-  }, [totalArticleRows, maxArticleRow, animateToRow]);
 
   return (
     <div className="p-6 lg:p-8 space-y-6">
@@ -1061,184 +680,6 @@ export function CategoryView() {
           category={editingSubcategory}
           onClose={() => setEditingSubcategory(null)}
         />
-      )}
-
-      {/* Modal para Gestionar Artículos Destacados de esta Categoría / Subcategoría */}
-      {isFeaturedModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#10171b] border border-[#232e33] rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            {/* Modal Header */}
-            <div className="p-5 border-b border-[#232e33] flex items-center justify-between gap-4 bg-[#141d22]">
-              <div className="flex items-center gap-3">
-                <div 
-                  className="h-9 w-9 rounded-xl flex items-center justify-center border shadow-xs"
-                  style={{
-                    borderColor: `${themeColor}60`,
-                    backgroundColor: `${themeColor}20`,
-                    color: themeColor
-                  }}
-                >
-                  <Star className="h-5 w-5 fill-current" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-base text-foreground">
-                    Gestionar Artículos Destacados
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {activeSubcategoryObj 
-                      ? `Subcategoría: ${activeSubcategoryObj.name}`
-                      : `Categoría: ${currentCategory?.name || slug}`}
-                    {" "}• Selecciona los pergaminos prioritarios que se mostrarán en la cabecera.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsFeaturedModalOpen(false)}
-                className="h-8 w-8 rounded-lg flex items-center justify-center bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Modal Subhead & Filter */}
-            <div className="p-4 border-b border-[#232e33] bg-[#0c1215] flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="relative w-full sm:w-80">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={featuredSearchQuery}
-                  onChange={(e) => setFeaturedSearchQuery(e.target.value)}
-                  placeholder="Buscar en esta categoría para destacar..."
-                  className="w-full h-9 pl-9 pr-3 text-xs bg-secondary/80 border border-border/80 rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-                />
-              </div>
-              <div className="flex items-center gap-2 self-end sm:self-auto text-xs text-muted-foreground">
-                <span className="font-semibold text-foreground">
-                  {tempFeaturedIds.length} {tempFeaturedIds.length === 1 ? "artículo fijado" : "artículos fijados"}
-                </span>
-                <span className="text-[11px] opacity-70">(Recomendado: 3 a 6)</span>
-              </div>
-            </div>
-
-            {/* Modal Body / Article List */}
-            <div className="p-4 overflow-y-auto flex-1 space-y-2 max-h-[50vh]">
-              {(() => {
-                const q = featuredSearchQuery.toLowerCase().trim();
-                const filteredList = categoryScopeArticles.filter((art) => {
-                  if (!q) return true;
-                  return art.title.toLowerCase().includes(q) || (art.summary && art.summary.toLowerCase().includes(q));
-                });
-
-                if (filteredList.length === 0) {
-                  return (
-                    <div className="py-12 text-center text-muted-foreground text-xs">
-                      No se encontraron artículos con "{featuredSearchQuery}".
-                    </div>
-                  );
-                }
-
-                // Sort so selected items appear at the top
-                const sorted = [...filteredList].sort((a, b) => {
-                  const aSelected = tempFeaturedIds.includes(a.id) ? 1 : 0;
-                  const bSelected = tempFeaturedIds.includes(b.id) ? 1 : 0;
-                  if (aSelected !== bSelected) return bSelected - aSelected;
-                  return a.title.localeCompare(b.title);
-                });
-
-                return sorted.map((art) => {
-                  const isSelected = tempFeaturedIds.includes(art.id);
-                  const safeImg = getSafeImageUrl(art.image_url);
-
-                  return (
-                    <div
-                      key={art.id}
-                      onClick={() => handleToggleFeaturedId(art.id)}
-                      className={`p-3 rounded-xl border flex items-center justify-between gap-3 cursor-pointer transition-all ${
-                        isSelected
-                          ? "bg-amber-500/10 border-amber-500/40 shadow-xs"
-                          : "bg-secondary/40 border-border/60 hover:bg-secondary/70 hover:border-border"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        {safeImg ? (
-                          <img
-                            src={safeImg}
-                            alt={art.title}
-                            className="h-10 w-10 rounded-lg object-cover border border-border shrink-0"
-                            onError={(e) => handleImageErrorWithFallback(e, art.image_url)}
-                          />
-                        ) : (
-                          <div className="h-10 w-10 rounded-lg bg-secondary flex items-center justify-center border border-border shrink-0 text-muted-foreground">
-                            <FileText className="h-4 w-4" />
-                          </div>
-                        )}
-                        <div className="min-w-0">
-                          <h4 className="font-heading font-semibold text-xs sm:text-sm text-foreground truncate flex items-center gap-1.5">
-                            <span>{art.title}</span>
-                            {isSelected && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase">
-                                Fijado
-                              </span>
-                            )}
-                          </h4>
-                          <p className="text-[11px] text-muted-foreground line-clamp-1">
-                            {art.summary || "Sin resumen disponible."}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="shrink-0">
-                        <button
-                          type="button"
-                          className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                            isSelected
-                              ? "bg-amber-500 text-black shadow-sm"
-                              : "bg-secondary border border-border/80 text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          <Star className={`h-3.5 w-3.5 ${isSelected ? "fill-black" : ""}`} />
-                          <span>{isSelected ? "Destacado" : "Destacar"}</span>
-                        </button>
-                      </div>
-                    </div>
-                  );
-                });
-              })()}
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-4 border-t border-[#232e33] bg-[#141d22] flex items-center justify-between gap-3 flex-wrap">
-              <button
-                type="button"
-                onClick={handleResetFeatured}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-border/80 bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                title="Restablecer para que el sistema seleccione los artículos más ricos automáticamente"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Restablecer a Automático</span>
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsFeaturedModalOpen(false)}
-                  className="px-3.5 py-1.5 text-xs rounded-lg border border-border/80 bg-secondary/80 hover:bg-secondary text-foreground font-medium transition-colors cursor-pointer"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveFeatured}
-                  className="flex items-center gap-1.5 px-4 py-1.5 text-xs rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-sm transition-colors cursor-pointer"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Guardar Destacados</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
       )}
 
       {/* Menú Popup Grande para Asignar Artículos a la Categoría Actual */}
@@ -1500,9 +941,8 @@ export function CategoryView() {
                           <div className="flex items-center gap-3 min-w-0">
                             {art.image_url ? (
                               <img
-                                src={getSafeImageUrl(art.image_url)}
+                                src={art.image_url}
                                 alt={art.title}
-                                onError={(e) => handleImageErrorWithFallback(e, art.image_url)}
                                 className="h-10 w-10 rounded-lg object-cover border border-border/60 shrink-0 bg-secondary"
                               />
                             ) : (
@@ -1853,7 +1293,7 @@ export function CategoryView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Back button & Breadcrumbs */}
         <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
-          <Link to="/" className="hover:text-foreground transition-colors">
+          <Link to="/" className="hover:text-primary transition-colors font-medium">
             Inicio
           </Link>
           {ancestorCategories.map((anc) => (
@@ -1861,14 +1301,14 @@ export function CategoryView() {
               <span>/</span>
               <Link
                 to={`/categoria/${anc.slug}`}
-                className="hover:text-foreground transition-colors"
+                className="hover:text-primary transition-colors font-medium"
               >
                 {anc.name}
               </Link>
             </span>
           ))}
           <span>/</span>
-          <span className="text-foreground font-semibold">
+          <span className="text-foreground font-semibold px-2 py-0.5 rounded-md bg-secondary/50 border border-border/60">
             {currentCategory?.name || "Categoría"}
           </span>
         </div>
@@ -1886,27 +1326,88 @@ export function CategoryView() {
         </div>
       </div>
 
-      {/* 2. Menú de Subcategorías (Animación fluida al desplegar/minimizar) */}
-      <section 
-        className={`bg-[#0e1418]/70 border border-[#232e33] rounded-2xl shadow-xs transition-all duration-400 ease-in-out relative overflow-hidden ${
-          !shouldShowExpanded ? "px-4 sm:px-6 py-3" : "px-4 sm:px-6 pt-4 pb-6 space-y-4"
-        }`}
-      >
-        {/* Header de la sección de subcategorías */}
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-3 shrink-0">
-            <div 
-              className="h-6 w-6 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 shadow-xs"
-              style={{
-                borderColor: `${themeColor}60`,
-                backgroundColor: `${themeColor}20`,
-                color: themeColor,
-                boxShadow: `0 0 10px ${themeColor}25`
-              }}
-            >
-              <Icon className="h-3.5 w-3.5" style={{ color: themeColor }} />
+      {/* 1. Custom uploaded banner (only if user explicitly uploaded one) */}
+      {hasCustomBanner && (
+        <div className="space-y-4 pb-4 border-b border-border/60">
+          <EditableBannerWrapper
+            bannerKey={bannerKey}
+            label={currentCategory?.name || slug || "Categoría"}
+            defaultFit="contain"
+            groundColor="#232e33"
+            className="w-full h-36 sm:h-44 md:h-52 lg:h-60"
+          />
+        </div>
+      )}
+
+      {/* 1b. Cabecera Hero Cinematográfica AAA cuando no hay banner personalizado */}
+      {!hasCustomBanner && currentCategory && (
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-card via-[#0c161e] to-secondary/35 p-6 sm:p-8 shadow-xl shadow-black/30 ring-1 ring-inset ring-white/[0.05]"
+        >
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+            style={{ background: `linear-gradient(90deg, transparent, ${themeColor}, transparent)` }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-20"
+            style={{ backgroundColor: themeColor }}
+          />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="flex items-stretch gap-4">
+              <div
+                className="w-1 rounded-full shrink-0"
+                style={{
+                  background: `linear-gradient(180deg, ${themeColor}, transparent)`,
+                  boxShadow: `0 0 16px ${themeColor}66`,
+                }}
+              />
+              <div className="space-y-1.5">
+                <span
+                  className="text-[10px] font-heading font-bold uppercase tracking-[0.26em] block"
+                  style={{ color: themeColor }}
+                >
+                  Archivo de Lore · Dragopedia
+                </span>
+                <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-foreground tracking-[0.08em] uppercase">
+                  {currentCategory.name}
+                </h1>
+                {currentCategory.description && (
+                  <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed font-light">
+                    {currentCategory.description}
+                  </p>
+                )}
+              </div>
             </div>
-            <span className="font-heading font-semibold text-xs sm:text-sm tracking-wider uppercase text-foreground/90">
+            <div className="flex items-center gap-5 shrink-0 border-t sm:border-t-0 sm:border-l border-border/60 pt-3 sm:pt-0 sm:pl-6">
+              <div className="flex flex-col">
+                <strong className="font-mono text-lg font-bold text-foreground leading-none">{sortedArticles.length}</strong>
+                <span className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground mt-1">Artículos</span>
+              </div>
+              {subcategories.length > 0 && (
+                <>
+                  <span className="h-6 w-[1px] bg-border/60" />
+                  <div className="flex flex-col">
+                    <strong className="font-mono text-lg font-bold text-foreground leading-none">{subcategories.length}</strong>
+                    <span className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground mt-1">Subcategorías</span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </motion.section>
+      )}
+
+      {/* 2. Menú de Subcategorías (Se muestra en todas las categorías por igual; si no hay subcategorías, no se expande) */}
+      {!shouldShowExpanded ? (
+        /* Barra Minimizado limpia AAA */
+        <div className="bg-[#0e1418]/70 border border-[#232e33] rounded-2xl px-4 sm:px-6 py-3 shadow-xs flex items-center justify-between gap-4 transition-all">
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="w-[3px] h-4 rounded-full shrink-0" style={{ backgroundColor: themeColor }} />
+            <span className="font-heading font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase text-foreground/90">
               EXPLORAR SUBCATEGORÍAS DE {currentCategory?.name || slug}
             </span>
           </div>
@@ -1959,142 +1460,190 @@ export function CategoryView() {
               <button
                 type="button"
                 onClick={toggleSubcatMinimized}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-[#232e33] bg-[#131b20] hover:bg-[#1c282f] font-medium transition-all duration-300 shadow-xs cursor-pointer"
-                style={{ color: themeColor }}
-                title={shouldShowExpanded ? "Minimizar subcategorías" : "Desplegar subcategorías"}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-[#232e33] bg-[#131b20] hover:bg-[#1c282f] text-teal-400 hover:text-teal-300 font-medium transition-colors shadow-xs cursor-pointer"
+                title="Desplegar subcategorías"
               >
-                <span>{shouldShowExpanded ? "Minimizar" : "Desplegar"}</span>
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ease-in-out ${
-                  shouldShowExpanded ? "rotate-180" : "rotate-0"
-                }`} />
+                <span>Desplegar</span>
+                <ChevronDown className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
         </div>
+      ) : (
+        /* Sección Desplegada (Cuando existen subcategorías o está activo el Modo Edición) */
+        <section className="space-y-4 bg-card/40 border border-border/70 rounded-2xl p-4 sm:p-6 shadow-sm">
+          {/* Header de la sección de subcategorías */}
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-3">
+              <div className="h-6 w-6 rounded-full border border-teal-500/40 bg-teal-500/10 flex items-center justify-center text-teal-400 shrink-0">
+                <Icon className="h-3.5 w-3.5" />
+              </div>
+              <h2 className="font-heading font-semibold text-xs sm:text-sm text-foreground tracking-wider uppercase">
+                EXPLORAR SUBCATEGORÍAS DE {currentCategory?.name || slug}
+              </h2>
+            </div>
 
-        {/* Cuerpo animado fluido de subcategorías */}
-        <div 
-          className={`grid transition-[grid-template-rows,opacity] duration-400 ease-in-out ${
-            !shouldShowExpanded ? "grid-rows-[0fr] opacity-0 pointer-events-none" : "grid-rows-[1fr] opacity-100"
-          }`}
-        >
-          <div className="overflow-hidden min-h-0 pt-2">
-            {/* Contenedor de 1 fila visible con desplazamiento por rueda del ratón como en Inicio */}
-            <div
-              ref={subcatContainerRef}
-              className="relative overflow-hidden w-full select-none"
-              style={{ height: `${subcatContainerHeight}px` }}
-            >
-              <div
-                ref={subcatGridRef}
-                style={{
-                  transform: `translateY(-${subcatRow * subcatRowStep}px)`,
-                  transition: "transform 260ms cubic-bezier(0.16, 1, 0.3, 1)"
-                }}
-                className="flex flex-wrap justify-center gap-4"
-              >
-                {subcategories.map((subcat) => {
-                  const SubIcon = subcat.icon;
+            <div className="flex items-center gap-3">
+              {isVisualEditMode && (
+                <button
+                  type="button"
+                  onClick={openCreateSubcatModal}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-primary/40 bg-primary/15 hover:bg-primary/25 text-primary font-semibold transition-colors shadow-xs cursor-pointer"
+                  title={`Crear nueva subcategoría dentro de ${currentCategory?.name || slug}`}
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Crear subcategoría</span>
+                </button>
+              )}
 
-                  return (
-                    <div
-                      key={subcat.id || subcat.slug}
-                      className="relative group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] shrink-0"
-                    >
-                      <Link
-                        to={`/categoria/${subcat.slug}`}
-                        className={`block bg-card border border-border/75 rounded-xl p-4 sm:p-5 hover:border-primary/45 transition-all hover:bg-secondary/20 hover:shadow-sm h-[140px] flex flex-col justify-between ${
-                          isVisualEditMode ? "ring-1 ring-primary/20 hover:ring-primary/60" : ""
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-2">
-                            <div
-                              className="h-8 w-8 rounded-lg flex items-center justify-center transition-colors group-hover:scale-105"
-                              style={{ 
-                                backgroundColor: `${subcat.color}15`,
-                                border: `1px solid ${subcat.color}35`
-                              }}
-                            >
-                              <SubIcon className="h-4 w-4" style={{ color: subcat.color }} />
-                            </div>
-                            {isVisualEditMode && (
-                              <div className="flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    setAssignTargetOverride(subcat);
-                                    setAssignSearchQuery("");
-                                    setAssignCategoryFilter("all");
-                                    setIsAssignArticlesOpen(true);
-                                  }}
-                                  className="text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 border cursor-pointer transition-colors hover:brightness-110"
-                                  style={{
-                                    color: subcat.color,
-                                    backgroundColor: `${subcat.color}15`,
-                                    borderColor: `${subcat.color}35`
-                                  }}
-                                  title={`Asignar artículos a ${subcat.name}`}
-                                >
-                                  <FolderPlus className="h-2.5 w-2.5" />
-                                  Artículos
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    setEditingSubcategory(subcat);
-                                  }}
-                                  className="text-[10px] font-semibold text-primary bg-primary/15 hover:bg-primary/25 px-2 py-0.5 rounded-full flex items-center gap-1 border border-primary/20 cursor-pointer"
-                                  title={`Editar ${subcat.name}`}
-                                >
-                                  <Edit3 className="h-2.5 w-2.5" />
-                                  Editar
-                                </button>
-                              </div>
-                            )}
-                          </div>
-
-                          <h3 className="font-heading text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors tracking-wide uppercase line-clamp-1">
-                            {subcat.name}
-                          </h3>
-                        </div>
-
-                        <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed font-light">
-                          {subcat.description || "Subcategoría mística de Caldo de Dragón."}
-                        </p>
-                      </Link>
-                    </div>
-                  );
-                })}
-
-                {isVisualEditMode && (
+              {selectedSubcategory === "all" && (
+                <div className="hidden sm:flex items-center bg-[#131b20] border border-[#232e33] rounded-lg p-0.5 text-xs">
                   <button
                     type="button"
-                    onClick={openCreateSubcatModal}
-                    className="group bg-card/50 hover:bg-primary/10 border-2 border-dashed border-primary/35 hover:border-primary rounded-xl p-4 sm:p-5 transition-all h-[140px] flex flex-col items-center justify-center gap-2 text-center cursor-pointer w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] shrink-0"
+                    onClick={() => setViewLayout("standard")}
+                    className={`px-3 py-1 rounded-md flex items-center gap-1.5 font-medium transition-all ${
+                      viewLayout === "standard"
+                        ? "bg-[#1c282f] text-foreground font-semibold shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                    title="Vista en cuadrícula estándar"
                   >
-                    <div className="h-9 w-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                      <Plus className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="font-heading text-xs sm:text-sm font-bold text-primary tracking-wide uppercase block">
-                        Crear subcategoría
-                      </span>
-                      <span className="text-[11px] text-muted-foreground font-light line-clamp-1 mt-0.5">
-                        Añadir dentro de {currentCategory?.name || slug}
-                      </span>
-                    </div>
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    <span>Cuadrícula</span>
                   </button>
-                )}
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setViewLayout("sections")}
+                    className={`px-3 py-1 rounded-md flex items-center gap-1.5 font-medium transition-all ${
+                      viewLayout === "sections"
+                        ? "bg-[#1c282f] text-foreground font-semibold shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                    title="Vista organizada por secciones de cada subcategoría (Estilo Inicio)"
+                  >
+                    <ListFilter className="h-3.5 w-3.5" />
+                    <span>Por Secciones</span>
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={toggleSubcatMinimized}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-[#232e33] bg-[#131b20] hover:bg-[#1c282f] text-muted-foreground hover:text-foreground font-medium transition-colors shadow-xs cursor-pointer"
+                title="Minimizar subcategorías"
+              >
+                <span>Minimizar</span>
+                <ChevronUp className="h-3.5 w-3.5" />
+              </button>
             </div>
           </div>
-        </div>
-      </section>
+
+          {/* Contenedor de 1 fila visible con desplazamiento por rueda del ratón como en Inicio */}
+          <div
+            ref={subcatContainerRef}
+            className="relative overflow-hidden w-full select-none"
+            style={{ height: `${subcatContainerHeight}px` }}
+          >
+            <div
+              ref={subcatGridRef}
+              style={{
+                transform: `translateY(-${subcatRow * subcatRowStep}px)`,
+                transition: "transform 320ms cubic-bezier(0.2, 0.8, 0.25, 1)"
+              }}
+              className="flex flex-wrap justify-center gap-4"
+            >
+              {subcategories.map((subcat) => {
+                const SubIcon = subcat.icon;
+
+                return (
+                  <div
+                    key={subcat.id || subcat.slug}
+                    className="relative group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] shrink-0"
+                  >
+                    <Link
+                      to={`/categoria/${subcat.slug}`}
+                      className={`block bg-card border border-border/75 rounded-xl p-4 sm:p-5 hover:border-primary/45 transition-all hover:bg-secondary/20 hover:shadow-sm h-[140px] flex flex-col justify-between ${
+                        isVisualEditMode ? "ring-1 ring-primary/20 hover:ring-primary/60" : ""
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-2.5">
+                          <span
+                            className="w-2 h-2 rounded-full transition-transform duration-300 group-hover:scale-125"
+                            style={{ backgroundColor: subcat.color, boxShadow: `0 0 10px ${subcat.color}88` }}
+                          />
+                          {isVisualEditMode && (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  setAssignTargetOverride(subcat);
+                                  setAssignSearchQuery("");
+                                  setAssignCategoryFilter("all");
+                                  setIsAssignArticlesOpen(true);
+                                }}
+                                className="text-[10px] font-semibold text-teal-400 bg-teal-500/15 hover:bg-teal-500/25 px-2 py-0.5 rounded-full flex items-center gap-1 border border-teal-500/30 cursor-pointer"
+                                title={`Asignar artículos a ${subcat.name}`}
+                              >
+                                <FolderPlus className="h-2.5 w-2.5" />
+                                Artículos
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  setEditingSubcategory(subcat);
+                                }}
+                                className="text-[10px] font-semibold text-primary bg-primary/15 hover:bg-primary/25 px-2 py-0.5 rounded-full flex items-center gap-1 border border-primary/20 cursor-pointer"
+                                title={`Editar ${subcat.name}`}
+                              >
+                                <Edit3 className="h-2.5 w-2.5" />
+                                Editar
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        <h3 className="font-heading text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors tracking-wide uppercase line-clamp-1">
+                          {subcat.name}
+                        </h3>
+                      </div>
+
+                      <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed font-light">
+                        {subcat.description || "Subcategoría mística de Caldo de Dragón."}
+                      </p>
+                    </Link>
+                  </div>
+                );
+              })}
+
+              {isVisualEditMode && (
+                <button
+                  type="button"
+                  onClick={openCreateSubcatModal}
+                  className="group bg-card/50 hover:bg-primary/10 border-2 border-dashed border-primary/35 hover:border-primary rounded-xl p-4 sm:p-5 transition-all h-[140px] flex flex-col items-center justify-center gap-2 text-center cursor-pointer w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] shrink-0"
+                >
+                  <div className="h-9 w-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <Plus className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="font-heading text-xs sm:text-sm font-bold text-primary tracking-wide uppercase block">
+                      Crear subcategoría
+                    </span>
+                    <span className="text-[11px] text-muted-foreground font-light line-clamp-1 mt-0.5">
+                      Añadir dentro de {currentCategory?.name || slug}
+                    </span>
+                  </div>
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Banner de subcategoría activa cuando hay filtro seleccionado */}
       {selectedSubcategory !== "all" && activeSubcategoryObj && (
@@ -2127,106 +1676,6 @@ export function CategoryView() {
             </button>
           </div>
         </div>
-      )}
-
-      {/* 2.5 Artículos Destacados de la Categoría o Subcategoría (Minimizado por defecto con animación fluida) */}
-      {(featuredArticles.length > 0 || isVisualEditMode) && (
-        <section className={`bg-gradient-to-br from-[#121a20]/90 via-[#0e1418]/90 to-[#141e24]/70 border border-[#232e33] rounded-2xl shadow-md relative overflow-hidden transition-all duration-400 ease-in-out ${
-          isFeaturedMinimized ? "px-4 sm:px-6 py-3.5" : "px-4 sm:px-6 pt-4 pb-5"
-        }`}>
-          {/* Subtle background glow effect using themeColor */}
-          <div 
-            className="absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl pointer-events-none opacity-15"
-            style={{ backgroundColor: themeColor }}
-          />
-
-          {/* Section Header */}
-          <div className="flex items-center justify-between gap-3 flex-wrap relative z-10">
-            <div>
-              <h3 className="font-heading font-bold text-sm sm:text-base tracking-wide text-foreground uppercase">
-                {activeSubcategoryObj 
-                  ? `Artículos Destacados de ${activeSubcategoryObj.name}`
-                  : `Artículos Destacados de ${currentCategory?.name || slug || "la Categoría"}`}
-              </h3>
-              <p className="text-[11px] text-muted-foreground">
-                Pergaminos más recientes añadidos a este compendio
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {isVisualEditMode && (
-                <button
-                  type="button"
-                  onClick={openFeaturedModal}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold transition-colors shadow-xs cursor-pointer"
-                  title="Seleccionar qué artículos destacar en esta categoría o subcategoría"
-                >
-                  <Star className="h-3.5 w-3.5 fill-amber-300" />
-                  <span>Gestionar Destacados</span>
-                </button>
-              )}
-
-              {featuredArticles.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setIsFeaturedMinimized(!isFeaturedMinimized)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-border/70 bg-secondary/50 hover:bg-secondary text-muted-foreground hover:text-foreground transition-all duration-300 cursor-pointer"
-                  title={isFeaturedMinimized ? "Desplegar artículos destacados" : "Minimizar artículos destacados"}
-                >
-                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ease-in-out ${
-                    isFeaturedMinimized ? "rotate-0" : "rotate-180"
-                  }`} />
-                  <span>{isFeaturedMinimized ? "Desplegar" : "Minimizar"}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Cards Grid con animación fluida sin saltos */}
-          <div
-            className={`grid transition-[grid-template-rows,opacity] duration-400 ease-in-out relative z-10 ${
-              isFeaturedMinimized
-                ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                : "grid-rows-[1fr] opacity-100"
-            }`}
-          >
-            <div className="overflow-hidden min-h-0">
-              <div className="pt-4">
-                {featuredArticles.length > 0 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {featuredArticles.map((article) => (
-                      <div key={article.id} className="relative group flex flex-col">
-                        <ArticleCard 
-                          article={article} 
-                          displayCategory={getCategoryForArticleInSection(
-                            article,
-                            activeSubcategoryObj || currentCategory,
-                            mergedCategories
-                          )}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="py-6 text-center text-xs text-muted-foreground border border-dashed border-border/60 rounded-xl relative z-10">
-                    No hay artículos para destacar en esta sección aún.
-                    {isVisualEditMode && (
-                      <div className="mt-2">
-                        <button
-                          type="button"
-                          onClick={openFeaturedModal}
-                          className="text-xs text-primary underline font-medium cursor-pointer"
-                        >
-                          Haz clic aquí para seleccionar artículos destacados manualmente
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
       )}
 
       {/* 3. Dropdown Filters (Desplegables de Categoría) */}
@@ -2341,9 +1790,9 @@ export function CategoryView() {
             return (
               <div key="root-category-section" className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border/60 pb-2">
-                  <div className="flex items-center gap-2">
-                    <Icon className="h-4 w-4" style={{ color: themeColor }} />
-                    <h3 className="font-heading font-bold text-sm uppercase text-foreground">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-[3px] h-4 rounded-full shrink-0" style={{ backgroundColor: themeColor }} />
+                    <h3 className="font-heading font-bold text-sm uppercase tracking-[0.12em] text-foreground">
                       Crónicas Generales de {currentCategory?.name}
                     </h3>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border/40">
@@ -2376,15 +1825,10 @@ export function CategoryView() {
             return (
               <div key={subcat.slug} className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border/60 pb-2 flex-wrap gap-2">
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="h-6 w-6 rounded flex items-center justify-center"
-                      style={{ backgroundColor: `${subcat.color}20` }}
-                    >
-                      <SubIcon className="h-3.5 w-3.5" style={{ color: subcat.color }} />
-                    </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: subcat.color }} />
                     <div>
-                      <h3 className="font-heading font-bold text-sm uppercase text-foreground">
+                      <h3 className="font-heading font-bold text-sm uppercase tracking-[0.12em] text-foreground">
                         {subcat.name}
                       </h3>
                     </div>
@@ -2432,48 +1876,50 @@ export function CategoryView() {
           })}
         </div>
       ) : sortedArticles.length > 0 ? (
-        /* Vista de cuadrícula estándar: exactamente 2 filas enteras visibles a la vez con desplazamiento ultrasuave */
-        <div className="space-y-3">
+        /* Vista de cuadrícula estándar con 2 filas enteras visibles a la vez y desplazamiento con ratón */
+        <div className="space-y-4">
           {isVisualEditMode && (
-            <div className="flex flex-wrap items-center justify-between min-h-[36px] gap-2.5 px-0.5">
-              <div className="flex-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAssignSearchQuery("");
-                    setAssignCategoryFilter("all");
-                    setIsAssignArticlesOpen(true);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 bg-primary/20 text-primary border border-primary/30 rounded-lg hover:bg-primary/35 transition-all font-semibold cursor-pointer shadow-2xs"
-                >
-                  <FolderPlus className="h-3.5 w-3.5" />
-                  <span>Asignar Artículos a {currentCategory?.name || "esta categoría"}</span>
-                </button>
-              </div>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  setAssignSearchQuery("");
+                  setAssignCategoryFilter("all");
+                  setIsAssignArticlesOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 bg-primary/20 text-primary border border-primary/30 rounded-lg hover:bg-primary/35 transition-all font-semibold cursor-pointer"
+              >
+                <FolderPlus className="h-3.5 w-3.5" />
+                <span>Asignar Artículos a {currentCategory?.name || "esta categoría"}</span>
+              </button>
             </div>
           )}
 
-          {/* Contenedor de artículos: exactamente 2 filas enteras visibles a la vez sin recortes */}
+          {/* Contenedor de artículos: exactamente 2 filas enteras visibles a la vez con scroll de ratón fluido */}
           <div
-            ref={articleScrollContainerRef}
-            tabIndex={0}
-            className="relative w-full overflow-hidden rounded-xl focus:outline-none select-none overscroll-contain"
+            className={`w-full relative pr-1 ${
+              totalArticleRows > 2 ? "overflow-y-auto" : "overflow-visible"
+            }`}
             style={{
-              maxHeight: `${articleContainerHeight}px`,
-              height: totalArticleRows <= 1 ? "auto" : `${articleContainerHeight}px`,
-              overscrollBehavior: "contain"
+              maxHeight: twoRowsHeight && totalArticleRows > 2 ? `${twoRowsHeight}px` : undefined,
+              scrollBehavior: "smooth",
+              scrollbarWidth: "thin",
+              scrollSnapType: totalArticleRows > 2 ? "y proximity" : undefined,
             }}
           >
             <div
               ref={articleGridRef}
-              style={{
-                transform: `translate3d(0, -${currentYRef.current.toFixed(2)}px, 0)`,
-                willChange: "transform"
-              }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-1 auto-rows-[380px]"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-1"
             >
-              {sortedArticles.map((article) => (
-                <div key={article.id} className="h-[380px] w-full">
+              {sortedArticles.map((article, idx) => (
+                <motion.div
+                  key={article.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: Math.min(idx * 0.03, 0.36), ease: [0.22, 1, 0.36, 1] }}
+                  className="scroll-mt-3"
+                  style={{ scrollSnapAlign: "start" }}
+                >
                   <ArticleCard
                     article={article}
                     displayCategory={getCategoryForArticleInSection(
@@ -2482,7 +1928,7 @@ export function CategoryView() {
                       mergedCategories
                     )}
                   />
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

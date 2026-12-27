@@ -57,7 +57,7 @@ export function EditableText({
     await setText(textKey, valToSave);
     setActiveEditingKey(null);
     if (showToast) {
-      showToast(`✨ Texto "${label || textKey}" actualizado con éxito.`, "success", 2500);
+      showToast(`Texto "${label || textKey}" actualizado con éxito.`, "success", 2500);
     }
   };
 

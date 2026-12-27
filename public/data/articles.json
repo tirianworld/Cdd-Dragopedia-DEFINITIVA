@@ -11069,7 +11069,7 @@
     "id": "art-1784457896936",
     "created_date": "2026-07-19T10:44:57.832Z",
     "updated_date": "2026-10-02T11:32:40.192Z",
-    "image_url": "/images/covers/limeyr.png",
+    "image_url": "/images/uploads/Limeyr_Gestas_Mago_Aarakocra_2-1791538375635_edxqr.png",
     "gallery": [],
     "related_article_ids": [],
     "monsters": [],
@@ -11790,7 +11790,7 @@
         "Elfo"
       ]
     },
-    "image_url": "/images/covers/palacio-de-los-elfos-de-siramar-mreuygo8.png",
+    "image_url": "/images/covers/palacio-de-los-elfos-de-siramar-mreuygo8.jpg",
     "animation_frames": "{\"elements\":[{\"type\":\"waterfall_flow\",\"color\":\"rgba(100, 200, 255, 0.4)\",\"base_x\":50,\"base_y\":30,\"width\":80,\"height\":30,\"frames\":[{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0,\"offset_y\":0.416,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":3.45},{\"offset_x\":0,\"offset_y\":0.813,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":6.9},{\"offset_x\":0,\"offset_y\":1.176,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":10.34},{\"offset_x\":0,\"offset_y\":1.486,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":13.79},{\"offset_x\":0,\"offset_y\":1.732,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":17.24},{\"offset_x\":0,\"offset_y\":1.902,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":20.69},{\"offset_x\":0,\"offset_y\":1.989,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":24.14},{\"offset_x\":0,\"offset_y\":1.989,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":27.59},{\"offset_x\":0,\"offset_y\":1.902,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":31.03},{\"offset_x\":0,\"offset_y\":1.732,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":34.48},{\"offset_x\":0,\"offset_y\":1.486,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":37.93},{\"offset_x\":0,\"offset_y\":1.176,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":41.38},{\"offset_x\":0,\"offset_y\":0.813,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":44.83},{\"offset_x\":0,\"offset_y\":0.416,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":48.28},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":51.72},{\"offset_x\":0,\"offset_y\":-0.416,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":55.17},{\"offset_x\":0,\"offset_y\":-0.813,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":58.62},{\"offset_x\":0,\"offset_y\":-1.176,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":62.07},{\"offset_x\":0,\"offset_y\":-1.486,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":65.52},{\"offset_x\":0,\"offset_y\":-1.732,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":68.97},{\"offset_x\":0,\"offset_y\":-1.902,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":72.41},{\"offset_x\":0,\"offset_y\":-1.989,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":75.86},{\"offset_x\":0,\"offset_y\":-1.989,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":79.31},{\"offset_x\":0,\"offset_y\":-1.902,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":82.76},{\"offset_x\":0,\"offset_y\":-1.732,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":86.21},{\"offset_x\":0,\"offset_y\":-1.486,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":89.66},{\"offset_x\":0,\"offset_y\":-1.176,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":93.1},{\"offset_x\":0,\"offset_y\":-0.813,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":96.55},{\"offset_x\":0,\"offset_y\":-0.416,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":100}]},{\"type\":\"ambient_particles\",\"color\":\"rgba(255, 200, 50, 0.3)\",\"base_x\":50,\"base_y\":50,\"width\":100,\"height\":100,\"frames\":[{\"offset_x\":0,\"offset_y\":1,\"opacity\":0.6,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0.208,\"offset_y\":0.978,\"opacity\":0.681,\"scale\":1,\"rotate\":0,\"custom_value\":3.45},{\"offset_x\":0.407,\"offset_y\":0.914,\"opacity\":0.749,\"scale\":1,\"rotate\":0,\"custom_value\":6.9},{\"offset_x\":0.588,\"offset_y\":0.809,\"opacity\":0.79,\"scale\":1,\"rotate\":0,\"custom_value\":10.34},{\"offset_x\":0.743,\"offset_y\":0.669,\"opacity\":0.799,\"scale\":1,\"rotate\":0,\"custom_value\":13.79},{\"offset_x\":0.866,\"offset_y\":0.5,\"opacity\":0.773,\"scale\":1,\"rotate\":0,\"custom_value\":17.24},{\"offset_x\":0.951,\"offset_y\":0.309,\"opacity\":0.718,\"scale\":1,\"rotate\":0,\"custom_value\":20.69},{\"offset_x\":0.995,\"offset_y\":0.105,\"opacity\":0.642,\"scale\":1,\"rotate\":0,\"custom_value\":24.14},{\"offset_x\":0.995,\"offset_y\":-0.105,\"opacity\":0.558,\"scale\":1,\"rotate\":0,\"custom_value\":27.59},{\"offset_x\":0.951,\"offset_y\":-0.309,\"opacity\":0.482,\"scale\":1,\"rotate\":0,\"custom_value\":31.03},{\"offset_x\":0.866,\"offset_y\":-0.5,\"opacity\":0.427,\"scale\":1,\"rotate\":0,\"custom_value\":34.48},{\"offset_x\":0.743,\"offset_y\":-0.669,\"opacity\":0.401,\"scale\":1,\"rotate\":0,\"custom_value\":37.93},{\"offset_x\":0.588,\"offset_y\":-0.809,\"opacity\":0.41,\"scale\":1,\"rotate\":0,\"custom_value\":41.38},{\"offset_x\":0.407,\"offset_y\":-0.914,\"opacity\":0.451,\"scale\":1,\"rotate\":0,\"custom_value\":44.83},{\"offset_x\":0.208,\"offset_y\":-0.978,\"opacity\":0.519,\"scale\":1,\"rotate\":0,\"custom_value\":48.28},{\"offset_x\":0,\"offset_y\":-1,\"opacity\":0.6,\"scale\":1,\"rotate\":0,\"custom_value\":51.72},{\"offset_x\":-0.208,\"offset_y\":-0.978,\"opacity\":0.681,\"scale\":1,\"rotate\":0,\"custom_value\":55.17},{\"offset_x\":-0.407,\"offset_y\":-0.914,\"opacity\":0.749,\"scale\":1,\"rotate\":0,\"custom_value\":58.62},{\"offset_x\":-0.588,\"offset_y\":-0.809,\"opacity\":0.79,\"scale\":1,\"rotate\":0,\"custom_value\":62.07},{\"offset_x\":-0.743,\"offset_y\":-0.669,\"opacity\":0.799,\"scale\":1,\"rotate\":0,\"custom_value\":65.52},{\"offset_x\":-0.866,\"offset_y\":-0.5,\"opacity\":0.773,\"scale\":1,\"rotate\":0,\"custom_value\":68.97},{\"offset_x\":-0.951,\"offset_y\":-0.309,\"opacity\":0.718,\"scale\":1,\"rotate\":0,\"custom_value\":72.41},{\"offset_x\":-0.995,\"offset_y\":-0.105,\"opacity\":0.642,\"scale\":1,\"rotate\":0,\"custom_value\":75.86},{\"offset_x\":-0.995,\"offset_y\":0.105,\"opacity\":0.558,\"scale\":1,\"rotate\":0,\"custom_value\":79.31},{\"offset_x\":-0.951,\"offset_y\":0.309,\"opacity\":0.482,\"scale\":1,\"rotate\":0,\"custom_value\":82.76},{\"offset_x\":-0.866,\"offset_y\":0.5,\"opacity\":0.427,\"scale\":1,\"rotate\":0,\"custom_value\":86.21},{\"offset_x\":-0.743,\"offset_y\":0.669,\"opacity\":0.401,\"scale\":1,\"rotate\":0,\"custom_value\":89.66},{\"offset_x\":-0.588,\"offset_y\":0.809,\"opacity\":0.41,\"scale\":1,\"rotate\":0,\"custom_value\":93.1},{\"offset_x\":-0.407,\"offset_y\":0.914,\"opacity\":0.451,\"scale\":1,\"rotate\":0,\"custom_value\":96.55},{\"offset_x\":-0.208,\"offset_y\":0.978,\"opacity\":0.519,\"scale\":1,\"rotate\":0,\"custom_value\":100}]},{\"type\":\"glow_pulse\",\"color\":\"rgba(200, 100, 255, 0.5)\",\"base_x\":70,\"base_y\":70,\"width\":20,\"height\":20,\"frames\":[{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.604,\"scale\":1.042,\"rotate\":1.04,\"custom_value\":3.45},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.703,\"scale\":1.081,\"rotate\":2.034,\"custom_value\":6.9},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.794,\"scale\":1.118,\"rotate\":2.939,\"custom_value\":10.34},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.872,\"scale\":1.149,\"rotate\":3.716,\"custom_value\":13.79},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.933,\"scale\":1.173,\"rotate\":4.33,\"custom_value\":17.24},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.976,\"scale\":1.19,\"rotate\":4.756,\"custom_value\":20.69},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.997,\"scale\":1.199,\"rotate\":4.973,\"custom_value\":24.14},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.997,\"scale\":1.199,\"rotate\":4.973,\"custom_value\":27.59},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.976,\"scale\":1.19,\"rotate\":4.756,\"custom_value\":31.03},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.933,\"scale\":1.173,\"rotate\":4.33,\"custom_value\":34.48},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.872,\"scale\":1.149,\"rotate\":3.716,\"custom_value\":37.93},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.794,\"scale\":1.118,\"rotate\":2.939,\"custom_value\":41.38},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.703,\"scale\":1.081,\"rotate\":2.034,\"custom_value\":44.83},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.604,\"scale\":1.042,\"rotate\":1.04,\"custom_value\":48.28},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":51.72},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.396,\"scale\":0.958,\"rotate\":-1.04,\"custom_value\":55.17},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.297,\"scale\":0.919,\"rotate\":-2.034,\"custom_value\":58.62},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.206,\"scale\":0.882,\"rotate\":-2.939,\"custom_value\":62.07},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.129,\"scale\":0.851,\"rotate\":-3.716,\"custom_value\":65.52},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.067,\"scale\":0.827,\"rotate\":-4.33,\"custom_value\":68.97},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.025,\"scale\":0.81,\"rotate\":-4.756,\"custom_value\":72.41},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.003,\"scale\":0.801,\"rotate\":-4.973,\"custom_value\":75.86},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.003,\"scale\":0.801,\"rotate\":-4.973,\"custom_value\":79.31},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.025,\"scale\":0.81,\"rotate\":-4.756,\"custom_value\":82.76},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.067,\"scale\":0.827,\"rotate\":-4.33,\"custom_value\":86.21},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.129,\"scale\":0.851,\"rotate\":-3.716,\"custom_value\":89.66},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.206,\"scale\":0.882,\"rotate\":-2.939,\"custom_value\":93.1},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.297,\"scale\":0.919,\"rotate\":-2.034,\"custom_value\":96.55},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.396,\"scale\":0.958,\"rotate\":-1.04,\"custom_value\":100}]}]}",
     "animate_illustration": true,
     "image_position_x": 77,
@@ -12006,7 +12006,7 @@
         "Humano"
       ]
     },
-    "image_url": "/images/covers/camelot.png",
+    "image_url": "/images/uploads/Camelot-1791706272767_su17p.jpg",
     "image_position_x": 50,
     "image_position_y": 50,
     "gallery": [],
@@ -12153,7 +12153,7 @@
     "content": "<p>textotextotexto<strong><a href=\"/articulo/svarta\">Svartal</a></strong> es <a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">la capital</a> del <a href=\"/articulo/gran-reino-enano-de-thorin-mrdtvqcc\">Gran Reino Enano de Thorin</a>, una ciudad dividida en dos niveles: la <strong>superficie</strong> y las <strong>profundidades subterráneas</strong>.</p>\n<h2>Estructura y División</h2>\n<p>La ciudad se estructura en dos niveles claramente diferenciados:</p>\n<ul>\n<li><strong>Nivel Superior (Superficie):</strong> Destinado principalmente a actividades turísticas, comercio y vida pública. Es la parte más accesible y visible de la ciudad.</li>\n</ul>\n<ul>\n<li><strong>Nivel Inferior (Subterráneo):</strong> Reserva exclusiva para la élite enana. Aquí se concentran los palacios, salones de poder y zonas de extracción de recursos. El acceso a este nivel está estrictamente controlado.</li>\n</ul>\n<h2>Acceso al Nivel Inferior</h2>\n<p>Para ganar el derecho a descender al nivel subterráneo, los enanos deben participar y ganar el <strong>torneo anual de <a href=\"/articulo/svarta\">Svartal</a></strong>. La arena donde se celebra el torneo funciona también como un ascensor, permitiendo el descenso de los ganadores a las profundidades de la ciudad.</p>\n<h2>Época de <a href=\"/articulo/kaelgor-loux\">Kaelgor Loux</a></h2>\n<p>Durante el tiránico reinado de <a href=\"/articulo/kaelgor-loux\">Kaelgor Loux</a>, el torneo perdió su propósito original y se convirtió en un mecanismo de explotación. Los participantes eran obligados a competir no solo por el honor, sino también para ser seleccionados como mano de obra esclava. Bajo su dictadura, la ciudad subterránea se dedicó a la extracción de <strong><a href=\"/articulo/magia-profana\" class=\"text-primary hover:underline font-semibold\">magia profana</a> cristalizada</strong>, un recurso que alimentaba su poder y control sobre el reino. La vida en el nivel inferior se caracterizó por una <strong>dictadura férrea</strong>, donde la opresión y el miedo eran moneda corriente.</p>\n<h2>Restauración bajo <a href=\"/articulo/familia-loux\">Utric Loux II</a></h2>\n<p>Tras el asesinato de <a href=\"/articulo/kaelgor-loux\">Kaelgor Loux</a>, su hijo <a href=\"/articulo/familia-loux\">Utric Loux II</a> asumió el trono y restauró el esplendor de <a href=\"/articulo/svarta\">Svartal</a>. Bajo su liderazgo, la ciudad recuperó su antigua gloria, y el torneo volvió a ser un símbolo de honor y competencia, no de explotación. La extracción de <a href=\"/articulo/magia-profana\" class=\"text-primary hover:underline font-semibold\">magia profana</a> cesó, y la ciudad subterránea recuperó su función como centro de poder y élite enana.</p>",
     "created_date": "2026-07-10T00:37:15.534Z",
     "updated_date": "2026-09-24T10:21:14.814Z",
-    "image_url": "/images/covers/svartal-mre7hjm6.png",
+    "image_url": "/images/uploads/Svartal_Superior-1791706912414_zf5ou.jpg",
     "gallery": [],
     "infobox": {},
     "tags": [],
@@ -12218,7 +12218,7 @@
     "content": "<p>SiramarLos elfos llegaron a <a href=\"/articulo/avalon\">Avalon</a> desde el <a href=\"/articulo/plano-de-la-tierra\">Plano de la Tierra</a>, expandiéndose luego por <a href=\"/articulo/aeros\">Aeros</a>. Fundaron <strong><a href=\"/articulo/palacio-de-los-elfos-de-siramar-mreuygo8\">Siramar</a></strong>, la Joya del Mar, un reino que aprovechaba la potente <a href=\"/articulo/magia-natural\" class=\"text-primary hover:underline font-semibold\">magia natural</a> de <a href=\"/articulo/avalon\">Avalon</a> para obtener energía.</p><p>Durante siglos, el rey de <a href=\"/articulo/palacio-de-los-elfos-de-siramar-mreuygo8\">Siramar</a>, primero <strong>Elyndar</strong> y luego su sucesor y mano derecha <strong>Thranduin</strong>, gobernaron con compasión. Thranduin, aunque inicialmente alejado de los designios de la <a href=\"/articulo/primordiales\">Primordial</a> de la Vida, fue corrompido por la <strong>Primordial Natural</strong>, una entidad vinculada a la esencia misma de la magia natural de <a href=\"/articulo/avalon\">Avalon</a>. Su influencia transformó a Thranduin en madera, reduciéndolo a un estado vegetal y despojándolo de su esencia elfa. Sin embargo, la <a href=\"/articulo/moonhaven\">Moonhaven</a> intervino en el proceso, liberando su alma y deteniendo su corrupción total. Este evento debilitó la conexión de Siramar con la <a href=\"/articulo/magia\">magia</a> primordial, afectando indirectamente a Elyndar, quien ya se encontraba en una relación tensa con la <a href=\"/articulo/primordiales\">Primordial</a> de la Vida. La corrupción de Thranduin, junto con la influencia de la <a href=\"/articulo/primordiales\">Primordial</a> de la Vida sobre Elyndar, contribuyó al desequilibrio mágico que luego afectaría a <a href=\"/articulo/arturo\">Arturo</a>. Colaboraron con humanos y enanos para crear las espadas de los <a href=\"/articulo/guerreros-de-la-luz-solar\">Guerreros de la Luz Solar</a>.</p><p>Cuando <a href=\"/articulo/arturo\">Arturo</a> cayó en la locura, las fuerzas mágicas se descontrolaron, haciendo que Elyndar cayera presa de la <a href=\"/articulo/primordiales\">Primordial</a> de la Vida. Su rey cayó, presa de una maldición, y su príncipe, <strong>Bedivere</strong>, hermano adoptivo del rey <a href=\"/articulo/arturo\">Arturo</a>, se dio a la bebida y el juego.</p><p>El rey de los elfos adoptó a <a href=\"/articulo/arturo\">Arturo</a> cuando este era un niño y aún no gobernaba <a href=\"/articulo/camelot\">Camelot</a>.</p>",
     "created_date": "2026-07-09T23:53:35.939Z",
     "updated_date": "2026-09-24T10:10:40.281Z",
-    "image_url": "/images/covers/siramar-mre5xebn.png",
+    "image_url": "/images/uploads/siramar-1791706856003_qiz6t.png",
     "gallery": [],
     "infobox": {},
     "tags": [],
@@ -12312,7 +12312,7 @@
     "content": "<h2>Stariax</h2>\n<p>Stariax es una figura esbelta y ágil, con una presencia que irradia letalidad y frialdad.</p>\n<h2>Apariencia</h2>\n<p>Stariax es una figura esbelta y ágil, con una presencia que irradia letalidad y frialdad. Su cuerpo está marcado por cicatrices de pruebas y rituales, pero también por una agilidad sobrenatural. Sus movimientos son precisos y rápidos, como si el tiempo mismo se ralentizara a su alrededor. Sus ojos, fríos y vacíos, reflejan la ausencia de humanidad que alguna vez tuvo. Su piel, pálida y sin vida, contrasta con la oscuridad de su entorno. Viste ropas desgarradas y funcionales, diseñadas para el movimiento y la supervivencia, pero sin ningún adorno que delate su pasado.</p>\n<h2>Personalidad</h2>\n<p>Stariax es un ser consumido por el odio y la sed de venganza. Su mente está dominada por una voz que le susurra \"Todos deben morir\", una obsesión que la impulsa a eliminar cualquier amenaza o obstáculo en su camino. No siente remordimiento ni empatía, solo una frialdad calculadora y una determinación implacable. Su único propósito es destruir a quienes considera responsables de su sufrimiento, sin importar el costo. Aunque alguna vez tuvo amor por su hermano y esperanza de escapar, ahora solo existe el vacío y la necesidad de matar.</p>\n<h2>Historia</h2>\n<p>Stariax nació en una familia humilde, pero su vida dio un giro oscuro cuando, a una edad temprana, sus padres, ahogados en deudas y miedo, la vendieron junto a su hermano a un <a href=\"/articulo/hechicero\">hechicero</a> ligado a una poderosa <a href=\"/articulo/secta-oscura\">secta oscura</a>. El <a href=\"/articulo/hechicero\">hechicero</a> no veía en ellos a niños, sino en material en potencia para crear una criatura perfecta: rápida, letal y sin emociones. Los llevó a un castillo, donde el sol no entraba y solo reinaba el polvo y la humedad. Allí, Stariax y su hermano fueron sometidos a pruebas, rituales y castigos interminables. Stariax siempre se levantó más fuerte, más rápida y más fría, pero su hermano, de constitución más frágil, no resistía igual. Stariax lo protegía, asegurándole que algún día escaparían.</p>\n<p>Un día, el <a href=\"/articulo/hechicero\">hechicero</a> decidió que el hermano de Stariax había fallado y ya no le servía. Obligada a mirar, encadenada e inmóvil, Stariax vio cómo el <a href=\"/articulo/hechicero\">hechicero</a> iniciaba un conjuro que terminó con la vida de su hermano. Pero el hechizo, aún incompleto, se desbordó, y una parte de esa magia entró en Stariax. Ese fue el momento en que algo dentro de ella murió y algo más nació. Un vacío se llenó completamente de odio, odio sin forma ni razón, dirigido no solo hacia el <a href=\"/articulo/hechicero\">hechicero</a>, sino hacia todo lo que la rodeaba. Rompió sus cadenas y, por primera vez, el <a href=\"/articulo/hechicero\">hechicero</a> sintió miedo. Fue ejecutado en un instante. El dolor la había convertido en algo inhumano.</p>\n<p>Desde entonces, Stariax solo siente odio y sed de venganza. Su cuerpo es ligero, rápido y letal, y sus sentidos están afilados como cuchillas. Pero su mente está consumida por la voz que le susurra \"Todos deben morir\". Pronto descubrió que el <a href=\"/articulo/hechicero\">hechicero</a> no estaba solo; formaba parte de una <a href=\"/articulo/secta-oscura\">secta oscura</a> que seguía creando monstruos. Su objetivo se volvió claro: matar a todos hasta que no quedara ni uno en pie, cueste lo que cueste.</p>\n<p>Tras su transformación en una criatura letal y consumida por el odio, Stariax vagó por el mundo hasta que, durante la expedición de <a href=\"/articulo/moonhaven\">Moonhaven</a> a <a href=\"#\">Ávalon</a>, llegó a <a href=\"#\">Svartal</a>, en el <a href=\"/articulo/gran-reino-enano-de-thorin-mrdtvqcc\">Gran Reino Enano de Thorin</a>. Al enterarse de que el grupo carecía de un miembro para competir en el  torndeo se unió a ellos. Su habilidad en combate y su sed de venganza resultaron clave para derrotar a <a href=\"/articulo/kaelgor-loux\">Kaelgor Loux</a>. Tras la victoria, Stariax se unió oficialmente a la expedición de <a href=\"/articulo/moonhaven\">Moonhaven</a>, consolidando su lugar como parte del grupo.</p>\n<h2>Habilidades y poderes</h2>\n<ul>\n<li><strong>Agilidad sobrenatural:</strong> Su cuerpo es increíblemente ágil, capaz de moverse a velocidades inhumanas y esquivar ataques con facilidad.</li>\n</ul>\n<ul>\n<li><strong>Sentidos afilados:</strong> Sus sentidos están tan desarrollados que puede detectar presencias, olores y sonidos a distancias imposibles para un humano normal.</li>\n</ul>\n<ul>\n<li><strong>Resistencia extrema:</strong> Ha sido sometida a pruebas brutales que la han hecho resistente al dolor y a la fatiga, permitiéndole continuar incluso en condiciones extremas.</li>\n</ul>\n<ul>\n<li><strong>Frialdad mental:</strong> Su mente está tan consumida por el odio que no siente miedo ni remordimiento, lo que la hace un enemigo implacable.</li>\n</ul>\n<ul>\n<li><strong>Armas naturales:</strong> Sus manos y pies están adaptados para el combate, con garras y golpes letales que pueden matar instantáneamente.</li>\n</ul>\n<h2>Curiosidades</h2>\n<ul>\n<li>Stariax no recuerda su nombre de nacimiento ni el de su hermano, ya que todo su pasado fue borrado por los experimentos de la <a href=\"/articulo/secta-oscura\">secta oscura</a>.</li>\n</ul>\n<ul>\n<li>Su odio no está dirigido solo a quienes la dañaron, sino a todo lo que existe, incluyendo a los inocentes.</li>\n</ul>\n<ul>\n<li>Aunque su cuerpo es humanoide, su fisiología ha sido alterada por la <a href=\"/articulo/magia-oscura\">magia oscura</a>, dándole habilidades sobrehumanas.</li>\n</ul>\n<ul>\n<li>La <a href=\"/articulo/secta-oscura\">secta oscura</a> que la creó sigue activa, y Stariax busca destruirla como parte de su venganza.</li>\n</ul>",
     "created_date": "2026-07-09T23:25:05.482Z",
     "updated_date": "2026-10-02T11:32:46.319Z",
-    "image_url": "/images/covers/stariax-mre4wqiy.png",
+    "image_url": "/images/uploads/stariax-1791646269561_14o6w.png",
     "gallery": [],
     "infobox": {
       "Nombre real": "Desconocido",
@@ -12493,7 +12493,7 @@
       "criatura": [],
       "entidad": []
     },
-    "image_url": "/images/covers/gran-reino-enano-de-thorin-mrdtvqcc.png",
+    "image_url": "/images/uploads/Gran_Reino_Enano_de_Thorin-1791706719737_vqotr.jpg",
     "animation_frames": "{\"elements\":[{\"type\":\"ambient_particles\",\"color\":\"rgba(255, 200, 50, 0.3)\",\"base_x\":50,\"base_y\":30,\"width\":20,\"height\":20,\"frames\":[{\"offset_x\":0,\"offset_y\":2,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0.42,\"offset_y\":1.96,\"opacity\":0.6,\"scale\":1.02,\"rotate\":1.04,\"custom_value\":3.33},{\"offset_x\":0.81,\"offset_y\":1.83,\"opacity\":0.7,\"scale\":1.04,\"rotate\":2.03,\"custom_value\":6.67},{\"offset_x\":1.18,\"offset_y\":1.62,\"opacity\":0.79,\"scale\":1.06,\"rotate\":2.94,\"custom_value\":10},{\"offset_x\":1.49,\"offset_y\":1.34,\"opacity\":0.87,\"scale\":1.07,\"rotate\":3.72,\"custom_value\":13.33},{\"offset_x\":1.73,\"offset_y\":1,\"opacity\":0.93,\"scale\":1.09,\"rotate\":4.33,\"custom_value\":16.67},{\"offset_x\":1.9,\"offset_y\":0.62,\"opacity\":0.98,\"scale\":1.1,\"rotate\":4.76,\"custom_value\":20},{\"offset_x\":1.99,\"offset_y\":0.21,\"opacity\":1,\"scale\":1.1,\"rotate\":4.97,\"custom_value\":23.33},{\"offset_x\":1.99,\"offset_y\":-0.21,\"opacity\":1,\"scale\":1.1,\"rotate\":4.97,\"custom_value\":26.67},{\"offset_x\":1.9,\"offset_y\":-0.62,\"opacity\":0.98,\"scale\":1.1,\"rotate\":4.76,\"custom_value\":30},{\"offset_x\":1.73,\"offset_y\":-1,\"opacity\":0.93,\"scale\":1.09,\"rotate\":4.33,\"custom_value\":33.33},{\"offset_x\":1.49,\"offset_y\":-1.34,\"opacity\":0.87,\"scale\":1.07,\"rotate\":3.72,\"custom_value\":36.67},{\"offset_x\":1.18,\"offset_y\":-1.62,\"opacity\":0.79,\"scale\":1.06,\"rotate\":2.94,\"custom_value\":40},{\"offset_x\":0.81,\"offset_y\":-1.83,\"opacity\":0.7,\"scale\":1.04,\"rotate\":2.03,\"custom_value\":43.33},{\"offset_x\":0.42,\"offset_y\":-1.96,\"opacity\":0.6,\"scale\":1.02,\"rotate\":1.04,\"custom_value\":46.67},{\"offset_x\":0,\"offset_y\":-2,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":50},{\"offset_x\":-0.42,\"offset_y\":-1.96,\"opacity\":0.4,\"scale\":0.98,\"rotate\":-1.04,\"custom_value\":53.33},{\"offset_x\":-0.81,\"offset_y\":-1.83,\"opacity\":0.3,\"scale\":0.96,\"rotate\":-2.03,\"custom_value\":56.67},{\"offset_x\":-1.18,\"offset_y\":-1.62,\"opacity\":0.21,\"scale\":0.94,\"rotate\":-2.94,\"custom_value\":60},{\"offset_x\":-1.49,\"offset_y\":-1.34,\"opacity\":0.13,\"scale\":0.93,\"rotate\":-3.72,\"custom_value\":63.33},{\"offset_x\":-1.73,\"offset_y\":-1,\"opacity\":0.07,\"scale\":0.91,\"rotate\":-4.33,\"custom_value\":66.67},{\"offset_x\":-1.9,\"offset_y\":-0.62,\"opacity\":0.02,\"scale\":0.9,\"rotate\":-4.76,\"custom_value\":70},{\"offset_x\":-1.99,\"offset_y\":-0.21,\"opacity\":0,\"scale\":0.9,\"rotate\":-4.97,\"custom_value\":73.33},{\"offset_x\":-1.99,\"offset_y\":0.21,\"opacity\":0,\"scale\":0.9,\"rotate\":-4.97,\"custom_value\":76.67},{\"offset_x\":-1.9,\"offset_y\":0.62,\"opacity\":0.02,\"scale\":0.9,\"rotate\":-4.76,\"custom_value\":80},{\"offset_x\":-1.73,\"offset_y\":1,\"opacity\":0.07,\"scale\":0.91,\"rotate\":-4.33,\"custom_value\":83.33},{\"offset_x\":-1.49,\"offset_y\":1.34,\"opacity\":0.13,\"scale\":0.93,\"rotate\":-3.72,\"custom_value\":86.67},{\"offset_x\":-1.18,\"offset_y\":1.62,\"opacity\":0.21,\"scale\":0.94,\"rotate\":-2.94,\"custom_value\":90},{\"offset_x\":-0.81,\"offset_y\":1.83,\"opacity\":0.3,\"scale\":0.96,\"rotate\":-2.03,\"custom_value\":93.33},{\"offset_x\":-0.42,\"offset_y\":1.96,\"opacity\":0.4,\"scale\":0.98,\"rotate\":-1.04,\"custom_value\":96.67}]},{\"type\":\"glow_pulse\",\"color\":\"rgba(100, 200, 255, 0.4)\",\"base_x\":50,\"base_y\":40,\"width\":30,\"height\":30,\"frames\":[{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.76,\"scale\":1.04,\"rotate\":0,\"custom_value\":3.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.82,\"scale\":1.08,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.88,\"scale\":1.12,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.92,\"scale\":1.15,\"rotate\":0,\"custom_value\":13.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.96,\"scale\":1.17,\"rotate\":0,\"custom_value\":16.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.99,\"scale\":1.19,\"rotate\":0,\"custom_value\":20},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.2,\"rotate\":0,\"custom_value\":23.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.2,\"rotate\":0,\"custom_value\":26.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.99,\"scale\":1.19,\"rotate\":0,\"custom_value\":30},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.96,\"scale\":1.17,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.92,\"scale\":1.15,\"rotate\":0,\"custom_value\":36.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.88,\"scale\":1.12,\"rotate\":0,\"custom_value\":40},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.82,\"scale\":1.08,\"rotate\":0,\"custom_value\":43.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.76,\"scale\":1.04,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":50},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.64,\"scale\":0.96,\"rotate\":0,\"custom_value\":53.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.58,\"scale\":0.92,\"rotate\":0,\"custom_value\":56.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.52,\"scale\":0.88,\"rotate\":0,\"custom_value\":60},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.48,\"scale\":0.85,\"rotate\":0,\"custom_value\":63.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.44,\"scale\":0.83,\"rotate\":0,\"custom_value\":66.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.41,\"scale\":0.81,\"rotate\":0,\"custom_value\":70},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.4,\"scale\":0.8,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.4,\"scale\":0.8,\"rotate\":0,\"custom_value\":76.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.41,\"scale\":0.81,\"rotate\":0,\"custom_value\":80},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.44,\"scale\":0.83,\"rotate\":0,\"custom_value\":83.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.48,\"scale\":0.85,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.52,\"scale\":0.88,\"rotate\":0,\"custom_value\":90},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.58,\"scale\":0.92,\"rotate\":0,\"custom_value\":93.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.64,\"scale\":0.96,\"rotate\":0,\"custom_value\":96.67}]},{\"type\":\"flying_animal\",\"color\":\"rgba(200, 100, 255, 0.5)\",\"base_x\":20,\"base_y\":20,\"width\":60,\"height\":30,\"frames\":[{\"offset_x\":0,\"offset_y\":1,\"opacity\":0.9,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0.62,\"offset_y\":0.98,\"opacity\":0.92,\"scale\":1.01,\"rotate\":2.08,\"custom_value\":3.33},{\"offset_x\":1.22,\"offset_y\":0.91,\"opacity\":0.94,\"scale\":1.02,\"rotate\":4.07,\"custom_value\":6.67},{\"offset_x\":1.76,\"offset_y\":0.81,\"opacity\":0.96,\"scale\":1.03,\"rotate\":5.88,\"custom_value\":10},{\"offset_x\":2.23,\"offset_y\":0.67,\"opacity\":0.97,\"scale\":1.04,\"rotate\":7.43,\"custom_value\":13.33},{\"offset_x\":2.6,\"offset_y\":0.5,\"opacity\":0.99,\"scale\":1.04,\"rotate\":8.66,\"custom_value\":16.67},{\"offset_x\":2.85,\"offset_y\":0.31,\"opacity\":1,\"scale\":1.05,\"rotate\":9.51,\"custom_value\":20},{\"offset_x\":2.98,\"offset_y\":0.1,\"opacity\":1,\"scale\":1.05,\"rotate\":9.95,\"custom_value\":23.33},{\"offset_x\":2.98,\"offset_y\":-0.1,\"opacity\":1,\"scale\":1.05,\"rotate\":9.95,\"custom_value\":26.67},{\"offset_x\":2.85,\"offset_y\":-0.31,\"opacity\":0.99,\"scale\":1.05,\"rotate\":9.51,\"custom_value\":30},{\"offset_x\":2.6,\"offset_y\":-0.5,\"opacity\":0.99,\"scale\":1.04,\"rotate\":8.66,\"custom_value\":33.33},{\"offset_x\":2.23,\"offset_y\":-0.67,\"opacity\":0.97,\"scale\":1.04,\"rotate\":7.43,\"custom_value\":36.67},{\"offset_x\":1.76,\"offset_y\":-0.81,\"opacity\":0.96,\"scale\":1.03,\"rotate\":5.88,\"custom_value\":40},{\"offset_x\":1.22,\"offset_y\":-0.91,\"opacity\":0.94,\"scale\":1.02,\"rotate\":4.07,\"custom_value\":43.33},{\"offset_x\":0.62,\"offset_y\":-0.98,\"opacity\":0.92,\"scale\":1.01,\"rotate\":2.08,\"custom_value\":46.67},{\"offset_x\":0,\"offset_y\":-1,\"opacity\":0.9,\"scale\":1,\"rotate\":0,\"custom_value\":50},{\"offset_x\":-0.62,\"offset_y\":-0.98,\"opacity\":0.88,\"scale\":0.99,\"rotate\":-2.08,\"custom_value\":53.33},{\"offset_x\":-1.22,\"offset_y\":-0.91,\"opacity\":0.86,\"scale\":0.98,\"rotate\":-4.07,\"custom_value\":56.67},{\"offset_x\":-1.76,\"offset_y\":-0.81,\"opacity\":0.84,\"scale\":0.97,\"rotate\":-5.88,\"custom_value\":60},{\"offset_x\":-2.23,\"offset_y\":-0.67,\"opacity\":0.83,\"scale\":0.96,\"rotate\":-7.43,\"custom_value\":63.33},{\"offset_x\":-2.6,\"offset_y\":-0.5,\"opacity\":0.81,\"scale\":0.96,\"rotate\":-8.66,\"custom_value\":66.67},{\"offset_x\":-2.85,\"offset_y\":-0.31,\"opacity\":0.8,\"scale\":0.95,\"rotate\":-9.51,\"custom_value\":70},{\"offset_x\":-2.98,\"offset_y\":-0.1,\"opacity\":0.8,\"scale\":0.95,\"rotate\":-9.95,\"custom_value\":73.33},{\"offset_x\":-2.98,\"offset_y\":0.1,\"opacity\":0.8,\"scale\":0.95,\"rotate\":-9.95,\"custom_value\":76.67},{\"offset_x\":-2.85,\"offset_y\":0.31,\"opacity\":0.8,\"scale\":0.95,\"rotate\":-9.51,\"custom_value\":80},{\"offset_x\":-2.6,\"offset_y\":0.5,\"opacity\":0.81,\"scale\":0.96,\"rotate\":-8.66,\"custom_value\":83.33},{\"offset_x\":-2.23,\"offset_y\":0.67,\"opacity\":0.83,\"scale\":0.96,\"rotate\":-7.43,\"custom_value\":86.67},{\"offset_x\":-1.76,\"offset_y\":0.81,\"opacity\":0.84,\"scale\":0.97,\"rotate\":-5.88,\"custom_value\":90},{\"offset_x\":-1.22,\"offset_y\":0.91,\"opacity\":0.86,\"scale\":0.98,\"rotate\":-4.07,\"custom_value\":93.33},{\"offset_x\":-0.62,\"offset_y\":0.98,\"opacity\":0.88,\"scale\":0.99,\"rotate\":-2.08,\"custom_value\":96.67}]}]}",
     "animate_illustration": true,
     "image_position_x": 50,
@@ -12679,7 +12679,7 @@
     "content": "<h2>Las Islas de Kaanil</h2><p>En la edad prehistórica del mundo, los <a href=\"/articulo/dragones\">dragones</a> tenían esclavos creados con magia, dragonoides y bestias dracónicas. Algunos de estos esclavos lograron escapar a unas islas lejanas, donde fundaron <a href=\"/articulo/kaanil-nah\">Kaanil</a>. Con el tiempo, evolucionaron por la <a href=\"/articulo/magia-natural\" class=\"text-primary hover:underline font-semibold\">magia natural</a> del lugar a saurios, y se convirtieron en criaturas dinosaurio que vagaban por las islas.</p><p>Con el tiempo, los <a href=\"/articulo/dragones\">dragones</a> perdieron su dominio sobre las islas, sin embargo, <a href=\"/articulo/kaanil-nah\">Kaanil</a> seguía floreciendo.</p><p>Hasta que unos humanos llegaron e hicieron rituales para convertirse en seres serpentinos, aclamando que eran superiores. Arrastaron a las tribus saurias hasta que el general saurio <strong><a href=\"/articulo/thrag-mrdrc85l\" class=\"text-primary hover:underline font-semibold\">Thrag</a></strong> (un hombre triceratops) se hartó y les declaró la guerra. Perdieron debido a un extraño viajero del futuro y los saurios fueron erradicados.</p><p>Los humanos serpentinos, con el tiempo, se mudaron a la península de <a href=\"/articulo/kaanil-nah\">Kaanil</a> en <a href=\"/articulo/aeros\">Aeros</a> y fundaron <a href=\"/articulo/kaanil-nah\">Kaanil Nah</a>.</p><p>Sin embargo, la expedición de <a href=\"/articulo/moonhaven\">Moonhaven</a> a <a href=\"#\">Avalon</a>, tras derrotar a la leyenda de <strong><a href=\"/articulo/thrag-mrdrc85l\" class=\"text-primary hover:underline font-semibold\">Thrag</a></strong>, llegaron a la época del conflicto y vencieron a los humanos serpentinos, cambiando el futuro y haciendo que, en el presente, los saurios fueran los que fundaron <a href=\"/articulo/kaanil-nah\">Kaanil Nah</a>.</p>",
     "created_date": "2026-07-09T15:56:59.056Z",
     "updated_date": "2026-09-24T10:10:45.757Z",
-    "image_url": "/images/covers/las-islas-de-kaanil-mrdowgts.png",
+    "image_url": "/images/uploads/Kaanil-1791707282693_bo2a8.jpg",
     "gallery": [],
     "infobox": {
       "Nombre": "Las Islas de Kaanil",
@@ -13170,7 +13170,7 @@
     "content": "<p>La Gran Nada es una vasta extensión de tierras arrasadas por un evento catastrófico que transformó el territorio en un desierto de cenizas y ruinas. Esta región, antes habitada por diversas razas, quedó reducida a un páramo desolado, donde la vida es casi inexistente y la esperanza de recuperación parece lejana.</p><p>El nombre \"La Gran Nada\" refleja la ausencia de vida, civilización y recursos en este lugar, que ahora sirve como un recordatorio de la fragilidad de los reinos y la fuerza destructiva de los cataclismos.</p>",
     "created_date": "2026-07-08T11:17:57.819Z",
     "updated_date": "2026-07-29T09:29:45.542Z",
-    "image_url": "/images/covers/la-gran-nada-mrbzhsjf.png",
+    "image_url": "/images/covers/la-gran-nada-mrbzhsjf.jpg",
     "gallery": [],
     "infobox": {},
     "tags": [],
@@ -13266,7 +13266,7 @@
     "id": "art-1783384268210",
     "created_date": "2026-07-07T00:31:16.987Z",
     "updated_date": "2026-07-29T09:29:48.205Z",
-    "image_url": "/images/covers/mercado-negro-de-icespear.png",
+    "image_url": "/images/covers/mercado-negro-de-icespear.jpg",
     "gallery": [],
     "related_article_ids": [
       "art-1787664906161"
@@ -13356,7 +13356,7 @@
       "criatura": [],
       "entidad": []
     },
-    "image_url": "/images/covers/mansion-de-zaltar.png",
+    "image_url": "/images/uploads/Mansion_de_Zaltar-1791675784044_f6z76.webp",
     "animation_frames": "{\"elements\":[{\"type\":\"ambient_particles\",\"color\":\"rgba(150, 50, 200, 0.4)\",\"base_x\":50,\"base_y\":70,\"width\":100,\"height\":30,\"frames\":[{\"offset_x\":0,\"offset_y\":3,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":0},{\"offset_x\":1,\"offset_y\":2,\"opacity\":0.65,\"scale\":0.95,\"rotate\":0,\"custom_value\":1},{\"offset_x\":2,\"offset_y\":1,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":2},{\"offset_x\":3,\"offset_y\":0,\"opacity\":0.75,\"scale\":1.05,\"rotate\":0,\"custom_value\":3},{\"offset_x\":2,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.1,\"rotate\":0,\"custom_value\":4},{\"offset_x\":1,\"offset_y\":-2,\"opacity\":0.85,\"scale\":1.15,\"rotate\":0,\"custom_value\":5},{\"offset_x\":0,\"offset_y\":-3,\"opacity\":0.9,\"scale\":1.2,\"rotate\":0,\"custom_value\":6},{\"offset_x\":-1,\"offset_y\":-2,\"opacity\":0.85,\"scale\":1.15,\"rotate\":0,\"custom_value\":7},{\"offset_x\":-2,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.1,\"rotate\":0,\"custom_value\":8},{\"offset_x\":-3,\"offset_y\":0,\"opacity\":0.75,\"scale\":1.05,\"rotate\":0,\"custom_value\":9},{\"offset_x\":-2,\"offset_y\":1,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":10},{\"offset_x\":-1,\"offset_y\":2,\"opacity\":0.65,\"scale\":0.95,\"rotate\":0,\"custom_value\":11},{\"offset_x\":0,\"offset_y\":3,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":12},{\"offset_x\":1,\"offset_y\":2,\"opacity\":0.65,\"scale\":0.95,\"rotate\":0,\"custom_value\":13},{\"offset_x\":2,\"offset_y\":1,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":14},{\"offset_x\":3,\"offset_y\":0,\"opacity\":0.75,\"scale\":1.05,\"rotate\":0,\"custom_value\":15},{\"offset_x\":2,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.1,\"rotate\":0,\"custom_value\":16},{\"offset_x\":1,\"offset_y\":-2,\"opacity\":0.85,\"scale\":1.15,\"rotate\":0,\"custom_value\":17},{\"offset_x\":0,\"offset_y\":-3,\"opacity\":0.9,\"scale\":1.2,\"rotate\":0,\"custom_value\":18},{\"offset_x\":-1,\"offset_y\":-2,\"opacity\":0.85,\"scale\":1.15,\"rotate\":0,\"custom_value\":19},{\"offset_x\":-2,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.1,\"rotate\":0,\"custom_value\":20},{\"offset_x\":-3,\"offset_y\":0,\"opacity\":0.75,\"scale\":1.05,\"rotate\":0,\"custom_value\":21},{\"offset_x\":-2,\"offset_y\":1,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":22},{\"offset_x\":-1,\"offset_y\":2,\"opacity\":0.65,\"scale\":0.95,\"rotate\":0,\"custom_value\":23},{\"offset_x\":0,\"offset_y\":3,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":24},{\"offset_x\":1,\"offset_y\":2,\"opacity\":0.65,\"scale\":0.95,\"rotate\":0,\"custom_value\":25},{\"offset_x\":2,\"offset_y\":1,\"opacity\":0.7,\"scale\":1,\"rotate\":0,\"custom_value\":26},{\"offset_x\":3,\"offset_y\":0,\"opacity\":0.75,\"scale\":1.05,\"rotate\":0,\"custom_value\":27},{\"offset_x\":2,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.1,\"rotate\":0,\"custom_value\":28},{\"offset_x\":1,\"offset_y\":-2,\"opacity\":0.85,\"scale\":1.15,\"rotate\":0,\"custom_value\":29}]},{\"type\":\"glow_pulse\",\"color\":\"rgba(255, 100, 0, 0.3)\",\"base_x\":50,\"base_y\":30,\"width\":20,\"height\":40,\"frames\":[{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.5,\"scale\":0.9,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.55,\"scale\":0.92,\"rotate\":0,\"custom_value\":5},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.94,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.65,\"scale\":0.96,\"rotate\":0,\"custom_value\":15},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.98,\"rotate\":0,\"custom_value\":20},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.75,\"scale\":1,\"rotate\":0,\"custom_value\":25},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1.02,\"rotate\":0,\"custom_value\":30},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.85,\"scale\":1.04,\"rotate\":0,\"custom_value\":35},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.06,\"rotate\":0,\"custom_value\":40},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.95,\"scale\":1.08,\"rotate\":0,\"custom_value\":45},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":50},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.95,\"scale\":1.08,\"rotate\":0,\"custom_value\":55},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.06,\"rotate\":0,\"custom_value\":60},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.85,\"scale\":1.04,\"rotate\":0,\"custom_value\":65},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1.02,\"rotate\":0,\"custom_value\":70},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.75,\"scale\":1,\"rotate\":0,\"custom_value\":75},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.98,\"rotate\":0,\"custom_value\":80},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.65,\"scale\":0.96,\"rotate\":0,\"custom_value\":85},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.94,\"rotate\":0,\"custom_value\":90},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.55,\"scale\":0.92,\"rotate\":0,\"custom_value\":95},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.5,\"scale\":0.9,\"rotate\":0,\"custom_value\":100},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.55,\"scale\":0.92,\"rotate\":0,\"custom_value\":5},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.94,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.65,\"scale\":0.96,\"rotate\":0,\"custom_value\":15},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.98,\"rotate\":0,\"custom_value\":20},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.75,\"scale\":1,\"rotate\":0,\"custom_value\":25},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1.02,\"rotate\":0,\"custom_value\":30},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.85,\"scale\":1.04,\"rotate\":0,\"custom_value\":35},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.06,\"rotate\":0,\"custom_value\":40},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.95,\"scale\":1.08,\"rotate\":0,\"custom_value\":45},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":50},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.95,\"scale\":1.08,\"rotate\":0,\"custom_value\":55}]},{\"type\":\"flying_animal\",\"color\":\"rgba(30, 30, 30, 0.6)\",\"base_x\":55,\"base_y\":25,\"width\":15,\"height\":10,\"frames\":[{\"offset_x\":0,\"offset_y\":1,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0.5,\"offset_y\":0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":1,\"custom_value\":12},{\"offset_x\":1,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":2,\"custom_value\":24},{\"offset_x\":1.5,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":36},{\"offset_x\":1,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":2,\"custom_value\":48},{\"offset_x\":0.5,\"offset_y\":-0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":1,\"custom_value\":60},{\"offset_x\":0,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":72},{\"offset_x\":-0.5,\"offset_y\":-0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":-1,\"custom_value\":84},{\"offset_x\":-1,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-2,\"custom_value\":96},{\"offset_x\":-1.5,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":108},{\"offset_x\":-1,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-2,\"custom_value\":120},{\"offset_x\":-0.5,\"offset_y\":0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":-1,\"custom_value\":132},{\"offset_x\":0,\"offset_y\":1,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":144},{\"offset_x\":0.5,\"offset_y\":0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":1,\"custom_value\":156},{\"offset_x\":1,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":2,\"custom_value\":168},{\"offset_x\":1.5,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":180},{\"offset_x\":1,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":2,\"custom_value\":192},{\"offset_x\":0.5,\"offset_y\":-0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":1,\"custom_value\":204},{\"offset_x\":0,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":216},{\"offset_x\":-0.5,\"offset_y\":-0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":-1,\"custom_value\":228},{\"offset_x\":-1,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-2,\"custom_value\":240},{\"offset_x\":-1.5,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":252},{\"offset_x\":-1,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-2,\"custom_value\":264},{\"offset_x\":-0.5,\"offset_y\":0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":-1,\"custom_value\":276},{\"offset_x\":0,\"offset_y\":1,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":288},{\"offset_x\":0.5,\"offset_y\":0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":1,\"custom_value\":300},{\"offset_x\":1,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":2,\"custom_value\":312},{\"offset_x\":1.5,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":324},{\"offset_x\":1,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":2,\"custom_value\":336},{\"offset_x\":0.5,\"offset_y\":-0.8,\"opacity\":0.8,\"scale\":1,\"rotate\":1,\"custom_value\":348},{\"offset_x\":0,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":0}]}]}",
     "animate_illustration": true,
     "image_position_x": 50,
@@ -13466,7 +13466,7 @@
     "id": "art-1783384228862",
     "created_date": "2026-07-07T00:30:37.021Z",
     "updated_date": "2026-07-29T09:29:54.949Z",
-    "image_url": "/images/covers/mansion-loux.png",
+    "image_url": "/images/covers/mansion-loux.jpg",
     "gallery": [],
     "related_article_ids": [
       "art-1783384096482",
@@ -13563,7 +13563,7 @@
     "id": "art-1783384220963",
     "created_date": "2026-07-07T00:30:25.494Z",
     "updated_date": "2026-07-29T09:29:58.396Z",
-    "image_url": "/images/covers/mansion-ferton.png",
+    "image_url": "/images/uploads/Mansion_Ferton-1791546361919_zo1kg.webp",
     "gallery": [],
     "related_article_ids": [
       "art-1787665587156",
@@ -13646,7 +13646,7 @@
     "id": "art-1783384206423",
     "created_date": "2026-07-07T00:30:17.437Z",
     "updated_date": "2026-07-29T09:30:01.996Z",
-    "image_url": "/images/covers/manantial-del-feywild.png",
+    "image_url": "/images/uploads/manantial_feywild-1791546543552_fuqua.png",
     "gallery": [],
     "related_article_ids": [
       "art-1787664906161"
@@ -15532,7 +15532,7 @@
     "id": "art-1783383999658",
     "created_date": "2026-07-07T00:26:43.437Z",
     "updated_date": "2026-09-24T14:43:23.667Z",
-    "image_url": "/images/covers/kaanil-nah.png",
+    "image_url": "/images/uploads/Kaanil-1791707282693_bo2a8.jpg",
     "gallery": [],
     "related_article_ids": [
       "art-1787664906161"
@@ -16096,7 +16096,7 @@
     "id": "art-1783383921777",
     "created_date": "2026-07-07T00:25:25.488Z",
     "updated_date": "2026-07-09T15:59:57.589Z",
-    "image_url": "/images/covers/gran-torre-arcana-de-cryostar.png",
+    "image_url": "/images/uploads/torre_cryostar-1791546785857_1zezs.png",
     "gallery": [],
     "related_article_ids": [
       "art-1787664919295",
@@ -16528,7 +16528,7 @@
     "id": "art-1783383848489",
     "created_date": "2026-07-07T00:24:11.508Z",
     "updated_date": "2026-07-09T16:59:32.896Z",
-    "image_url": "/images/covers/feywild.png",
+    "image_url": "/images/uploads/manantial_feywild-1791546543552_fuqua.png",
     "gallery": [],
     "related_article_ids": [],
     "filters": {
@@ -17420,7 +17420,7 @@
     "id": "art-1783383723477",
     "created_date": "2026-07-07T00:22:05.747Z",
     "updated_date": "2026-07-09T16:00:23.484Z",
-    "image_url": "/images/covers/el-ciervo-celeste.png",
+    "image_url": "/images/covers/el-ciervo-celeste.jpg",
     "gallery": [],
     "related_article_ids": [
       "art-1787665270474"
@@ -17870,7 +17870,7 @@
     "id": "art-1783383645366",
     "created_date": "2026-07-07T00:20:50.283Z",
     "updated_date": "2026-07-09T15:12:49.791Z",
-    "image_url": "/images/covers/cryostar.png",
+    "image_url": "/images/uploads/torre_cryostar-1791546785857_1zezs.png",
     "gallery": [],
     "related_article_ids": [
       "art-1787664178463",
@@ -19647,7 +19647,7 @@
     "id": "art-1783383350433",
     "created_date": "2026-07-07T00:15:52.633Z",
     "updated_date": "2026-07-09T15:03:14.625Z",
-    "image_url": "/images/covers/tumba-de-chemos.png",
+    "image_url": "/images/covers/tumba-de-chemos.jpg",
     "gallery": [],
     "related_article_ids": [
       "art-1787665654504"
@@ -19954,7 +19954,7 @@
     "id": "art-1783383308745",
     "created_date": "2026-07-07T00:15:17.894Z",
     "updated_date": "2026-07-09T14:55:24.990Z",
-    "image_url": "/images/covers/templo-de-makai.png",
+    "image_url": "/images/uploads/templo_del_cerezo-1791706789219_tbu99.png",
     "gallery": [],
     "related_article_ids": [
       "art-1783509789811",
@@ -20029,7 +20029,7 @@
     "id": "art-1783383301469",
     "created_date": "2026-07-07T00:15:03.105Z",
     "updated_date": "2026-07-09T14:50:00.279Z",
-    "image_url": "/images/covers/taverna-de-caldo-de-dragon.png",
+    "image_url": "/images/uploads/taverna-de-caldo-de-dragon-1783608255237.png",
     "gallery": [],
     "related_article_ids": [
       "art-1787666836984"
@@ -20419,7 +20419,7 @@
     "id": "art-1783383245721",
     "created_date": "2026-07-07T00:14:11.905Z",
     "updated_date": "2026-07-19T10:45:47.896Z",
-    "image_url": "/images/covers/spellforge.png",
+    "image_url": "/images/covers/spellforge.jpg",
     "gallery": [],
     "related_article_ids": [
       "art-1787665020601",
@@ -20853,7 +20853,7 @@
     "id": "art-1783383205089",
     "created_date": "2026-07-07T00:13:27.518Z",
     "updated_date": "2026-10-02T11:31:47.084Z",
-    "image_url": "/images/covers/ragnavaldr.png",
+    "image_url": "/images/uploads/ragnavaldr_libro-1791543720615_8d0bc.png",
     "gallery": [],
     "related_article_ids": [
       "art-1787666648124",
@@ -21770,7 +21770,7 @@
     "id": "art-1783383018110",
     "created_date": "2026-07-07T00:10:22.648Z",
     "updated_date": "2026-07-09T14:11:46.501Z",
-    "image_url": "/images/covers/moonhaven.png",
+    "image_url": "/images/uploads/moonhaven_calle-1791706468371_0owhe.png",
     "gallery": [],
     "related_article_ids": [
       "art-1783680242263",
@@ -21820,7 +21820,7 @@
     "id": "art-1783383007677",
     "created_date": "2026-07-07T00:10:14.125Z",
     "updated_date": "2026-07-09T14:04:20.756Z",
-    "image_url": "/images/covers/minas-de-icespear.png",
+    "image_url": "/images/uploads/minas_icespear-1791546644628_h7af0.png",
     "gallery": [],
     "related_article_ids": [
       "art-1787667030822",
@@ -22335,7 +22335,7 @@
         "image_url": ""
       }
     ],
-    "image_url": "/images/covers/glimmerstone-aa54d9.png",
+    "image_url": "/images/covers/glimmerstone-aa54d9.jpg",
     "map_url": "https://cartocraft.ai.studio/#/map/6a47858a0c31775a5efcdc0e/no-ui?markers=false&lights=true&helpers=false&root=6a47858a0c31775a5efcdc0e",
     "infobox": {},
     "filters": {
@@ -22392,7 +22392,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/makai-d7e6b8.png",
+    "image_url": "/images/covers/makai-d7e6b8.jpg",
     "map_url": null,
     "infobox": {},
     "filters": {
@@ -22436,7 +22436,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/ravenholm-075d82.png",
+    "image_url": "/images/covers/ravenholm-075d82.jpg",
     "map_url": null,
     "infobox": {},
     "filters": {
@@ -22486,7 +22486,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/icespear-9a1e7c.png",
+    "image_url": "/images/uploads/minas_icespear-1791546644628_h7af0.png",
     "map_url": null,
     "infobox": {},
     "filters": {
@@ -22575,7 +22575,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/el-abismo-96325e.png",
+    "image_url": "/images/covers/el-abismo-96325e.jpg",
     "map_url": null,
     "infobox": {},
     "filters": {
@@ -22613,7 +22613,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/el-cierre-del-reloj-astral-36732c.png",
+    "image_url": "/images/covers/el-cierre-del-reloj-astral-36732c.jpg",
     "map_url": null,
     "infobox": {},
     "filters": {
@@ -23046,7 +23046,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/el-santuario-d45cdc.png",
+    "image_url": "/images/uploads/el_santuario_de_kaliria-1791708892914_zvnxd.png",
     "map_url": "https://cartocraft.ai.studio/#/map/6a36c300d27abeefcaa93fb8/no-ui?markers=false&lights=true&helpers=false&root=6a36c300d27abeefcaa93fb8",
     "infobox": {},
     "filters": {
@@ -23136,7 +23136,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/lothric-a1d86b.png",
+    "image_url": "/images/uploads/Lothric-1791706541618_p1pr5.png",
     "map_url": "https://cartocraft.ai.studio/#/map/6a33c1d0255f836cf606171e/no-ui?markers=false&lights=true&helpers=false&root=6a33c1d0255f836cf606171e",
     "infobox": {},
     "filters": {
@@ -23221,7 +23221,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/drangleic-869efe.png",
+    "image_url": "/images/uploads/drangleic_alternativo-1791546029617_j1r58.png",
     "map_url": "https://cartocraft.ai.studio/#/map/6a341f5b734bd6279387d003/no-ui?markers=false&lights=true&helpers=false&root=6a341f5b734bd6279387d003",
     "infobox": {},
     "filters": {
@@ -23281,7 +23281,7 @@
   },
   {
     "summary": "",
-    "image_url": "/images/covers/boletaria-7e36fa.png",
+    "image_url": "/images/covers/boletaria-7e36fa.jpg",
     "map_url": "https://cartocraft.ai.studio/#/map/6a33e687527f4e300694295d/no-ui?markers=false&lights=true&helpers=false&root=6a33e687527f4e300694295d",
     "infobox": {
       "Región": "Glacio",

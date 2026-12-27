@@ -1,6 +1,30 @@
 {
   "nodes": [
     {
+      "id": "mongraal",
+      "name": "Mongraal",
+      "canonicalName": "Mongraal",
+      "aliases": [],
+      "articleSlug": "mongraal",
+      "articleId": "art-mongraal-player",
+      "hasArticle": true,
+      "category": "Personajes",
+      "status": "desconocido",
+      "gender": "desconocido",
+      "raceOrSpecies": "Tiefling / Demonio",
+      "summary": "Guerrero y brawler tiefling de piel roja carmesí, grandes cuernos negros y fuerza colosal, célebre por sus pulsos épicos en la taberna y su bravura en combate.",
+      "relations": {
+        "parents": [],
+        "adoptiveParents": [],
+        "spouses": [],
+        "children": [],
+        "adoptiveChildren": [],
+        "siblings": [],
+        "relatives": []
+      },
+      "isAnonymousOrMentionedOnly": false
+    },
+    {
       "id": "oceiros",
       "name": "Oceiros",
       "canonicalName": "Oceiros",
@@ -37,7 +61,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Panteón & Dragones",
       "raceOrSpecies": "Dioses",
-      "imageUrl": "",
       "summary": "*Faram es la deidad solar venerada por los Guerreros de la Luz Solar, descrito como el propio Sol, ardiente, generoso y temible en la batalla, fuente de esperanza y justicia en Kaliria.*",
       "relations": {
         "parents": [],
@@ -63,7 +86,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Dioses",
-      "imageUrl": "",
       "summary": "<i>Deidad central de la fe más extendida en Kaliria, encarna la noche y la promesa de que la ausencia de luz impedirá el despertar de los males.</i>",
       "relations": {
         "parents": [],
@@ -113,7 +135,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/inigo_cc7bfe0011.jpg",
+      "imageUrl": "/images/covers/inigo.jpg",
       "summary": "<i>Iñigo, viajero de Kaliria, busca vengar la muerte de su padre asesinado por un desconocido; recorre tierras, recupera su espada y enfrenta al Santo de la Espada antes de pedir la muerte para evitar convertirse en un vacío.</i>",
       "relations": {
         "parents": [],
@@ -138,7 +160,6 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Familias",
-      "imageUrl": "",
       "summary": "*Linajes de herreros que han heredado el secreto de forjar el Acero Infernal, transmitiendo no solo el conocimiento, sino también una maldición generacional vinculada a pactos infernales.*",
       "relations": {
         "parents": [],
@@ -164,7 +185,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Casa Loux",
       "raceOrSpecies": "Familias",
-      "imageUrl": "",
       "summary": "La Casa Loux, linaje enano de Aeros y Kaliria, es famosa por descubrir y dominar el mithril, una tradición de forja legendaria que combina grandeza, tragedia y redención a través de figuras como Thorin, Leonard y Pepe Loux.",
       "relations": {
         "parents": [],
@@ -214,7 +234,6 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "",
       "summary": "*Miembro del Tribunal de Kaliria que abrazó la facción de los Aulladores, defendiendo el uso de la transformación bestial como arma de guerra. Su postura refleja una aceptación de la bestialidad como herramienta necesaria.*",
       "relations": {
         "parents": [],
@@ -240,7 +259,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Panteón & Dragones",
       "raceOrSpecies": "Dioses",
-      "imageUrl": "",
       "summary": "*Chemos, deidad primordial de la nigromancia, profanó a Fafnir y corrompió su esencia, transformándolo en una abominación de muerte. Su poder era tal que ni mortales ni inmortales osaban enfrentarlo, hasta que Edacorn lo derrotó con un golpe certero.*",
       "relations": {
         "parents": [],
@@ -291,7 +309,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Panteón & Dragones",
       "raceOrSpecies": "Dioses",
-      "imageUrl": "/images/uploads/PRIMORDIALES-1791538236326_jyfw1.png",
       "summary": "*Seres que encarnan los pilares fundamentales del orden mágico del universo. Actúan como manifestaciones vivas de la esencia de la magia y el Poder Cósmico.*",
       "relations": {
         "parents": [],
@@ -341,7 +358,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Panteón & Dragones",
       "raceOrSpecies": "Dioses",
-      "imageUrl": "",
       "summary": "*Entidad divina de luz blanca que descendió sobre La Capital durante la plaga de las bestias, curando a algunos sin distinción de culpa, pero ignorando a otros. Es adorada como el dios de la misericordia, la redención y la compasión universal, cuyo dogma central reza que la piedad redime y renueva el espíritu.*",
       "relations": {
         "parents": [],
@@ -366,7 +382,6 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "",
       "summary": "_Un antepasado de Fara y Kartus Gestas que creó los grimorios que Limeyr busca._",
       "relations": {
         "parents": [],
@@ -394,7 +409,6 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "",
       "summary": "_La madre adoptiva de Limeyr y esposa de Kartus Gestas._",
       "relations": {
         "parents": [
@@ -425,7 +439,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "",
+      "imageUrl": "/images/uploads/Limeyr_Gestas_Mago_Aarakocra_2-1791538375635_edxqr.png",
       "summary": "_Un joven ser mágico criado por Fara y Kartus Gestas en Spellforge._",
       "relations": {
         "parents": [
@@ -454,7 +468,6 @@
       "gender": "desconocido",
       "houseOrFamily": "No especificado",
       "raceOrSpecies": "No especificado",
-      "imageUrl": "",
       "summary": "Entidad divina que mantiene unida a Ávalon y otorga inmortalidad a sus habitantes mediante la absorción de energía vital y almas.",
       "relations": {
         "parents": [],
@@ -482,7 +495,7 @@
       "gender": "femenino",
       "houseOrFamily": "Desconocida",
       "raceOrSpecies": "Humano (antes), Criatura mejorada (después)",
-      "imageUrl": "",
+      "imageUrl": "/images/uploads/stariax-1791646269561_14o6w.png",
       "summary": "",
       "relations": {
         "parents": [],
@@ -537,7 +550,7 @@
       "gender": "masculino",
       "houseOrFamily": "Panteón de Aeros",
       "raceOrSpecies": "Dios (antes), Humano (antes), Semidiós",
-      "imageUrl": "/images/cloud/magor_0dabc935c4.webp",
+      "imageUrl": "/images/covers/magor.webp",
       "summary": "<i>Magor, el Mago Negro, es el dios oscuro del destino en Caldo de Dragón, antaño divinidad del panteón de Aeros y ahora semidiós que camina entre mortales. Su imponente figura de 2,10 m, mirada fría y ambición de venganza lo convierten en el villano central de la trilogía.</i>",
       "relations": {
         "parents": [],
@@ -567,7 +580,7 @@
       "gender": "femenino",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Semielfa",
-      "imageUrl": "/images/cloud/luna-diaz_56b947822b.webp",
+      "imageUrl": "/images/covers/luna-diaz.webp",
       "summary": "*Luna Díaz, semielfa alquimista del Este, nació en Cryostar y, a sus treinta y dos años, sucumbió a una enfermedad tras el parto, dejando una huella de amor y curación en su esposo Arlon y su hijo Arlem.*",
       "relations": {
         "parents": [],
@@ -595,7 +608,7 @@
       "gender": "desconocido",
       "houseOrFamily": "Casa Loux",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/leonard-loux_ea2984b0f8.webp",
+      "imageUrl": "/images/covers/leonard-loux.webp",
       "summary": "*Leonard Loux, el último gran rey del Imperio Enano, gobernó con puño de hierro y martillo de forja, guiando a su pueblo a una Era de Plata mediante viajes extraplanares, pero su ambición abrió portales que colapsaron, sumiendo al reino bajo aguas y dejando su legado de ruina y esperanza.*",
       "relations": {
         "parents": [],
@@ -623,7 +636,7 @@
       "gender": "femenino",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Humana",
-      "imageUrl": "/images/cloud/laila-diaz_614401609b.webp",
+      "imageUrl": "/images/covers/laila-diaz.webp",
       "summary": "*Laila Díaz, conocida como La extranjera, fue una humana campesina de 61 años nacida en 1.499 DDD en Aeros. Su vida estuvo marcada por la pérdida de su esposo Arkalon, la dureza con su hijo Arlon y el amor doloroso por su nieto Arlem, hasta su fallecimiento tras la muerte de éste.*",
       "relations": {
         "parents": [],
@@ -656,7 +669,7 @@
       "gender": "desconocido",
       "houseOrFamily": "Desconocida",
       "raceOrSpecies": "Bestia del Apocalipsis",
-      "imageUrl": "/images/cloud/la-profecia-viviente_fb73de30ba.webp",
+      "imageUrl": "/images/covers/la-profecia-viviente.webp",
       "summary": "*La Profecía Viviente es la encarnación de todas las predicciones apocalípticas: una sombra envuelta en oscuridad, con alas de fuego profético y una boca espectral que susurra el fin. Su existencia, sin voluntad propia, representa el destino inevitable y el eco de los augurios olvidados.*",
       "relations": {
         "parents": [],
@@ -681,7 +694,6 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Familias",
-      "imageUrl": "",
       "summary": "*Dinastía real que gobernó Moonhaven tras la Guerra del Averno, forjada no por linaje divino, sino por la elección del pueblo y la bendición de los dioses. Su legado perdura en la memoria colectiva como símbolo de fe, justicia y sacrificio.*",
       "relations": {
         "parents": [],
@@ -709,7 +721,7 @@
       "gender": "desconocido",
       "houseOrFamily": "Makai",
       "raceOrSpecies": "Dragón Tortuga Divino",
-      "imageUrl": "/images/cloud/koryu-no-kame_61f24086aa.webp",
+      "imageUrl": "/images/covers/koryu-no-kame.webp",
       "summary": "<i>Kōryū no Kame, la colosal tortuga‑dragón de Makai, custodia un portal infernal en su caparazón. Creado por Gorm hace milenios, su presencia sella la grieta que conecta la isla con los abismos, manteniendo el equilibrio entre los vivos y los condenados.</i>",
       "relations": {
         "parents": [],
@@ -737,7 +749,7 @@
       "gender": "masculino",
       "houseOrFamily": "Makai",
       "raceOrSpecies": "Leonin",
-      "imageUrl": "/images/cloud/kurogame_66e548bae4.webp",
+      "imageUrl": "/images/covers/kurogame.webp",
       "summary": "<i>Kurogame, el legendario leonin de 67 años, es un guerrero veterano y protector de Makai que, tras perder la vista en un duelo contra un demonio, selló las Puertas del Infierno y ahora lidera la Resistencia de Moonhaven contra la oscuridad.</i> _Kurogame es el capitán del Santa María, apodado el León Negro._",
       "relations": {
         "parents": [],
@@ -765,7 +777,7 @@
       "gender": "masculino",
       "houseOrFamily": "Familia de Herreros",
       "raceOrSpecies": "Tiefling",
-      "imageUrl": "/images/cloud/kairon_0d830eb31e.webp",
+      "imageUrl": "/images/covers/kairon.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -796,7 +808,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Duergar Loux",
       "raceOrSpecies": "Duergar",
-      "imageUrl": "/images/cloud/kaelgor-loux_46a4963c54.webp",
+      "imageUrl": "/images/covers/kaelgor-loux.webp",
       "summary": "*Kaelgor Loux, conocido como El Tirano, es el rey negro de los duergars del Imperio Loux en el Underdark. Nacido en el Año 0 de la Edad Dorada Duergar, gobierna con miedo, fuerza y magia oscura, buscando la inmortalidad y dejando un legado de terror.*",
       "relations": {
         "parents": [
@@ -829,18 +841,17 @@
       "gender": "masculino",
       "houseOrFamily": "Familia Real Tess",
       "raceOrSpecies": "Humano",
-      "imageUrl": "",
       "summary": "<i>Herald I, conocido como el Iluminado, fue el rey de Moonhaven y heredero de la Familia Real Tess. Nacido en 1.470 DDD, gobernó con sabiduría y fe, sufrió la pérdida de su esposa Lady Elyria y cayó heroicamente en la batalla contra el mago negro Magor.</i>",
       "relations": {
         "parents": [],
         "adoptiveParents": [],
-        "spouses": [
-          "Pareja: Lady Elyria"
-        ],
+        "spouses": [],
         "children": [],
         "adoptiveChildren": [],
         "siblings": [],
-        "relatives": []
+        "relatives": [
+          "[object Object] (Pariente)"
+        ]
       },
       "isAnonymousOrMentionedOnly": false
     },
@@ -859,7 +870,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Deez",
       "raceOrSpecies": "Enano",
-      "imageUrl": "/images/cloud/havrik-deez_b49c3d20bc.webp",
+      "imageUrl": "/images/covers/havrik-deez.webp",
       "summary": "<i>Havrik Deez, conocido como El Patriarca, es un enano de 221 años, herrero y sacerdote de Marduk, cuyo legado combina la panadería sagrada y la fe, ofreciendo pan curativo y bendiciones de cosechas, y cuyo amor con la sacerdotisa Druunia marcó su historia.</i>",
       "relations": {
         "parents": [],
@@ -889,7 +900,7 @@
       "gender": "masculino",
       "houseOrFamily": "Clan Bonecrusher",
       "raceOrSpecies": "Orco",
-      "imageUrl": "/images/cloud/gromock_4f0dfe757d.webp",
+      "imageUrl": "/images/covers/gromock.webp",
       "summary": "*Gromock, conocido como Bonecrusher, es un orco berserker del Clan Bonecrusher cuyo único propósito es la sangre y la venganza. Tras ser emboscado y humillado por Arlem en una mina de Aeros, dedica años a perseguirlo, solo para ser perdonado y luego ejecutado por la magia del Consejo Omega, desapareciendo en el olvido.*",
       "relations": {
         "parents": [],
@@ -917,7 +928,7 @@
       "gender": "femenino",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Humana",
-      "imageUrl": "/images/cloud/greta-diaz_d00de6867c.webp",
+      "imageUrl": "/images/covers/greta-diaz.webp",
       "summary": "*Greta Díaz, la enfermera de la Guerra del Averno, nació en 1462 en los valles de Aeros. Con su mirada ámbar y su corazón compasivo, curó a innumerables soldados, abrazó al huérfano Arkalon y, al fin, entregó su vida en paz rodeada de su familia.*",
       "relations": {
         "parents": [],
@@ -945,7 +956,7 @@
       "gender": "masculino",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Humano",
-      "imageUrl": "/images/cloud/greg-diaz_a7242d24cc.webp",
+      "imageUrl": "/images/covers/greg-diaz.webp",
       "summary": "*Greg Díaz, hombre robusto de 65 años nacido en 1463 en Aeros, sirvió como sargento en la sangrienta Guerra del Averno. Tras retirarse, adoptó al huérfano Arkalon, guiándolo con lealtad hasta que el niño cayó muerto a manos de Gromok, dejando al veterano marcado por la pérdida y la determinación.*",
       "relations": {
         "parents": [],
@@ -977,7 +988,6 @@
       "gender": "femenino",
       "houseOrFamily": "Dioses De Aeros",
       "raceOrSpecies": "Diosa",
-      "imageUrl": "",
       "summary": "<i>Freya, diosa del amor, fertilidad y sabiduría, llega a Aeros como luz celestial, venerada por los enanos nórdicos y académicos. Su dualidad entre ternura y furia la convierte en protectora y guerrera, y su destierro al Plano Astral alimenta la esperanza de su regreso.</i>",
       "relations": {
         "parents": [],
@@ -1033,7 +1043,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Lyrian",
       "raceOrSpecies": "Humano",
-      "imageUrl": "/images/cloud/ferton_7832058bc0.webp",
+      "imageUrl": "/images/covers/ferton.webp",
       "summary": "*Ferton Lyrian, el príncipe mercante de la Casa Lyrian, es un humano de 27 años cuya ambición lo llevó a dominar el mercado negro de Aeros, traficando esclavos, órganos y drogas, hasta que el barón de Icespear lo persiguió y su mansión ardió en llamas nocturnas.*",
       "relations": {
         "parents": [
@@ -1062,7 +1072,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Familias",
-      "imageUrl": "",
       "summary": "*La familia Díaz, linaje antiguo del continente de Aeros, emerge de humildes campesinos y lleva en su sangre la esencia de un dragón dorado. Sus miembros, marcados por sacrificios, tragedias y una profecía, han sido pilares en la resistencia contra la oscuridad que asola su tierra.*",
       "relations": {
         "parents": [],
@@ -1088,7 +1097,6 @@
       "gender": "desconocido",
       "houseOrFamily": "Casa Deez",
       "raceOrSpecies": "Enanos",
-      "imageUrl": "",
       "summary": "*La familia Deez, una de las más antiguas y veneradas entre los enanos de Aeros, pasó de ser druidas devotos de Freya a paladines de Marduk, enfrentó la sangrienta masacre de Glimmerstone y dejó un legado de equilibrio entre naturaleza y guerra.*",
       "relations": {
         "parents": [],
@@ -1142,7 +1150,7 @@
       "gender": "desconocido",
       "houseOrFamily": "Desconocida",
       "raceOrSpecies": "Bestia del Apocalipsis",
-      "imageUrl": "/images/cloud/el-senor-de-la-ceniza-bestia-d_396adfc6ef.webp",
+      "imageUrl": "/images/covers/el-senor-de-la-ceniza-bestia-del-apocalipsis.webp",
       "summary": "*El Señor de la Ceniza, manifestación viviente de furia volcánica y desolación infernal, es una Bestia del Apocalipsis de 12 m, envuelta en obsidiana y fuego, portadora de la espada Fauce Ígnea y el látigo de llamas negras, cuyo propósito es reducir todo a cenizas para reiniciar el ciclo del mundo.*",
       "relations": {
         "parents": [],
@@ -1170,7 +1178,6 @@
       "gender": "masculino",
       "houseOrFamily": "Loas(Semidioses Naturales)",
       "raceOrSpecies": "Semidios Natural(Loa)",
-      "imageUrl": "",
       "summary": "<i>El Loa Tigre, guardián del bosque y semidiós elemental, surge como un majestuoso tigre verde de 12 metros, con ojos dorados y un collar de acero infernal que lo corrompe bajo el dominio de Zaltar, hasta ser liberado por Caldo de Dragón.</i>",
       "relations": {
         "parents": [],
@@ -1202,7 +1209,7 @@
       "gender": "masculino",
       "houseOrFamily": "Esmeralizadores",
       "raceOrSpecies": "Aasimar (Antes), Erkan (Homúnculo)",
-      "imageUrl": "/images/cloud/edacorn_fec4f2e36d.webp",
+      "imageUrl": "/images/covers/edacorn.webp",
       "summary": "",
       "relations": {
         "parents": [
@@ -1235,7 +1242,7 @@
       "gender": "masculino",
       "houseOrFamily": "Tribu MartilloSalvaje",
       "raceOrSpecies": "Enano de las Montañas",
-      "imageUrl": "/images/cloud/durnik_3f42cdbe1e.webp",
+      "imageUrl": "/images/covers/durnik.webp",
       "summary": "*Durnik MartilloSalvaje, el enano de 148 años conocido como El Lobo, sirvió como guardaespaldas leal del mercader Ferton. De complexión robusta, barba negra y dos martillos rúnicos, su disciplina y sacrificio lo convirtieron en una figura temida, hasta su trágica caída en la noche del asalto del Caldo de Dragón.*",
       "relations": {
         "parents": [],
@@ -1263,7 +1270,7 @@
       "gender": "femenino",
       "houseOrFamily": "Casa Deez",
       "raceOrSpecies": "Enana",
-      "imageUrl": "/images/cloud/druunia-deez_61efd99636.webp",
+      "imageUrl": "/images/covers/druunia-deez.webp",
       "summary": "<i>Druinia Deez, matriarca de la Casa Deez, es una enana sacerdotisa que lideró la iglesia de Freya en Glimmerstone, guió la transición al culto de Marduk y desapareció tras la Masacre de Glimmerstone, dejando su legado en medallones y talismanes.</i>",
       "relations": {
         "parents": [],
@@ -1293,7 +1300,7 @@
       "gender": "masculino",
       "houseOrFamily": "Familia Real de Draconia, Familia Real de Cryostar",
       "raceOrSpecies": "Dragonborn",
-      "imageUrl": "/images/cloud/drakaris_92bf77b85c.webp",
+      "imageUrl": "/images/covers/drakaris.webp",
       "summary": "*Drakaris, príncipe de Draconia y descendiente de los legendarios dragonborn dorados y plateados, encarna la justicia y la nobleza. Su linaje dracónico, marcado por escamas plateadas y doradas, lo convierte en un líder sabio, estratega y diplomático, cuya lealtad inquebrantable y corazón honorable lo consagran como símbolo de esperanza en Aeros.*",
       "relations": {
         "parents": [],
@@ -1329,7 +1336,7 @@
       "gender": "masculino",
       "houseOrFamily": "Familia Deez",
       "raceOrSpecies": "Enano (Antes), Enano Avatar Divino",
-      "imageUrl": "/images/cloud/chispo-deez_3eaa707709.webp",
+      "imageUrl": "/images/covers/chispo-deez.webp",
       "summary": "",
       "relations": {
         "parents": [
@@ -1359,7 +1366,6 @@
       "gender": "masculino",
       "houseOrFamily": "Dioses de Aeros",
       "raceOrSpecies": "Dios Oscuro",
-      "imageUrl": "",
       "summary": "*Chemos, el dios oscuro de los no muertos, es una entidad temida y reverenciada; anciano cadavérico de ojos negros y magia negra como petróleo. Lideró el Consejo Omega, corrompió héroes y fue aniquilado por Edacorn, hijo del dios dragón, poniendo fin a su reinado.*",
       "relations": {
         "parents": [],
@@ -1386,7 +1392,7 @@
       "status": "cuerpo_destruido",
       "gender": "masculino",
       "raceOrSpecies": "Humano",
-      "imageUrl": "/images/cloud/barled_3a23285099.webp",
+      "imageUrl": "/images/covers/barled.webp",
       "summary": "*Barled, un humano latente de Kaliria, fue marcado por la pérdida de su abuela y la injusticia de los Medicci. Su sed de venganza lo llevó a renacer como un espíritu impulsado por la justicia, fusionando el arte de la sanación con un destino de sombra y retribución.*",
       "relations": {
         "parents": [],
@@ -1414,7 +1420,7 @@
       "gender": "desconocido",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/auros-diaz_68a575f469.webp",
+      "imageUrl": "/images/covers/auros-diaz.webp",
       "summary": "*Auros Díaz, príncipe de Moonhaven y erkan híbrido de sangre dracónica, destaca por su porte regio, escamas doradas y cuernos, y lleva la carga de la ausencia de su padre. Joven erudito del combate y la magia, busca alianzas y respuestas mientras protege a Aeros de la amenaza de Magor.*",
       "relations": {
         "parents": [],
@@ -1442,7 +1448,7 @@
       "gender": "masculino",
       "houseOrFamily": "No",
       "raceOrSpecies": "Archidiablo",
-      "imageUrl": "/images/cloud/asmodeo_160e6baefd.webp",
+      "imageUrl": "/images/covers/asmodeo.webp",
       "summary": "<i>Asmodeo, el archidiablo supremo, encarna la maldad refinada y la astucia infinita. Gobernante de los Nueve Infiernos, su historia se extiende desde el origen del cosmos, pasando por su derrota y destierro, hasta la creación de un reino de pactos infernales que domina la eternidad.</i>",
       "relations": {
         "parents": [],
@@ -1472,7 +1478,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Real de Cryostar (Antes); Familia Díaz",
       "raceOrSpecies": "Dragón Dorado (Antes); Humano",
-      "imageUrl": "/images/cloud/arkalon-diaz_8162ef6c02.webp",
+      "imageUrl": "/images/covers/arkalon-diaz.webp",
       "summary": "_Arkalon Díaz, nacido en 1463 DDD como dragón dorado, fue transformado en humano y criado por la familia campesina Díaz. Agricultor de corazón, su vida se entrelaza con misterios dracónicos, un matrimonio y un hijo, hasta su trágica muerte a manos de Gromok._",
       "relations": {
         "parents": [
@@ -1509,7 +1515,7 @@
       "gender": "femenino",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Humano",
-      "imageUrl": "",
+      "imageUrl": "/images/covers/aeliana.png",
       "summary": "*Aeliana Díaz, antaño paladín de Freya, pasó de la devoción a la traición, la corrupción y la redención. Su vida, marcada por la pérdida y la violencia, la llevó a convertirse en la reina de Moonhaven, un faro de esperanza en un mundo sumido en sombras, donde lucha por sanar su alma y encontrar al desaparecido Caldo de Dragón.*",
       "relations": {
         "parents": [],
@@ -1541,7 +1547,6 @@
       "gender": "femenino",
       "houseOrFamily": "Dioses de Aeros",
       "raceOrSpecies": "Diosa Oscura",
-      "imageUrl": "",
       "summary": "<i>Umberlee, diosa oscura del mar de Aeros, encarna la furia abisal y el rencor contra mortales y dioses ajenos al Consejo Omega. De 15 m de altura, su torso humanoide se funde con tentáculos de kraken, y su voluntad controla tormentas y criaturas oceánicas.</i>",
       "relations": {
         "parents": [],
@@ -1571,7 +1576,7 @@
       "gender": "desconocido",
       "houseOrFamily": "Desconocida",
       "raceOrSpecies": "Loxodon",
-      "imageUrl": "",
+      "imageUrl": "/images/covers/thravir-el-loxodon.png",
       "summary": "*Thravir, el Loxodon, es un ser imponente de rasgos elefantinos y mirada cargada de secretos ancestrales. Dueño de la Tienda 23 y antiguo miembro del Consejo Omega, su naturaleza pragmática y su conexión con lo arcano lo convierten en un manipulador sutil pero peligroso, cuyo verdadero poder yace en los hilos oscuros de la magia y el comercio.*",
       "relations": {
         "parents": [],
@@ -1599,7 +1604,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Loux",
       "raceOrSpecies": "Enano",
-      "imageUrl": "/images/cloud/thorin-loux_cdedbb7b95.webp",
+      "imageUrl": "/images/covers/thorin-loux.webp",
       "summary": "*Thorin Loux, primer rey enano de linaje real, forjó una era dorada para su pueblo con su sabiduría y valor. Su liderazgo, marcado por lealtad y ambición, unificó a los enanos bajo su cetro, aunque su legado quedó ensombrecido por las decisiones que corrompieron a su descendencia.*",
       "relations": {
         "parents": [],
@@ -1635,7 +1640,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Loux",
       "raceOrSpecies": "Enano(Antes), Duergar",
-      "imageUrl": "/images/cloud/thorfin-loux_31d8ca91eb.webp",
+      "imageUrl": "/images/covers/thorfin-loux.webp",
       "summary": "*Thorfin Loux, hijo de Thorin y Gilda, ascende como el primer rey duergar del Gran Imperio Enano. Consumido por la codicia y los susurros de los azotamentes, su reinado se torna oscuro, convirtiendo a su pueblo en Duergars y dejando una sombra de corrupción sobre su linaje.*",
       "relations": {
         "parents": [
@@ -1667,7 +1672,7 @@
       "gender": "masculino",
       "houseOrFamily": "Los aventureros del II Brezo",
       "raceOrSpecies": "ChinchillaFolk",
-      "imageUrl": "/images/cloud/stitch_6cd421d4a0.webp",
+      "imageUrl": "/images/covers/stitch.webp",
       "summary": "*Stitch, alias El Relámpago Negro, es un capitán de espías de la Resistencia de Moonhaven, una chinchilla de pelaje gris y mirada penetrante. Astuto, incansable y de energía arrolladora, lidera con pasión y sigilo, inspirando lealtad en su escuadrón mientras navega entre sombras y secretos con ingenio implacable.*",
       "relations": {
         "parents": [],
@@ -1692,7 +1697,7 @@
       "status": "cuerpo_destruido",
       "gender": "femenino",
       "raceOrSpecies": "Vulpin, Latente",
-      "imageUrl": "/images/cloud/roxanne_543d962dc1.webp",
+      "imageUrl": "/images/covers/roxanne.webp",
       "summary": "*Roxanne, vulpin de 22 años, nació en una familia de sabios poetas y abandonó su hogar a los dieciocho para seguir su pasión musical. Tras caer en la esclavitud de un proxeneta, fue asesinada, pero resucitó como Latente y ahora lucha con su voz y habilidades en Caldo de Dragón.*",
       "relations": {
         "parents": [],
@@ -1718,7 +1723,7 @@
       "gender": "masculino",
       "houseOrFamily": "Redcaps del Bosque Azul",
       "raceOrSpecies": "Redcap(Antes); Redcap Mutante",
-      "imageUrl": "",
+      "imageUrl": "/images/covers/rey-redcap.png",
       "summary": "<i>El Rey Redcap, una entidad fey colosal surgida de un redcap que bebió de un portal al Feywild, gobierna con una corona dorada, hacha sangrienta y aura de miedo. Su sed de sangre lo impulsa, pero su fin llega a manos de héroes que sellan su caída.</i>",
       "relations": {
         "parents": [],
@@ -1748,7 +1753,7 @@
       "gender": "masculino",
       "houseOrFamily": "Su Madre",
       "raceOrSpecies": "Leonin/Tiefeling",
-      "imageUrl": "/images/cloud/raxxar_2bac81fb4d.webp",
+      "imageUrl": "/images/covers/raxxar.webp",
       "summary": "Sin resumen",
       "relations": {
         "parents": [],
@@ -1777,7 +1782,7 @@
       "gender": "masculino",
       "houseOrFamily": "Tribu de Goliats de La Gran Nada",
       "raceOrSpecies": "Goliat",
-      "imageUrl": "",
+      "imageUrl": "/images/uploads/ragnavaldr_libro-1791543720615_8d0bc.png",
       "summary": "*Ragnavaldr es un Goliat druidobárbaro cuya fuerza titánica y vínculo con la naturaleza lo convierten en un guerrero temible. Tras una juventud en la Gran Nada, su hogar fue destruido, muere en una emboscada y resurge impulsado por una venganza inexorable.*",
       "relations": {
         "parents": [],
@@ -1838,7 +1843,7 @@
       "gender": "masculino",
       "houseOrFamily": "Casa Real Yuan ti",
       "raceOrSpecies": "Humano (Antes), Yuan ti (Antes), Semidios Yuan ti",
-      "imageUrl": "/images/cloud/pythor_dcbd85e1e1.webp",
+      "imageUrl": "/images/covers/pythor.webp",
       "summary": "*Pythor, sumo sacerdote y señor supremo de la oculta ciudad yuan‑ti Kaanil Nah, combina la astucia humana con la majestad serpentina. Gobernante milenario de 1200 años, manipula alianzas y rituales para transformar a su pueblo y expandir su dominio sobre los bosques prehistóricos.*",
       "relations": {
         "parents": [],
@@ -1863,7 +1868,7 @@
       "status": "cuerpo_destruido",
       "gender": "masculino",
       "raceOrSpecies": "Genashi de Fuego/Tiefeling",
-      "imageUrl": "/images/cloud/prometeo_65becb1090.webp",
+      "imageUrl": "/images/covers/prometeo.webp",
       "summary": "*Prometeo, Bloodhunter genashi de fuego de Kaliria, es una creación artificial de 23 años destinada a combatir la plaga de bestias. Con cuernos, piel morada y ojos llameantes, combina fuerza bestial y una emergente humanidad, aunque su torpeza social le persigue.*",
       "relations": {
         "parents": [],
@@ -1891,7 +1896,7 @@
       "gender": "masculino",
       "houseOrFamily": "Familia Loux",
       "raceOrSpecies": "Enano",
-      "imageUrl": "/images/cloud/pepe-loux_4871b4f8b8.webp",
+      "imageUrl": "/images/covers/pepe-loux.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -1921,7 +1926,6 @@
       "gender": "femenino",
       "houseOrFamily": "Dioses de Aeros",
       "raceOrSpecies": "Diosa",
-      "imageUrl": "",
       "summary": "*Nuitari, diosa de la magia oscura, es una entidad primordial nacida del caos cósmico y las sombras entre mundos. Su poder radica en la manipulación sutil, el control mental y la corrupción de voluntades, tejiendo destinos desde las tinieblas. Con una presencia etérea y ojos naranjas como brasas, encarna la ambición desmedida y la astucia maquiavélica.*",
       "relations": {
         "parents": [],
@@ -1951,7 +1955,6 @@
       "gender": "masculino",
       "houseOrFamily": "Dioses de Aeros",
       "raceOrSpecies": "Dios Oscuro",
-      "imageUrl": "",
       "summary": "*Morgion, el Dios Oscuro de la Peste y la Podredumbre, encarna la corrupción eterna entre la vida y la muerte. Su figura decrépita, envuelta en un aura de enfermedad y desesperanza, simboliza la inevitabilidad de la decadencia para mortales e inmortales por igual, sin más propósito que regir el sufrimiento como justicia suprema.*",
       "relations": {
         "parents": [],
@@ -1981,7 +1984,7 @@
       "gender": "masculino",
       "houseOrFamily": "Desconocido",
       "raceOrSpecies": "Humano",
-      "imageUrl": "/images/cloud/mimir_9e962d8774.webp",
+      "imageUrl": "/images/covers/mimir.webp",
       "summary": "*Mimir, el Guardián de los Secretos, es un dijin ancestral atrapado en la corteza de un árbol milenario; su cuerpo fusionado con raíces y cuernos arcanos alberga un ojo dorado que contempla los hilos del destino, ofreciendo sabiduría a cambio de un precio.*",
       "relations": {
         "parents": [],
@@ -2044,7 +2047,6 @@
       "gender": "masculino",
       "houseOrFamily": "Dioses de Aeros",
       "raceOrSpecies": "Dios",
-      "imageUrl": "",
       "summary": "*Marduk, dios de la luz, la justicia, la curación y la magia blanca, es una deidad imponente originaria de los cielos estelares, desterrada al Plano Astral pero aún influyente entre paladines y clérigos de Aeros.*",
       "relations": {
         "parents": [],
@@ -2074,7 +2076,7 @@
       "gender": "masculino",
       "houseOrFamily": "Pecados Capitales",
       "raceOrSpecies": "Archi Diablo",
-      "imageUrl": "",
+      "imageUrl": "/images/covers/mamon.png",
       "summary": "*Mamón, la encarnación viviente de la codicia absoluta, es un archidiablo de cuatro metros, cubierto de oro y joyas, señor de Pandemonium. Manipula contratos, compra lealtades y corrompe almas, guiando una red de deudas y deseos que devora reinos y mortales por igual.*",
       "relations": {
         "parents": [],
@@ -2104,7 +2106,7 @@
       "gender": "masculino",
       "houseOrFamily": "Familia Díaz",
       "raceOrSpecies": "Humano",
-      "imageUrl": "/images/cloud/arlon-diaz_6ae5af69c4.webp",
+      "imageUrl": "/images/covers/arlon-diaz.webp",
       "summary": "_Arlon Díaz, un hombre marcado por el resentimiento y el peso del pasado, lucha con su herencia dracónica y su relación con su hijo Arlem._",
       "relations": {
         "parents": [
@@ -2142,7 +2144,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/borroko-65d44d_144f0769e5.webp",
+      "imageUrl": "/images/covers/borroko-65d44d.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2167,7 +2169,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/el-caballero-del-espejo-95b1cd_9093427155.webp",
+      "imageUrl": "/images/covers/el-caballero-del-espejo-95b1cd.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2192,7 +2194,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/ostrava-c9fdb2_4774516d0c.webp",
+      "imageUrl": "/images/covers/ostrava-c9fdb2.webp",
       "summary": "",
       "relations": {
         "parents": [
@@ -2219,7 +2221,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/zamos-vinland-9d7ed1_cf558a883b.webp",
+      "imageUrl": "/images/covers/zamos-vinland-9d7ed1.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2244,7 +2246,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/garl-vinland-y-la-dama-astraea_57788f6545.webp",
+      "imageUrl": "/images/covers/garl-vinland-y-la-dama-astraea-ffd99b.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2271,7 +2273,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/padre-gabriel-cd1d8e_31c792fd4f.webp",
+      "imageUrl": "/images/covers/padre-gabriel-cd1d8e.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2299,7 +2301,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/gran-arana-acorazada-ea7987_18972ac636.webp",
+      "imageUrl": "/images/covers/gran-arana-acorazada-ea7987.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2324,7 +2326,7 @@
       "status": "desconocido",
       "gender": "desconocido",
       "raceOrSpecies": "Personajes",
-      "imageUrl": "/images/cloud/el-caballero-de-la-torre-30a91_f1d85c05cb.webp",
+      "imageUrl": "/images/covers/el-caballero-de-la-torre-30a91b.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2350,7 +2352,7 @@
       "gender": "masculino",
       "houseOrFamily": "Serelith Moonlight",
       "raceOrSpecies": "Humano (antes)",
-      "imageUrl": "/images/cloud/ivan-del-valle-boreal-326760_39bedca101.webp",
+      "imageUrl": "/images/covers/ivan-del-valle-boreal-326760.webp",
       "summary": "",
       "relations": {
         "parents": [],
@@ -2539,26 +2541,24 @@
       "summary": "Personaje mencionado en las crónicas de Kaelgor Loux como madre."
     },
     {
-      "id": "char-mention-pareja-lady-elyria",
-      "name": "Pareja: Lady Elyria",
-      "canonicalName": "Pareja: Lady Elyria",
+      "id": "char-mention-object-object",
+      "name": "[object Object]",
+      "canonicalName": "[object Object]",
       "hasArticle": false,
       "category": "Personajes",
-      "status": "fallecido",
+      "status": "desconocido",
       "gender": "desconocido",
       "relations": {
         "parents": [],
         "adoptiveParents": [],
-        "spouses": [
-          "Herald I de Moonhaven"
-        ],
+        "spouses": [],
         "children": [],
         "adoptiveChildren": [],
         "siblings": [],
         "relatives": []
       },
       "isAnonymousOrMentionedOnly": true,
-      "summary": "Personaje mencionado en las crónicas de Herald I de Moonhaven como pareja."
+      "summary": "Personaje mencionado en las crónicas de Herald I de Moonhaven como pariente."
     },
     {
       "id": "char-mention-esposa-de-greg-diaz",
@@ -3505,15 +3505,14 @@
       "evidenceArticleTitle": "Kaelgor Loux"
     },
     {
-      "id": "edge-herald-i-de-moonhaven-char-mention-pareja-lady-elyria-pareja",
+      "id": "edge-herald-i-de-moonhaven-char-mention-object-object-pariente",
       "fromId": "herald-i-de-moonhaven",
       "fromName": "Herald I de Moonhaven",
-      "toId": "char-mention-pareja-lady-elyria",
-      "toName": "Pareja: Lady Elyria",
-      "relationType": "pareja",
-      "relationLabel": "Pareja",
+      "toId": "char-mention-object-object",
+      "toName": "[object Object]",
+      "relationType": "pariente",
+      "relationLabel": "Pariente",
       "isAdoptive": false,
-      "notes": "Fallecida",
       "evidenceArticleSlug": "herald-i-de-moonhaven",
       "evidenceArticleTitle": "Herald I de Moonhaven"
     },
@@ -4424,6 +4423,7 @@
       "color": "#64748b",
       "crestIcon": "Users",
       "memberIds": [
+        "mongraal",
         "oceiros",
         "cid",
         "inigo",
@@ -4477,7 +4477,7 @@
         "char-mention-madre",
         "char-mention-gornak",
         "char-mention-norgra",
-        "char-mention-pareja-lady-elyria",
+        "char-mention-object-object",
         "char-mention-padre-de-ferton-desconocido",
         "char-mention-madre-de-ferton-desaparecida",
         "char-mention-padre-de-edacorn-fallecido",
@@ -4501,10 +4501,10 @@
       ]
     }
   ],
-  "lastUpdated": "2026-10-22T12:09:56.826Z",
+  "lastUpdated": "2026-10-07T05:42:24.425Z",
   "stats": {
-    "totalCharacters": 127,
-    "withArticleCount": 83,
+    "totalCharacters": 128,
+    "withArticleCount": 84,
     "mentionedOnlyCount": 44,
     "relationsCount": 81,
     "familiesCount": 6

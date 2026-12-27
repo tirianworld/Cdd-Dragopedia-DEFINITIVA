@@ -562,7 +562,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     if (isKnown) {
       showToast(`Hechizo "${spellName}" eliminado del grimorio`, 'info');
     } else {
-      showToast(`✨ Hechizo "${spellName}" añadido al grimorio de ${activeCharacter.name}`, 'success');
+      showToast(`Hechizo "${spellName}" añadido al grimorio de ${activeCharacter.name}`, 'success');
     }
   };
 
@@ -591,7 +591,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     if (isPrepared) {
       showToast(`Hechizo "${spellName}" desmarcado como preparado`, 'info');
     } else {
-      showToast(`⚡ Hechizo "${spellName}" preparado para la batalla`, 'success');
+      showToast(`Hechizo "${spellName}" preparado para la batalla`, 'success');
     }
   };
 
@@ -614,7 +614,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     }
 
     if (spell.level === 0) {
-      showToast(`🪄 ¡Has lanzado el truco "${spell.name}"! (Sin coste de ranura)`, 'success');
+      showToast(`¡Has lanzado el truco "${spell.name}"! (Sin coste de ranura)`, 'success');
       return;
     }
 
@@ -622,7 +622,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     const currentSlot = activeCharacter.spellSlots[slotLevel];
 
     if (!currentSlot || currentSlot.used >= currentSlot.max) {
-      showToast(`⚠️ No tienes ranuras disponibles de nivel ${slotLevel}!`, 'warn');
+      showToast(`No tienes ranuras disponibles de nivel ${slotLevel}!`, 'warn');
       return;
     }
 
@@ -640,7 +640,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
 
     const remaining = currentSlot.max - (currentSlot.used + 1);
     showToast(
-      `⚡ ¡"${spell.name}" lanzado con ranura Nivel ${slotLevel}! (${remaining} restantes)`,
+      `¡"${spell.name}" lanzado con ranura Nivel ${slotLevel}! (${remaining} restantes)`,
       'success'
     );
   };
@@ -676,7 +676,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     setCharacters((prev) =>
       prev.map((c) => (c.id === activeCharacter.id ? { ...c, spellSlots: recoveredSlots } : c))
     );
-    showToast(`☀️ Descanso Largo completado para ${activeCharacter.name}. ¡Todas las ranuras recuperadas!`, 'success');
+    showToast(`Descanso Largo completado para ${activeCharacter.name}. ¡Todas las ranuras recuperadas!`, 'success');
   };
 
   const handleShortRest = () => {
@@ -689,9 +689,9 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
       setCharacters((prev) =>
         prev.map((c) => (c.id === activeCharacter.id ? { ...c, spellSlots: recoveredSlots } : c))
       );
-      showToast(`🌙 Descanso Corto (Brujo): Ranuras de pacto recuperadas.`, 'success');
+      showToast(`Descanso Corto (Brujo): Ranuras de pacto recuperadas.`, 'success');
     } else {
-      showToast(`🌙 Descanso Corto completado. Puedes gastar Dados de Golpe.`, 'info');
+      showToast(`Descanso Corto completado. Puedes gastar Dados de Golpe.`, 'info');
     }
   };
 
@@ -702,7 +702,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     };
     setCharacters((prev) => [...prev, newChar]);
     setActiveCharacterId(newChar.id);
-    showToast(`👤 Personaje "${newChar.name}" creado con éxito.`, 'success');
+    showToast(`Personaje "${newChar.name}" creado con éxito.`, 'success');
   };
 
   const handleDeleteCharacter = (id: string) => {
@@ -735,7 +735,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
       );
     }
     setCurrentTab('catalog');
-    showToast(`✨ Hechizo "${newSpell.name}" guardado y añadido a tu grimorio!`, 'success');
+    showToast(`Hechizo "${newSpell.name}" guardado y añadido a tu grimorio!`, 'success');
   };
 
   // Open spell editor for modifying existing or custom spell
@@ -759,12 +759,12 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
       setActiveSpellDetail(updatedSpell);
     }
 
-    showToast(`✨ Hechizo "${updatedSpell.name}" guardado exitosamente`, 'success');
+    showToast(`Hechizo "${updatedSpell.name}" guardado exitosamente`, 'success');
   };
 
   // GitHub sync success notification
   const handleSaveGitHubSuccess = (result: GitHubSaveResult) => {
-    showToast(`🚀 ${result.message}`, 'success');
+    showToast(`${result.message}`, 'success');
   };
 
   // Quick school filter toggle from Sidebar
@@ -1055,8 +1055,8 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
         listsCount={userSpellLists.length}
       />
 
-      {/* Main Workspace Area (Offset by sidebar width on large screens) */}
-      <div className="lg:pl-80 xl:pl-[340px] flex-1 flex flex-col min-h-screen">
+      {/* Main Workspace Area (Aligned directly beside the 72-width sidebar, no double offset) */}
+      <div className="flex-1 flex flex-col min-w-0 min-h-[calc(100vh-3.5rem)]">
         {/* Top Navbar */}
         <Navbar
           currentTab={currentTab}
@@ -1074,8 +1074,8 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
           onOpenEmbedModal={() => setIsEmbedModalOpen(true)}
         />
 
-        {/* Page Content Container - Full Screen Width */}
-        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 space-y-7">
+        {/* Page Content Container - Centered cleanly in workspace */}
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
           {/* Tab: Catalog (All Spells) or Spellbook */}
           {(currentTab === 'catalog' || currentTab === 'spellbook') && (
             <div className="space-y-7">

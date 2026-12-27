@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { X, Copy, Check, Printer, BookMarked, Star, Sparkles, Edit3, ScrollText } from 'lucide-react';
 import { Spell, Character } from '../types';
-import { getSpellPrimordialMagic, PRIMORDIAL_MAGIC_MAP, PrimordialMagicInfo } from '../data/primordialMagic';
+import { getSpellPrimordialMagic, PRIMORDIAL_MAGIC_MAP } from '../data/primordialMagic';
 import { getSpellDamageTypes, DAMAGE_TYPES } from '../data/damageTypes';
 import { getSpellTargets, SPELL_TARGET_OPTIONS } from '../data/spellTargets';
 import { getSpellFunctionalities, SPELL_FUNCTIONALITIES } from '../data/spellFunctionalities';
-import { getSpellOrigin, ORIGIN_MAP } from '../data/spellOrigins';
-import { isOfficialBg3Spell } from '../data/bg3IconHelper';
 import { SpellIcon } from './SpellIcon';
 import { MarkdownText } from './MarkdownText';
 
@@ -22,7 +21,6 @@ interface SpellDetailModalProps {
   onPrintSingle?: (spell: Spell) => void;
   onEditSpell?: (spell: Spell) => void;
   onAddToList?: (spell: Spell) => void;
-  onOpenPrimordialLore?: (magic: PrimordialMagicInfo) => void;
 }
 
 export const SpellDetailModal: React.FC<SpellDetailModalProps> = ({
@@ -36,9 +34,17 @@ export const SpellDetailModal: React.FC<SpellDetailModalProps> = ({
   onPrintSingle,
   onEditSpell,
   onAddToList,
-  onOpenPrimordialLore,
 }) => {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!spell) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [spell, onClose]);
 
   if (!spell) return null;
 
@@ -75,14 +81,26 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs overflow-y-auto"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-2xl bg-[#0e161c] text-slate-100 rounded-2xl border border-[#1d2d38] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 10 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full max-w-2xl bg-[#080d15]/95 text-slate-100 rounded-2xl border border-white/[0.1] shadow-2xl shadow-black/70 ring-1 ring-inset ring-white/[0.05] overflow-hidden my-auto max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] z-20"
+          style={{ background: `linear-gradient(90deg, transparent, ${schoolColor}, transparent)` }}
+        />
         {/* Header with official BG3 artwork banner & close button */}
         <div
           className="relative px-6 py-6 border-b border-[#1b2a33] flex flex-col sm:flex-row items-center sm:items-start gap-4"
@@ -102,9 +120,7 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
           </div>
 
           {/* Spell Art Icon */}
-          <div className={`shrink-0 relative group ${
-            !isOfficialBg3Spell(spell) ? 'filter blur-[0.6px] hover:blur-none hover:opacity-100 opacity-90 transition-all duration-300' : ''
-          }`}>
+          <div className="shrink-0 relative group">
             <SpellIcon spell={spell} size="lg" />
           </div>
 
@@ -119,7 +135,7 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
               {spell.school}
             </p>
 
-            {/* Tags: Level, School, Ritual, Concentration, Official BG3 */}
+            {/* Tags: Level, School, Ritual, Concentration */}
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mt-2.5">
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#14282c] text-[#bafafd] border border-[#bafafd]/50">
                 {spell.level === 0 ? 'TRUCO' : `NIVEL ${spell.level}`}
@@ -135,18 +151,6 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
               >
                 {spell.school}
               </span>
-
-              {/* Baldur's Gate 3 Official Status */}
-              {isOfficialBg3Spell(spell) ? (
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 shadow-xs">
-                  <span>Oficial Baldur's Gate 3</span>
-                </span>
-              ) : (
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-900/80 text-slate-400 border border-slate-700/60 flex items-center gap-1.5 backdrop-blur-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-                  <span>D&D 5e (No oficial en BG3)</span>
-                </span>
-              )}
 
               {spell.ritual && (
                 <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[#14282c] text-[#bafafd] border border-[#bafafd]/40">
@@ -190,16 +194,11 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
               })}
 
               {primordialInfo && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (onOpenPrimordialLore) onOpenPrimordialLore(primordialInfo);
-                  }}
-                  className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${primordialInfo.bgColor} ${primordialInfo.borderColor} ${primordialInfo.textColor} flex items-center gap-1.5 shadow-xs hover:brightness-110 cursor-pointer transition-all`}
+                <span
+                  className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${primordialInfo.bgColor} ${primordialInfo.borderColor} ${primordialInfo.textColor} flex items-center gap-1.5 shadow-xs`}
                   style={{
                     boxShadow: `0 0 10px ${primordialInfo.accentGlow || 'rgba(186,250,253,0.4)'}`,
                   }}
-                  title={language === 'es' ? `Ver Lore Canónico de ${primordial}` : `View ${primordial} Lore`}
                 >
                   <div
                     className="w-4 h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-[#090e12] ring-1 ring-white/20"
@@ -210,12 +209,7 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
                     <PrimordialIcon className="w-full h-full object-contain rounded-full" />
                   </div>
                   <span>{primordial}</span>
-                  {primordialInfo.generation === 2 && (
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-950 text-amber-300 border border-amber-500/50 font-mono">
-                      2ª Gen
-                    </span>
-                  )}
-                </button>
+                </span>
               )}
 
               {getSpellFunctionalities(spell).map((fnId) => {
@@ -253,29 +247,6 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
                   </span>
                 );
               })}
-
-              {(() => {
-                const originName = getSpellOrigin(spell);
-                if (!originName) return null;
-                const originInfo = ORIGIN_MAP[originName];
-                if (!originInfo) return null;
-                const OriginIcon = originInfo.icon;
-                return (
-                  <span
-                    key={originName}
-                    title={language === 'es' ? originInfo.description : originInfo.descriptionEn}
-                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 shadow-xs ${originInfo.bgColor} ${originInfo.textColor} ${originInfo.borderColor}`}
-                    style={{
-                      boxShadow: `0 0 10px ${originInfo.accentGlow}`,
-                    }}
-                  >
-                    <div className="w-4 h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-[#090e12] ring-1 ring-white/10">
-                      <OriginIcon className={`w-2.5 h-2.5 ${originInfo.textColor}`} />
-                    </div>
-                    <span>{language === 'es' ? originInfo.name : originInfo.nameEn}</span>
-                  </span>
-                );
-              })()}
             </div>
           </div>
         </div>
@@ -453,7 +424,7 @@ ${spell.higherLevels ? `\nA niveles superiores: ${spell.higherLevels}` : ''}`;
             )}
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

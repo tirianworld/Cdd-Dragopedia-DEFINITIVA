@@ -452,15 +452,5 @@
     "icon": "Sparkles",
     "parentId": "cat-dioses",
     "parentSlug": "dioses"
-  },
-  {
-    "id": "cat-tarot-gremios-arcanos-1797936229937",
-    "name": "Gremios Arcanos",
-    "slug": "gremios-arcanos",
-    "description": "Organizaciones dedicadas a la práctica de artesanías mágicas, forja arcana, alquimia y oficios sagrados vinculados a la magia. Incluye hermandades de herreros, gremios de hechiceros artesanos y cofradías de poder divino.",
-    "color": "#d4a853",
-    "icon": "Sparkles",
-    "parentId": null,
-    "parentSlug": null
   }
 ]

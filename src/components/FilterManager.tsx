@@ -963,7 +963,7 @@ export function FilterManager() {
               <span>Activar Modo Secreto</span>
             </button>
             <Link
-              to="/"
+              to="/dragopedia"
               className="py-2.5 px-4 rounded-xl text-xs font-medium bg-secondary hover:bg-secondary/80 text-foreground border border-border transition-colors text-center cursor-pointer"
             >
               Volver al Inicio
@@ -1019,7 +1019,7 @@ export function FilterManager() {
             title="Configurar repositorio de GitHub y token de sincronización"
           >
             <Github className="h-4 w-4 text-purple-400" />
-            <span>GitHub Sync: {githubConfig?.repo || "Cdd-wiki-V5"}</span>
+            <span>GitHub Sync: {githubConfig?.repo || "tirianworld/Cdd-Dragopedia-DEFINITIVA"}</span>
             {githubConfig?.configured && (
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" title="Conectado" />
             )}
@@ -1779,7 +1779,7 @@ export function FilterManager() {
                               className="mt-0.5 rounded border-border text-primary focus:ring-primary h-3.5 w-3.5 cursor-pointer accent-primary"
                             />
                             <div className="flex-1">
-                              <span className="text-foreground font-semibold block sm:inline">📜 {r.title}</span>
+                              <span className="text-foreground font-semibold block sm:inline">{r.title}</span>
                               <span className="text-muted-foreground/60 sm:ml-2">de</span>{" "}
                               <span className="text-muted-foreground line-through">{r.oldCategory}</span>{" "}
                               <span className="text-primary font-bold">➔</span>{" "}
@@ -2079,7 +2079,7 @@ export function FilterManager() {
                         <div className="bg-emerald-500/10 border-2 border-emerald-500/30 rounded-xl p-4 flex gap-3 items-center animate-pulse shadow-lg shadow-emerald-500/5">
                           <Loader2 className="h-5 w-5 animate-spin text-emerald-400 shrink-0" />
                           <div className="space-y-0.5">
-                            <span className="text-xs font-extrabold text-emerald-400 uppercase tracking-wide flex items-center gap-1">🔮 Veredicto Seguro</span>
+                            <span className="text-xs font-extrabold text-emerald-400 uppercase tracking-wide flex items-center gap-1">Veredicto Seguro</span>
                             <p className="text-[11px] text-muted-foreground leading-snug">
                               Tarot tiene total certeza y suficiente información. Guardando y avanzando automáticamente al siguiente pergamino...
                             </p>
@@ -2090,7 +2090,7 @@ export function FilterManager() {
                       {/* Prediction doubts block */}
                       {predictionDoubts && (
                         <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 flex gap-3 items-start shadow-md shadow-amber-500/5 animate-in slide-in-from-top-2 duration-200">
-                          <span className="text-amber-500 text-lg shrink-0 mt-0.5">⚠️</span>
+                          <span className="text-amber-500 text-lg shrink-0 mt-0.5"></span>
                           <div className="space-y-1">
                             <span className="text-xs font-extrabold text-amber-500 uppercase block tracking-wider">Tarot Requiere Confirmación (Tiene Dudas)</span>
                             <p className="text-xs text-foreground leading-snug">
@@ -2106,7 +2106,7 @@ export function FilterManager() {
                       {/* Session Learning Alert */}
                       {wizardHistory.length > 0 && (
                         <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-3 flex gap-2.5 items-center">
-                          <span className="text-emerald-400 text-sm shrink-0">🎓</span>
+                          <span className="text-emerald-400 text-sm shrink-0"></span>
                           <div className="space-y-0.5">
                             <span className="text-[10px] font-bold text-emerald-500 uppercase block tracking-wider">Aprendizaje de Sesión Activo</span>
                             <p className="text-[11px] text-muted-foreground leading-snug">
@@ -2159,7 +2159,7 @@ export function FilterManager() {
                                   </div>
                                   {isLocked && (
                                     <span className="text-[8px] font-bold text-amber-500 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20 flex items-center gap-0.5">
-                                      <span>🔒</span> FIJADO
+                                      <span></span> FIJADO
                                     </span>
                                   )}
                                 </div>
@@ -2182,7 +2182,7 @@ export function FilterManager() {
                                   ))}
                                   {isNewVal && (
                                     <option key={wizardForm[key]} value={wizardForm[key]}>
-                                      ✨ {wizardForm[key]} (AI Sugerido)
+                                      {wizardForm[key]} (AI Sugerido)
                                     </option>
                                   )}
                                 </select>
@@ -2211,7 +2211,7 @@ export function FilterManager() {
                     <div className="pt-4 border-t border-border/30 flex justify-end gap-3 items-center">
                       {predictionDoubts && (
                         <div className="mr-auto flex items-center gap-1.5 text-[10px] text-amber-500 font-bold bg-amber-500/5 border border-amber-500/10 px-2.5 py-1 rounded-lg">
-                          <span>🛡️</span> Resolviendo dudas reanudará la automatización
+                          <span></span> Resolviendo dudas reanudará la automatización
                         </div>
                       )}
 

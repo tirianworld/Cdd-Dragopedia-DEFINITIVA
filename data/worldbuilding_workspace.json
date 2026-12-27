@@ -1,0 +1,2440 @@
+{
+  "seedVersion": 2,
+  "worldName": "Caldo de Dragón",
+  "worldTagline": "Estudio de Worldbuilding basado en el canon de Dragopedia (Aeros, Kaliria y Ávalon)",
+  "templates": [
+    {
+      "id": "personaje",
+      "name": "Personaje",
+      "color": "#d4a853",
+      "icon": "user",
+      "promptHint": "¿Cuál es su papel en Aeros, Kaliria o Ávalon, su linaje y qué secreto guarda?",
+      "fields": [
+        {
+          "id": "title_role",
+          "label": "Título / Alias",
+          "type": "text",
+          "placeholder": "Ej. Guerrero de Ceniza, El Bardo Dorado"
+        },
+        {
+          "id": "race",
+          "label": "Especie / Raza",
+          "type": "text",
+          "placeholder": "Ej. Enano, Humano, Aasimar, Erkan, Vulpin"
+        },
+        {
+          "id": "status",
+          "label": "Estado",
+          "type": "select",
+          "options": [
+            "Vivo",
+            "Fallecido",
+            "Cuerpo Destruido",
+            "Desaparecido",
+            "Inmortal",
+            "Desconocido"
+          ]
+        },
+        {
+          "id": "faction",
+          "label": "Afiliación / Facción",
+          "type": "card_ref"
+        },
+        {
+          "id": "origin",
+          "label": "Origen / Lugar",
+          "type": "card_ref"
+        },
+        {
+          "id": "level_cr",
+          "label": "Nivel / VD",
+          "type": "number",
+          "placeholder": "10"
+        }
+      ]
+    },
+    {
+      "id": "lugar",
+      "name": "Lugar / Reino",
+      "color": "#60a5fa",
+      "icon": "map-pin",
+      "promptHint": "¿En qué continente o plano se encuentra y qué historia o peligro marca a quienes llegan aquí?",
+      "fields": [
+        {
+          "id": "realm",
+          "label": "Continente / Plano",
+          "type": "select",
+          "options": [
+            "Aeros",
+            "Kaliria",
+            "Ávalon",
+            "Plano Onírico",
+            "Feywild",
+            "Nueve Infiernos",
+            "Otro Plano"
+          ]
+        },
+        {
+          "id": "settlement_type",
+          "label": "Tipo",
+          "type": "select",
+          "options": [
+            "Reino",
+            "Capital",
+            "Asentamiento",
+            "Mazmorra",
+            "Arena",
+            "Santuario",
+            "Región",
+            "Plano"
+          ]
+        },
+        {
+          "id": "population",
+          "label": "Población",
+          "type": "number",
+          "placeholder": "10000"
+        },
+        {
+          "id": "government",
+          "label": "Gobierno",
+          "type": "text",
+          "placeholder": "Ej. Monarquía, Clan Enano, Culto"
+        },
+        {
+          "id": "ruler",
+          "label": "Gobernante",
+          "type": "card_ref"
+        }
+      ]
+    },
+    {
+      "id": "faccion",
+      "name": "Organización / Religión / Familia",
+      "color": "#c084fc",
+      "icon": "shield",
+      "promptHint": "¿Qué objetivo persigue, quiénes son sus aliados y enemigos, y dónde tiene su sede?",
+      "fields": [
+        {
+          "id": "alignment",
+          "label": "Naturaleza / Dogma",
+          "type": "text",
+          "placeholder": "Ej. Compañía de aventureros, Orden religiosa, Casa noble"
+        },
+        {
+          "id": "motto",
+          "label": "Objetivo / Lema",
+          "type": "text",
+          "placeholder": "Ej. Recuperar las Doce Marcas del Reloj Astral"
+        },
+        {
+          "id": "headquarters",
+          "label": "Sede",
+          "type": "card_ref"
+        },
+        {
+          "id": "leader",
+          "label": "Líder",
+          "type": "card_ref"
+        },
+        {
+          "id": "influence",
+          "label": "Influencia (1-10)",
+          "type": "number",
+          "placeholder": "8"
+        }
+      ]
+    },
+    {
+      "id": "objeto",
+      "name": "Objeto / Artefacto",
+      "color": "#2dd4bf",
+      "icon": "gem",
+      "promptHint": "¿Quién lo forjó, de qué material procede (mithril, acero negro, acero infernal, adamantita) y qué poder guarda?",
+      "fields": [
+        {
+          "id": "rarity",
+          "label": "Rareza",
+          "type": "select",
+          "options": [
+            "Común",
+            "Poco Común",
+            "Raro",
+            "Muy Raro",
+            "Legendario",
+            "Artefacto"
+          ]
+        },
+        {
+          "id": "magic_pole",
+          "label": "Material / Naturaleza",
+          "type": "select",
+          "options": [
+            "Mithril",
+            "Acero Negro",
+            "Acero Infernal",
+            "Adamantita",
+            "Hierro",
+            "Divino",
+            "Arcano",
+            "Alquímico"
+          ]
+        },
+        {
+          "id": "bearer",
+          "label": "Portador",
+          "type": "card_ref"
+        },
+        {
+          "id": "value_gp",
+          "label": "Valor (po)",
+          "type": "number",
+          "placeholder": "5000"
+        }
+      ]
+    },
+    {
+      "id": "deidad",
+      "name": "Deidad / Ascendido / Antiguo",
+      "color": "#38bdf8",
+      "icon": "sparkles",
+      "promptHint": "¿Cuál es su dominio, qué relación guarda con los mortales o con el Consejo Omega y cómo se le venera?",
+      "fields": [
+        {
+          "id": "domain",
+          "label": "Dominio",
+          "type": "text",
+          "placeholder": "Ej. Luz y Justicia, Sueños, Nigromancia, Comercio"
+        },
+        {
+          "id": "rank",
+          "label": "Jerarquía",
+          "type": "select",
+          "options": [
+            "Antiguo",
+            "Primordial",
+            "Deidad",
+            "Ascendido",
+            "Semidiós",
+            "Bestia del Apocalipsis"
+          ]
+        },
+        {
+          "id": "symbol",
+          "label": "Símbolo / Título",
+          "type": "text",
+          "placeholder": "Ej. Sol de Faram, Luna Oscura"
+        },
+        {
+          "id": "sacred_day",
+          "label": "Culto / Festividad",
+          "type": "text",
+          "placeholder": "Ej. Guerreros de la Luz Solar, Feria de Makai"
+        }
+      ]
+    },
+    {
+      "id": "criatura",
+      "name": "Dragón / Bestia / Mascota",
+      "color": "#f87171",
+      "icon": "flame",
+      "promptHint": "¿Qué tipo de dragón o criatura es, dónde habita y qué encuentro lo volvió célebre?",
+      "fields": [
+        {
+          "id": "species",
+          "label": "Clasificación",
+          "type": "text",
+          "placeholder": "Ej. Dragón Dorado, Dragón Blanco, Dragón de Amatista, Bestia"
+        },
+        {
+          "id": "cr",
+          "label": "Valor de Desafío",
+          "type": "number",
+          "placeholder": "13"
+        },
+        {
+          "id": "lifespan",
+          "label": "Edad / Longevidad",
+          "type": "text",
+          "placeholder": "Ej. 150 años"
+        },
+        {
+          "id": "habitat",
+          "label": "Hábitat / Guarida",
+          "type": "card_ref"
+        }
+      ]
+    },
+    {
+      "id": "hechizo_tech",
+      "name": "Clase / Magia / Disciplina",
+      "color": "#a78bfa",
+      "icon": "wand",
+      "promptHint": "¿Cómo se manifiesta esta disciplina o clase en Aeros, Kaliria o Ávalon?",
+      "fields": [
+        {
+          "id": "school",
+          "label": "Disciplina",
+          "type": "select",
+          "options": [
+            "Arcana",
+            "Divina",
+            "Natural / Chamánica",
+            "Magia Salvaje",
+            "Magia de Espejos",
+            "Sangre / Bloodhunter",
+            "Marcial / Pólvora"
+          ]
+        },
+        {
+          "id": "tier",
+          "label": "Nivel / Rango",
+          "type": "number",
+          "placeholder": "5"
+        },
+        {
+          "id": "cost",
+          "label": "Fuente / Requisitos",
+          "type": "text",
+          "placeholder": "Ej. Ki, Tótems, Acero Negro, Pacto"
+        }
+      ]
+    },
+    {
+      "id": "conflicto",
+      "name": "Evento / Conflicto Histórico",
+      "color": "#fb7185",
+      "icon": "swords",
+      "promptHint": "¿Qué desencadenó este suceso, quiénes participaron y qué consecuencias dejó en la historia?",
+      "fields": [
+        {
+          "id": "date_span",
+          "label": "Fecha / Periodo",
+          "type": "text",
+          "placeholder": "Ej. 0 DDD, Campaña de Icespear"
+        },
+        {
+          "id": "belligerents",
+          "label": "Implicados",
+          "type": "text",
+          "placeholder": "Ej. Caldo de Dragón vs. Cryovain"
+        },
+        {
+          "id": "outcome",
+          "label": "Resultado",
+          "type": "select",
+          "options": [
+            "Victoria",
+            "Catástrofe",
+            "En Curso",
+            "Desenlace Incierto",
+            "Celebración"
+          ]
+        },
+        {
+          "id": "location",
+          "label": "Escenario",
+          "type": "card_ref"
+        }
+      ]
+    },
+    {
+      "id": "idioma",
+      "name": "Idioma / Escritura",
+      "color": "#34d399",
+      "icon": "languages",
+      "promptHint": "¿Qué pueblos lo hablan (Común, Dracónico, Enano, Élfico) y qué textos antiguos conserva?",
+      "fields": [
+        {
+          "id": "script",
+          "label": "Escritura / Runas",
+          "type": "text",
+          "placeholder": "Ej. Runas Enanas, Escritura Dracónica"
+        },
+        {
+          "id": "speakers",
+          "label": "Hablantes",
+          "type": "text",
+          "placeholder": "Ej. Dragones, Casa Loux, Elfos de Siramar"
+        },
+        {
+          "id": "status",
+          "label": "Vigencia",
+          "type": "select",
+          "options": [
+            "Lengua Franca",
+            "Regional",
+            "Litúrgica",
+            "Lengua Antigua",
+            "Secreta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tradicion",
+      "name": "Tradición / Festividad",
+      "color": "#fbbf24",
+      "icon": "scroll",
+      "promptHint": "¿Qué conmemora esta costumbre o rito y qué pueblo la mantiene viva?",
+      "fields": [
+        {
+          "id": "origin_culture",
+          "label": "Cultura / Ciudad",
+          "type": "text",
+          "placeholder": "Ej. Makai, Svartal, Astora"
+        },
+        {
+          "id": "frequency",
+          "label": "Periodicidad",
+          "type": "text",
+          "placeholder": "Ej. Anual (ciclo lunar)"
+        },
+        {
+          "id": "enforcer",
+          "label": "Custodio / Lugar",
+          "type": "card_ref"
+        }
+      ]
+    },
+    {
+      "id": "vehiculo",
+      "name": "Navío / Transporte",
+      "color": "#22d3ee",
+      "icon": "compass",
+      "promptHint": "¿Qué rutas recorre (mares, carruajes portales al Plano Onírico) y qué peligros afronta?",
+      "fields": [
+        {
+          "id": "class_type",
+          "label": "Clase",
+          "type": "select",
+          "options": [
+            "Navío",
+            "Carruaje Portal",
+            "Transporte Arcano",
+            "Montura"
+          ]
+        },
+        {
+          "id": "crew",
+          "label": "Tripulación",
+          "type": "number",
+          "placeholder": "12"
+        },
+        {
+          "id": "propulsion",
+          "label": "Propulsión / Medio",
+          "type": "text",
+          "placeholder": "Ej. Vela, Portal Onírico"
+        }
+      ]
+    },
+    {
+      "id": "documento",
+      "name": "Grimorio / Códice / Registro",
+      "color": "#94a3b8",
+      "icon": "book",
+      "promptHint": "¿Qué conocimiento encierra (como el Libro de Tarot o los Grimorios de Faustus) y quién lo busca?",
+      "fields": [
+        {
+          "id": "author",
+          "label": "Autor / Custodio",
+          "type": "card_ref"
+        },
+        {
+          "id": "year_written",
+          "label": "Época",
+          "type": "text",
+          "placeholder": "Ej. Era de los Dioses"
+        },
+        {
+          "id": "legitimacy",
+          "label": "Estado",
+          "type": "select",
+          "options": [
+            "Custodiado",
+            "Prohibido",
+            "Perdido",
+            "Público"
+          ]
+        }
+      ]
+    }
+  ],
+  "studioCards": [],
+  "wikiOverrides": {},
+  "boards": [
+    {
+      "id": "board-aeros-caldo",
+      "name": "Campaña de Aeros · Caldo de Dragón",
+      "description": "Relaciones canónicas entre el grupo Caldo de Dragón, sus aliados y las amenazas de Aeros según la wiki.",
+      "updatedAt": "2026-12-27T17:31:26.864Z",
+      "nodes": [
+        {
+          "id": "node-grp-caldo",
+          "kind": "group",
+          "title": "Grupo Caldo de Dragón (Icespear → Moonhaven)",
+          "content": "Formado en la taberna de Icespear para cazar al dragón blanco Cryovain.",
+          "color": "#1e293b",
+          "x": 40,
+          "y": 40,
+          "width": 560,
+          "height": 360
+        },
+        {
+          "id": "node-caldo",
+          "kind": "card",
+          "cardId": "wiki-caldo-de-dragon",
+          "title": "Caldo de Dragón",
+          "content": "Compañía de aventureros originaria de Icespear",
+          "color": "#d4a853",
+          "x": 205,
+          "y": 95,
+          "width": 230,
+          "height": 112
+        },
+        {
+          "id": "node-pepe",
+          "kind": "card",
+          "cardId": "wiki-pepe-loux",
+          "title": "Pepe Loux",
+          "content": "Heredero de los Loux, Guerrero de ceniza",
+          "color": "#60a5fa",
+          "x": 65,
+          "y": 245,
+          "width": 175,
+          "height": 108
+        },
+        {
+          "id": "node-arlem",
+          "kind": "card",
+          "cardId": "wiki-arlem-diaz",
+          "title": "Arlem Díaz",
+          "content": "El Bardo Dorado Legendario",
+          "color": "#d4a853",
+          "x": 255,
+          "y": 245,
+          "width": 175,
+          "height": 108
+        },
+        {
+          "id": "node-edacorn",
+          "kind": "card",
+          "cardId": "wiki-edacorn",
+          "title": "Edacorn",
+          "content": "El Primer Esmeralizador",
+          "color": "#34d399",
+          "x": 445,
+          "y": 245,
+          "width": 175,
+          "height": 108
+        },
+        {
+          "id": "node-magordito",
+          "kind": "card",
+          "cardId": "wiki-magordito",
+          "title": "Magordito",
+          "content": "El Gran Traidor · Identidad revelada: Magor",
+          "color": "#f87171",
+          "x": 680,
+          "y": 95,
+          "width": 225,
+          "height": 112
+        },
+        {
+          "id": "node-consejo",
+          "kind": "card",
+          "cardId": "wiki-consejo-omega",
+          "title": "Consejo Omega",
+          "content": "Agrupación de dioses oscuros que busca dominar Aeros",
+          "color": "#c084fc",
+          "x": 680,
+          "y": 250,
+          "width": 225,
+          "height": 112
+        },
+        {
+          "id": "node-cryovain",
+          "kind": "card",
+          "cardId": "wiki-cryovain",
+          "title": "Cryovain",
+          "content": "Dragón blanco del Pico de Icespear, ejecutor del Consejo Omega",
+          "color": "#38bdf8",
+          "x": 400,
+          "y": 440,
+          "width": 235,
+          "height": 112
+        },
+        {
+          "id": "node-corona",
+          "kind": "card",
+          "cardId": "wiki-la-corona-del-apocalipsis",
+          "title": "La Corona del Apocalipsis",
+          "content": "Artefacto ligado a las cuatro Bestias del Apocalipsis",
+          "color": "#2dd4bf",
+          "x": 90,
+          "y": 440,
+          "width": 235,
+          "height": 112
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-caldo-cryovain",
+          "fromNodeId": "node-caldo",
+          "toNodeId": "node-cryovain",
+          "label": "Derrotaron en Pico de Icespear",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "edge-cryovain-consejo",
+          "fromNodeId": "node-cryovain",
+          "toNodeId": "node-consejo",
+          "label": "Ejecutor del Consejo",
+          "color": "#c084fc"
+        },
+        {
+          "id": "edge-magordito-consejo",
+          "fromNodeId": "node-magordito",
+          "toNodeId": "node-consejo",
+          "label": "Magor / Consejo Omega",
+          "color": "#f87171"
+        },
+        {
+          "id": "edge-caldo-corona",
+          "fromNodeId": "node-caldo",
+          "toNodeId": "node-corona",
+          "label": "Hallaron el artefacto",
+          "color": "#2dd4bf"
+        }
+      ]
+    },
+    {
+      "id": "board-kaliria-reloj",
+      "name": "Kaliria · El Reloj Astral y las Facciones",
+      "description": "Poderes enfrentados en Kaliria tras el Cierre del Reloj Astral y la Plaga de las Bestias.",
+      "updatedAt": "2026-12-27T17:31:26.864Z",
+      "nodes": [
+        {
+          "id": "node-k-reloj",
+          "kind": "card",
+          "cardId": "wiki-reloj-astral",
+          "title": "Reloj Astral",
+          "content": "Evento catastrófico que cerró los caminos sagrados en Kaliria",
+          "color": "#fb7185",
+          "x": 340,
+          "y": 60,
+          "width": 240,
+          "height": 112
+        },
+        {
+          "id": "node-k-latentes",
+          "kind": "card",
+          "cardId": "wiki-los-latentes",
+          "title": "Los Latentes",
+          "content": "Buscan las Doce Marcas para abrir el Reloj Astral",
+          "color": "#d4a853",
+          "x": 70,
+          "y": 230,
+          "width": 230,
+          "height": 112
+        },
+        {
+          "id": "node-k-compania",
+          "kind": "card",
+          "cardId": "wiki-la-compania-mrc0in6q",
+          "title": "La Compañía",
+          "content": "Organización oscura con sede en el Reino de las Pesadillas",
+          "color": "#c084fc",
+          "x": 620,
+          "y": 230,
+          "width": 230,
+          "height": 112
+        },
+        {
+          "id": "node-k-maestro",
+          "kind": "card",
+          "cardId": "wiki-el-maestro-db608e",
+          "title": "El Maestro",
+          "content": "Uno de Los Antiguos, líder de La Compañía",
+          "color": "#f87171",
+          "x": 620,
+          "y": 60,
+          "width": 230,
+          "height": 112
+        },
+        {
+          "id": "node-k-tarot",
+          "kind": "card",
+          "cardId": "wiki-tarot-el-gran-bibliotecario-8300f5",
+          "title": "Tarot, el Gran Bibliotecario",
+          "content": "Uno de Los Antiguos · Gran Biblioteca de Kaliria",
+          "color": "#38bdf8",
+          "x": 340,
+          "y": 230,
+          "width": 240,
+          "height": 112
+        },
+        {
+          "id": "node-k-sol",
+          "kind": "card",
+          "cardId": "wiki-guerreros-de-la-luz-solar",
+          "title": "Guerreros de la Luz Solar",
+          "content": "Orden solar de Lordran, Astora y Drangleic",
+          "color": "#fbbf24",
+          "x": 110,
+          "y": 410,
+          "width": 240,
+          "height": 112
+        },
+        {
+          "id": "node-k-luna",
+          "kind": "card",
+          "cardId": "wiki-seguidores-de-la-luna-oscura",
+          "title": "Seguidores de la Luna Oscura",
+          "content": "Fe mayoritaria de Kaliria heredera de los Devotos de la Reina",
+          "color": "#818cf8",
+          "x": 520,
+          "y": 410,
+          "width": 250,
+          "height": 112
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-k-latentes-reloj",
+          "fromNodeId": "node-k-latentes",
+          "toNodeId": "node-k-reloj",
+          "label": "Reúnen las Doce Marcas",
+          "color": "#d4a853"
+        },
+        {
+          "id": "edge-k-maestro-comp",
+          "fromNodeId": "node-k-maestro",
+          "toNodeId": "node-k-compania",
+          "label": "Dirige en las sombras",
+          "color": "#f87171"
+        },
+        {
+          "id": "edge-k-sol-luna",
+          "fromNodeId": "node-k-sol",
+          "toNodeId": "node-k-luna",
+          "label": "Oposición religiosa y militar",
+          "color": "#fbbf24"
+        }
+      ]
+    }
+  ],
+  "eras": [
+    {
+      "id": "era-dioses",
+      "name": "La Era de los Dioses",
+      "startYear": 0,
+      "endYear": 500,
+      "color": "#38bdf8",
+      "description": "Periodo fundacional de Aeros (0 DDD) en el que los dioses caminaban entre los mortales, hasta el surgimiento de Magor, el Consejo Omega y el destierro divino."
+    },
+    {
+      "id": "era-averno-linajes",
+      "name": "Guerra del Averno y Era de los Linajes",
+      "startYear": 501,
+      "endYear": 1554,
+      "color": "#d4a853",
+      "description": "Conflicto de la Guerra del Averno en Moonhaven, el sacrificio de Syndragosa, la caída del imperio enano de los Loux y el nacimiento de los linajes Díaz y Deez."
+    },
+    {
+      "id": "era-caldo-dragon",
+      "name": "Crónica de Caldo de Dragón y Kaliria",
+      "startYear": 1555,
+      "endYear": 1620,
+      "color": "#f87171",
+      "description": "Aventuras de Caldo de Dragón en Icespear, el Reino de los Sueños y Makai, junto con el Cierre del Reloj Astral, la Plaga de las Bestias y la búsqueda de las Doce Marcas en Kaliria."
+    }
+  ],
+  "timelineEvents": [
+    {
+      "id": "evt-era-dioses",
+      "eraId": "era-dioses",
+      "timelineName": "Aeros",
+      "year": 0,
+      "dateLabel": "0 DDD",
+      "title": "La Era de los Dioses",
+      "description": "Periodo fundacional de [[card:wiki-aeros|Aeros]] narrado en [[card:wiki-la-era-de-los-dioses|La Era de Los Dioses]]. El crecimiento del poder mortal desencadena la formación del [[card:wiki-consejo-omega|Consejo Omega]] y el destierro de los dioses.",
+      "importance": "turning_point",
+      "linkedCardIds": [
+        "wiki-la-era-de-los-dioses",
+        "wiki-consejo-omega",
+        "wiki-aeros"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 50,
+      "mapY": 50
+    },
+    {
+      "id": "evt-guerra-averno",
+      "eraId": "era-averno-linajes",
+      "timelineName": "Aeros",
+      "year": 1100,
+      "dateLabel": "Fecha indeterminada (Aeros)",
+      "title": "La Guerra del Averno",
+      "description": "Conflicto desatado por la traición del [[card:wiki-consejo-omega|Consejo Omega]] que abrió una grieta hacia los Nueve Infiernos sobre [[card:wiki-moonhaven|Moonhaven]]. [[card:wiki-syndragosa|Syndragosa]] se sacrificó para sellar la brecha y [[card:wiki-zaltar|Zaltar]] escapó de su prisión infernal.",
+      "importance": "turning_point",
+      "linkedCardIds": [
+        "wiki-la-guerra-del-averno",
+        "wiki-moonhaven",
+        "wiki-syndragosa",
+        "wiki-zaltar"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 48,
+      "mapY": 64
+    },
+    {
+      "id": "evt-chispo-deez",
+      "eraId": "era-averno-linajes",
+      "timelineName": "Linajes de Aeros",
+      "year": 1456,
+      "dateLabel": "1456 DDD",
+      "title": "Nacimiento de Chispo Deez en Glimmerstone",
+      "description": "Nace [[card:wiki-chispo-deez|Chispo Deez]], hijo de [[card:wiki-havrik-deez|Havrik Deez]] y [[card:wiki-druunia-deez|Druunia Deez]], en el seno de la [[card:wiki-familia-deez|Familia Deez]] de [[card:wiki-glimmerstone-aa54d9|Glimmerstone]].",
+      "importance": "minor",
+      "linkedCardIds": [
+        "wiki-chispo-deez",
+        "wiki-familia-deez",
+        "wiki-glimmerstone-aa54d9"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 34,
+      "mapY": 56
+    },
+    {
+      "id": "evt-arkalon-diaz",
+      "eraId": "era-averno-linajes",
+      "timelineName": "Linajes de Aeros",
+      "year": 1463,
+      "dateLabel": "1463 DDD",
+      "title": "Nacimiento de Arkalon Díaz",
+      "description": "[[card:wiki-arkalon-diaz|Arkalon Díaz]], hijo de los dragones dorados [[card:wiki-auros|Auros]] y [[card:wiki-arkadis|Arkadis]], es transformado en humano por [[card:wiki-arthorius|Arthorius]] y entregado a [[card:wiki-greg-diaz|Greg Díaz]] y [[card:wiki-greta-diaz|Greta Díaz]].",
+      "importance": "major",
+      "linkedCardIds": [
+        "wiki-arkalon-diaz",
+        "wiki-familia-diaz",
+        "wiki-auros",
+        "wiki-arkadis",
+        "wiki-arthorius"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 46,
+      "mapY": 42
+    },
+    {
+      "id": "evt-arlon-diaz",
+      "eraId": "era-averno-linajes",
+      "timelineName": "Linajes de Aeros",
+      "year": 1532,
+      "dateLabel": "1532 DDD",
+      "title": "Nacimiento de Arlon Díaz",
+      "description": "Nace [[card:wiki-arlon-diaz|Arlon Díaz]], hijo de [[card:wiki-arkalon-diaz|Arkalon Díaz]] y [[card:wiki-laila-diaz|Laila Díaz]] en Aeros.",
+      "importance": "minor",
+      "linkedCardIds": [
+        "wiki-arlon-diaz",
+        "wiki-arkalon-diaz",
+        "wiki-laila-diaz"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 44,
+      "mapY": 48
+    },
+    {
+      "id": "evt-arlem-diaz",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Linajes de Aeros",
+      "year": 1555,
+      "dateLabel": "1555 DDD",
+      "title": "Nacimiento de Arlem Díaz",
+      "description": "Nace [[card:wiki-arlem-diaz|Arlem Díaz]], hijo de [[card:wiki-arlon-diaz|Arlon Díaz]] y [[card:wiki-luna-diaz|Luna Díaz]], futuro Bardo Dorado Legendario de [[card:wiki-caldo-de-dragon|Caldo de Dragón]].",
+      "importance": "major",
+      "linkedCardIds": [
+        "wiki-arlem-diaz",
+        "wiki-arlon-diaz",
+        "wiki-luna-diaz"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 45,
+      "mapY": 50
+    },
+    {
+      "id": "evt-una-leyenda-se-forja",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Campaña de Aeros",
+      "year": 1585,
+      "dateLabel": "Campaña I · Sesión 1",
+      "title": "Una Leyenda se Forja (Icespear)",
+      "description": "En la taberna de [[card:wiki-icespear-9a1e7c|Icespear]], [[card:wiki-pepe-loux|Pepe Loux]], [[card:wiki-arlem-diaz|Arlem Díaz]], [[card:wiki-edacorn|Edacorn]] y [[card:wiki-magordito|Magordito]] se reúnen y aceptan el encargo del capitán Gabriel para cazar al dragón blanco [[card:wiki-cryovain|Cryovain]].",
+      "importance": "turning_point",
+      "linkedCardIds": [
+        "wiki-una-leyenda-se-forja",
+        "wiki-pepe-loux",
+        "wiki-arlem-diaz",
+        "wiki-edacorn",
+        "wiki-magordito"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 52,
+      "mapY": 78
+    },
+    {
+      "id": "evt-emboscada-minas",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Campaña de Aeros",
+      "year": 1586,
+      "dateLabel": "Campaña I · Minas de Icespear",
+      "title": "Emboscada en las Minas de Icespear",
+      "description": "Tras huir de la guardia de Icespear, el grupo acude a las [[card:wiki-minas-de-icespear|Minas de Icespear]], donde Thalgar del Clan Tral les encomienda cazar medusas de tierra y estalla un enfrentamiento con Chitines y orcos.",
+      "importance": "major",
+      "linkedCardIds": [
+        "wiki-emboscada",
+        "wiki-minas-de-icespear"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 56,
+      "mapY": 82
+    },
+    {
+      "id": "evt-carta-llamas",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Campaña de Aeros",
+      "year": 1587,
+      "dateLabel": "Campaña I · Mercado Negro",
+      "title": "Una Carta Inesperada y Llamas en la Noche",
+      "description": "Convocados por [[card:wiki-el-baron|El barón]] al [[card:wiki-mercado-negro-de-icespear|Mercado Negro de Icespear]], los aventureros se encuentran con [[card:wiki-chispo-deez|Chispo Deez]], combaten contra [[card:wiki-durnik|Durnik]] y arrasan la [[card:wiki-mansion-ferton|Mansión Ferton]].",
+      "importance": "major",
+      "linkedCardIds": [
+        "wiki-una-carta-inesperada",
+        "wiki-llamas-en-la-noche",
+        "wiki-el-baron",
+        "wiki-chispo-deez",
+        "wiki-ferton"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 50,
+      "mapY": 76
+    },
+    {
+      "id": "evt-hagamos-caldo",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Campaña de Aeros",
+      "year": 1588,
+      "dateLabel": "Campaña I · Pico de Icespear",
+      "title": "Hagamos Caldo de Dragón",
+      "description": "El grupo asalta la guarida de [[card:wiki-cryovain|Cryovain]] en el [[card:wiki-pico-de-icespear|Pico de Icespear]], derrota al dragón blanco, halla [[card:wiki-la-corona-del-apocalipsis|La Corona del Apocalipsis]] y funda la [[card:wiki-taverna-de-caldo-de-dragon|Taverna de Caldo de Dragón]].",
+      "importance": "turning_point",
+      "linkedCardIds": [
+        "wiki-hagamos-caldo-de-dragon",
+        "wiki-cryovain",
+        "wiki-la-corona-del-apocalipsis",
+        "wiki-taverna-de-caldo-de-dragon"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 55,
+      "mapY": 74
+    },
+    {
+      "id": "evt-reino-suenos",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Campaña de Aeros",
+      "year": 1589,
+      "dateLabel": "Campaña I · Plano Onírico",
+      "title": "El Reino de los Sueños",
+      "description": "Tras el secuestro de [[card:wiki-chispo-deez|Chispo Deez]], el grupo viaja al [[card:wiki-reino-de-los-suenos-mrdbnam8|Reino de los Sueños]], vence a [[card:wiki-varianthel|Varianthel]] en el [[card:wiki-coliseo-onirico-mrdbt1cy|Coliseo Onírico]] y lo destierra al Reino de las Pesadillas.",
+      "importance": "major",
+      "linkedCardIds": [
+        "wiki-el-reino-de-los-suenos",
+        "wiki-varianthel",
+        "wiki-coliseo-onirico-mrdbt1cy"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 40,
+      "mapY": 60
+    },
+    {
+      "id": "evt-feria-makai",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Campaña de Aeros",
+      "year": 1590,
+      "dateLabel": "Anual · Ciclo Lunar",
+      "title": "Feria de Makai y derrota del Oni del Cerezo",
+      "description": "En [[card:wiki-makai-d7e6b8|Makai]], la [[card:wiki-feria-de-makai|Feria de Makai]] conmemora la victoria de [[card:wiki-caldo-de-dragon|Caldo de Dragón]] sobre [[card:wiki-el-oni-del-cerezo|El Oni del Cerezo]] en el [[card:wiki-templo-de-makai|Templo de Makai]].",
+      "importance": "major",
+      "linkedCardIds": [
+        "wiki-feria-de-makai",
+        "wiki-el-oni-del-cerezo",
+        "wiki-templo-de-makai"
+      ],
+      "mapId": "map-aeros",
+      "mapX": 74,
+      "mapY": 58
+    },
+    {
+      "id": "evt-cierre-reloj",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Kaliria",
+      "year": 1600,
+      "dateLabel": "Kaliria · Catástrofe",
+      "title": "El Cierre del Reloj Astral",
+      "description": "El cierre del [[card:wiki-reloj-astral|Reloj Astral]] sella los caminos sagrados, marca el declive de [[card:wiki-la-blanca-via|La Blanca Vía]], transforma regiones como [[card:wiki-glacio-mrfd5pzs|Glacio]] y [[card:wiki-lothric-a1d86b|Lothric]], e impulsa a [[card:wiki-los-latentes|Los Latentes]] a reunir las Doce Marcas.",
+      "importance": "turning_point",
+      "linkedCardIds": [
+        "wiki-reloj-astral",
+        "wiki-el-cierre-del-reloj-astral-36732c",
+        "wiki-los-latentes",
+        "wiki-la-capital"
+      ],
+      "mapId": "map-kaliria",
+      "mapX": 50,
+      "mapY": 48
+    },
+    {
+      "id": "evt-plaga-bestias",
+      "eraId": "era-caldo-dragon",
+      "timelineName": "Kaliria",
+      "year": 1602,
+      "dateLabel": "Kaliria · La Capital",
+      "title": "La Plaga de las Bestias",
+      "description": "Una catástrofe asola [[card:wiki-la-capital|La Capital]] transformando a los enfermos en bestias salvajes; el descenso de [[card:wiki-la-blanca-via|La Blanca Vía]] da origen al [[card:wiki-culto-a-la-piedad|Culto a la Piedad]].",
+      "importance": "turning_point",
+      "linkedCardIds": [
+        "wiki-plaga-de-las-bestias",
+        "wiki-la-capital",
+        "wiki-culto-a-la-piedad",
+        "wiki-la-blanca-via"
+      ],
+      "mapId": "map-kaliria",
+      "mapX": 52,
+      "mapY": 52
+    }
+  ],
+  "maps": [
+    {
+      "id": "map-mundo",
+      "name": "Mundo Conocido",
+      "subtitle": "Cartografía general de Aeros, Kaliria y Ávalon (CartoCraft)",
+      "imageUrl": "/images/cloud/jpoqquy_b0caf286fc.png",
+      "scaleKmPer10Pct": 350,
+      "layers": [
+        {
+          "id": "layer-mundo-cont",
+          "name": "Continentes e Islas",
+          "color": "#d4a853",
+          "visible": true
+        },
+        {
+          "id": "layer-mundo-gm",
+          "name": "Notas del GM",
+          "color": "#f43f5e",
+          "visible": true,
+          "gmOnly": true
+        }
+      ],
+      "pins": [
+        {
+          "id": "pin-m-aeros",
+          "layerId": "layer-mundo-cont",
+          "x": 34,
+          "y": 52,
+          "label": "Aeros",
+          "kind": "city",
+          "color": "#2dd4bf",
+          "notes": "Continente que alberga Moonhaven, Icespear, Cryostar, Glimmerstone, Ravenholm y Makai.",
+          "linkedCardId": "wiki-aeros"
+        },
+        {
+          "id": "pin-m-avalon",
+          "layerId": "layer-mundo-cont",
+          "x": 52,
+          "y": 44,
+          "label": "Ávalon",
+          "kind": "sanctuary",
+          "color": "#d4a853",
+          "notes": "La isla viajera sostenida por el Árbol Áureo; hogar de Camelot, Siramar y el Gran Reino Enano de Thorin.",
+          "linkedCardId": "wiki-avalon"
+        },
+        {
+          "id": "pin-m-kaliria",
+          "layerId": "layer-mundo-cont",
+          "x": 70,
+          "y": 54,
+          "label": "Kaliria",
+          "kind": "fortress",
+          "color": "#60a5fa",
+          "notes": "Continente marcado por el Cierre del Reloj Astral, La Capital, Drangleic, Boletaria, Lothric y Lordran.",
+          "linkedCardId": "wiki-kaliria"
+        }
+      ],
+      "zones": []
+    },
+    {
+      "id": "map-aeros",
+      "name": "Aeros",
+      "subtitle": "Continente de la primera campaña de Caldo de Dragón",
+      "imageUrl": "/images/cloud/aeros_643fcf7092.png",
+      "scaleKmPer10Pct": 180,
+      "layers": [
+        {
+          "id": "layer-aeros-ciudades",
+          "name": "Reinos y Asentamientos",
+          "color": "#2dd4bf",
+          "visible": true
+        },
+        {
+          "id": "layer-aeros-mazmorras",
+          "name": "Lugares Clave y Mazmorras",
+          "color": "#d4a853",
+          "visible": true
+        },
+        {
+          "id": "layer-aeros-gm",
+          "name": "Notas del GM",
+          "color": "#f43f5e",
+          "visible": true,
+          "gmOnly": true
+        }
+      ],
+      "pins": [
+        {
+          "id": "pin-a-moonhaven",
+          "layerId": "layer-aeros-ciudades",
+          "x": 48,
+          "y": 64,
+          "label": "Moonhaven",
+          "kind": "city",
+          "color": "#2dd4bf",
+          "notes": "Capital del reino humano en Aeros, escenario de la Guerra del Averno y la Restauración bajo la Familia Elegida.",
+          "linkedCardId": "wiki-moonhaven"
+        },
+        {
+          "id": "pin-a-icespear",
+          "layerId": "layer-aeros-ciudades",
+          "x": 52,
+          "y": 78,
+          "label": "Icespear y Taverna de Caldo de Dragón",
+          "kind": "city",
+          "color": "#d4a853",
+          "notes": "Aldea helada donde nació Caldo de Dragón; hogar de la Taverna, las Minas de Icespear y el Mercado Negro.",
+          "linkedCardId": "wiki-taverna-de-caldo-de-dragon"
+        },
+        {
+          "id": "pin-a-pico",
+          "layerId": "layer-aeros-mazmorras",
+          "x": 56,
+          "y": 74,
+          "label": "Pico de Icespear",
+          "kind": "danger",
+          "color": "#38bdf8",
+          "notes": "Antigua guarida del dragón blanco [[card:wiki-cryovain|Cryovain]].",
+          "linkedCardId": "wiki-pico-de-icespear"
+        },
+        {
+          "id": "pin-a-cryostar",
+          "layerId": "layer-aeros-ciudades",
+          "x": 62,
+          "y": 28,
+          "label": "Cryostar",
+          "kind": "sanctuary",
+          "color": "#60a5fa",
+          "notes": "Ciudad de los magos en el desierto gobernada por Gildemar, el Rey Mago; arrasada por Magor.",
+          "linkedCardId": "wiki-cryostar"
+        },
+        {
+          "id": "pin-a-spellforge",
+          "layerId": "layer-aeros-mazmorras",
+          "x": 45,
+          "y": 44,
+          "label": "Spellforge",
+          "kind": "sanctuary",
+          "color": "#a78bfa",
+          "notes": "Torre forjada por [[card:wiki-arthorius|Arthorius]] en el lago de Aeros; custodiada por el dragón dorado [[card:wiki-auros|Auros]].",
+          "linkedCardId": "wiki-spellforge"
+        },
+        {
+          "id": "pin-a-ravenholm",
+          "layerId": "layer-aeros-mazmorras",
+          "x": 32,
+          "y": 42,
+          "label": "Ravenholm · Mansión de Zaltar",
+          "kind": "danger",
+          "color": "#f87171",
+          "notes": "Ruinas sombrías donde se alza la fortaleza del lich infernal [[card:wiki-zaltar|Zaltar]].",
+          "linkedCardId": "wiki-mansion-de-zaltar"
+        },
+        {
+          "id": "pin-a-glimmerstone",
+          "layerId": "layer-aeros-ciudades",
+          "x": 34,
+          "y": 56,
+          "label": "Glimmerstone",
+          "kind": "fortress",
+          "color": "#fbbf24",
+          "notes": "Ciudad enana, hogar histórico de la [[card:wiki-familia-deez|Familia Deez]] y la Iglesia de Freya.",
+          "linkedCardId": "wiki-glimmerstone-aa54d9"
+        },
+        {
+          "id": "pin-a-makai",
+          "layerId": "layer-aeros-ciudades",
+          "x": 74,
+          "y": 58,
+          "label": "Makai",
+          "kind": "sanctuary",
+          "color": "#fb7185",
+          "notes": "Sede del [[card:wiki-templo-de-makai|Templo de Makai]], custodiada por [[card:wiki-koryu-no-kame|Kōryū no Kame]] y escenario de la Feria de Makai.",
+          "linkedCardId": "wiki-makai-d7e6b8"
+        }
+      ],
+      "zones": []
+    },
+    {
+      "id": "map-avalon",
+      "name": "Ávalon",
+      "subtitle": "La isla viajera sostenida por el Árbol Áureo",
+      "imageUrl": "/images/cloud/fUA4qLl_28c9f16290.png",
+      "scaleKmPer10Pct": 120,
+      "layers": [
+        {
+          "id": "layer-av-reinos",
+          "name": "Reinos de Ávalon",
+          "color": "#d4a853",
+          "visible": true
+        },
+        {
+          "id": "layer-av-gm",
+          "name": "Notas del GM",
+          "color": "#f43f5e",
+          "visible": true,
+          "gmOnly": true
+        }
+      ],
+      "pins": [
+        {
+          "id": "pin-av-camelot",
+          "layerId": "layer-av-reinos",
+          "x": 48,
+          "y": 44,
+          "label": "Camelot",
+          "kind": "fortress",
+          "color": "#d4a853",
+          "notes": "Reino mayoritariamente humano en Ávalon influenciado por la magia de la isla y hogar de los Caballeros de la Mesa Redonda.",
+          "linkedCardId": "wiki-camelot"
+        },
+        {
+          "id": "pin-av-thorin",
+          "layerId": "layer-av-reinos",
+          "x": 32,
+          "y": 36,
+          "label": "Gran Reino Enano de Thorin (Svartal)",
+          "kind": "fortress",
+          "color": "#60a5fa",
+          "notes": "Fundado por enanos colonos atrapados en Ávalon; su capital [[card:wiki-svartal-mre7hjm6|Svartal]] se divide en superficie y nivel subterráneo.",
+          "linkedCardId": "wiki-gran-reino-enano-de-thorin-mrdtvqcc"
+        },
+        {
+          "id": "pin-av-siramar",
+          "layerId": "layer-av-reinos",
+          "x": 68,
+          "y": 38,
+          "label": "Siramar",
+          "kind": "sanctuary",
+          "color": "#34d399",
+          "notes": "Reino élfico fundado por elfos del Plano de la Foresta, gobernado por Elyndar y Thranduin.",
+          "linkedCardId": "wiki-siramar-mre5xebn"
+        },
+        {
+          "id": "pin-av-drangleic-alt",
+          "layerId": "layer-av-reinos",
+          "x": 60,
+          "y": 66,
+          "label": "Drangleic Alternativo",
+          "kind": "danger",
+          "color": "#c084fc",
+          "notes": "Versión paralela de Drangleic cristalizada por magia de espejos, protegida antaño por [[card:wiki-gravatax-el-dragon-de-amatista|Gravatax, el dragón de amatista]].",
+          "linkedCardId": "wiki-drangleic-alternativo-msq7fs0t"
+        }
+      ],
+      "zones": []
+    },
+    {
+      "id": "map-kaliria",
+      "name": "Kaliria",
+      "subtitle": "Continente del Reloj Astral, Los Latentes y los reinos en disputa",
+      "imageUrl": "/images/cloud/WDpm6Oj_6e58336a19.png",
+      "scaleKmPer10Pct": 240,
+      "layers": [
+        {
+          "id": "layer-kal-reinos",
+          "name": "Reinos y Ciudades",
+          "color": "#f59e0b",
+          "visible": true
+        },
+        {
+          "id": "layer-kal-gm",
+          "name": "Notas del GM",
+          "color": "#f43f5e",
+          "visible": true,
+          "gmOnly": true
+        }
+      ],
+      "pins": [
+        {
+          "id": "pin-k-capital",
+          "layerId": "layer-kal-reinos",
+          "x": 50,
+          "y": 48,
+          "label": "La Capital y Torre del Reloj Astral",
+          "kind": "city",
+          "color": "#d4a853",
+          "notes": "Capital de Kaliria, sede de la torre del [[card:wiki-reloj-astral|Reloj Astral]] y escenario de la [[card:wiki-plaga-de-las-bestias|Plaga de las Bestias]].",
+          "linkedCardId": "wiki-la-capital"
+        },
+        {
+          "id": "pin-k-biblioteca",
+          "layerId": "layer-kal-reinos",
+          "x": 44,
+          "y": 42,
+          "label": "La Gran Biblioteca de Kaliria",
+          "kind": "sanctuary",
+          "color": "#38bdf8",
+          "notes": "Ubicada en [[card:wiki-la-antigua-capital-72cd6a|La Antigua Capital]], custodiada por [[card:wiki-tarot-el-gran-bibliotecario-8300f5|Tarot, el Gran Bibliotecario]].",
+          "linkedCardId": "wiki-la-gran-biblioteca-de-kaliria-mt7cxkz1"
+        },
+        {
+          "id": "pin-k-drangleic",
+          "layerId": "layer-kal-reinos",
+          "x": 64,
+          "y": 46,
+          "label": "Drangleic y Academia de los Espejos",
+          "kind": "fortress",
+          "color": "#c084fc",
+          "notes": "Reino que alberga la prestigiosa [[card:wiki-academia-de-los-espejos-de-drangleic-mrfddq1b|Academia de los Espejos]].",
+          "linkedCardId": "wiki-drangleic-869efe"
+        },
+        {
+          "id": "pin-k-boletaria",
+          "layerId": "layer-kal-reinos",
+          "x": 34,
+          "y": 60,
+          "label": "Boletaria y Torre de Latria",
+          "kind": "fortress",
+          "color": "#f87171",
+          "notes": "Reino ligado a la clausura del Reloj Astral; alberga [[card:wiki-torre-de-latria-mrfccvm3|Torre de Latria]], [[card:wiki-mehetia-mrfciyvp|Mehetia]] y [[card:wiki-glacio-mrfd5pzs|Glacio]].",
+          "linkedCardId": "wiki-boletaria-7e36fa"
+        },
+        {
+          "id": "pin-k-lordran",
+          "layerId": "layer-kal-reinos",
+          "x": 54,
+          "y": 24,
+          "label": "Lordran y Lothric",
+          "kind": "sanctuary",
+          "color": "#fbbf24",
+          "notes": "Región al norte de Kaliria, cuna de los [[card:wiki-guerreros-de-la-luz-solar|Guerreros de la Luz Solar]] junto con [[card:wiki-lothric-a1d86b|Lothric]].",
+          "linkedCardId": "wiki-lordran"
+        }
+      ],
+      "zones": []
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chap-icespear",
+      "bookTitle": "Crónica de Caldo de Dragón",
+      "title": "Capítulo 1 · Una Leyenda se Forja en Icespear",
+      "order": 1,
+      "status": "revision",
+      "synopsis": "Resumen narrativo basado en el evento canónico Una Leyenda se Forja de la Dragopedia.",
+      "content": "La historia comienza en la bulliciosa taberna de [[card:wiki-icespear-9a1e7c|Icespear]], un refugio cálido en medio de una aldea asolada por el miedo al dragón blanco [[card:wiki-cryovain|Cryovain]].\n\n[[card:wiki-pepe-loux|Pepe Loux]] y [[card:wiki-arlem-diaz|Arlem Díaz]] llegaban juntos tras sus viajes por el sur, mientras [[card:wiki-edacorn|Edacorn]] y [[card:wiki-magordito|Magordito]] habían coincidido en la misma sala. Allí, el capitán Gabriel los reclutó para enfrentar la amenaza del [[card:wiki-pico-de-icespear|Pico de Icespear]], dando inicio al camino de [[card:wiki-caldo-de-dragon|Caldo de Dragón]].",
+      "notes": "Basado en los artículos canónicos Una Leyenda se Forja y Hagamos Caldo de Dragón.",
+      "updatedAt": "2026-12-27T17:31:26.864Z"
+    }
+  ],
+  "tables": [
+    {
+      "id": "table-materiales-artefactos",
+      "name": "Materiales y Artefactos de la Dragopedia",
+      "category": "Objetos y Metalurgia",
+      "description": "Registro de metales y artefactos documentados en la wiki de Caldo de Dragón.",
+      "updatedAt": "2026-12-27T17:31:26.864Z",
+      "columns": [
+        {
+          "id": "col-item",
+          "name": "Objeto / Material",
+          "type": "card_ref"
+        },
+        {
+          "id": "col-origin",
+          "name": "Origen / Forja",
+          "type": "text"
+        },
+        {
+          "id": "col-type",
+          "name": "Tipo",
+          "type": "select",
+          "options": [
+            "Metal",
+            "Artefacto",
+            "Arma / Armadura",
+            "Alquimia"
+          ]
+        },
+        {
+          "id": "col-notes",
+          "name": "Propiedad Canónica",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "id": "row-mithril",
+          "cells": {
+            "col-item": "wiki-mithril",
+            "col-origin": "Casa Loux (Aeros)",
+            "col-type": "Metal",
+            "col-notes": "Ligero, resistente y con propiedades mágicas"
+          }
+        },
+        {
+          "id": "row-acero-negro",
+          "cells": {
+            "col-item": "wiki-acero-negro",
+            "col-origin": "Kaliria / Minas de Icespear",
+            "col-type": "Metal",
+            "col-notes": "Resiste energía eléctrica sin absorberla ni canalizarla"
+          }
+        },
+        {
+          "id": "row-acero-infernal",
+          "cells": {
+            "col-item": "wiki-acero-infernal",
+            "col-origin": "Averno / Herreros Malditos",
+            "col-type": "Metal",
+            "col-notes": "Resistencia al fuego; ligado a pactos diabólicos"
+          }
+        },
+        {
+          "id": "row-adamantita",
+          "cells": {
+            "col-item": "wiki-adamantita",
+            "col-origin": "Mithril + poder cósmico",
+            "col-type": "Metal",
+            "col-notes": "Aleación legendaria perdida en el tiempo"
+          }
+        },
+        {
+          "id": "row-corona",
+          "cells": {
+            "col-item": "wiki-la-corona-del-apocalipsis",
+            "col-origin": "Cryostar / Guarida de Cryovain",
+            "col-type": "Artefacto",
+            "col-notes": "Contiene y controla el poder de las cuatro Bestias del Apocalipsis"
+          }
+        },
+        {
+          "id": "row-arashi",
+          "cells": {
+            "col-item": "wiki-arashi",
+            "col-origin": "Forjada por Gorm (Yggdrasil)",
+            "col-type": "Arma / Armadura",
+            "col-notes": "Cambia de forma según su portador digno; portada por Edacorn"
+          }
+        },
+        {
+          "id": "row-gungnir",
+          "cells": {
+            "col-item": "wiki-gungnir",
+            "col-origin": "Forjada por Magor · Kaanil Nah",
+            "col-type": "Arma / Armadura",
+            "col-notes": "Lanza antigua creada para corromper a los mortales"
+          }
+        },
+        {
+          "id": "row-mushusu",
+          "cells": {
+            "col-item": "wiki-mushusu",
+            "col-origin": "Espada del Héroe Olvidado",
+            "col-type": "Arma / Armadura",
+            "col-notes": "Espada animada de 1,40 m con conciencia y aura dracónica oscura"
+          }
+        }
+      ]
+    },
+    {
+      "id": "table-protagonistas",
+      "name": "Registro de Personajes Clave (Wiki)",
+      "category": "Personajes",
+      "description": "Referencia rápida vinculada a las fichas reales de la Dragopedia.",
+      "updatedAt": "2026-12-27T17:31:26.864Z",
+      "columns": [
+        {
+          "id": "col-char",
+          "name": "Personaje",
+          "type": "card_ref"
+        },
+        {
+          "id": "col-race",
+          "name": "Especie",
+          "type": "text"
+        },
+        {
+          "id": "col-role",
+          "name": "Rol / Alias",
+          "type": "text"
+        },
+        {
+          "id": "col-status",
+          "name": "Estado Canónico",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "id": "prow-1",
+          "cells": {
+            "col-char": "wiki-pepe-loux",
+            "col-race": "Enano",
+            "col-role": "Heredero de los Loux, Guerrero de ceniza",
+            "col-status": "Vivo"
+          }
+        },
+        {
+          "id": "prow-2",
+          "cells": {
+            "col-char": "wiki-arlem-diaz",
+            "col-race": "Humano / Dragón Dorado",
+            "col-role": "El Bardo Dorado Legendario",
+            "col-status": "Cuerpo Destruido"
+          }
+        },
+        {
+          "id": "prow-3",
+          "cells": {
+            "col-char": "wiki-edacorn",
+            "col-race": "Aasimar / Erkan",
+            "col-role": "El Primer Esmeralizador",
+            "col-status": "Cuerpo Destruido"
+          }
+        },
+        {
+          "id": "prow-4",
+          "cells": {
+            "col-char": "wiki-chispo-deez",
+            "col-race": "Enano Avatar Divino",
+            "col-role": "El Avatar de Marduk",
+            "col-status": "Cuerpo Destruido"
+          }
+        },
+        {
+          "id": "prow-5",
+          "cells": {
+            "col-char": "wiki-magordito",
+            "col-race": "Semidiós / Dios Oscuro",
+            "col-role": "El Gran Traidor (Magor)",
+            "col-status": "Identidad Revelada"
+          }
+        },
+        {
+          "id": "prow-6",
+          "cells": {
+            "col-char": "wiki-auros-diaz",
+            "col-race": "Erkan (Híbrido humano-dragón)",
+            "col-role": "Príncipe de Moonhaven",
+            "col-status": "Vivo"
+          }
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "page-biblia-mundo",
+      "title": "Biblia Canónica de Caldo de Dragón",
+      "folder": "Documentos Maestros",
+      "summary": "Resumen fiel a los artículos reales de la Dragopedia: continentes, facciones, linajes y campañas.",
+      "isPublicWiki": true,
+      "updatedAt": "2026-12-27T17:31:26.864Z",
+      "blocks": [
+        {
+          "id": "blk-1",
+          "type": "heading",
+          "text": "Los Tres Grandes Escenarios del Canon"
+        },
+        {
+          "id": "blk-2",
+          "type": "paragraph",
+          "text": "El universo de [[card:wiki-caldo-de-dragon|Caldo de Dragón]] abarca principalmente tres territorios: [[card:wiki-aeros|Aeros]] (hogar de [[card:wiki-moonhaven|Moonhaven]], [[card:wiki-icespear-9a1e7c|Icespear]], [[card:wiki-cryostar|Cryostar]], [[card:wiki-glimmerstone-aa54d9|Glimmerstone]] y [[card:wiki-makai-d7e6b8|Makai]]), la isla viajera de [[card:wiki-avalon|Avalon]] (sostenida por el [[card:wiki-arbol-aureo-mrf9a5jc|Árbol Áureo]], con [[card:wiki-camelot|Camelot]], [[card:wiki-siramar-mre5xebn|Siramar]] y el [[card:wiki-gran-reino-enano-de-thorin-mrdtvqcc|Gran Reino Enano de Thorin]]) y el continente de [[card:wiki-kaliria|Kaliria]] (marcado por el cierre del [[card:wiki-reloj-astral|Reloj Astral]] y la [[card:wiki-plaga-de-las-bestias|Plaga de las Bestias]])."
+        },
+        {
+          "id": "blk-3",
+          "type": "stat_row",
+          "stats": [
+            {
+              "label": "Continentes e Islas",
+              "value": "Aeros · Ávalon · Kaliria"
+            },
+            {
+              "label": "Cómputo de Aeros",
+              "value": "DDD (0 DDD: Era de los Dioses)"
+            },
+            {
+              "label": "Objetivo en Kaliria",
+              "value": "Reunir las Doce Marcas"
+            }
+          ]
+        },
+        {
+          "id": "blk-4",
+          "type": "card_embed",
+          "cardId": "wiki-caldo-de-dragon"
+        },
+        {
+          "id": "blk-5",
+          "type": "quote",
+          "text": "Y cuando crees que has logrado escapar de su sombra… descubres que ya estabas dentro de ella.",
+          "subtext": "OKI, sobre El Maestro (La Compañía)"
+        },
+        {
+          "id": "blk-6",
+          "type": "checklist",
+          "text": "Completar descripciones pendientes en artículos sin resumen (Boletaria, Drangleic, Lothric, El Cierre del Reloj Astral)",
+          "checked": false
+        },
+        {
+          "id": "blk-7",
+          "type": "checklist",
+          "text": "Ajustar las coordenadas exactas de los pines sobre los mapas de CartoCraft",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "calendars": [
+    {
+      "id": "cal-aeros-ddd",
+      "name": "Cronología de Aeros (DDD)",
+      "eraSuffix": "DDD",
+      "currentYear": 1588,
+      "currentMonthIndex": 0,
+      "currentDay": 1,
+      "weekdays": [
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado",
+        "Domingo"
+      ],
+      "months": [
+        {
+          "id": "m1",
+          "name": "Mes 1 (Enero)",
+          "days": 30,
+          "season": "Invierno"
+        },
+        {
+          "id": "m2",
+          "name": "Mes 2 (Febrero)",
+          "days": 30,
+          "season": "Invierno"
+        },
+        {
+          "id": "m3",
+          "name": "Mes 3 (Marzo)",
+          "days": 30,
+          "season": "Primavera"
+        },
+        {
+          "id": "m4",
+          "name": "Mes 4 (Abril)",
+          "days": 30,
+          "season": "Primavera"
+        },
+        {
+          "id": "m5",
+          "name": "Mes 5 (Mayo)",
+          "days": 30,
+          "season": "Primavera"
+        },
+        {
+          "id": "m6",
+          "name": "Mes 6 (Junio)",
+          "days": 30,
+          "season": "Verano"
+        },
+        {
+          "id": "m7",
+          "name": "Mes 7 (Julio)",
+          "days": 30,
+          "season": "Verano"
+        },
+        {
+          "id": "m8",
+          "name": "Mes 8 (Agosto)",
+          "days": 30,
+          "season": "Verano"
+        },
+        {
+          "id": "m9",
+          "name": "Mes 9 (Septiembre)",
+          "days": 30,
+          "season": "Otoño"
+        },
+        {
+          "id": "m10",
+          "name": "Mes 10 (Octubre)",
+          "days": 30,
+          "season": "Otoño"
+        },
+        {
+          "id": "m11",
+          "name": "Mes 11 (Noviembre)",
+          "days": 30,
+          "season": "Otoño"
+        },
+        {
+          "id": "m12",
+          "name": "Mes 12 (Diciembre)",
+          "days": 30,
+          "season": "Invierno"
+        }
+      ],
+      "moons": [
+        {
+          "id": "moon-ciclo",
+          "name": "Ciclo Lunar (referencia para la Feria de Makai)",
+          "cycleDays": 28,
+          "offsetDays": 0,
+          "color": "#cbd5e1"
+        }
+      ],
+      "holidays": [
+        {
+          "id": "hol-feria-makai",
+          "monthIndex": 0,
+          "day": 14,
+          "name": "Feria de Makai",
+          "description": "Celebración anual de Makai en honor al ciclo lunar; conmemora la victoria de Caldo de Dragón sobre El Oni del Cerezo.",
+          "linkedCardId": "wiki-feria-de-makai"
+        }
+      ]
+    }
+  ],
+  "diplomacy": [
+    {
+      "id": "dip-caldo-omega",
+      "fromCardId": "wiki-caldo-de-dragon",
+      "toCardId": "wiki-consejo-omega",
+      "stance": "war",
+      "tension": -100,
+      "treatyName": "Enfrentamiento contra el Consejo Omega",
+      "notes": "Caldo de Dragón se opone abiertamente al Consejo Omega, a Magor y a sus ejecutores como Cryovain."
+    },
+    {
+      "id": "dip-caldo-blanca",
+      "fromCardId": "wiki-caldo-de-dragon",
+      "toCardId": "wiki-blanca-via",
+      "stance": "allied",
+      "tension": 75,
+      "treatyName": "Alianza con La Blanca Vía y Padre Gabriel",
+      "notes": "Alianza documentada en el registro de Caldo de Dragón junto con el clérigo Padre Gabriel."
+    },
+    {
+      "id": "dip-sol-luna",
+      "fromCardId": "wiki-guerreros-de-la-luz-solar",
+      "toCardId": "wiki-seguidores-de-la-luna-oscura",
+      "stance": "war",
+      "tension": -85,
+      "treatyName": "Oposición Solar contra la Luna Oscura",
+      "notes": "Los Guerreros de la Luz Solar (Lordran, Astora y Drangleic) se oponen vigorosamente a los Seguidores de la Luna Oscura en Kaliria."
+    },
+    {
+      "id": "dip-blanca-inquisicion",
+      "fromCardId": "wiki-blanca-via",
+      "toCardId": "wiki-la-blanca-inquisicion",
+      "stance": "rivalry",
+      "tension": -65,
+      "treatyName": "Cisma de la Blanca Inquisición",
+      "notes": "La Blanca Inquisición, liderada por Zamos Vinland, actúa como brazo fanático y herético que distorsiona la misericordia de La Blanca Vía."
+    },
+    {
+      "id": "dip-segadores-aulladores",
+      "fromCardId": "wiki-segadores",
+      "toCardId": "wiki-aulladores",
+      "stance": "rivalry",
+      "tension": -55,
+      "treatyName": "Cisma de los Bloodhunters de Kaliria",
+      "notes": "Los Segadores rechazan la transformación bestial como abominación, mientras los Aulladores la defienden como herramienta de guerra."
+    },
+    {
+      "id": "dip-camelot-siramar",
+      "fromCardId": "wiki-camelot",
+      "toCardId": "wiki-siramar-mre5xebn",
+      "stance": "allied",
+      "tension": 80,
+      "treatyName": "Alianza de Ávalon",
+      "notes": "Siramar se alió con humanos de Camelot y enanos de Ávalon para forjar las espadas de los Caballeros de la Mesa Redonda."
+    },
+    {
+      "id": "dip-compania-latentes",
+      "fromCardId": "wiki-la-compania-mrc0in6q",
+      "toCardId": "wiki-los-latentes",
+      "stance": "espionage",
+      "tension": -45,
+      "treatyName": "Sombras en Kaliria",
+      "notes": "La Compañía de El Maestro extiende su red desde el Reino de las Pesadillas mientras Los Latentes buscan las Doce Marcas."
+    }
+  ],
+  "familyTrees": [
+    {
+      "id": "tree-familia-diaz",
+      "name": "Familia Díaz (Aeros)",
+      "motto": "Sangre de dragón dorado bajo raíces humildes",
+      "description": "Linaje antiguo de Aeros procedente de los dragones dorados Auros y Arkadis y adoptado por los campesinos Greg y Greta Díaz.",
+      "members": [
+        {
+          "id": "fd-auros",
+          "cardId": "wiki-auros",
+          "name": "Auros",
+          "title": "Dragón Dorado · Guardián de Spellforge",
+          "generation": 0,
+          "order": 0,
+          "status": "deceased",
+          "houseColor": "#d4a853",
+          "parentIds": [],
+          "spouseId": "fd-arkadis",
+          "notes": "Abuelo de Arlem Díaz; cayó en la batalla contra Takhisis en Spellforge."
+        },
+        {
+          "id": "fd-arkadis",
+          "cardId": "wiki-arkadis",
+          "name": "Arkadis",
+          "title": "Dragona Dorada · Hija de Gildemar",
+          "generation": 0,
+          "order": 1,
+          "status": "deceased",
+          "houseColor": "#fbbf24",
+          "parentIds": [],
+          "spouseId": "fd-auros",
+          "notes": "Legendaria asesina de diablos e hija del Rey Mago de Cryostar."
+        },
+        {
+          "id": "fd-greg",
+          "cardId": "wiki-greg-diaz",
+          "name": "Greg Díaz",
+          "title": "Padre adoptivo · Sargento en la Guerra del Averno",
+          "generation": 0,
+          "order": 2,
+          "birthYear": "1463 DDD",
+          "status": "deceased",
+          "houseColor": "#94a3b8",
+          "parentIds": [],
+          "spouseId": "fd-greta"
+        },
+        {
+          "id": "fd-greta",
+          "cardId": "wiki-greta-diaz",
+          "name": "Greta Díaz",
+          "title": "Madre adoptiva · Enfermera en la Guerra del Averno",
+          "generation": 0,
+          "order": 3,
+          "birthYear": "1462 DDD",
+          "status": "deceased",
+          "houseColor": "#94a3b8",
+          "parentIds": [],
+          "spouseId": "fd-greg"
+        },
+        {
+          "id": "fd-arkalon",
+          "cardId": "wiki-arkalon-diaz",
+          "name": "Arkalon Díaz",
+          "title": "Dragón dorado transformado en humano por Arthorius",
+          "generation": 1,
+          "order": 0,
+          "birthYear": "1463 DDD",
+          "status": "deceased",
+          "houseColor": "#d4a853",
+          "parentIds": [
+            "fd-auros",
+            "fd-arkadis"
+          ],
+          "spouseId": "fd-laila",
+          "notes": "Criado como humano por Greg y Greta Díaz."
+        },
+        {
+          "id": "fd-laila",
+          "cardId": "wiki-laila-diaz",
+          "name": "Laila Díaz",
+          "title": "La Extranjera",
+          "generation": 1,
+          "order": 1,
+          "birthYear": "1499 DDD",
+          "status": "deceased",
+          "houseColor": "#60a5fa",
+          "parentIds": [],
+          "spouseId": "fd-arkalon"
+        },
+        {
+          "id": "fd-arlon",
+          "cardId": "wiki-arlon-diaz",
+          "name": "Arlon Díaz",
+          "title": "Agricultor / Padre de Arlem",
+          "generation": 2,
+          "order": 0,
+          "birthYear": "1532 DDD",
+          "status": "alive",
+          "houseColor": "#d4a853",
+          "parentIds": [
+            "fd-arkalon",
+            "fd-laila"
+          ],
+          "spouseId": "fd-luna"
+        },
+        {
+          "id": "fd-luna",
+          "cardId": "wiki-luna-diaz",
+          "name": "Luna Díaz",
+          "title": "Semielfa alquimista de Cryostar",
+          "generation": 2,
+          "order": 1,
+          "status": "deceased",
+          "houseColor": "#38bdf8",
+          "parentIds": [],
+          "spouseId": "fd-arlon"
+        },
+        {
+          "id": "fd-arlem",
+          "cardId": "wiki-arlem-diaz",
+          "name": "Arlem Díaz",
+          "title": "El Bardo Dorado Legendario · Caldo de Dragón",
+          "generation": 3,
+          "order": 0,
+          "birthYear": "1555 DDD",
+          "status": "unknown",
+          "houseColor": "#fbbf24",
+          "parentIds": [
+            "fd-arlon",
+            "fd-luna"
+          ],
+          "spouseId": "fd-aeliana",
+          "notes": "Estado canónico en wiki: Cuerpo Destruido / Ascendido."
+        },
+        {
+          "id": "fd-aeliana",
+          "cardId": "wiki-aeliana",
+          "name": "Aeliana Díaz",
+          "title": "Antaño paladín de Freya",
+          "generation": 3,
+          "order": 1,
+          "status": "alive",
+          "houseColor": "#c084fc",
+          "parentIds": [],
+          "spouseId": "fd-arlem"
+        },
+        {
+          "id": "fd-auros-diaz",
+          "cardId": "wiki-auros-diaz",
+          "name": "Auros Díaz",
+          "title": "El Erkan · Príncipe de Moonhaven",
+          "generation": 4,
+          "order": 0,
+          "status": "alive",
+          "houseColor": "#2dd4bf",
+          "parentIds": [
+            "fd-arlem",
+            "fd-aeliana"
+          ],
+          "notes": "Híbrido humano-dragón de 20 años; Guerrero y Hechicero."
+        }
+      ]
+    },
+    {
+      "id": "tree-casa-loux",
+      "name": "La Casa Loux (Imperio Enano y Duergar)",
+      "motto": "Forja del mithril, grandeza, tragedia y rebelión",
+      "description": "Linaje real enano de Aeros famoso por dominar el mithril y cuya rama se escindió hacia los duergar.",
+      "members": [
+        {
+          "id": "fl-thorin",
+          "cardId": "wiki-thorin-loux",
+          "name": "Thorin Loux",
+          "title": "El Primero · Primer Rey del Imperio Enano",
+          "generation": 0,
+          "order": 0,
+          "status": "deceased",
+          "houseColor": "#d4a853",
+          "parentIds": [],
+          "spouseId": "fl-gilda",
+          "notes": "Portador del hacha Piedra de Odín; vivió 372 años."
+        },
+        {
+          "id": "fl-gilda",
+          "name": "Gilda Bravacobre",
+          "title": "Reina consorte (esposa de Thorin)",
+          "generation": 0,
+          "order": 1,
+          "status": "deceased",
+          "houseColor": "#94a3b8",
+          "parentIds": [],
+          "spouseId": "fl-thorin"
+        },
+        {
+          "id": "fl-brynhildr",
+          "name": "Brynhildr Piedranegra",
+          "title": "Madre de Leonard Loux",
+          "generation": 0,
+          "order": 2,
+          "status": "deceased",
+          "houseColor": "#94a3b8",
+          "parentIds": []
+        },
+        {
+          "id": "fl-thorfin",
+          "cardId": "wiki-thorfin-loux",
+          "name": "Thorfin Loux",
+          "title": "El Maldito · Primer Rey Duergar",
+          "generation": 1,
+          "order": 0,
+          "status": "deceased",
+          "houseColor": "#c084fc",
+          "parentIds": [
+            "fl-thorin",
+            "fl-gilda"
+          ],
+          "notes": "Consumido por la codicia y los azotamentes; vivió 232 años."
+        },
+        {
+          "id": "fl-leonard",
+          "cardId": "wiki-leonard-loux",
+          "name": "Leonard Loux",
+          "title": "Último Gran Rey del Imperio Enano",
+          "generation": 1,
+          "order": 1,
+          "status": "deceased",
+          "houseColor": "#60a5fa",
+          "parentIds": [
+            "fl-thorin",
+            "fl-brynhildr"
+          ]
+        },
+        {
+          "id": "fl-kaelgor",
+          "cardId": "wiki-kaelgor-loux",
+          "name": "Kaelgor Loux",
+          "title": "El Tirano · Rey Negro de los Duergars",
+          "generation": 2,
+          "order": 0,
+          "birthYear": "Año 0 Edad Dorada Duergar",
+          "status": "alive",
+          "houseColor": "#f87171",
+          "parentIds": [
+            "fl-thorfin"
+          ],
+          "notes": "Gobernante tiránico de los duergar en el Underdark / Svartal."
+        },
+        {
+          "id": "fl-pepe",
+          "cardId": "wiki-pepe-loux",
+          "name": "Pepe Loux",
+          "title": "Heredero de los Loux · Guerrero de ceniza",
+          "generation": 2,
+          "order": 1,
+          "status": "alive",
+          "houseColor": "#2dd4bf",
+          "parentIds": [
+            "fl-leonard"
+          ],
+          "notes": "Protagonista de Caldo de Dragón y miembro de la Resistencia de Moonhaven."
+        }
+      ]
+    },
+    {
+      "id": "tree-familia-deez",
+      "name": "Familia Deez (Glimmerstone)",
+      "motto": "De druidas de Freya a paladines de Marduk",
+      "description": "Antiguo linaje enano de Glimmerstone marcado por la masacre de su ciudad y el legado divino de Marduk.",
+      "members": [
+        {
+          "id": "fdee-havrik",
+          "cardId": "wiki-havrik-deez",
+          "name": "Havrik Deez",
+          "title": "El Patriarca · Herrero y sacerdote de Marduk",
+          "generation": 0,
+          "order": 0,
+          "status": "deceased",
+          "houseColor": "#d4a853",
+          "parentIds": [],
+          "spouseId": "fdee-druunia"
+        },
+        {
+          "id": "fdee-druunia",
+          "cardId": "wiki-druunia-deez",
+          "name": "Druunia Deez",
+          "title": "La Matriarca · Sacerdotisa de Freya y Marduk",
+          "generation": 0,
+          "order": 1,
+          "status": "unknown",
+          "houseColor": "#34d399",
+          "parentIds": [],
+          "spouseId": "fdee-havrik",
+          "notes": "Última aparición: Masacre de Glimmerstone."
+        },
+        {
+          "id": "fdee-chispo",
+          "cardId": "wiki-chispo-deez",
+          "name": "Chispo Deez",
+          "title": "El Avatar de Marduk · Caldo de Dragón",
+          "generation": 1,
+          "order": 0,
+          "birthYear": "1456 DDD",
+          "status": "unknown",
+          "houseColor": "#60a5fa",
+          "parentIds": [
+            "fdee-havrik",
+            "fdee-druunia"
+          ],
+          "notes": "Paladín de Marduk y druida; estado canónico: Cuerpo Destruido."
+        }
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-caldo-aeros",
+      "name": "Caldo de Dragón · Campaña de Aeros y Kaliria",
+      "system": "D&D 5e · Caldo de Dragón",
+      "currentArc": "De Icespear a Kaliria y el Reloj Astral",
+      "partyLevel": 10,
+      "sessions": [
+        {
+          "id": "ses-1-leyenda",
+          "number": 1,
+          "title": "Una Leyenda se Forja",
+          "datePlayed": "",
+          "inWorldDate": "Icespear (Aeros)",
+          "status": "completada",
+          "summary": "[[card:wiki-pepe-loux|Pepe Loux]], [[card:wiki-arlem-diaz|Arlem Díaz]], [[card:wiki-edacorn|Edacorn]] y [[card:wiki-magordito|Magordito]] se reúnen en la taberna de Icespear y son reclutados por el capitán Gabriel para cazar al dragón blanco [[card:wiki-cryovain|Cryovain]].",
+          "gmNotes": "Artículo base en la wiki: Una Leyenda se Forja.",
+          "linkedCardIds": [
+            "wiki-una-leyenda-se-forja",
+            "wiki-pepe-loux",
+            "wiki-arlem-diaz",
+            "wiki-edacorn",
+            "wiki-magordito"
+          ]
+        },
+        {
+          "id": "ses-2-emboscada",
+          "number": 2,
+          "title": "Emboscada en las Minas de Icespear",
+          "datePlayed": "",
+          "inWorldDate": "Minas de Icespear (Aeros)",
+          "status": "completada",
+          "summary": "Tras el robo al alcalde y el roce con la guardia, el grupo acude a las [[card:wiki-minas-de-icespear|Minas de Icespear]], donde Thalgar del Clan Tral les ofrece cazar medusas de tierra, desatando un conflicto con Chitines y orcos.",
+          "gmNotes": "Artículo base en la wiki: Emboscada.",
+          "linkedCardIds": [
+            "wiki-emboscada",
+            "wiki-minas-de-icespear"
+          ]
+        },
+        {
+          "id": "ses-3-carta",
+          "number": 3,
+          "title": "Una Carta Inesperada",
+          "datePlayed": "",
+          "inWorldDate": "Mercado Negro de Icespear",
+          "status": "completada",
+          "summary": "Una carta firmada por [[card:wiki-el-baron|El barón]] cita al grupo en el [[card:wiki-mercado-negro-de-icespear|Mercado Negro de Icespear]], donde conocen a [[card:wiki-chispo-deez|Chispo Deez]] y reciben el encargo de eliminar a [[card:wiki-ferton|Ferton]].",
+          "gmNotes": "Artículo base en la wiki: Una carta Inesperada.",
+          "linkedCardIds": [
+            "wiki-una-carta-inesperada",
+            "wiki-el-baron",
+            "wiki-chispo-deez",
+            "wiki-ferton"
+          ]
+        },
+        {
+          "id": "ses-4-llamas",
+          "number": 4,
+          "title": "Llamas en la Noche",
+          "datePlayed": "",
+          "inWorldDate": "Mansión Ferton (Icespear)",
+          "status": "completada",
+          "summary": "Tras el concurso de bebidas en el mercado negro, el grupo se infiltra en la [[card:wiki-mansion-ferton|Mansión Ferton]], combate contra [[card:wiki-durnik|Durnik]] y acaba con el imperio de contrabando de Ferton.",
+          "gmNotes": "Artículo base en la wiki: Llamas en la noche.",
+          "linkedCardIds": [
+            "wiki-llamas-en-la-noche",
+            "wiki-mansion-ferton",
+            "wiki-durnik",
+            "wiki-ferton"
+          ]
+        },
+        {
+          "id": "ses-5-caldo",
+          "number": 5,
+          "title": "Hagamos Caldo de Dragón",
+          "datePlayed": "",
+          "inWorldDate": "Pico de Icespear",
+          "status": "completada",
+          "summary": "El grupo llega al [[card:wiki-pico-de-icespear|Pico de Icespear]], descubre el engaño con el cadáver del Capitán Gabriel, derrota a [[card:wiki-cryovain|Cryovain]], halla [[card:wiki-la-corona-del-apocalipsis|La Corona del Apocalipsis]] y adquiere la [[card:wiki-taverna-de-caldo-de-dragon|Taverna de Caldo de Dragón]].",
+          "gmNotes": "Artículo base en la wiki: Hagamos Caldo de Dragón.",
+          "linkedCardIds": [
+            "wiki-hagamos-caldo-de-dragon",
+            "wiki-cryovain",
+            "wiki-la-corona-del-apocalipsis",
+            "wiki-taverna-de-caldo-de-dragon"
+          ]
+        },
+        {
+          "id": "ses-6-suenos",
+          "number": 6,
+          "title": "El Reino de los Sueños",
+          "datePlayed": "",
+          "inWorldDate": "Plano Onírico",
+          "status": "completada",
+          "summary": "Para rescatar a [[card:wiki-chispo-deez|Chispo Deez]], el grupo entra en el [[card:wiki-reino-de-los-suenos-mrdbnam8|Reino de los Sueños]], combate en el [[card:wiki-coliseo-onirico-mrdbt1cy|Coliseo Onírico]] y destierra a [[card:wiki-varianthel|Varianthel]] al Reino de las Pesadillas.",
+          "gmNotes": "Artículo base en la wiki: El Reino de los sueños.",
+          "linkedCardIds": [
+            "wiki-el-reino-de-los-suenos",
+            "wiki-varianthel",
+            "wiki-coliseo-onirico-mrdbt1cy"
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "id": "quest-cryovain",
+          "title": "Cazar al dragón blanco Cryovain",
+          "patron": "Capitán Gabriel (Icespear)",
+          "status": "completada",
+          "priority": "principal",
+          "reward": "Tesoro del dragón, armaduras de escamas y Taverna de Caldo de Dragón",
+          "description": "Localizar la guarida del dragón blanco en el Pico de Icespear y librar a la aldea de su amenaza.",
+          "objectives": [
+            {
+              "id": "obj-c1",
+              "text": "Abastecerse en Icespear y sus minas",
+              "done": true
+            },
+            {
+              "id": "obj-c2",
+              "text": "Acceder a la guarida mediante el Círculo Arcano",
+              "done": true
+            },
+            {
+              "id": "obj-c3",
+              "text": "Derrotar a Cryovain en el Pico de Icespear",
+              "done": true
+            }
+          ]
+        },
+        {
+          "id": "quest-doce-marcas",
+          "title": "Recuperar las Doce Marcas y abrir el Reloj Astral",
+          "patron": "Caldo de Dragón / Los Latentes",
+          "status": "activa",
+          "priority": "principal",
+          "reward": "Restaurar el flujo del tiempo en Kaliria",
+          "description": "Objetivo central en Kaliria tras el Cierre del Reloj Astral: localizar a los Portadores de Marca y reunir las Doce Marcas.",
+          "objectives": [
+            {
+              "id": "obj-m1",
+              "text": "Investigar los secretos de la creación en La Gran Biblioteca de Kaliria con Tarot",
+              "done": true
+            },
+            {
+              "id": "obj-m2",
+              "text": "Localizar a los Portadores de Marca (como el Rey Allant en Boletaria)",
+              "done": false
+            },
+            {
+              "id": "obj-m3",
+              "text": "Reinstalar las marcas en la Torre del Reloj Astral en La Capital",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "quest-consejo-omega",
+          "title": "Frenar al Consejo Omega y a Magor",
+          "patron": "Resistencia de Moonhaven / Aliados de Aeros",
+          "status": "activa",
+          "priority": "principal",
+          "reward": "Proteger Aeros de la tiranía del Consejo Omega",
+          "description": "Enfrentar la red de agentes, dioses oscuros y artefactos como la Corona del Apocalipsis ligados a Magor y el Consejo Omega.",
+          "objectives": [
+            {
+              "id": "obj-o1",
+              "text": "Asegurar la Corona del Apocalipsis",
+              "done": false
+            },
+            {
+              "id": "obj-o2",
+              "text": "Desbaratar los planes de Magor tras revelarse la identidad de Magordito",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "statblocks": [
+        {
+          "id": "sb-auros-diaz",
+          "name": "Auros Díaz",
+          "role": "npc",
+          "system": "D&D 5e · Wiki",
+          "classOrType": "Erkan (Híbrido humano-dragón) · Guerrero / Hechicero",
+          "levelOrCr": "Nivel avanzado",
+          "linkedCardId": "wiki-auros-diaz",
+          "ac": 17,
+          "hpCurrent": 120,
+          "hpMax": 120,
+          "speed": "30 pies, vuelo",
+          "initiativeBonus": 3,
+          "stats": {
+            "str": 18,
+            "dex": 16,
+            "con": 18,
+            "int": 14,
+            "wis": 12,
+            "cha": 16
+          },
+          "traits": "Habilidades canónicas: Magia dracónica, Espadachín experto, Vuelo, Resistencia y regeneración, Conocimiento estratégico.",
+          "actions": "Ataque con espada (espadachín experto) y conjuros de magia dracónica.",
+          "inventory": "Armadura ligera y túnicas encantadas de la Casa Real de Moonhaven."
+        },
+        {
+          "id": "sb-cryovain",
+          "name": "Cryovain",
+          "role": "boss",
+          "system": "D&D 5e · Wiki",
+          "classOrType": "Dragón Blanco (150 años) · Ejecutor del Consejo Omega",
+          "levelOrCr": "VD 10",
+          "linkedCardId": "wiki-cryovain",
+          "ac": 17,
+          "hpCurrent": 133,
+          "hpMax": 133,
+          "speed": "40 pies, vuelo 80 pies, trepar 40 pies",
+          "initiativeBonus": 0,
+          "stats": {
+            "str": 18,
+            "dex": 10,
+            "con": 18,
+            "int": 6,
+            "wis": 11,
+            "cha": 12
+          },
+          "traits": "Habilidades canónicas: Aliento gélido, Velocidad y agilidad, Sigilo en la nieve, Escamas heladas, Instinto salvaje.",
+          "actions": "Multiataque (mordisco y garras). Aliento gélido en cono.",
+          "inventory": "Tesoro del Pico de Icespear (incluyó La Corona del Apocalipsis).",
+          "gmSecret": "Actuaba como agente del Consejo Omega; su estado canónico en la wiki figura como Muerto (Resucitado)."
+        },
+        {
+          "id": "sb-zaltar",
+          "name": "Zaltar (El Terror de Ravenholm)",
+          "role": "boss",
+          "system": "D&D 5e · Wiki",
+          "classOrType": "Rākṣasa Lich Infernal · Caótico Malvado",
+          "levelOrCr": "Jefe",
+          "linkedCardId": "wiki-zaltar",
+          "ac": 17,
+          "hpCurrent": 150,
+          "hpMax": 150,
+          "speed": "40 pies",
+          "initiativeBonus": 3,
+          "stats": {
+            "str": 14,
+            "dex": 16,
+            "con": 16,
+            "int": 20,
+            "wis": 16,
+            "cha": 18
+          },
+          "traits": "Escapó de los Nueve Infiernos durante la Guerra del Averno; su existencia escapa a las reglas divinas.",
+          "actions": "Magia arcana e infernal desde su fortaleza en la Mansión de Zaltar (Ravenholm).",
+          "inventory": "Reliquias de la Mansión de Zaltar."
+        }
+      ],
+      "randomTables": [
+        {
+          "id": "rt-aeros",
+          "name": "Rumores y Encuentros en Aeros (1d6)",
+          "entries": [
+            "La Tienda 23 del loxodón Thravir ha vuelto a aparecer entre Moonhaven y Cryostar.",
+            "En la Taverna de Caldo de Dragón (Icespear), Fit Fitson escucha noticias del mercado negro.",
+            "Refugiados de Cryostar buscan suministros tras el ataque de las fuerzas de Magor.",
+            "Un mensajero trae noticias de la Resistencia de Moonhaven y el capitán de espías Stitch.",
+            "En los alrededores de Ravenholm se percibe el fulgor azul arcano de la Mansión de Zaltar.",
+            "Viajeros en Makai se preparan para la próxima Feria de Makai bajo el ciclo lunar."
+          ]
+        },
+        {
+          "id": "rt-kaliria",
+          "name": "Rumores y Sucesos en Kaliria (1d6)",
+          "entries": [
+            "Se rumorea que un Latente fue visto siguiendo el rastro de una de las Doce Marcas.",
+            "Patrullas de los Guerreros de la Luz Solar y Seguidores de la Luna Oscura se tensan cerca de Drangleic.",
+            "Un carruaje portal de La Compañía aparece brevemente en un camino solitario rumbo al Reino de las Pesadillas.",
+            "La Blanca Inquisición de Zamos Vinland interroga a viajeros que huyen de La Capital.",
+            "Niebla demoníaca avanza desde la región helada de Glacio hacia Boletaria.",
+            "Un erudito busca acceso a la Academia de los Espejos o a La Gran Biblioteca de Kaliria."
+          ]
+        }
+      ]
+    }
+  ],
+  "notebooks": [
+    {
+      "id": "note-canon-sync",
+      "title": "Artículos de la wiki pendientes de ampliar",
+      "folder": "Control Canónico",
+      "content": "Revisar y completar en la Dragopedia artículos que actualmente no tienen resumen: Boletaria, Drangleic, Lothric, El Cierre del Reloj Astral, Glimmerstone, Ravenholm, Icespear y Raxxar.",
+      "tags": [
+        "wiki",
+        "canon",
+        "pendientes"
+      ],
+      "gmOnly": true,
+      "updatedAt": "2026-12-27T17:31:26.864Z"
+    },
+    {
+      "id": "note-reinos-planos",
+      "title": "Mapa mental rápido de Planos (Wiki)",
+      "folder": "Referencias",
+      "content": "Plano Onírico (Reino de los Sueños y Reino de las Pesadillas donde está la Carpa de La Compañía), Feywild (Corte Feérica), Semiplano de la Ceniza, Plano del Polvo, Stygia y los Nueve Infiernos.",
+      "tags": [
+        "planos",
+        "referencia"
+      ],
+      "gmOnly": false,
+      "updatedAt": "2026-12-27T17:31:26.864Z"
+    }
+  ],
+  "promptAnswers": {},
+  "todos": [
+    {
+      "id": "todo-1",
+      "text": "Completar el artículo de El Cierre del Reloj Astral y los reinos de Kaliria (Boletaria, Drangleic, Lothric)",
+      "category": "Wiki / Canon",
+      "done": false
+    },
+    {
+      "id": "todo-2",
+      "text": "Ajustar las posiciones de los pines en los mapas de Aeros, Ávalon y Kaliria",
+      "category": "Atlas y Mapas",
+      "done": false
+    },
+    {
+      "id": "todo-3",
+      "text": "Definir si existe un calendario propio de meses en Aeros/Kaliria en el módulo Calendarios",
+      "category": "Calendario",
+      "done": false
+    }
+  ],
+  "updatedAt": 1798392687268
+}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "motion/react";
 import { 
   FileText, Link2, ArrowLeft, Loader2, CheckCircle2, 
   AlertTriangle, Eye, HelpCircle, Plus, FolderSync, BookOpen, 
@@ -12,7 +13,6 @@ import { CATEGORY_INFO, getCategoryColor } from "./Layout";
 import { useBulkImport, BulkQueueItem } from "../context/BulkImportContext";
 import { useCategories } from "../context/CategoryContext";
 import { syncFetch } from "../utils/syncArticles";
-import { formatInfoboxValue } from "../utils/infoboxHelper";
 
 // Helper to chunk text cleanly without breaking words or sentences
 const chunkString = (str: string, maxLen = 10000): string[] => {
@@ -505,23 +505,12 @@ export function TarotAnalyzer() {
     setSuccess("");
 
     try {
-      // 0. Si el articulo viene recortado del cache, traer el completo antes de fusionar
-      let fullMatchedArticle: any = matchedArticle;
-      if ((matchedArticle as any)?._compact) {
-        try {
-          const fullRes = await syncFetch(`/api/articles/${matchedArticle.id}`);
-          if (fullRes.ok) fullMatchedArticle = await fullRes.json();
-        } catch {
-          // se usa el que hay
-        }
-      }
-
       // 1. Call merge endpoint
       const mergeRes = await fetch("/api/ai/merge", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          existingArticle: fullMatchedArticle,
+          existingArticle: matchedArticle,
           newArticleInfo: entity
         }),
       });
@@ -579,110 +568,137 @@ export function TarotAnalyzer() {
   };
 
   return (
-    <div className="p-4 lg:p-6 max-w-6xl mx-auto space-y-6">
-      
-      {/* Header crumbs */}
-      <div className="flex items-center justify-between">
-        <button 
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors font-medium bg-card border border-border px-3 py-1.5 rounded-lg"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Volver
-        </button>
-        <div className="text-[11px] text-muted-foreground flex items-center gap-1">
-          <span>Dragopedia</span>
-          <span>/</span>
-          <span className="text-primary font-bold">Escribano de Tarot AI</span>
-        </div>
-      </div>
+    <div className="min-h-[calc(100vh-3.5rem)] w-full bg-[#05080f] text-foreground font-body py-8 sm:py-10 px-4 sm:px-6 lg:px-10 relative">
+      {/* Atmospheric Obsidian / Gold / Cyan Vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 45% at 50% 0%, rgba(212, 168, 83, 0.055) 0%, transparent 65%), radial-gradient(ellipse 60% 45% at 85% 90%, rgba(45, 212, 191, 0.045) 0%, transparent 60%)",
+        }}
+      />
 
-      {/* Main Title Hero banner */}
-      <div className="bg-card border border-border rounded-2xl p-6 relative overflow-hidden shadow-sm">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        
-        <div className="flex items-start gap-4 relative z-10">
-          <div className="h-12 w-12 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
-            <TarotLogo className="h-6 w-6 text-primary" />
-          </div>
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="bg-primary/20 text-primary text-[10px] uppercase font-bold px-2 py-0.5 rounded border border-primary/20">
-                Lector Arcano Activo
-              </span>
-              <span className="text-muted-foreground text-[10px] uppercase font-bold">• Tarot AI v1.2</span>
+      <div className="relative z-10 max-w-6xl mx-auto space-y-8">
+        {/* AAA Editorial Masthead */}
+        <motion.header
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="relative pb-7 border-b border-white/[0.08]"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-3 text-[10px] font-heading font-semibold uppercase tracking-[0.28em] text-[#d4a853]/90">
+                <span className="w-8 h-[1px] bg-[#d4a853]/60" />
+                <span>Scriptorium Arcano · Tarot AI</span>
+              </div>
+
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-foreground tracking-[0.05em] leading-[1.1]">
+                Escriba de Tarot AI
+              </h1>
+
+              <p className="text-sm text-muted-foreground/90 leading-relaxed font-light">
+                Suministra manuscritos, enlaces, archivos PDF/Word o libros completos de Homebrewery
+                y Fandom. Tarot AI extrae entidades canónicas y las fusiona armónicamente con el
+                archivo oficial de Dragopedia.
+              </p>
             </div>
-            <h1 className="font-heading text-xl lg:text-2xl font-extrabold text-foreground tracking-tight">
-              Scribe Analizador de Tarot AI
-            </h1>
-            <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
-              Proporciona un manuscrito, crónica, libro compartido de Homebrewery (ej. naturalcrit.com/share/...) o Wiki de Fandom de Caldo de Dragón. El Archivista Tarot analizará minuciosamente el documento para extraer personajes, clases, lugares, deidades, monstruos y reliquias, permitiendo integrarlos al instante o fusionar la información nueva en las crónicas existentes de la Dragopedia.
-            </p>
+
+            {/* Right Telemetry & Direct Oracle Action */}
+            <div className="flex flex-col sm:items-end gap-4 shrink-0">
+              <div className="flex items-center gap-6 px-4 py-2.5 rounded-xl bg-[#0a0f1a]/80 border border-white/[0.07] backdrop-blur-md">
+                <div className="flex flex-col">
+                  <span className="font-mono text-base font-bold text-foreground leading-none">
+                    {existingArticles.length || 290}
+                  </span>
+                  <span className="text-[9px] font-heading uppercase tracking-[0.2em] text-muted-foreground mt-1">
+                    Tomos
+                  </span>
+                </div>
+                <span className="h-6 w-[1px] bg-white/[0.08]" />
+                <div className="flex flex-col">
+                  <span className="font-mono text-base font-bold text-[#e5c174] leading-none">
+                    {String(extractedEntities.length).padStart(2, "0")}
+                  </span>
+                  <span className="text-[9px] font-heading uppercase tracking-[0.2em] text-muted-foreground mt-1">
+                    Extraídas
+                  </span>
+                </div>
+                <span className="h-6 w-[1px] bg-white/[0.08]" />
+                <div className="flex flex-col">
+                  <span className="font-mono text-base font-bold text-emerald-400 leading-none">
+                    Vivo
+                  </span>
+                  <span className="text-[9px] font-heading uppercase tracking-[0.2em] text-muted-foreground mt-1">
+                    Motor IA
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate("/tarot-chat")}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#d4a853]/12 hover:bg-[#d4a853]/20 border border-[#d4a853]/40 text-[10px] font-heading font-semibold uppercase tracking-[0.16em] text-[#e5c174] transition-all cursor-pointer"
+                >
+                  Abrir Chat Tarot AI →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate(-1)}
+                  className="px-3.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.1] text-[10px] font-heading font-semibold uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+                >
+                  Volver
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </motion.header>
 
       {/* Grid: Inputs and details extraction */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Left: Input parameters */}
         <div className="lg:col-span-5 space-y-6">
-          <section className="bg-card border border-border rounded-xl p-5 space-y-4">
-            <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground flex items-center gap-1.5 border-b border-border/40 pb-3">
-              <BookOpen className="h-4 w-4 text-primary" />
-              Suministrar Crónicas de Lore
+          <section className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.09] ring-1 ring-inset ring-white/[0.04] rounded-2xl p-5 space-y-4 shadow-2xl overflow-hidden">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4a853]/55 to-transparent" />
+            <h3 className="font-heading font-bold text-[11px] uppercase tracking-[0.2em] text-[#e5c174] flex items-center gap-2 border-b border-white/[0.07] pb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d4a853]" />
+              <span>Suministrar Crónicas de Lore</span>
             </h3>
 
-            {/* Selector de Entrada */}
-            <div className="grid grid-cols-2 gap-1 bg-secondary p-1 rounded-lg border border-border/40">
-              <button
-                type="button"
-                onClick={() => setInputType("text")}
-                className={`py-1.5 rounded-md text-[11px] font-bold transition-all flex items-center justify-center gap-1 ${
-                  inputType === "text" 
-                     ? "bg-card text-primary shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <FileText className="h-3.5 w-3.5" />
-                Texto / Códice
-              </button>
-              <button
-                type="button"
-                onClick={() => setInputType("url")}
-                className={`py-1.5 rounded-md text-[11px] font-bold transition-all flex items-center justify-center gap-1 ${
-                  inputType === "url" 
-                    ? "bg-card text-primary shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Link2 className="h-3.5 w-3.5" />
-                Vínculo / Web
-              </button>
-              <button
-                type="button"
-                onClick={() => setInputType("file")}
-                className={`py-1.5 rounded-md text-[11px] font-bold transition-all flex items-center justify-center gap-1 ${
-                  inputType === "file" 
-                    ? "bg-card text-primary shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <FileUp className="h-3.5 w-3.5" />
-                Cargar Archivo
-              </button>
-              <button
-                type="button"
-                onClick={() => setInputType("fandom_wiki")}
-                className={`py-1.5 rounded-md text-[11px] font-bold transition-all flex items-center justify-center gap-1 ${
-                  inputType === "fandom_wiki" 
-                    ? "bg-card text-primary shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                Libro / Wiki
-              </button>
+            {/* Selector de Entrada con layoutId */}
+            <div className="grid grid-cols-2 gap-1 bg-[#05080f] p-1 rounded-xl border border-white/[0.07]">
+              {[
+                { id: "text" as const, label: "Texto / Códice" },
+                { id: "url" as const, label: "Vínculo / Web" },
+                { id: "file" as const, label: "Archivo" },
+                { id: "fandom_wiki" as const, label: "Libro / Wiki" },
+              ].map((tab) => {
+                const isActive = inputType === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setInputType(tab.id)}
+                    className={`relative py-2 rounded-lg text-[10px] font-heading font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground/85"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="analyzer-input-tab"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-lg bg-[#11192b] border border-[#d4a853]/40 shadow-sm pointer-events-none"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {inputType === "fandom_wiki" ? (
@@ -723,7 +739,7 @@ export function TarotAnalyzer() {
                           className="text-[10px] px-2.5 py-1 bg-secondary hover:bg-secondary/80 border border-border/60 rounded-md text-foreground flex items-center gap-1 font-medium transition-all"
                         >
                           <Book className="h-3 w-3 text-amber-500" />
-                          📖 Homebrewery: Guía de Arthorius y Oki
+                          Homebrewery: Guía de Arthorius y Oki
                         </button>
                         <button
                           type="button"
@@ -734,7 +750,7 @@ export function TarotAnalyzer() {
                           className="text-[10px] px-2.5 py-1 bg-secondary hover:bg-secondary/80 border border-border/60 rounded-md text-foreground flex items-center gap-1 font-medium transition-all"
                         >
                           <Layers className="h-3 w-3 text-blue-500" />
-                          🏰 Wiki: Caldo de Dragón
+                          Wiki: Caldo de Dragón
                         </button>
                       </div>
                     </div>
@@ -1007,7 +1023,7 @@ export function TarotAnalyzer() {
                 <button
                   type="submit"
                   disabled={analyzing}
-                  className="w-full h-10 bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50 shadow-md shadow-primary/10"
+                  className="aaa-shimmer-btn w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] font-heading font-bold uppercase tracking-[0.16em] rounded-xl flex items-center justify-center gap-2 transition-all disabled:opacity-50 shadow-lg shadow-primary/20 cursor-pointer"
                 >
                   {analyzing ? (
                     <>
@@ -1026,14 +1042,16 @@ export function TarotAnalyzer() {
           </section>
 
           {/* Help Quick Card */}
-          <div className="bg-primary/5 border border-primary/25 rounded-xl p-4 flex gap-3 items-start">
-            <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-            <div className="space-y-1 leading-relaxed">
-              <h4 className="font-heading font-bold text-xs text-foreground">💡 Filosofía del Escribano Arcane</h4>
-              <p className="text-[11px] text-muted-foreground">
-                Tarot AI solo generará datos respaldados por el texto proporcionado. No inventará orígenes alternativos ni deidades falsas. Si agregas crónicas sobre un personaje existente, el sistema te solicitará confirmación para fusionarlos armónicamente.
-              </p>
+          <div className="bg-[#090e19]/80 border border-white/[0.08] rounded-2xl p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-[#e5c174]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d4a853]" />
+              <span>Fidelidad Canónica</span>
             </div>
+            <p className="text-[11px] text-muted-foreground/85 leading-relaxed font-light">
+              Tarot AI solo extrae información respaldada por el manuscrito suministrado. Cuando
+              detecta un personaje o lugar ya archivado, solicita confirmación y ofrece vista
+              comparativa antes de fusionar.
+            </p>
           </div>
         </div>
 
@@ -1290,7 +1308,7 @@ export function TarotAnalyzer() {
                             {Object.entries(entity.infobox).slice(0, 4).map(([key, value]) => (
                               <div key={key} className="flex gap-1.5 truncate">
                                 <span className="text-muted-foreground font-semibold shrink-0">{key}:</span>
-                                <span className="text-foreground truncate">{formatInfoboxValue(value)}</span>
+                                <span className="text-foreground truncate">{value}</span>
                               </div>
                             ))}
                           </div>
@@ -1349,11 +1367,24 @@ export function TarotAnalyzer() {
                   })}
                 </div>
               ) : (
-                <div className="bg-card border border-border border-dashed rounded-2xl p-12 text-center text-muted-foreground flex flex-col items-center justify-center max-w-lg mx-auto">
-                  <BookOpen className="h-10 w-10 text-muted-foreground/30 mb-3" />
-                  <h4 className="font-heading font-bold text-xs text-foreground uppercase tracking-wider">Sin Crónicas Analizadas</h4>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed mt-1.5 max-w-xs">
-                    Suministra un texto de pergamino o un enlace web en la columna izquierda y presiona el botón de interpretar.
+                <div className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.08] ring-1 ring-inset ring-white/[0.03] rounded-2xl p-12 text-center text-muted-foreground flex flex-col items-center justify-center min-h-[340px] overflow-hidden shadow-2xl">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4a853]/45 to-transparent" />
+                  <div className="relative flex items-center justify-center mb-5">
+                    <div className="w-24 h-24 rounded-full border border-[#d4a853]/18 border-dashed animate-spin [animation-duration:50s]" />
+                    <div className="absolute w-14 h-14 rounded-full border border-white/[0.08] bg-[#0a0f1c] flex items-center justify-center">
+                      <TarotLogo className="h-7 w-7 text-[#d4a853]/80" />
+                    </div>
+                  </div>
+                  <span className="text-[9.5px] font-mono uppercase tracking-[0.24em] text-[#d4a853]/80 mb-1.5">
+                    Mesa de Transcripción Lista
+                  </span>
+                  <h4 className="font-heading font-bold text-base text-foreground tracking-[0.06em]">
+                    Sin Crónicas Analizadas
+                  </h4>
+                  <p className="text-xs text-muted-foreground/80 leading-relaxed mt-2 max-w-sm font-light">
+                    Introduce un texto, enlace o archivo en el panel izquierdo y pulsa{" "}
+                    <strong className="text-foreground font-medium">Analizar e Interpretar Lore</strong>{" "}
+                    para desglosar sus entidades.
                   </p>
                 </div>
               )}
@@ -1361,6 +1392,7 @@ export function TarotAnalyzer() {
           )}
         </div>
 
+      </div>
       </div>
 
       {/* Preview modal overlay */}
@@ -1372,8 +1404,9 @@ export function TarotAnalyzer() {
         );
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-card border border-border w-full max-w-4xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div className="relative bg-[#070b14]/98 border border-white/[0.12] ring-1 ring-inset ring-white/[0.04] w-full max-w-4xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4a853]/65 to-transparent z-20" />
               {/* Modal Header */}
               <div className="p-4 border-b border-border/80 flex items-center justify-between bg-secondary/30">
                 <div className="flex items-center gap-3">
@@ -1474,7 +1507,7 @@ export function TarotAnalyzer() {
                             Object.entries(matchedExisting.infobox).map(([k, v]) => (
                               <div key={k} className="flex justify-between border-b border-border/30 pb-1">
                                 <span className="text-muted-foreground">{k}:</span>
-                                <span className="text-foreground font-medium">{formatInfoboxValue(v)}</span>
+                                <span className="text-foreground font-medium">{String(v)}</span>
                               </div>
                             ))
                           ) : (
@@ -1490,7 +1523,7 @@ export function TarotAnalyzer() {
                               return (
                                 <div key={k} className={`flex justify-between border-b border-border/30 pb-1 ${isNew ? "text-primary font-semibold" : ""}`}>
                                   <span>{k} {isNew ? "(Nuevo)" : ""}:</span>
-                                  <span className="text-foreground">{formatInfoboxValue(v)}</span>
+                                  <span className="text-foreground">{String(v)}</span>
                                 </div>
                               );
                             })
@@ -1573,7 +1606,7 @@ export function TarotAnalyzer() {
                           {Object.entries(previewArticle.infobox).map(([key, value]) => (
                             <div key={key} className="flex justify-between gap-2 border-b border-border/30 pb-1.5 last:border-0 last:pb-0">
                               <span className="text-muted-foreground font-semibold shrink-0">{key}</span>
-                              <span className="text-foreground text-right">{formatInfoboxValue(value)}</span>
+                              <span className="text-foreground text-right">{value}</span>
                             </div>
                           ))}
                         </div>

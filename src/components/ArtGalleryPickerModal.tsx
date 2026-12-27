@@ -15,10 +15,15 @@ import {
   readFileAsDataURL, 
   formatBytes,
   uploadImageToServerAndGitHub,
-  syncLocalImagesToGitHub,
-  saveCloudImageToServer
+  syncLocalImagesToGitHub
 } from "../utils/localImageStorage";
 import { getSafeImageUrl } from "../utils/imageUrl";
+import {
+  MatchedDownloadImage,
+  getStoredDownloadsDirectoryHandle,
+  scanDirectoryForMatchingImages,
+  requestDownloadsDirectoryPicker
+} from "../utils/downloadsDirectoryHelper";
 
 export interface ArtworkItem {
   id: string;
@@ -89,7 +94,6 @@ export function ArtGalleryPickerModal({
   const [posX, setPosX] = useState<number>(currentPosX || 50);
   const [posY, setPosY] = useState<number>(currentPosY || 50);
   const [assignedId, setAssignedId] = useState<string | null>(null);
-  const [persistingId, setPersistingId] = useState<string | null>(null);
 
   // Local PC / Downloads tab states
   const [localImages, setLocalImages] = useState<StoredLocalImage[]>([]);
@@ -105,6 +109,132 @@ export function ArtGalleryPickerModal({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
+
+  // Matched images from Downloads folder for current search query
+  const [matchedDownloads, setMatchedDownloads] = useState<MatchedDownloadImage[]>([]);
+  const [isScanningDownloads, setIsScanningDownloads] = useState<boolean>(false);
+  const [downloadsDirHandle, setDownloadsDirHandle] = useState<FileSystemDirectoryHandle | null>(null);
+  const [isAssigningMatchedDownload, setIsAssigningMatchedDownload] = useState<string | null>(null);
+
+  // Clean up blob preview URLs
+  useEffect(() => {
+    return () => {
+      matchedDownloads.forEach((img) => {
+        if (img.previewUrl.startsWith("blob:")) {
+          URL.revokeObjectURL(img.previewUrl);
+        }
+      });
+    };
+  }, [matchedDownloads]);
+
+  // Scan Downloads folder for query
+  const scanDownloadsForQuery = async (query: string, explicitHandle?: FileSystemDirectoryHandle) => {
+    const q = (query || "").trim();
+    if (!q) {
+      setMatchedDownloads([]);
+      return;
+    }
+    try {
+      let handle = explicitHandle || downloadsDirHandle;
+      if (!handle) {
+        handle = await getStoredDownloadsDirectoryHandle();
+        if (handle) setDownloadsDirHandle(handle);
+      }
+      if (handle) {
+        // @ts-ignore
+        const perm = await handle.queryPermission({ mode: "read" });
+        if (perm === "granted") {
+          setIsScanningDownloads(true);
+          const results = await scanDirectoryForMatchingImages(handle, q);
+          setMatchedDownloads(results);
+        }
+      }
+    } catch (err) {
+      console.warn("Scan downloads for query error:", err);
+    } finally {
+      setIsScanningDownloads(false);
+    }
+  };
+
+  // User explicitly clicks "Buscar en Descargas"
+  const handleScanDownloadsDirectory = async () => {
+    try {
+      setIsScanningDownloads(true);
+      let handle = downloadsDirHandle || (await getStoredDownloadsDirectoryHandle());
+      if (!handle) {
+        handle = await requestDownloadsDirectoryPicker();
+        if (handle) setDownloadsDirHandle(handle);
+      } else {
+        // @ts-ignore
+        const perm = await handle.queryPermission({ mode: "read" });
+        if (perm !== "granted") {
+          // @ts-ignore
+          const req = await handle.requestPermission({ mode: "read" });
+          if (req !== "granted") {
+            handle = await requestDownloadsDirectoryPicker();
+            if (handle) setDownloadsDirHandle(handle);
+          }
+        }
+      }
+
+      if (handle) {
+        const queryToSearch = searchQuery || initialQuery || articleTitle || "Aboleth";
+        const results = await scanDirectoryForMatchingImages(handle, queryToSearch);
+        setMatchedDownloads(results);
+        if (results.length === 0) {
+          setLocalNotification(`No se encontraron imágenes en Descargas con "${queryToSearch}".`);
+        } else {
+          setLocalNotification(`¡Se encontraron ${results.length} imagen(es) en Descargas con "${queryToSearch}"!`);
+        }
+        setTimeout(() => setLocalNotification(null), 5000);
+      }
+    } catch (err: any) {
+      if (err.name !== "AbortError") {
+        console.error("Error explorando Descargas:", err);
+      }
+    } finally {
+      setIsScanningDownloads(false);
+    }
+  };
+
+  const handleAssignMatchedDownload = async (item: MatchedDownloadImage) => {
+    setIsAssigningMatchedDownload(item.id);
+    setAssignedId(item.id);
+    try {
+      const dataUrl = await readFileAsDataURL(item.file);
+      const uploadRes = await uploadImageToServerAndGitHub(dataUrl, item.name, "covers");
+      const chosenUrl = uploadRes.success && uploadRes.url ? uploadRes.url : dataUrl;
+
+      // Save to local IndexedDB storage
+      const localItem: StoredLocalImage = {
+        id: "local_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9),
+        name: item.name,
+        dataUrl,
+        serverUrl: uploadRes.url,
+        githubSynced: uploadRes.githubSaved,
+        size: item.size,
+        type: item.file.type || "image/jpeg",
+        lastModified: item.lastModified,
+        addedAt: Date.now()
+      };
+      await saveLocalImage(localItem);
+
+      onSelectImage(chosenUrl, {
+        posX: 50,
+        posY: 50,
+        title: item.name.replace(/\.[^/.]+$/, ""),
+        sourceName: "Descargas (PC)",
+        is3d: false
+      });
+      setTimeout(() => {
+        onClose();
+      }, 400);
+    } catch (err) {
+      console.error("Error al asignar imagen de descargas:", err);
+    } finally {
+      setIsAssigningMatchedDownload(null);
+    }
+  };
 
   // Load persistent local images from IndexedDB
   const refreshLocalImages = async () => {
@@ -370,6 +500,8 @@ export function ArtGalleryPickerModal({
           setAtajos(customAtajos as string[]);
         }
       }
+      // Also scan matching images in user's Downloads folder
+      scanDownloadsForQuery(q);
     } catch (err) {
       console.error("Error searching artworks in gallery:", err);
     } finally {
@@ -434,27 +566,9 @@ export function ArtGalleryPickerModal({
     }
   };
 
-  const handleAssign = async (item: ArtworkItem) => {
+  const handleAssign = (item: ArtworkItem) => {
     setAssignedId(item.id);
-    let finalUrl = item.imageUrl;
-
-    // Auto-download and hardcode cloud artworks into project /images/cloud/
-    if (finalUrl.startsWith("http://") || finalUrl.startsWith("https://")) {
-      setPersistingId(item.id);
-      try {
-        const slug = (articleTitle || item.title || "artwork").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-        const res = await saveCloudImageToServer(finalUrl, slug, "cloud");
-        if (res.success && res.url) {
-          finalUrl = res.url;
-        }
-      } catch (err) {
-        console.warn("Could not persist artwork locally, using original URL:", err);
-      } finally {
-        setPersistingId(null);
-      }
-    }
-
-    onSelectImage(finalUrl, {
+    onSelectImage(item.imageUrl, {
       posX: 50,
       posY: 50,
       title: item.title,
@@ -463,12 +577,11 @@ export function ArtGalleryPickerModal({
     });
     setTimeout(() => {
       onClose();
-    }, 500);
+    }, 400);
   };
 
   const renderArtworkCard = (art: ArtworkItem) => {
     const isAssigned = assignedId === art.id;
-    const isPersisting = persistingId === art.id;
     return (
       <div
         key={art.id}
@@ -531,24 +644,16 @@ export function ArtGalleryPickerModal({
           <button
             type="button"
             onClick={() => handleAssign(art)}
-            disabled={isPersisting}
             className={`w-full py-2.5 px-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md ${
               isAssigned
-                ? "bg-emerald-600 text-white font-bold"
-                : isPersisting
-                ? "bg-purple-600 text-white font-bold animate-pulse"
+                ? "bg-green-500 text-white font-bold"
                 : "bg-[#cbf7f5] hover:bg-white text-stone-950 active:scale-98 cursor-pointer"
             }`}
           >
-            {isPersisting ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-white" />
-                <span>GUARDANDO EN LOCAL...</span>
-              </>
-            ) : isAssigned ? (
+            {isAssigned ? (
               <>
                 <Check className="h-4 w-4" />
-                <span>¡GUARDADA EN LOCAL Y ASIGNADA!</span>
+                <span>¡ASIGNADA CON ÉXITO!</span>
               </>
             ) : (
               <>
@@ -582,20 +687,12 @@ export function ArtGalleryPickerModal({
             {onAddToGallery && targetType !== "gallery" && (
               <button
                 type="button"
-                onClick={async () => {
-                  let finalUrl = art.imageUrl;
-                  if (finalUrl.startsWith("http://") || finalUrl.startsWith("https://")) {
-                    try {
-                      const slug = (articleTitle || art.title || "artwork").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-                      const res = await saveCloudImageToServer(finalUrl, slug, "cloud");
-                      if (res.success && res.url) finalUrl = res.url;
-                    } catch {}
-                  }
-                  onAddToGallery(finalUrl, art.title);
+                onClick={() => {
+                  onAddToGallery(art.imageUrl, art.title);
                   onClose();
                 }}
                 className="flex-1 py-1 px-2 rounded bg-secondary/40 hover:bg-secondary border border-border/40 text-[10px] font-semibold text-muted-foreground hover:text-foreground transition-all flex items-center justify-center gap-1 truncate cursor-pointer"
-                title="Añadir y guardar en local en la galería de fotos del artículo"
+                title="Añadir a la galería de fotos del artículo"
               >
                 <Layers className="h-3 w-3 shrink-0" />
                 <span className="truncate">A Galería</span>
@@ -699,49 +796,49 @@ export function ArtGalleryPickerModal({
       case "dnd":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-amber-600 text-amber-50 shadow-sm border border-amber-400/40">
-            📜 D&D OFICIAL
+            D&D OFICIAL
           </span>
         );
       case "sketchfab":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-sky-600 text-sky-50 shadow-sm border border-sky-400/40">
-            🧊 SKETCHFAB {is3d ? "(3D)" : ""}
+            SKETCHFAB {is3d ? "(3D)" : ""}
           </span>
         );
       case "artstation":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-blue-600 text-blue-50 shadow-sm border border-blue-400/40">
-            🎨 ARTSTATION
+            ARTSTATION
           </span>
         );
       case "pinterest":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-red-600 text-red-50 shadow-sm border border-red-400/40">
-            📌 PINTEREST
+            PINTEREST
           </span>
         );
       case "deviantart":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-600 text-emerald-50 shadow-sm border border-emerald-400/40">
-            ✏️ DEVIANTART
+            DEVIANTART
           </span>
         );
       case "web":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-purple-600 text-purple-50 shadow-sm border border-purple-400/40">
-            🌐 WEB / MUSEO
+            WEB / MUSEO
           </span>
         );
       case "local":
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-cyan-600 text-cyan-50 shadow-sm border border-cyan-400/40">
-            💻 MI PC / DESCARGAS
+            MI PC / DESCARGAS
           </span>
         );
       default:
         return (
           <span className="inline-flex items-center gap-1 text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded bg-purple-600 text-purple-50 shadow-sm border border-purple-400/40">
-            🌐 WEB
+            WEB
           </span>
         );
     }
@@ -837,6 +934,9 @@ export function ArtGalleryPickerModal({
               onClick={() => {
                 setActiveTab("downloads");
                 refreshLocalImages();
+                if (!localSearchQuery && (searchQuery || initialQuery)) {
+                  setLocalSearchQuery(searchQuery || initialQuery);
+                }
               }}
               className={`flex-1 py-2.5 px-2.5 sm:px-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                 activeTab === "downloads"
@@ -910,6 +1010,26 @@ export function ArtGalleryPickerModal({
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
                   <span>BUSCAR OBRAS</span>
                 </button>
+
+                <button
+                  type="button"
+                  onClick={handleScanDownloadsDirectory}
+                  disabled={isScanningDownloads}
+                  className="px-4 h-11 bg-sky-950/70 hover:bg-sky-900 border border-sky-500/50 text-sky-200 font-heading font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-sky-500/10 flex items-center gap-2 shrink-0 disabled:opacity-50 cursor-pointer"
+                  title="Buscar automáticamente en tu carpeta Descargas todas las imágenes con este nombre"
+                >
+                  {isScanningDownloads ? (
+                    <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
+                  ) : (
+                    <HardDrive className="h-4 w-4 text-sky-400" />
+                  )}
+                  <span className="hidden sm:inline">DESCARGAS (PC)</span>
+                  {matchedDownloads.length > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-sky-500 text-slate-950 text-[10px] font-bold">
+                      {matchedDownloads.length}
+                    </span>
+                  )}
+                </button>
               </form>
 
               {/* BÚSQUEDA LITERAL INFO */}
@@ -933,11 +1053,11 @@ export function ArtGalleryPickerModal({
                       onClick={() => handleShortcutClick(at)}
                       className="px-2.5 py-1 rounded-lg bg-[#111928] border border-[#1f2c42] hover:border-[#a7f9f7]/50 text-foreground hover:text-[#a7f9f7] text-[11px] font-medium transition-all shadow-sm flex items-center gap-1"
                     >
-                      {at === "D&D 5e Oficial" && <span>📜</span>}
-                      {at === "Modelos 3D" && <span>🧊</span>}
-                      {at === "Concept Art" && <span>🎨</span>}
-                      {at === "Pinterest" && <span>📌</span>}
-                      {at === "DeviantArt" && <span>✏️</span>}
+                      {at === "D&D 5e Oficial" && <span></span>}
+                      {at === "Modelos 3D" && <span></span>}
+                      {at === "Concept Art" && <span></span>}
+                      {at === "Pinterest" && <span></span>}
+                      {at === "DeviantArt" && <span></span>}
                       <span>{at}</span>
                     </button>
                   ))}
@@ -960,7 +1080,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>⭐ Todas</span>
+                  <span>Todas</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.all || artworks.length}
                   </span>
@@ -976,7 +1096,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>📌 Pinterest</span>
+                  <span>Pinterest</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.pinterest || artworks.filter(a => a.source === "pinterest").length}
                   </span>
@@ -992,7 +1112,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>🧊 Sketchfab (3D)</span>
+                  <span>Sketchfab (3D)</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.sketchfab || artworks.filter(a => a.source === "sketchfab").length}
                   </span>
@@ -1008,7 +1128,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>🎨 ArtStation</span>
+                  <span>ArtStation</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.artstation || artworks.filter(a => a.source === "artstation").length}
                   </span>
@@ -1024,7 +1144,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>✏️ DeviantArt</span>
+                  <span>DeviantArt</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.deviantart || artworks.filter(a => a.source === "deviantart").length}
                   </span>
@@ -1040,7 +1160,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>📜 D&D Oficial</span>
+                  <span>D&D Oficial</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.dnd || artworks.filter(a => a.source === "dnd").length}
                   </span>
@@ -1056,7 +1176,7 @@ export function ArtGalleryPickerModal({
                       : "bg-[#0f172a] text-muted-foreground hover:text-foreground border border-border/40"
                   }`}
                 >
-                  <span>🌐 Web / Museos</span>
+                  <span>Web / Museos</span>
                   <span className="text-[10px] opacity-80 px-1.5 py-0.2 rounded-full bg-black/40">
                     {counts.web || artworks.filter(a => a.source === "web" || a.source === "other").length}
                   </span>
@@ -1087,6 +1207,88 @@ export function ArtGalleryPickerModal({
 
             {/* RESULTS CONTENT */}
             <div className="flex-1 p-4 sm:p-6 overflow-y-auto min-h-0 bg-[#060a12] space-y-8">
+              {/* SECCIÓN: IMÁGENES ENCONTRADAS EN CARPETA DESCARGAS */}
+              {matchedDownloads.length > 0 && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#0d2138] via-[#091524] to-[#0d2138] border-2 border-sky-400/60 shadow-xl space-y-3.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-500/30 pb-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                        <HardDrive className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-heading font-extrabold text-sm sm:text-base text-sky-200 uppercase tracking-wide flex items-center gap-2">
+                          <span>Encontrado en tu carpeta Descargas</span>
+                          <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950">
+                            {matchedDownloads.length} {matchedDownloads.length === 1 ? "IMAGEN" : "IMÁGENES"}
+                          </span>
+                        </h3>
+                        <p className="text-xs text-sky-300/80">
+                          Archivos en tu PC que coinciden con &quot;{searchQuery || initialQuery}&quot;. Elige cuál deseas usar:
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setMatchedDownloads([])}
+                      className="text-xs text-muted-foreground hover:text-foreground self-end sm:self-center font-semibold"
+                    >
+                      Ocultar
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    {matchedDownloads.map((dl) => (
+                      <div
+                        key={dl.id}
+                        className="group relative rounded-xl border border-sky-500/40 bg-[#060e1a] hover:border-sky-400 p-2.5 flex flex-col transition-all shadow-sm"
+                      >
+                        <div className="relative aspect-video w-full rounded-lg overflow-hidden bg-black/70 flex items-center justify-center border border-sky-900/40">
+                          <img
+                            src={dl.previewUrl}
+                            alt={dl.name}
+                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                          />
+                          <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm text-[9px] font-mono text-sky-300 border border-sky-500/40 font-bold">
+                            {dl.score === 100 ? "Coincidencia exacta" : `Relevancia: ${dl.score}%`}
+                          </div>
+                        </div>
+
+                        <div className="mt-2.5 flex-1 flex flex-col justify-between space-y-2">
+                          <div>
+                            <p className="font-semibold text-xs text-foreground truncate group-hover:text-sky-300 transition-colors" title={dl.name}>
+                              {dl.name}
+                            </p>
+                            <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
+                              <span>{formatBytes(dl.size)}</span>
+                              <span>{new Date(dl.lastModified).toLocaleDateString()}</span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => handleAssignMatchedDownload(dl)}
+                            disabled={isAssigningMatchedDownload === dl.id}
+                            className="w-full py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-heading font-extrabold text-xs uppercase tracking-wider rounded-lg transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                          >
+                            {isAssigningMatchedDownload === dl.id ? (
+                              <>
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                <span>Subiendo a GitHub...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Check className="h-3.5 w-3.5" />
+                                <span>Elegir esta imagen</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {loading ? (
                 <div className="py-20 flex flex-col items-center justify-center space-y-4">
                   <div className="relative">
@@ -1151,7 +1353,7 @@ export function ArtGalleryPickerModal({
                     <div className="space-y-3.5 p-4 sm:p-5 rounded-2xl bg-[#0f1728]/70 border border-amber-500/20 shadow-md">
                       <div className="flex items-center justify-between border-b border-amber-500/20 pb-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="text-xl">📜</span>
+                          <span className="text-xl"></span>
                           <div>
                             <h3 className="font-heading font-extrabold text-sm sm:text-base text-amber-400 uppercase tracking-wide flex items-center gap-2">
                               D&D 5e Oficial & Lore Canónico
@@ -1186,7 +1388,7 @@ export function ArtGalleryPickerModal({
                     <div className="space-y-3.5 p-4 sm:p-5 rounded-2xl bg-[#0d162a]/70 border border-blue-500/20 shadow-md">
                       <div className="flex items-center justify-between border-b border-blue-500/20 pb-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="text-xl">🎨</span>
+                          <span className="text-xl"></span>
                           <div>
                             <h3 className="font-heading font-extrabold text-sm sm:text-base text-blue-400 uppercase tracking-wide flex items-center gap-2">
                               ArtStation • Concept Art & Ilustraciones
@@ -1221,7 +1423,7 @@ export function ArtGalleryPickerModal({
                     <div className="space-y-3.5 p-4 sm:p-5 rounded-2xl bg-[#091827]/70 border border-sky-500/20 shadow-md">
                       <div className="flex items-center justify-between border-b border-sky-500/20 pb-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="text-xl">🧊</span>
+                          <span className="text-xl"></span>
                           <div>
                             <h3 className="font-heading font-extrabold text-sm sm:text-base text-sky-400 uppercase tracking-wide flex items-center gap-2">
                               Sketchfab • Modelos 3D Interactivos
@@ -1256,7 +1458,7 @@ export function ArtGalleryPickerModal({
                     <div className="space-y-3.5 p-4 sm:p-5 rounded-2xl bg-[#1d0e15]/70 border border-red-500/20 shadow-md">
                       <div className="flex items-center justify-between border-b border-red-500/20 pb-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="text-xl">📌</span>
+                          <span className="text-xl"></span>
                           <div>
                             <h3 className="font-heading font-extrabold text-sm sm:text-base text-red-400 uppercase tracking-wide flex items-center gap-2">
                               Pinterest • Colecciones de Rol y Fantasía
@@ -1291,7 +1493,7 @@ export function ArtGalleryPickerModal({
                     <div className="space-y-3.5 p-4 sm:p-5 rounded-2xl bg-[#0a1816]/70 border border-emerald-500/20 shadow-md">
                       <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="text-xl">✏️</span>
+                          <span className="text-xl"></span>
                           <div>
                             <h3 className="font-heading font-extrabold text-sm sm:text-base text-emerald-400 uppercase tracking-wide flex items-center gap-2">
                               DeviantArt • Arte Digital de la Comunidad
@@ -1353,6 +1555,21 @@ export function ArtGalleryPickerModal({
                   >
                     <FolderOpen className="h-4 w-4" />
                     <span>EXPLORAR CARPETA</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleScanDownloadsDirectory}
+                    disabled={isScanningDownloads}
+                    className="px-3.5 py-2.5 bg-sky-950/70 hover:bg-sky-900 border border-sky-500/50 text-sky-200 font-heading font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    title={`Buscar automáticamente en Descargas archivos que contengan "${searchQuery || initialQuery || articleTitle}"`}
+                  >
+                    {isScanningDownloads ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
+                    ) : (
+                      <HardDrive className="h-4 w-4 text-sky-400" />
+                    )}
+                    <span>BUSCAR &quot;{searchQuery || initialQuery || articleTitle || "ARTÍCULO"}&quot;</span>
                   </button>
 
                   {localImages.length > 0 && (
@@ -1877,22 +2094,14 @@ export function ArtGalleryPickerModal({
 
                   <button
                     type="button"
-                    onClick={async () => {
-                      let finalUrl = directUrl;
-                      if (finalUrl.startsWith("http://") || finalUrl.startsWith("https://")) {
-                        try {
-                          const slug = (articleTitle || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-                          const res = await saveCloudImageToServer(finalUrl, slug, "cloud");
-                          if (res.success && res.url) finalUrl = res.url;
-                        } catch {}
-                      }
-                      onSelectImage(finalUrl, { posX, posY, sourceName: "URL Directa" });
+                    onClick={() => {
+                      onSelectImage(directUrl, { posX, posY, sourceName: "URL Directa" });
                       onClose();
                     }}
                     className="w-full py-3 bg-[#cbf7f5] hover:bg-white text-stone-950 font-heading font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 mt-4 cursor-pointer"
                   >
                     <Check className="h-4 w-4" />
-                    <span>ASIGNAR ESTA ILUSTRACIÓN (GUARDAR EN LOCAL)</span>
+                    <span>ASIGNAR ESTA ILUSTRACIÓN</span>
                   </button>
                 </div>
               ) : (

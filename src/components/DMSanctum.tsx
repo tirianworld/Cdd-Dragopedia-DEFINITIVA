@@ -8,7 +8,7 @@ import {
   Upload, X, Trash2, Paperclip, Plus, Eye, ChevronDown, ChevronUp
 } from "lucide-react";
 import { TarotLogo, TarotAISeal } from "./TarotLogo";
-import { getSafeImageUrl, handleImageErrorWithFallback } from "../utils/imageUrl";
+import { getSafeImageUrl } from "../utils/imageUrl";
 
 interface WikiArticleSummary {
   id: string;
@@ -495,7 +495,7 @@ export function DMSanctum() {
           </form>
 
           <div className="mt-6 pt-5 border-t border-border/50 text-xs text-muted-foreground/80 flex items-center justify-between">
-            <Link to="/" className="hover:text-foreground transition-colors flex items-center gap-1">
+            <Link to="/dragopedia" className="hover:text-foreground transition-colors flex items-center gap-1">
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Volver a la Enciclopedia</span>
             </Link>
@@ -733,7 +733,7 @@ export function DMSanctum() {
                 ) : (
                   <>
                     <TarotLogo className="w-4 h-4" />
-                    <span>⚡ Generar Ilustración</span>
+                    <span>Generar Ilustración</span>
                   </>
                 )}
               </button>
@@ -834,10 +834,9 @@ export function DMSanctum() {
                 >
                   <div className="relative group rounded-xl overflow-hidden border border-border/80 bg-black/40 shadow-2xl max-h-[460px] flex items-center justify-center">
                     <img 
-                      src={getSafeImageUrl(currentArtwork.imageUrl)} 
+                      src={currentArtwork.imageUrl} 
                       alt={currentArtwork.title} 
                       referrerPolicy="no-referrer"
-                      onError={(e) => handleImageErrorWithFallback(e, currentArtwork.imageUrl)}
                       className="max-h-[460px] w-auto max-w-full object-contain rounded-xl transition-transform duration-300"
                     />
 

@@ -143,7 +143,7 @@ export function SearchView() {
   return (
     <div className="p-6 lg:p-8 space-y-6">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Link to="/" className="hover:text-foreground transition-colors">Inicio</Link>
+        <Link to="/dragopedia" className="hover:text-foreground transition-colors">Inicio</Link>
         <span>/</span>
         <span className="text-foreground font-medium">Buscar</span>
       </div>
@@ -264,7 +264,7 @@ export function SearchView() {
           </p>
           <div className="mt-5 flex justify-center gap-3">
             <Link 
-              to="/"
+              to="/dragopedia"
               className="px-4 py-1.5 text-xs bg-secondary hover:bg-secondary/80 border border-border text-foreground font-medium rounded-md transition-all"
             >
               Volver al Inicio

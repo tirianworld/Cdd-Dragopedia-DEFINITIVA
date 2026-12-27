@@ -177,7 +177,7 @@ export function HunterCreaturePickerModal({
   ${legendaryHtml}
 
   <div class="mt-4 pt-3 border-t border-amber-500/20 flex items-center justify-between text-[10px] text-stone-500 font-sans">
-    <span>📜 Fuente: Diario del Cazador (dragopedia-diario-del-cazador.ai.studio)</span>
+    <span>Fuente: Diario del Cazador (dragopedia-diario-del-cazador.ai.studio)</span>
     <span class="italic">${c.type}</span>
   </div>
 </div>`;
@@ -194,9 +194,9 @@ export function HunterCreaturePickerModal({
     </div>
     <p class="text-xs text-muted-foreground leading-relaxed">${c.description || "Criatura mística documentada en los pergaminos del Diario del Cazador."}</p>
     <div class="flex items-center gap-3 text-[11px] text-primary/90 font-medium pt-1">
-      <span>🛡️ CA: ${c.armorClass || 10}</span>
-      <span>❤️ PG: ${c.hitPoints || 10}</span>
-      <span>⚡ Vel: ${c.speed || "30 pies"}</span>
+      <span>CA: ${c.armorClass || 10}</span>
+      <span>PG: ${c.hitPoints || 10}</span>
+      <span>Vel: ${c.speed || "30 pies"}</span>
     </div>
   </div>
 </div>`;

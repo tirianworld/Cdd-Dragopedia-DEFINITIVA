@@ -24,7 +24,7 @@ export const EditSpellListModal: React.FC<EditSpellListModalProps> = ({
 
   const [name, setName] = useState(list?.name || '');
   const [description, setDescription] = useState(list?.description || '');
-  const [icon, setIcon] = useState(list?.icon || '🔮');
+  const [icon, setIcon] = useState(list?.icon || '');
   const [customIcon, setCustomIcon] = useState('');
   const [color, setColor] = useState(list?.color || '#bafafd');
   const [author, setAuthor] = useState(list?.author || 'Archimago');
@@ -54,7 +54,7 @@ export const EditSpellListModal: React.FC<EditSpellListModalProps> = ({
       id: list?.id || `list-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       name: name.trim(),
       description: description.trim(),
-      icon: icon || '📖',
+      icon: icon || '',
       color: color || '#bafafd',
       author: author.trim() || 'Archimago Anónimo',
       spellIds: list?.spellIds || [],
@@ -169,7 +169,7 @@ export const EditSpellListModal: React.FC<EditSpellListModalProps> = ({
                   maxLength={4}
                   value={customIcon}
                   onChange={(e) => handleCustomIconChange(e.target.value)}
-                  placeholder="✨"
+                  placeholder=""
                   className="w-12 px-2 py-1 text-center rounded-lg bg-[#14232c] border border-[#233845] focus:border-[#bafafd] text-sm text-slate-100 focus:outline-none"
                 />
               </div>

@@ -130,7 +130,7 @@ export function AddSectionModal({
       create: (): WebBuilderSection => ({
         id: `sec-alert-${Date.now()}`,
         type: "lore_alert",
-        title: "⚠️ Secreto Reservado al DM / Spoilers",
+        title: "Secreto Reservado al DM / Spoilers",
         content: "El sello que mantiene dormida a la bestia se debilita durante los eclipses lunares.",
         alertType: "secret"
       })

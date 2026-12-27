@@ -62,11 +62,10 @@ export function CartoCraftMapPickerModal({
     return `<div class="cartocraft-embed-container my-6 overflow-hidden rounded-xl border border-primary/30 bg-card shadow-lg">
   <div class="p-3 bg-secondary/50 border-b border-border flex items-center justify-between text-xs">
     <span class="font-heading font-bold text-primary flex items-center gap-1.5">
-      🧭 ${mapTitle || "Mapa Interactivo CartoCraft"}
+      ${mapTitle || "Mapa Interactivo CartoCraft"}
     </span>
     <a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline text-[11px] font-semibold">
-      Abrir en Pantalla Completa ↗
-    </a>
+      Abrir en Pantalla Completa     </a>
   </div>
   <div class="w-full relative overflow-hidden map-embed-viewport" style="height: ${mapHeight}px;">
     <iframe src="${cleanUrl}" title="${mapTitle || "CartoCraft Map"}" class="w-full h-full border-0 origin-center" style="transform: scale(1.28);" allow="geolocation; fullscreen; accelerometer; gyroscope" referrerPolicy="no-referrer"></iframe>

@@ -511,7 +511,7 @@ export function DownloadsImagePickerModal({
 
               <div className="w-full space-y-2 pt-2">
                 <p className="text-[11px] text-muted-foreground">
-                  💡 Puedes probar buscando con otra palabra en la barra superior, o seleccionar cualquier archivo de tu ordenador:
+                  Puedes probar buscando con otra palabra en la barra superior, o seleccionar cualquier archivo de tu ordenador:
                 </p>
 
                 <button

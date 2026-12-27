@@ -186,7 +186,7 @@ export class GitHubService {
         method: 'PUT',
         headers: this.getHeaders(),
         body: JSON.stringify({
-          message: `🖼️ Añadir icono para hechizo "${suggestedName}" [Dracopedia]`,
+          message: `Añadir icono para hechizo "${suggestedName}" [Dracopedia]`,
           content: base64Data,
           branch: this.branch,
           ...(existingSha ? { sha: existingSha } : {}),
@@ -260,7 +260,7 @@ export class GitHubService {
       const base64Content = utf8ToBase64(jsonContent);
 
       // 5. Commit to GitHub
-      const message = options.commitMessage || `✨ ${existingIdx >= 0 ? 'Actualizar' : 'Añadir'} hechizo "${updatedSpell.name}" en Dracopedia`;
+      const message = options.commitMessage || `${existingIdx >= 0 ? 'Actualizar' : 'Añadir'} hechizo "${updatedSpell.name}" en Dracopedia`;
 
       const commitRes = await fetch(`https://api.github.com/repos/${this.owner}/${this.repo}/contents/${GITHUB_CONFIG.SPELLS_PATH}`, {
         method: 'PUT',

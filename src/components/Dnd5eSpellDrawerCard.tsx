@@ -113,12 +113,12 @@ export function Dnd5eSpellDrawerCard({
       <div className="flex flex-wrap items-center gap-1.5">
         {spell.concentration && (
           <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-medium">
-            🧠 Concentración
+            Concentración
           </span>
         )}
         {spell.ritual && (
           <span className="text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium">
-            🕯️ Ritual
+            Ritual
           </span>
         )}
         <span className="text-[10px] px-2 py-0.5 rounded-md bg-secondary/60 text-muted-foreground border border-border/50">

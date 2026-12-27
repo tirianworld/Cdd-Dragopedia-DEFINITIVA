@@ -83,7 +83,7 @@ export const AddToListModal: React.FC<AddToListModalProps> = ({
                         borderColor: `${listColor}40`,
                       }}
                     >
-                      {lst.icon || '📖'}
+                      {lst.icon || ''}
                     </div>
                     <div className="min-w-0">
                       <p className={`text-xs font-bold truncate ${inList ? 'text-[#bafafd]' : 'text-slate-200'}`}>

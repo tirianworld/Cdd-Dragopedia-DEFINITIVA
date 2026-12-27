@@ -82,7 +82,7 @@ export function GraphShareModal({
         title,
         description,
         url,
-        discordMarkdown: `🌌 **${title}**\n*${description}*\n🔗 ${url}`
+        discordMarkdown: `**${title}**\n*${description}*\n${url}`
       };
     }
 
@@ -110,7 +110,7 @@ export function GraphShareModal({
         title,
         description,
         url,
-        discordMarkdown: `✨ **${title}**\n*${description}*\n🔗 ${url}`
+        discordMarkdown: `**${title}**\n*${description}*\n${url}`
       };
     }
 
@@ -128,7 +128,7 @@ export function GraphShareModal({
       title,
       description,
       url,
-      discordMarkdown: `🔮 **${title}**\n*${description}*\n🔗 ${url}`
+      discordMarkdown: `**${title}**\n*${description}*\n${url}`
     };
   }, [activeGraph, includeSpecificTarget, selectedStarTitle, selectedPillarId, selectedPillarName, origin]);
 

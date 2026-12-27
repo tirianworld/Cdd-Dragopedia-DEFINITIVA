@@ -118,7 +118,7 @@ export const PublicGalleryView: React.FC<PublicGalleryViewProps> = ({
                 color: listColor,
               }}
             >
-              {selectedList.icon || '📖'}
+              {selectedList.icon || ''}
             </div>
 
             <div className="min-w-0">
@@ -204,8 +204,7 @@ export const PublicGalleryView: React.FC<PublicGalleryViewProps> = ({
       <div className="rounded-2xl border border-[#1b2a33] bg-[#0e161c] p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xs">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#14282c] border border-[#bafafd]/40 flex items-center justify-center text-2xl text-[#bafafd] shadow-xs">
-            🌐
-          </div>
+                      </div>
           <div>
             <h2 className="font-heading text-lg sm:text-xl font-bold text-slate-100 uppercase tracking-wide flex items-center gap-2">
               <span>{language === 'es' ? 'Galería Pública de Listas' : 'Public Lists Gallery'}</span>
@@ -274,8 +273,7 @@ export const PublicGalleryView: React.FC<PublicGalleryViewProps> = ({
       {publicLists.length === 0 ? (
         <div className="text-center py-20 px-4 bg-[#0e161c] rounded-2xl border border-[#1b2a33] space-y-4">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-[#14282c] border border-[#bafafd]/30 flex items-center justify-center text-3xl shadow-xs">
-            🌐
-          </div>
+                      </div>
           <h3 className="font-heading text-lg sm:text-xl font-bold text-slate-100 uppercase tracking-wide">
             {language === 'es' ? 'Aún no hay listas públicas compartidas' : 'No public lists shared yet'}
           </h3>
@@ -330,7 +328,7 @@ export const PublicGalleryView: React.FC<PublicGalleryViewProps> = ({
                           color: listColor,
                         }}
                       >
-                        {lst.icon || '📖'}
+                        {lst.icon || ''}
                       </div>
 
                       <div>
@@ -493,7 +491,7 @@ export const PublicGalleryView: React.FC<PublicGalleryViewProps> = ({
                   className="flex items-center justify-between p-3 rounded-xl bg-[#14232c] border border-[#203442] hover:border-[#bafafd]/50"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-lg">{ul.icon || '📖'}</span>
+                    <span className="text-lg">{ul.icon || ''}</span>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-slate-100 truncate">{ul.name}</p>
                       <p className="text-[10px] text-slate-400">{ul.spellIds.length} hechizos</p>

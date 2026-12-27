@@ -170,7 +170,7 @@ export function decodeListFromUrl(): SpellList | null {
           id: parsed.id || `shared-${Date.now()}`,
           name: parsed.name,
           description: parsed.description || '',
-          icon: parsed.icon || '📖',
+          icon: parsed.icon || '',
           color: parsed.color || '#bafafd',
           author: parsed.author || 'Compartido por enlace',
           spellIds: parsed.spellIds,

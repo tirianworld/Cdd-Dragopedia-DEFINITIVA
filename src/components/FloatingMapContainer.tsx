@@ -1,9 +1,41 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { 
   Compass, Maximize2, Minimize2, X, RefreshCw, ZoomIn, ZoomOut, GripHorizontal 
 } from "lucide-react";
 import { useFloatingMap } from "../context/FloatingMapContext";
+import CartoCraftApp from "../cartocraft/CartoCraftApp";
+
+function parseCartoCraftUrl(url: string): { isCartoCraft: boolean; mapId: string | null } {
+  if (!url) return { isCartoCraft: false, mapId: null };
+  const trimmed = url.trim();
+  const isCartoCraft =
+    trimmed.includes("cartocraft") ||
+    trimmed.includes("#/map/") ||
+    trimmed.startsWith("/mundo") ||
+    trimmed.includes("/mundo?");
+
+  if (!isCartoCraft) {
+    return { isCartoCraft: false, mapId: null };
+  }
+
+  const hashMatch = trimmed.match(/#\/map\/([^/?#]+)/);
+  if (hashMatch && hashMatch[1]) {
+    return { isCartoCraft: true, mapId: decodeURIComponent(hashMatch[1]) };
+  }
+
+  try {
+    const parsed = new URL(trimmed, typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
+    const qMap = parsed.searchParams.get("map") || parsed.searchParams.get("root");
+    if (qMap) {
+      return { isCartoCraft: true, mapId: qMap };
+    }
+  } catch {
+    // ignore malformed URL
+  }
+
+  return { isCartoCraft: true, mapId: null };
+}
 
 export function FloatingMapContainer() {
   const {
@@ -125,6 +157,8 @@ export function FloatingMapContainer() {
     return null;
   }
 
+  const cartoInfo = parseCartoCraftUrl(floatingMapUrl);
+
   return (
     <>
       {/* Global drag capture overlay when actively dragging to prevent iframe from capturing pointer */}
@@ -233,17 +267,25 @@ export function FloatingMapContainer() {
                 </div>
               </div>
 
-              {/* Canvas with full interactive iframe */}
-              <div className="flex-1 w-full h-full relative bg-[#06080e] overflow-hidden">
-                <iframe
-                  key={floatingMapKey}
-                  src={floatingMapUrl}
-                  title={`Mapa interactivo ${floatingMapTitle || ""}`}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full border-0 origin-center transition-transform duration-200 pointer-events-auto"
-                  style={{ transform: `scale(${floatingMapZoom})` }}
-                  allow="geolocation; fullscreen; accelerometer; gyroscope"
-                />
+              {/* Canvas with native CartoCraft or fallback iframe */}
+              <div className="flex-1 w-full h-full min-h-0 relative bg-[#06080e] overflow-hidden">
+                {cartoInfo.isCartoCraft ? (
+                  <CartoCraftApp
+                    key={`max-${floatingMapKey}-${cartoInfo.mapId || "home"}`}
+                    embedded
+                    initialMapId={cartoInfo.mapId}
+                  />
+                ) : (
+                  <iframe
+                    key={floatingMapKey}
+                    src={floatingMapUrl}
+                    title={`Mapa interactivo ${floatingMapTitle || ""}`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full border-0 origin-center transition-transform duration-200 pointer-events-auto"
+                    style={{ transform: `scale(${floatingMapZoom})` }}
+                    allow="geolocation; fullscreen; accelerometer; gyroscope"
+                  />
+                )}
               </div>
             </motion.div>
           </motion.div>
@@ -329,17 +371,26 @@ export function FloatingMapContainer() {
               </div>
             </div>
 
-            {/* Minimized Viewport - Fully interactive normal map; clicking does NOT make it big */}
-            <div className="flex-1 w-full h-full relative bg-[#06080e] overflow-hidden">
-              <iframe
-                key={floatingMapKey}
-                src={floatingMapUrl}
-                title={`Mapa flotante ${floatingMapTitle || ""}`}
-                referrerPolicy="no-referrer"
-                className="w-full h-full border-0 origin-center pointer-events-auto"
-                style={{ transform: "scale(1.05)" }}
-                allow="geolocation; fullscreen; accelerometer; gyroscope"
-              />
+            {/* Minimized Viewport - Native CartoCraft or fallback iframe */}
+            <div className="flex-1 w-full h-full min-h-0 relative bg-[#06080e] overflow-hidden">
+              {cartoInfo.isCartoCraft ? (
+                <CartoCraftApp
+                  key={`min-${floatingMapKey}-${cartoInfo.mapId || "home"}`}
+                  embedded
+                  initialMapId={cartoInfo.mapId}
+                  defaultNoUi={Boolean(cartoInfo.mapId)}
+                />
+              ) : (
+                <iframe
+                  key={floatingMapKey}
+                  src={floatingMapUrl}
+                  title={`Mapa flotante ${floatingMapTitle || ""}`}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full border-0 origin-center pointer-events-auto"
+                  style={{ transform: "scale(1.05)" }}
+                  allow="geolocation; fullscreen; accelerometer; gyroscope"
+                />
+              )}
             </div>
           </motion.div>
         )}

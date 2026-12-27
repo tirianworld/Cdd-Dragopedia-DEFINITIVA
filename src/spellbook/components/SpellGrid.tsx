@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Spell, Character, GroupByDistribution } from '../types';
 import { SpellIcon } from './SpellIcon';
-import { ChevronDown, ChevronUp, Star, Check, Bookmark, Sparkles, FolderTree, BookOpen } from 'lucide-react';
-import { AccordionCollapse } from './AccordionCollapse';
-import { getSpellPrimordialMagic, PRIMORDIAL_MAGICS, PrimordialMagicInfo } from '../data/primordialMagic';
+import { ChevronDown, Star, Check, Bookmark, FolderTree } from 'lucide-react';
+import { getSpellPrimordialMagic, PRIMORDIAL_MAGICS } from '../data/primordialMagic';
 import { ALL_SCHOOLS } from '../data/spells';
 import { getSchoolTheme } from '../data/schools';
-import { getSpellOrigin, SPELL_ORIGIN_OPTIONS } from '../data/spellOrigins';
-import { isOfficialBg3Spell } from '../data/bg3IconHelper';
 
 interface SpellGridProps {
   spells: Spell[];
@@ -21,7 +19,6 @@ interface SpellGridProps {
   onEditSpell?: (spell: Spell) => void;
   onAddToList?: (spell: Spell) => void;
   groupBy?: GroupByDistribution;
-  onOpenPrimordialLore?: (magic: PrimordialMagicInfo) => void;
 }
 
 const LEVEL_NAMES_ES: Record<number, string> = {
@@ -77,7 +74,6 @@ interface GroupSection {
     interactions?: string;
     canonicalId?: string;
   };
-  primordialInfo?: PrimordialMagicInfo;
 }
 
 export const SpellGrid: React.FC<SpellGridProps> = ({
@@ -92,7 +88,6 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
   onEditSpell,
   onAddToList,
   groupBy = 'level',
-  onOpenPrimordialLore,
 }) => {
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
@@ -108,21 +103,12 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
     if (groupBy === 'primordial') {
       return PRIMORDIAL_MAGICS.map((p) => {
         const list = spells.filter((s) => getSpellPrimordialMagic(s) === p.name);
-        const isSecondGen = p.generation === 2;
         return {
           id: p.name,
-          title: isSecondGen ? `2ª Generación • ${p.name}` : p.name,
-          subtitle: isSecondGen
-            ? 'Fusión Divina + Natural • Epicentro: Árbol Áureo de Ávalon'
-            : p.domain,
-          badgeText: isSecondGen ? '2ª Gen • Fusión' : '1ª Gen',
-          badgeColor: isSecondGen
-            ? 'bg-[#221b0e] text-amber-300 border-amber-500/60 shadow-[0_0_10px_rgba(245,158,11,0.25)]'
-            : 'bg-[#14282c] text-[#bafafd] border-[#bafafd]/35',
+          title: p.name,
           count: list.length,
           spells: list,
           icon: p.icon,
-          primordialInfo: p,
         };
       }).filter((section) => section.spells.length > 0);
     }
@@ -157,45 +143,6 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
       }).filter((section) => section.spells.length > 0);
     }
 
-    if (groupBy === 'origin') {
-      const originSections: GroupSection[] = SPELL_ORIGIN_OPTIONS.map((orig) => {
-        const list = spells.filter((s) => {
-          const so = getSpellOrigin(s);
-          if ((orig.name === 'Feérica' || orig.name === 'Feérico') && (so === 'Feérica' || so === 'Feérico')) return true;
-          if ((orig.name === 'Onírico' || (orig.name as string) === 'Onirico') && (so === 'Onírico' || (so as string) === 'Onirico')) return true;
-          return so === orig.name;
-        });
-        return {
-          id: orig.name,
-          title: language === 'es' ? `Origen • ${orig.name}` : `Origin • ${orig.nameEn}`,
-          subtitle: language === 'es' ? orig.description : orig.descriptionEn,
-          badgeText: language === 'es' ? orig.name : orig.nameEn,
-          badgeColor: `${orig.bgColor} ${orig.textColor} ${orig.borderColor}`,
-          count: list.length,
-          spells: list,
-          icon: orig.icon,
-        };
-      }).filter((section) => section.spells.length > 0);
-
-      const unassignedSpells = spells.filter((s) => !getSpellOrigin(s));
-      if (unassignedSpells.length > 0) {
-        originSections.push({
-          id: 'Arcano-Comun',
-          title: language === 'es' ? 'Magia Arcana y Común' : 'Arcane & Common Magic',
-          subtitle: language === 'es'
-            ? 'Conjuros y trucos arcanos sin afiliación planar específica (hechicería pura, artificio y transmutaciones comunes)'
-            : 'Arcane and common spells with no specific planar affiliation (pure wizardry, common utility)',
-          badgeText: language === 'es' ? 'Arcano / Común' : 'Arcane / Common',
-          badgeColor: 'bg-[#14282c] text-[#bafafd] border-[#bafafd]/35',
-          count: unassignedSpells.length,
-          spells: unassignedSpells,
-          icon: FolderTree,
-        });
-      }
-
-      return originSections;
-    }
-
     // Default: Group by Level (0-9)
     const groups: GroupSection[] = [];
     for (let lvl = 0; lvl <= 9; lvl++) {
@@ -224,35 +171,34 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
         return (
           <section
             key={section.id}
-            className="rounded-2xl border border-[#1a2932] bg-[#0e161c] overflow-hidden transition-all shadow-sm"
+            className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#0b111a] to-[#070b11] overflow-hidden transition-colors shadow-xl shadow-black/35 ring-1 ring-inset ring-white/[0.03] relative"
           >
-            {/* Sticky Section Header Button with Dragopedia styling */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent" />
+            {/* Sticky Section Header Button with AAA obsidian-glass styling */}
             <button
               type="button"
               onClick={() => toggleGroupCollapse(section.id)}
-              className="sticky top-16 z-20 flex w-full items-center justify-between px-4 sm:px-6 py-3.5 bg-[#121c23] hover:bg-[#15232c] border-b border-[#1b2a33] text-left transition-all cursor-pointer group"
+              className="sticky top-14 z-20 flex w-full items-center justify-between px-4 sm:px-6 py-3.5 bg-[#0c131d]/95 hover:bg-[#101a27] backdrop-blur-xl border-b border-white/[0.07] text-left transition-colors cursor-pointer group"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-[#14282c] border border-[#bafafd]/40 flex items-center justify-center shrink-0 text-[#bafafd] group-hover:border-[#bafafd] overflow-hidden p-1 shadow-xs">
-                  <SectionIcon className="w-full h-full object-contain rounded-full" />
-                </div>
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span className="w-[3px] h-6 rounded-full bg-primary/80 shrink-0" />
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="font-heading text-base sm:text-lg font-bold tracking-wider text-slate-100 group-hover:text-[#bafafd] transition-colors uppercase truncate">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h2 className="font-heading text-sm sm:text-base font-bold tracking-[0.14em] text-slate-100 group-hover:text-primary transition-colors uppercase truncate">
                       {section.title}
                     </h2>
-                    <span className="rounded-full bg-[#14282c] border border-[#bafafd]/30 px-2.5 py-0.5 text-xs font-semibold text-[#bafafd] font-mono shrink-0">
-                      {section.count} {language === 'es' ? 'conjuros' : 'spells'}
+                    <span className="rounded-md bg-white/[0.04] border border-white/[0.1] px-2 py-0.5 text-[10px] font-semibold text-primary font-mono shrink-0">
+                      {section.count}
                     </span>
                     {section.badgeText && (
-                      <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border hidden sm:inline ${section.badgeColor || 'bg-[#15232c] text-slate-300 border-[#233845]'}`}>
+                      <span className={`text-[9.5px] uppercase font-heading font-bold tracking-[0.14em] px-2 py-0.5 rounded border hidden sm:inline ${section.badgeColor || 'bg-white/[0.04] text-slate-300 border-white/[0.1]'}`}>
                         {section.badgeText}
                       </span>
                     )}
                   </div>
                   {section.subtitle && (
-                    <p className="text-xs text-slate-400 truncate mt-0.5 font-normal">
+                    <p className="text-xs text-slate-400 truncate mt-0.5 font-light">
                       {section.subtitle}
                     </p>
                   )}
@@ -260,52 +206,40 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
               </div>
 
               <div className="flex items-center gap-2 text-slate-400 group-hover:text-slate-200 transition-colors shrink-0 ml-2">
-                {section.primordialInfo && onOpenPrimordialLore && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (section.primordialInfo) onOpenPrimordialLore(section.primordialInfo);
-                    }}
-                    className="px-2.5 py-1 rounded-lg bg-[#14232c] hover:bg-[#1c3340] text-[#bafafd] hover:text-white border border-[#213744] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer mr-1 shadow-xs"
-                    title={language === 'es' ? `Ver Lore de ${section.title}` : `View ${section.title} Lore`}
-                  >
-                    <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-                    <span className="hidden sm:inline">Lore</span>
-                  </button>
-                )}
-                <span className="text-xs uppercase tracking-widest font-mono hidden md:inline opacity-70">
+                <span className="text-[10px] font-heading uppercase tracking-[0.18em] hidden md:inline opacity-70">
                   {isCollapsed
                     ? (language === 'es' ? 'Desplegar' : 'Expand')
                     : (language === 'es' ? 'Plegar' : 'Collapse')}
                 </span>
                 <ChevronDown
-                  className={`w-5 h-5 text-[#bafafd] transition-transform duration-300 ${
-                    isCollapsed ? 'rotate-0' : 'rotate-180'
+                  className={`w-4 h-4 transition-transform duration-300 text-primary ${
+                    isCollapsed ? '-rotate-90' : 'rotate-0'
                   }`}
                 />
               </div>
             </button>
 
-            {/* List of spells in this section: BG3 Icon Grid with smooth accordion collapse */}
-            <AccordionCollapse isOpen={!isCollapsed} duration="duration-300">
+            {/* List of spells in this section with smooth unfold/collapse */}
+            <AnimatePresence initial={false}>
+            {!isCollapsed && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
               <div className="p-3 sm:p-5 grid grid-cols-2 min-[440px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 min-[1800px]:grid-cols-9 min-[2100px]:grid-cols-10 gap-3 sm:gap-4">
                 {section.spells.map((spell) => {
                   const isKnown = activeCharacter?.knownSpellIds.includes(spell.id) ?? false;
                   const isPrepared = activeCharacter?.preparedSpellIds.includes(spell.id) ?? false;
                   const isFav = activeCharacter?.favoriteSpellIds.includes(spell.id) ?? false;
-                  const isBg3 = isOfficialBg3Spell(spell);
 
                   return (
                     <div
                       key={spell.id}
-                      className={`group relative flex flex-col items-center justify-between p-2.5 rounded-xl border transition-all duration-300 cursor-pointer shadow-xs ${
-                        !isBg3
-                          ? 'border-[#15222b] bg-[#0c1318]/90 hover:border-[#bafafd]/50 hover:bg-[#142129]'
-                          : 'border-[#192731] bg-[#10181e] hover:border-[#bafafd]/50 hover:bg-[#142129]'
-                      }`}
+                      className="aaa-card-glint group relative flex flex-col items-center justify-between p-2.5 rounded-xl border border-white/[0.07] hover:border-primary/50 bg-[#0d141e] hover:bg-[#111c29] transition-all duration-250 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50 cursor-pointer"
                       onClick={() => onOpenDetails(spell)}
-                      title={!isBg3 ? (language === 'es' ? 'D&D 5e (No oficial en Baldur\'s Gate 3)' : 'D&D 5e (Not in official Baldur\'s Gate 3)') : undefined}
                     >
                       {/* Top status badges */}
                       <div className="absolute top-2 right-2 z-20 flex items-center gap-1 opacity-90 group-hover:opacity-100 transition-opacity">
@@ -347,9 +281,7 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
                       )}
 
                       {/* Spell Icon Container */}
-                      <div className={`relative mt-2 mb-1 p-1 rounded-xl bg-[#14232c] border border-[#213744] group-hover:border-[#bafafd]/50 transition-all duration-300 shadow-xs ${
-                        !isBg3 ? 'filter blur-[0.6px] opacity-80 group-hover:blur-none group-hover:opacity-100' : ''
-                      }`}>
+                      <div className="relative mt-2 mb-1 p-1 rounded-xl bg-[#14232c] border border-[#213744] group-hover:border-[#bafafd]/50 transition-colors shadow-xs">
                         <SpellIcon spell={spell} size="md" />
 
                         {/* Corner Level / Cantrip tag */}
@@ -368,19 +300,14 @@ export const SpellGrid: React.FC<SpellGridProps> = ({
                             {spell.nameEn}
                           </p>
                         )}
-                        {!isBg3 && (
-                          <div className="mt-1">
-                            <span className="inline-block text-[8px] uppercase tracking-wider px-1.5 py-0.2 rounded-sm bg-[#090f13]/90 text-slate-400 border border-slate-700/40 font-mono group-hover:text-slate-300 transition-colors">
-                              5e Expandido
-                            </span>
-                          </div>
-                        )}
                       </div>
                     </div>
                   );
                 })}
               </div>
-            </AccordionCollapse>
+              </motion.div>
+            )}
+            </AnimatePresence>
           </section>
         );
       })}

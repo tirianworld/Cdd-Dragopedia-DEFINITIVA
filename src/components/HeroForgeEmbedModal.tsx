@@ -281,7 +281,7 @@ export function HeroForgeEmbedModal({
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-xs text-foreground focus:outline-none focus:border-amber-500 font-mono"
                 />
                 <p className="text-[11px] text-muted-foreground">
-                  💡 <em>Consejo:</em> En Hero Forge puedes abrir el menú <strong>Capture &gt; Portrait / Token</strong> para descargar una imagen de alta resolución de tu miniatura y subirla a Dragopedia, o pegar un enlace de imagen directa.
+                  <em>Consejo:</em> En Hero Forge puedes abrir el menú <strong>Capture &gt; Portrait / Token</strong> para descargar una imagen de alta resolución de tu miniatura y subirla a Dragopedia, o pegar un enlace de imagen directa.
                 </p>
               </div>
 
@@ -299,7 +299,7 @@ export function HeroForgeEmbedModal({
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-xs text-foreground focus:outline-none focus:border-amber-500 font-mono"
                 />
                 <p className="text-[11px] text-muted-foreground">
-                  🎮 Si dispones de un archivo 3D (.glb, .stl), Dragopedia renderizará el modelo 3D con iluminación y peana giratoria en WebGL. Si lo dejas en blanco, creará el standee interactivo 3D con la imagen.
+                  Si dispones de un archivo 3D (.glb, .stl), Dragopedia renderizará el modelo 3D con iluminación y peana giratoria en WebGL. Si lo dejas en blanco, creará el standee interactivo 3D con la imagen.
                 </p>
               </div>
 
@@ -331,7 +331,7 @@ export function HeroForgeEmbedModal({
                         : "border-border bg-secondary/40 hover:bg-secondary text-muted-foreground"
                     }`}
                   >
-                    <span className="block font-bold text-xs text-foreground">🏛️ Pedestal Showcase</span>
+                    <span className="block font-bold text-xs text-foreground">Pedestal Showcase</span>
                     <span className="text-[10px] text-muted-foreground block mt-1">
                       Ficha completa con pedestal 3D, giro 360°, detalles y botones de inspección.
                     </span>
@@ -346,7 +346,7 @@ export function HeroForgeEmbedModal({
                         : "border-border bg-secondary/40 hover:bg-secondary text-muted-foreground"
                     }`}
                   >
-                    <span className="block font-bold text-xs text-foreground">🪙 Token VTT Circular</span>
+                    <span className="block font-bold text-xs text-foreground">Token VTT Circular</span>
                     <span className="text-[10px] text-muted-foreground block mt-1">
                       Ficha redonda estilo token de mesa virtual para barras laterales y PNJ.
                     </span>
@@ -361,7 +361,7 @@ export function HeroForgeEmbedModal({
                         : "border-border bg-secondary/40 hover:bg-secondary text-muted-foreground"
                     }`}
                   >
-                    <span className="block font-bold text-xs text-foreground">🏷️ Banner Compacto</span>
+                    <span className="block font-bold text-xs text-foreground">Banner Compacto</span>
                     <span className="text-[10px] text-muted-foreground block mt-1">
                       Barra horizontal reducida con miniatura y acceso directo en un solo clic.
                     </span>

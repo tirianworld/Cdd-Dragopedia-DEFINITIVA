@@ -385,7 +385,7 @@ export function WikiContextMenu() {
                 type="button"
                 onClick={() => {
                   closeMenu();
-                  navigate("/");
+                  navigate("/dragopedia");
                 }}
                 className="w-full px-3.5 py-1.5 flex items-center gap-2.5 text-left text-slate-200 hover:bg-primary/15 hover:text-primary transition-colors cursor-pointer"
               >

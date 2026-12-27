@@ -9,9 +9,9 @@ import {
   ArrowLeft, ArrowRight, Save, Plus, Trash2, Calendar, Gem, Link2, Info, Loader2, Image, List, Check, Compass,
   Bold, Italic, HelpCircle, FileText, Layers, Settings, Eye, Code, Sparkles, Maximize2, Minimize2, RotateCcw, ExternalLink,
   Wand2, Swords, ShieldCheck, ShieldAlert, Table, Undo2, AlertTriangle, CheckCircle2, ChevronRight, X, MessageSquare, GitMerge,
-  Network, Orbit, Sliders, UploadCloud, Download
+  Network, Orbit, Sliders, UploadCloud
 } from "lucide-react";
-import { uploadImageToServerAndGitHub, saveCloudImageToServer, readFileAsDataURL } from "../utils/localImageStorage";
+import { uploadImageToServerAndGitHub, readFileAsDataURL } from "../utils/localImageStorage";
 import { CartoCraftMapPickerModal } from "./CartoCraftMapPickerModal";
 import { GraphPickerModal } from "./GraphPickerModal";
 import { EmbeddedGraphViewer } from "./EmbeddedGraphViewer";
@@ -23,8 +23,9 @@ import { ArtGalleryPickerModal } from "./ArtGalleryPickerModal";
 import { ArticleTarotScribeModal } from "./ArticleTarotScribeModal";
 import { ArticleMergeModal, MergedDataResult } from "./ArticleMergeModal";
 import { getSafeImageUrl } from "../utils/imageUrl";
-import { formatInfoboxValue, getArticleInfoboxImages } from "../utils/infoboxHelper";
-import { SpellbookSpell, InfoboxImageItem } from "../types";
+import { SpellbookSpell } from "../types";
+import { DownloadsImagePickerModal } from "./DownloadsImagePickerModal";
+
 export function ArticleEditor() {
   const { slug } = useParams<{ slug: string }>();
   const isEditMode = !!slug;
@@ -49,17 +50,13 @@ export function ArticleEditor() {
   const [imageUrl, setImageUrl] = useState(() => cachedArt?.image_url || "");
   const [imagePositionX, setImagePositionX] = useState<number>(() => cachedArt?.image_position_x !== undefined ? cachedArt.image_position_x : 50);
   const [imagePositionY, setImagePositionY] = useState<number>(() => cachedArt?.image_position_y !== undefined ? cachedArt.image_position_y : 50);
-  const [infoboxImages, setInfoboxImages] = useState<InfoboxImageItem[]>(() => getArticleInfoboxImages(cachedArt));
-  const [newInfoboxImgUrl, setNewInfoboxImgUrl] = useState("");
-  const [newInfoboxImgLabel, setNewInfoboxImgLabel] = useState("");
-  const [newInfoboxImgCaption, setNewInfoboxImgCaption] = useState("");
   const [tagsInput, setTagsInput] = useState(() => Array.isArray(cachedArt?.tags) ? cachedArt!.tags.filter(Boolean).join(", ") : "");
   const [mapUrl, setMapUrl] = useState(() => cachedArt?.map_url || "");
 
   // Infobox state
   const [infoboxFields, setInfoboxFields] = useState<{ key: string; value: string }[]>(() => {
     if (cachedArt?.infobox && typeof cachedArt.infobox === "object" && !Array.isArray(cachedArt.infobox)) {
-      return Object.entries(cachedArt.infobox).map(([k, v]) => ({ key: k, value: formatInfoboxValue(v) }));
+      return Object.entries(cachedArt.infobox).map(([k, v]) => ({ key: k, value: String(v ?? "") }));
     }
     if (!isEditMode) {
       return [
@@ -288,22 +285,16 @@ export function ArticleEditor() {
 
   const fetchBackups = async (artId?: string) => {
     const targetId = artId || originalArticle?.id;
-    if (!targetId) {
-      setBackups([]);
-      return;
-    }
+    if (!targetId) return;
     setLoadingBackups(true);
     try {
       const res = await fetch(`/api/articles/${targetId}/backups`);
       if (res.ok) {
         const data = await res.json();
-        setBackups(Array.isArray(data) ? data : []);
-      } else {
-        setBackups([]);
+        setBackups(data);
       }
     } catch (err) {
       console.error("Error fetching backups:", err);
-      setBackups([]);
     } finally {
       setLoadingBackups(false);
     }
@@ -332,7 +323,6 @@ export function ArticleEditor() {
         setImageUrl(updatedArt.image_url || "");
         setImagePositionX(updatedArt.image_position_x !== undefined ? updatedArt.image_position_x : 50);
         setImagePositionY(updatedArt.image_position_y !== undefined ? updatedArt.image_position_y : 50);
-        setInfoboxImages(getArticleInfoboxImages(updatedArt));
         setTagsInput(updatedArt.tags ? updatedArt.tags.join(", ") : "");
         setMapUrl(updatedArt.map_url || "");
         if (updatedArt.embedded_graph) {
@@ -349,7 +339,7 @@ export function ArticleEditor() {
         }
         
         if (updatedArt.infobox) {
-          const mappedFields = Object.entries(updatedArt.infobox).map(([k, v]) => ({ key: k, value: formatInfoboxValue(v) }));
+          const mappedFields = Object.entries(updatedArt.infobox).map(([k, v]) => ({ key: k, value: v as string }));
           setInfoboxFields(mappedFields);
         } else {
           setInfoboxFields([]);
@@ -433,7 +423,7 @@ export function ArticleEditor() {
       setIsSaving(true);
       const res = await syncFetch(`/api/articles/${originalArticle.id}`, { method: "DELETE" });
       if (res.ok) {
-        navigate("/");
+        navigate("/dragopedia");
       } else {
         alert("No se pudo eliminar el artículo.");
         setIsSaving(false);
@@ -698,11 +688,10 @@ export function ArticleEditor() {
 
   const pcCoverInputRef = useRef<HTMLInputElement>(null);
   const [isUploadingCoverPC, setIsUploadingCoverPC] = useState(false);
+  const [isDownloadsPickerOpen, setIsDownloadsPickerOpen] = useState(false);
   const [coverUploadNotification, setCoverUploadNotification] = useState<string | null>(null);
 
-  const handleUploadCoverFromPC = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleUploadCoverFile = async (file: File) => {
     setIsUploadingCoverPC(true);
     setCoverUploadNotification("Cargando imagen desde tu PC y guardando en GitHub...");
     try {
@@ -725,25 +714,10 @@ export function ArticleEditor() {
     }
   };
 
-  const [isDownloadingCloudCover, setIsDownloadingCloudCover] = useState(false);
-  const handleDownloadCloudCover = async () => {
-    if (!imageUrl || (!imageUrl.startsWith("http://") && !imageUrl.startsWith("https://"))) return;
-    setIsDownloadingCloudCover(true);
-    setCoverUploadNotification("Descargando imagen de la nube y guardándola en el servidor local...");
-    try {
-      const res = await saveCloudImageToServer(imageUrl, slug || title || "cover", "cloud");
-      if (res.success && res.url && res.isLocal) {
-        setImageUrl(res.url);
-        setCoverUploadNotification("¡Imagen de la nube guardada permanentemente en local!");
-      } else {
-        setCoverUploadNotification("No se pudo descargar la imagen, pero se mantendrá el enlace original.");
-      }
-    } catch (err: any) {
-      setCoverUploadNotification("Error al guardar imagen de la nube.");
-    } finally {
-      setIsDownloadingCloudCover(false);
-      setTimeout(() => setCoverUploadNotification(null), 4500);
-    }
+  const handleUploadCoverFromPC = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    await handleUploadCoverFile(file);
   };
 
   // Handler for Inline AI Copilot commands
@@ -954,13 +928,7 @@ export function ArticleEditor() {
         const safeArticles = Array.isArray(articlesList) ? articlesList : [];
         setAllArticles(safeArticles);
         setCategories(Array.isArray(categoriesList) ? categoriesList : []);
-        const safeFilters = filtersList && typeof filtersList === "object" && !Array.isArray(filtersList) ? {
-          campaña: Array.isArray(filtersList.campaña) ? filtersList.campaña : [],
-          continente: Array.isArray(filtersList.continente) ? filtersList.continente : [],
-          plano: Array.isArray(filtersList.plano) ? filtersList.plano : [],
-          criatura: Array.isArray(filtersList.criatura) ? filtersList.criatura : [],
-        } : { campaña: [], continente: [], plano: [], criatura: [] };
-        setAvailableFilters(safeFilters);
+        setAvailableFilters(filtersList || { campaña: [], continente: [], plano: [], criatura: [] });
         
         const uniqueMonsters: any[] = [];
         const seenIdx = new Set<string>();
@@ -992,7 +960,6 @@ export function ArticleEditor() {
             setImageUrl(art.image_url || "");
             setImagePositionX(art.image_position_x !== undefined ? art.image_position_x : 50);
             setImagePositionY(art.image_position_y !== undefined ? art.image_position_y : 50);
-            setInfoboxImages(getArticleInfoboxImages(art));
             setTagsInput(Array.isArray(art.tags) ? art.tags.filter(Boolean).join(", ") : "");
             setMapUrl(art.map_url || "");
             if (art.embedded_graph) {
@@ -1010,7 +977,7 @@ export function ArticleEditor() {
             
             // Map infobox object to fields list safely
             if (art.infobox && typeof art.infobox === "object" && !Array.isArray(art.infobox)) {
-              const mappedFields = Object.entries(art.infobox).map(([k, v]) => ({ key: k, value: formatInfoboxValue(v) }));
+              const mappedFields = Object.entries(art.infobox).map(([k, v]) => ({ key: k, value: String(v ?? "") }));
               setInfoboxFields(mappedFields);
             } else {
               setInfoboxFields([]);
@@ -1225,10 +1192,9 @@ export function ArticleEditor() {
       content: finalContent,
       category: articleCategory,
       extra_categories: finalExtraCategories,
-      image_url: (infoboxImages.length > 0 && infoboxImages[0]?.url) ? infoboxImages[0].url : (imageUrl.trim() || undefined),
+      image_url: imageUrl.trim() || undefined,
       image_position_x: imagePositionX,
       image_position_y: imagePositionY,
-      infobox_images: infoboxImages.filter((img) => img.url && img.url.trim()),
       map_url: mapUrl.trim() || undefined,
       embedded_graph: embeddedGraph || undefined,
       gallery: galleryItems.filter((g) => g.url && g.url.trim().length > 0),
@@ -1479,7 +1445,7 @@ export function ArticleEditor() {
       <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 flex gap-3 items-start">
         <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <h4 className="font-heading font-bold text-xs text-foreground">💡 Guía Rápida de Formato Amigable (Markdown)</h4>
+          <h4 className="font-heading font-bold text-xs text-foreground">Guía Rápida de Formato Amigable (Markdown)</h4>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
             ¡Hemos simplificado el editor! Ahora puedes redactar usando texto plano amigable. Usa la barra de herramientas del editor o escribe formato simple: <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">## Título</code>, <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">### Subtítulo</code>, <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">- Elemento</code>, <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">**negrita**</code>, y <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">[[Nombre|slug]]</code> para enlaces a otros artículos. Si eres un archivista avanzado, ¡siempre puedes alternar a la pestaña <span className="font-bold text-primary">Código HTML</span> para editar con etiquetas estructuradas!
           </p>
@@ -2329,7 +2295,7 @@ export function ArticleEditor() {
                   }}
                   className="w-full h-10 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs font-medium"
                 >
-                  {(Array.isArray(mergedCategories) && mergedCategories.length > 0 ? mergedCategories : mergeCategories(Array.isArray(categories) ? categories : [])).map((c) => (
+                  {(mergedCategories.length > 0 ? mergedCategories : mergeCategories(categories)).map((c) => (
                     <option key={c.slug || c.name} value={c.name}>
                       {c.parentId || c.parentSlug ? `↳ ${c.name}` : c.name}
                     </option>
@@ -2341,7 +2307,7 @@ export function ArticleEditor() {
               <div className="space-y-2 pt-2 border-t border-border/40">
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-bold text-muted-foreground uppercase">
-                    Categorías Asignadas ({Array.from(new Set([articleCategory, ...(Array.isArray(extraCategories) ? extraCategories : [])].filter(Boolean))).length})
+                    Categorías Asignadas ({Array.from(new Set([articleCategory, ...extraCategories].filter(Boolean))).length})
                   </label>
                   <span className="text-[10px] text-muted-foreground">
                     Aparece en cada sección con su categoría
@@ -2350,12 +2316,12 @@ export function ArticleEditor() {
 
                 {/* Selected category chips */}
                 <div className="flex flex-wrap gap-1.5">
-                  {Array.from(new Set([articleCategory, ...(Array.isArray(extraCategories) ? extraCategories : [])].filter(Boolean))).map((catName) => {
-                    const catList = Array.isArray(mergedCategories) && mergedCategories.length > 0 ? mergedCategories : mergeCategories(Array.isArray(categories) ? categories : []);
+                  {Array.from(new Set([articleCategory, ...extraCategories].filter(Boolean))).map((catName) => {
+                    const catList = mergedCategories.length > 0 ? mergedCategories : mergeCategories(categories);
                     const matched = catList.find((c) => c.name.toLowerCase().trim() === catName.toLowerCase().trim());
                     const chipColor = matched?.color || "#2dd4bf";
                     const isPrimary = catName.toLowerCase().trim() === articleCategory.toLowerCase().trim();
-                    const allSelected = Array.from(new Set([articleCategory, ...(Array.isArray(extraCategories) ? extraCategories : [])].filter(Boolean)));
+                    const allSelected = Array.from(new Set([articleCategory, ...extraCategories].filter(Boolean)));
 
                     return (
                       <div
@@ -2420,10 +2386,10 @@ export function ArticleEditor() {
                   className="w-full h-9 px-3 bg-secondary/70 border border-dashed border-primary/40 hover:border-primary rounded-lg text-foreground focus:outline-none text-xs cursor-pointer transition-all"
                 >
                   <option value="">+ Añadir otra categoría o subcategoría...</option>
-                  {(Array.isArray(mergedCategories) && mergedCategories.length > 0 ? mergedCategories : mergeCategories(Array.isArray(categories) ? categories : []))
+                  {(mergedCategories.length > 0 ? mergedCategories : mergeCategories(categories))
                     .filter(
                       (c) =>
-                        !Array.from(new Set([articleCategory, ...(Array.isArray(extraCategories) ? extraCategories : [])].filter(Boolean))).some(
+                        !Array.from(new Set([articleCategory, ...extraCategories].filter(Boolean))).some(
                           (sel) => sel.toLowerCase().trim() === c.name.toLowerCase().trim()
                         )
                     )
@@ -2448,7 +2414,7 @@ export function ArticleEditor() {
                   className="w-full h-8 px-2 bg-secondary border border-border rounded-md text-foreground focus:outline-none focus:border-primary/50 text-[11px]"
                 >
                   <option value="">-- Sin campaña --</option>
-                  {(Array.isArray(availableFilters?.campaña) ? availableFilters.campaña : []).map(v => (
+                  {(availableFilters.campaña || []).map(v => (
                     <option key={v} value={v}>{v}</option>
                   ))}
                 </select>
@@ -2462,7 +2428,7 @@ export function ArticleEditor() {
                   className="w-full h-8 px-2 bg-secondary border border-border rounded-md text-foreground focus:outline-none focus:border-primary/50 text-[11px]"
                 >
                   <option value="">-- Sin continente --</option>
-                  {(Array.isArray(availableFilters?.continente) ? availableFilters.continente : []).map(v => (
+                  {(availableFilters.continente || []).map(v => (
                     <option key={v} value={v}>{v}</option>
                   ))}
                 </select>
@@ -2476,7 +2442,7 @@ export function ArticleEditor() {
                   className="w-full h-8 px-2 bg-secondary border border-border rounded-md text-foreground focus:outline-none focus:border-primary/50 text-[11px]"
                 >
                   <option value="">-- Sin plano --</option>
-                  {(Array.isArray(availableFilters?.plano) ? availableFilters.plano : []).map(v => (
+                  {(availableFilters.plano || []).map(v => (
                     <option key={v} value={v}>{v}</option>
                   ))}
                 </select>
@@ -2490,7 +2456,7 @@ export function ArticleEditor() {
                   className="w-full h-8 px-2 bg-secondary border border-border rounded-md text-foreground focus:outline-none focus:border-primary/50 text-[11px]"
                 >
                   <option value="">-- Sin criatura --</option>
-                  {(Array.isArray(availableFilters?.criatura) ? availableFilters.criatura : []).map(v => (
+                  {(availableFilters.criatura || []).map(v => (
                     <option key={v} value={v}>{v}</option>
                   ))}
                 </select>
@@ -2528,35 +2494,19 @@ export function ArticleEditor() {
                   placeholder="https://ejemplo.com/recurso.png"
                   className="flex-1 h-10 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs font-mono"
                 />
-                {imageUrl && (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) && (
-                  <button
-                    type="button"
-                    onClick={handleDownloadCloudCover}
-                    disabled={isDownloadingCloudCover}
-                    className="px-3 h-10 bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/40 hover:border-emerald-400 rounded-lg text-emerald-200 font-bold text-xs flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-sm disabled:opacity-50"
-                    title="Descargar esta imagen de la nube y guardarla permanentemente en el servidor local"
-                  >
-                    {isDownloadingCloudCover ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
-                    ) : (
-                      <Download className="h-4 w-4 text-emerald-400" />
-                    )}
-                    <span className="hidden sm:inline">Guardar en local</span>
-                  </button>
-                )}
                 <button
                   type="button"
-                  onClick={() => pcCoverInputRef.current?.click()}
+                  onClick={() => setIsDownloadsPickerOpen(true)}
                   disabled={isUploadingCoverPC}
                   className="px-3 h-10 bg-sky-950/60 hover:bg-sky-900/80 border border-sky-500/40 hover:border-sky-400 rounded-lg text-sky-200 font-bold text-xs flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-sm disabled:opacity-50"
-                  title="Cargar imagen desde tu PC y respaldarla permanentemente en GitHub"
+                  title="Buscar automáticamente en tu carpeta Descargas o subir desde tu PC"
                 >
                   {isUploadingCoverPC ? (
                     <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
                   ) : (
                     <UploadCloud className="h-4 w-4 text-sky-400" />
                   )}
-                  <span className="hidden sm:inline">Subir PC (GitHub)</span>
+                  <span className="hidden sm:inline">Subir PC (Descargas)</span>
                 </button>
                 <button
                   type="button"
@@ -2568,13 +2518,6 @@ export function ArticleEditor() {
                   <span className="hidden sm:inline">Galería</span>
                 </button>
               </div>
-
-              {imageUrl && imageUrl.startsWith("/images/") && (
-                <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono">
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Imagen guardada permanentemente en el servidor local ({imageUrl})</span>
-                </div>
-              )}
 
               {coverUploadNotification && (
                 <div className="p-2.5 rounded-lg bg-sky-950/70 border border-sky-500/40 text-sky-200 text-xs flex items-center gap-2 animate-in fade-in duration-200">
@@ -2693,160 +2636,6 @@ export function ArticleEditor() {
                 </div>
               </div>
             )}
-
-            {/* Galería de Múltiples Imágenes para la Ficha / Infobox */}
-            <div className="p-4 bg-secondary/30 rounded-xl border border-border/70 space-y-3.5 mt-2">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-primary" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-foreground">
-                    Imágenes de la Ficha / Infobox ({infoboxImages.length})
-                  </span>
-                </div>
-                <span className="text-[11px] text-muted-foreground">
-                  Permite alternar entre varias ilustraciones (pestañas) en la ficha del artículo
-                </span>
-              </div>
-
-              {/* Formulario para agregar una nueva imagen al infobox */}
-              <div className="p-3 bg-card/60 rounded-lg border border-border/60 flex flex-col gap-2">
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="url"
-                    value={newInfoboxImgUrl}
-                    onChange={(e) => setNewInfoboxImgUrl(e.target.value)}
-                    placeholder="URL de imagen adicional (ej: /images/... o https://...)"
-                    className="flex-1 h-9 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs font-mono"
-                  />
-                  <input
-                    type="text"
-                    value={newInfoboxImgLabel}
-                    onChange={(e) => setNewInfoboxImgLabel(e.target.value)}
-                    placeholder="Nombre pestaña (ej: Forma Bestia, Armadura...)"
-                    className="sm:w-56 h-9 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs"
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={newInfoboxImgCaption}
-                    onChange={(e) => setNewInfoboxImgCaption(e.target.value)}
-                    placeholder="Pie de foto opcional para esta imagen"
-                    className="flex-1 h-9 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!newInfoboxImgUrl.trim()) return;
-                      const newItem: InfoboxImageItem = {
-                        id: `infobox-${Date.now()}`,
-                        url: newInfoboxImgUrl.trim(),
-                        label: newInfoboxImgLabel.trim() || `Imagen ${infoboxImages.length + 1}`,
-                        caption: newInfoboxImgCaption.trim() || "",
-                        position_x: 50,
-                        position_y: 50,
-                      };
-                      setInfoboxImages((prev) => [...prev, newItem]);
-                      setNewInfoboxImgUrl("");
-                      setNewInfoboxImgLabel("");
-                      setNewInfoboxImgCaption("");
-                    }}
-                    disabled={!newInfoboxImgUrl.trim()}
-                    className="px-4 h-9 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs uppercase tracking-wider rounded-lg flex items-center gap-1.5 transition-all shadow-sm cursor-pointer disabled:opacity-50 shrink-0"
-                  >
-                    <Plus className="h-4 w-4" />
-                    <span>Añadir a la Ficha</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Lista y previsualización de imágenes agregadas */}
-              {infoboxImages.length > 0 && (
-                <div className="space-y-2 pt-1">
-                  <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider block">
-                    Ilustraciones configuradas en la Ficha:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {infoboxImages.map((img, idx) => (
-                      <div
-                        key={img.id || idx}
-                        className="flex items-center gap-2.5 p-2 rounded-lg bg-card border border-border/80 shadow-xs"
-                      >
-                        <img
-                          src={getSafeImageUrl(img.url)}
-                          alt={img.label}
-                          className="w-12 h-12 rounded object-cover border border-border shrink-0"
-                          onError={(e) => (e.currentTarget.style.display = 'none')}
-                        />
-                        <div className="flex-1 min-w-0 flex flex-col gap-1">
-                          <div className="flex items-center gap-1">
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-primary/10 text-primary font-bold">
-                              #{idx + 1}
-                            </span>
-                            <input
-                              type="text"
-                              value={img.label || ""}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                setInfoboxImages((prev) =>
-                                  prev.map((item, i) => (i === idx ? { ...item, label: val } : item))
-                                );
-                              }}
-                              placeholder={`Pestaña ${idx + 1}`}
-                              className="h-6 px-1.5 text-xs font-semibold bg-secondary/80 border border-border rounded text-foreground w-full"
-                            />
-                          </div>
-                          <input
-                            type="text"
-                            value={img.caption || ""}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setInfoboxImages((prev) =>
-                                prev.map((item, i) => (i === idx ? { ...item, caption: val } : item))
-                              );
-                            }}
-                            placeholder="Pie de foto"
-                            className="h-5 px-1.5 text-[11px] bg-secondary/50 border border-border/60 rounded text-muted-foreground w-full"
-                          />
-                        </div>
-                        <div className="flex flex-col gap-1 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (idx === 0) return;
-                              const updated = [...infoboxImages];
-                              const [moved] = updated.splice(idx, 1);
-                              updated.splice(idx - 1, 0, moved);
-                              setInfoboxImages(updated);
-                              if (idx === 1) setImageUrl(updated[0].url);
-                            }}
-                            disabled={idx === 0}
-                            className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-20 cursor-pointer"
-                            title="Subir orden"
-                          >
-                            <ChevronRight className="h-3 w-3 -rotate-90" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const updated = infoboxImages.filter((_, i) => i !== idx);
-                              setInfoboxImages(updated);
-                              if (idx === 0 && updated.length > 0) {
-                                setImageUrl(updated[0].url);
-                              }
-                            }}
-                            className="p-1 rounded hover:bg-rose-950/50 text-rose-400 hover:text-rose-200 cursor-pointer"
-                            title="Eliminar de la ficha"
-                          >
-                            <Trash2 className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
 
             {/* Tags comma input */}
             <div className="space-y-1.5">
@@ -2968,14 +2757,14 @@ export function ArticleEditor() {
                   onClick={() => setMapUrl("https://cartocraft-v2.ai.studio/#/map/map-agoog8k/no-ui?embed=true&root=map-agoog8k&markers=false&lights=true&helpers=false")}
                   className="text-[10px] px-2 py-1 bg-secondary/80 hover:bg-primary/15 hover:text-primary border border-border/80 rounded transition-all flex items-center gap-1"
                 >
-                  🗺️ Mapa General del Mundo
+                  Mapa General del Mundo
                 </button>
                 <button
                   type="button"
                   onClick={() => setMapUrl("https://cartocraft-v2.ai.studio")}
                   className="text-[10px] px-2 py-1 bg-secondary/80 hover:bg-primary/15 hover:text-primary border border-border/80 rounded transition-all flex items-center gap-1"
                 >
-                  🌐 CartoCraft Principal
+                  CartoCraft Principal
                 </button>
               </div>
             </div>
@@ -3066,7 +2855,7 @@ export function ArticleEditor() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5">
                       <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                        {embeddedGraph.type === "magias" ? "🔮 Magias Primordiales" : embeddedGraph.type === "cosmos" ? "✨ Cosmos & Relaciones" : "⚡ Subgrafo Personalizado"}
+                        {embeddedGraph.type === "magias" ? "Magias Primordiales" : embeddedGraph.type === "cosmos" ? "Cosmos & Relaciones" : "Subgrafo Personalizado"}
                       </span>
                     </div>
                     <h4 className="font-heading font-bold text-xs text-white">
@@ -3495,13 +3284,13 @@ export function ArticleEditor() {
                 <div className="flex justify-center py-4">
                   <Loader2 className="h-5 w-5 animate-spin text-primary" />
                 </div>
-              ) : !Array.isArray(backups) || backups.length === 0 ? (
+              ) : backups.length === 0 ? (
                 <p className="text-[10px] text-muted-foreground/60 italic text-center py-4">
                   No hay copias de seguridad anteriores disponibles todavía.
                 </p>
               ) : (
                 <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
-                  {(Array.isArray(backups) ? backups : []).map((bak) => {
+                  {backups.map((bak) => {
                     const createdDate = new Date(bak.createdAt);
                     const expiresDate = new Date(bak.expiresAt);
                     
@@ -4381,7 +4170,7 @@ export function ArticleEditor() {
 
                       {issue.suggestion && (
                         <div className="p-2.5 bg-card border border-primary/20 rounded-lg space-y-1.5">
-                          <p className="text-[11px] text-primary font-semibold">💡 Solución sugerida por Tarot:</p>
+                          <p className="text-[11px] text-primary font-semibold">Solución sugerida por Tarot:</p>
                           <p className="text-xs text-muted-foreground italic">"{issue.suggestion}"</p>
                           <div className="pt-1 flex justify-end">
                             <button
@@ -4445,7 +4234,7 @@ export function ArticleEditor() {
               setSummary(updated.summary);
             }
             if (updated.infobox) {
-              setInfoboxFields(Object.entries(updated.infobox).map(([k, v]) => ({ key: k, value: formatInfoboxValue(v) })));
+              setInfoboxFields(Object.entries(updated.infobox).map(([k, v]) => ({ key: k, value: String(v ?? "") })));
             }
           }}
           saveArticleDirectly={async (updated) => {
@@ -4457,7 +4246,7 @@ export function ArticleEditor() {
               setSummary(updated.summary);
             }
             if (updated.infobox) {
-              setInfoboxFields(Object.entries(updated.infobox).map(([k, v]) => ({ key: k, value: formatInfoboxValue(v) })));
+              setInfoboxFields(Object.entries(updated.infobox).map(([k, v]) => ({ key: k, value: String(v ?? "") })));
             }
             if (isEditMode && slug) {
               try {
@@ -4538,6 +4327,17 @@ export function ArticleEditor() {
               autoSaved
             });
           }}
+        />
+      )}
+
+      {/* Downloads Image Picker Modal */}
+      {isDownloadsPickerOpen && (
+        <DownloadsImagePickerModal
+          isOpen={isDownloadsPickerOpen}
+          onClose={() => setIsDownloadsPickerOpen(false)}
+          articleTitle={title || "Criatura"}
+          onSelectImageFile={handleUploadCoverFile}
+          onOpenManualFileInput={() => pcCoverInputRef.current?.click()}
         />
       )}
     </div>

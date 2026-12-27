@@ -318,26 +318,27 @@ export function ArticleTarotScribeModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-card border border-primary/30 w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+      <div className="relative bg-[#070b14]/98 border border-white/[0.12] ring-1 ring-inset ring-white/[0.04] w-full max-w-4xl rounded-2xl shadow-[0_30px_80px_-15px_rgba(0,0,0,0.9)] flex flex-col max-h-[92vh] overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4a853]/70 to-transparent z-20" />
         {/* Top Header */}
-        <div className="p-4 sm:px-6 border-b border-border flex items-center justify-between gap-4 bg-gradient-to-r from-primary/10 via-secondary/30 to-background">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/50 text-primary shadow-sm">
-              <TarotLogo className="h-6 w-6 animate-pulse" />
+        <div className="p-4 sm:px-6 border-b border-white/[0.08] flex items-center justify-between gap-4 bg-[#090e1a]/90">
+          <div className="flex items-center gap-3.5">
+            <div className="h-10 w-10 rounded-xl bg-[#d4a853]/10 flex items-center justify-center border border-[#d4a853]/40 text-[#e5c174]">
+              <TarotLogo className="h-5 w-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-heading font-bold text-base sm:text-lg text-foreground flex items-center gap-1.5">
-                  Escriba de Tarot: Importador Canónico Selectivo
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h3 className="font-heading font-bold text-base sm:text-lg text-foreground tracking-[0.04em]">
+                  Escriba de Tarot · Importación Selectiva
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/40 font-semibold">
+                <span className="text-[9px] font-mono uppercase tracking-[0.16em] px-2 py-0.5 rounded bg-[#d4a853]/12 text-[#e5c174] border border-[#d4a853]/35 font-semibold">
                   Aislamiento Canónico
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-2 flex-wrap">
+              <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-2 flex-wrap font-mono">
                 <span>Destino: <strong className="text-foreground">{article.title}</strong></span>
-                <span>•</span>
+                <span className="text-white/20">·</span>
                 <span>Categoría: <strong className="text-foreground">{article.category || "General"}</strong></span>
               </p>
             </div>
@@ -345,7 +346,7 @@ export function ArticleTarotScribeModal({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/[0.06] border border-transparent hover:border-white/[0.1] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -357,73 +358,41 @@ export function ArticleTarotScribeModal({
             /* Input / Extraction Form */
             <div className="space-y-4">
               {/* Guidance Banner */}
-              <div className="p-3.5 rounded-xl bg-primary/5 border border-primary/20 flex items-start gap-3">
-                <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <div className="text-xs text-muted-foreground leading-relaxed">
-                  <strong className="text-foreground">Extracción Exclusiva para "{article.title}":</strong> Tarot AI analizará el material que suministres, <strong className="text-primary">aislará únicamente lo que concierne a "{article.title}"</strong> y omitirá estrictamente toda historia o personaje ajeno.
+              <div className="p-3.5 rounded-xl bg-[#0a101d] border border-[#d4a853]/25 flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#d4a853] mt-1.5 shrink-0" />
+                <div className="text-xs text-muted-foreground leading-relaxed font-light">
+                  <strong className="text-foreground font-medium">Extracción Exclusiva para "{article.title}":</strong> Tarot AI aislará únicamente la información concerniente a <strong className="text-[#e5c174] font-medium">"{article.title}"</strong> y descartará cualquier entidad ajena.
                 </div>
               </div>
 
-              {/* Suministrar Crónicas de Lore Selector (Exact Match to Original Image) */}
-              <section className="bg-card border border-border/80 rounded-xl p-4 space-y-3.5 shadow-sm">
-                <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground flex items-center gap-1.5 border-b border-border/40 pb-2.5">
-                  <BookOpen className="h-4 w-4 text-primary" />
-                  <span>SUMINISTRAR CRÓNICAS DE LORE</span>
+              {/* Suministrar Crónicas de Lore Selector */}
+              <section className="bg-[#0a0f1c]/80 border border-white/[0.08] rounded-2xl p-4 space-y-3.5 shadow-lg">
+                <h3 className="font-heading font-bold text-[10px] uppercase tracking-[0.2em] text-[#e5c174] flex items-center gap-2 border-b border-white/[0.07] pb-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#d4a853]" />
+                  <span>Suministrar Crónicas de Lore</span>
                 </h3>
 
                 {/* 4 Tabs Selector */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-secondary/80 p-1.5 rounded-xl border border-border/60">
-                  <button
-                    type="button"
-                    onClick={() => setInputType("text")}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      inputType === "text" 
-                        ? "bg-card text-primary shadow-sm ring-1 ring-primary/30" 
-                        : "text-muted-foreground hover:text-foreground hover:bg-card/40"
-                    }`}
-                  >
-                    <FileText className="h-4 w-4" />
-                    <span>Texto / Códice</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInputType("url")}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      inputType === "url" 
-                        ? "bg-card text-primary shadow-sm ring-1 ring-primary/30" 
-                        : "text-muted-foreground hover:text-foreground hover:bg-card/40"
-                    }`}
-                  >
-                    <Link2 className="h-4 w-4" />
-                    <span>Vínculo / Web</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInputType("file")}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      inputType === "file" 
-                        ? "bg-card text-primary shadow-sm ring-1 ring-primary/30" 
-                        : "text-muted-foreground hover:text-foreground hover:bg-card/40"
-                    }`}
-                  >
-                    <FileUp className="h-4 w-4" />
-                    <span>Cargar Archivo</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInputType("fandom_wiki")}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      inputType === "fandom_wiki" 
-                        ? "bg-card text-primary shadow-sm ring-1 ring-primary/30" 
-                        : "text-muted-foreground hover:text-foreground hover:bg-card/40"
-                    }`}
-                  >
-                    <Layers className="h-4 w-4" />
-                    <span>Libro / Wiki</span>
-                  </button>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[#05080f] p-1 rounded-xl border border-white/[0.07]">
+                  {[
+                    { id: "text" as const, label: "Texto / Códice" },
+                    { id: "url" as const, label: "Vínculo / Web" },
+                    { id: "file" as const, label: "Archivo" },
+                    { id: "fandom_wiki" as const, label: "Libro / Wiki" },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setInputType(tab.id)}
+                      className={`py-2 px-2.5 rounded-lg text-[10px] font-heading font-bold uppercase tracking-[0.12em] transition-all cursor-pointer ${
+                        inputType === tab.id
+                          ? "bg-[#11192b] text-[#e5c174] border border-[#d4a853]/40 shadow-sm"
+                          : "text-muted-foreground hover:text-foreground hover:bg-white/[0.03] border border-transparent"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
 
                 {/* Tab 1: Text */}
@@ -568,7 +537,7 @@ export function ArticleTarotScribeModal({
                               className="text-[10px] px-2.5 py-1 bg-secondary hover:bg-secondary/80 border border-border/60 rounded-md text-foreground flex items-center gap-1 font-medium transition-all cursor-pointer"
                             >
                               <Book className="h-3 w-3 text-amber-500" />
-                              <span>📖 Guía de Arthorius y Oki (Homebrewery)</span>
+                              <span>Guía de Arthorius y Oki (Homebrewery)</span>
                             </button>
                             <button
                               type="button"
@@ -579,7 +548,7 @@ export function ArticleTarotScribeModal({
                               className="text-[10px] px-2.5 py-1 bg-secondary hover:bg-secondary/80 border border-border/60 rounded-md text-foreground flex items-center gap-1 font-medium transition-all cursor-pointer"
                             >
                               <Layers className="h-3 w-3 text-blue-500" />
-                              <span>🏰 Wiki: Caldo de Dragón</span>
+                              <span>Wiki: Caldo de Dragón</span>
                             </button>
                           </div>
                         </div>

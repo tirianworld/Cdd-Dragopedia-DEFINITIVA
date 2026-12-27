@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Spell, MagicSchool, DndClass, SpellOrigin, PrimordialMagic } from '../types';
 import { ALL_CLASSES, ALL_SCHOOLS } from '../data/spells';
-import { PRIMORDIAL_MAGICS, PRIMORDIAL_FIRST_GEN, PRIMORDIAL_SECOND_GEN } from '../data/primordialMagic';
+import { PRIMORDIAL_MAGICS } from '../data/primordialMagic';
 import { SPELL_ORIGINS } from '../data/spellOrigins';
 import { DAMAGE_TYPES } from '../data/damageTypes';
 import { SpellIcon } from './SpellIcon';
@@ -39,12 +39,12 @@ interface CustomSpellModalProps {
 }
 
 const AI_PRESETS = [
-  { label: '❄️ Frío Umbrío', prompt: 'Rayo de hielo espectral que congela el suelo y ralentiza a los enemigos' },
-  { label: '🔥 Fuego Dracónico', prompt: 'Aliento de dragón carmesí que calcina armaduras y crea ceniza cegadora' },
-  { label: '⚡ Relámpago Arcano', prompt: 'Cadena de arcos voltaicos que saltan entre enemigos y sobrecargan metal' },
-  { label: '💀 Nigromancia de Almas', prompt: 'Invocación de espectros encadenados que drenan fuerza vital' },
-  { label: '🌿 Espinas Primigenias', prompt: 'Zarcillos con espinas venenosas que brotan del suelo e inmovilizan' },
-  { label: '🛡️ Barrera Sagrada', prompt: 'Cúpula de luz celestial que absorbe daño y purifica maldiciones' },
+  { label: 'Frío Umbrío', prompt: 'Rayo de hielo espectral que congela el suelo y ralentiza a los enemigos' },
+  { label: 'Fuego Dracónico', prompt: 'Aliento de dragón carmesí que calcina armaduras y crea ceniza cegadora' },
+  { label: 'Relámpago Arcano', prompt: 'Cadena de arcos voltaicos que saltan entre enemigos y sobrecargan metal' },
+  { label: 'Nigromancia de Almas', prompt: 'Invocación de espectros encadenados que drenan fuerza vital' },
+  { label: 'Espinas Primigenias', prompt: 'Zarcillos con espinas venenosas que brotan del suelo e inmovilizan' },
+  { label: 'Barrera Sagrada', prompt: 'Cúpula de luz celestial que absorbe daño y purifica maldiciones' },
 ];
 
 export const CustomSpellModal: React.FC<CustomSpellModalProps> = ({
@@ -389,7 +389,7 @@ export const CustomSpellModal: React.FC<CustomSpellModalProps> = ({
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  ⚡ Auto
+                  Auto
                 </button>
                 <button
                   type="button"
@@ -594,20 +594,11 @@ export const CustomSpellModal: React.FC<CustomSpellModalProps> = ({
                   className="w-full bg-[#14222a] text-slate-100 rounded-lg px-3 py-2 border border-[#213540] focus:outline-hidden focus:border-[#bafafd] cursor-pointer"
                 >
                   <option value="">{language === 'es' ? '(Automática por afinidad canónica)' : '(Auto by canonical affinity)'}</option>
-                  <optgroup label={language === 'es' ? '1ª Generación (Primordiales Puras)' : '1st Generation (Pure Primordial)'}>
-                    {PRIMORDIAL_FIRST_GEN.map((p) => (
-                      <option key={p.name} value={p.name}>
-                        {language === 'es' ? p.name : p.nameEn}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label={language === 'es' ? '2ª Generación (Fusión Ávalon)' : '2nd Generation (Avalon Fusion)'}>
-                    {PRIMORDIAL_SECOND_GEN.map((p) => (
-                      <option key={p.name} value={p.name}>
-                        {language === 'es' ? p.name : p.nameEn}
-                      </option>
-                    ))}
-                  </optgroup>
+                  {PRIMORDIAL_MAGICS.map((p) => (
+                    <option key={p.name} value={p.name}>
+                      {language === 'es' ? p.name : p.nameEn}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -1046,7 +1037,7 @@ export const CustomSpellModal: React.FC<CustomSpellModalProps> = ({
                   onClick={() => setShowDescPreview(!showDescPreview)}
                   className="text-[11px] text-[#bafafd] hover:text-white font-medium cursor-pointer"
                 >
-                  {showDescPreview ? '✏️ Modo Editor' : '👁️ Vista Previa Formateada'}
+                  {showDescPreview ? 'Modo Editor' : 'Vista Previa Formateada'}
                 </button>
               </div>
 

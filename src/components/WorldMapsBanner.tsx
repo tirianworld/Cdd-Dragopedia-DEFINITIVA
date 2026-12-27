@@ -332,7 +332,7 @@ export function WorldMapsBanner() {
           idx === currentIndex ? { ...m, image: newImageUrl, isCustom: true } : m
         );
         await handleSaveCustomMaps(updatedMaps);
-        showToast(`✨ Imagen del banner "${currentMap.name}" reemplazada y guardada permanentemente.`, "success", 4000);
+        showToast(`Imagen del banner "${currentMap.name}" reemplazada y guardada permanentemente.`, "success", 4000);
       } catch (err: any) {
         showToast("Error al guardar la imagen del banner: " + (err?.message || err), "error");
       } finally {

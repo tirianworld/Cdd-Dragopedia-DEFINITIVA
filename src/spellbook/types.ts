@@ -15,8 +15,7 @@ export type PrimordialMagic =
   | 'Magia Profana'
   | 'Magia Arcana'
   | 'Magia Salvaje'
-  | 'Magia Natural'
-  | 'Magia Áurea';
+  | 'Magia Natural';
 
 export type SpellUtility =
   | 'Curación'
@@ -43,16 +42,15 @@ export type SpellTarget =
 
 export type SpellOrigin =
   | 'Infernal'
-  | 'Celestial'
   | 'Elemental'
-  | 'Feérica'
   | 'Feérico'
+  | 'Celestial'
   | 'Mortal'
   | 'Shadowfell'
   | 'Astral'
   | 'Onírico';
 
-export type GroupByDistribution = 'level' | 'primordial' | 'school' | 'origin';
+export type GroupByDistribution = 'level' | 'primordial' | 'school';
 
 export type DndClass =
   | 'Artífice'
@@ -61,12 +59,9 @@ export type DndClass =
   | 'Clérigo'
   | 'Druida'
   | 'Explorador'
-  | 'Guerrero'
   | 'Hechicero'
   | 'Mago'
-  | 'Monje'
-  | 'Paladín'
-  | 'Pícaro';
+  | 'Paladín';
 
 export interface SpellComponents {
   verbal: boolean;
@@ -151,7 +146,6 @@ export interface FilterState {
   primordialMagics: PrimordialMagic[];
   functionalities: SpellFunctionality[];
   targets: SpellTarget[];
-  origins: SpellOrigin[];
   groupBy: GroupByDistribution;
   castingTime: string;
   concentration: boolean | null;
@@ -169,5 +163,4 @@ export interface FilterState {
   onlySpellbook: boolean;
   onlyCustom?: boolean;
   onlyVanilla?: boolean;
-  onlyBg3Official?: boolean;
 }

@@ -156,7 +156,7 @@ export function SpellbookSpellPickerModal({
   </div>
 
   <div class="mt-4 pt-3 border-t border-purple-500/20 flex flex-wrap items-center justify-between text-[10px] text-stone-400 font-sans gap-2">
-    <span>📜 Clases: <strong class="text-stone-200">${classesText}</strong></span>
+    <span>Clases: <strong class="text-stone-200">${classesText}</strong></span>
     <span class="italic text-purple-400">Libro de Hechizos (spellbook-cdd.ai.studio)</span>
   </div>
 </div>`;
@@ -177,10 +177,10 @@ export function SpellbookSpellPickerModal({
     </div>
     <p class="text-xs text-muted-foreground leading-relaxed line-clamp-3">${s.description.slice(0, 220)}...</p>
     <div class="flex items-center gap-3 text-[11px] text-purple-300/90 font-medium pt-1 flex-wrap">
-      <span>⏱️ ${s.castingTime}</span>
-      <span>🎯 ${s.range}</span>
-      <span>⌛ ${s.duration}</span>
-      <span>🔮 ${comps}</span>
+      <span>${s.castingTime}</span>
+      <span>${s.range}</span>
+      <span>${s.duration}</span>
+      <span>${comps}</span>
     </div>
   </div>
 </div>`;

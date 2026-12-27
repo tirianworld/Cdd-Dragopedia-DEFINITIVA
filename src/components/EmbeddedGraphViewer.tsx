@@ -1395,8 +1395,7 @@ export function EmbeddedGraphViewer({
               </span>
             ) : nodeMap[hoveredNodeId].articleSlug ? (
               <span className="text-[10px] text-cyan-400 font-semibold flex items-center gap-1">
-                Abrir artículo ↗
-              </span>
+                Abrir artículo               </span>
             ) : null}
           </div>
           <h4 className="font-heading font-bold text-sm text-white">

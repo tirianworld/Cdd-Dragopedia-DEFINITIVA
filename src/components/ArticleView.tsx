@@ -7,11 +7,9 @@ import { useCategories } from "../context/CategoryContext";
 import { getAllArticleCategories } from "../utils/categoryHelper";
 import { syncFetch, getCachedArticles, getCachedArticleBySlugOrId } from "../utils/syncArticles";
 import { getCleanMapUrl } from "../utils/mapHelper";
-import { getSafeImageUrl, handleImageErrorWithFallback, isBlockedGeoImage, checkAndRemoveIfGeoBlockedImage } from "../utils/imageUrl";
-import { formatInfoboxValue, normalizeInfobox, getArticleInfoboxImages } from "../utils/infoboxHelper";
-import { InfoboxImageGallery } from "./InfoboxImageGallery";
-import type { InfoboxImageItem } from "../types";
-import { motion, AnimatePresence, useDragControls } from "motion/react";
+import { getSafeImageUrl, handleImageErrorWithFallback } from "../utils/imageUrl";
+import { motion, AnimatePresence, useDragControls, useScroll, useSpring } from "motion/react";
+import { ArticleSkeleton } from "./WikiSkeleton";
 import { 
   ArrowLeft, Edit, Trash2, Calendar, Link2, Loader2, BookOpen, AlertCircle, Eye, Compass,
   Play, Pause, Square, X, ChevronUp, ChevronDown, ChevronRight, Radio, SkipBack, SkipForward, Settings, MessageSquare,
@@ -29,6 +27,7 @@ import { ArticleTarotScribeModal } from "./ArticleTarotScribeModal";
 import { WebBuilderCanvas } from "./webbuilder/WebBuilderCanvas";
 import { SpellbookSpell } from "../types";
 import { getSpellIconUrl, SCHOOL_COLORS } from "./SpellbookSpellPickerModal";
+import CartoCraftApp from "../cartocraft/CartoCraftApp";
 
 function splitIntoShortPhrases(text: string): string[] {
   const sentences = text.split(/(?<=[.!?¿¡;])\s+/);
@@ -186,8 +185,6 @@ export function ArticleView() {
   const [editCategory, setEditCategory] = useState("");
   const [editExtraCategories, setEditExtraCategories] = useState<string[]>([]);
   const [editCoverImage, setEditCoverImage] = useState("");
-  const [editInfoboxImages, setEditInfoboxImages] = useState<InfoboxImageItem[]>([]);
-  const [isBlockedImage, setIsBlockedImage] = useState(false);
   const [editInfobox, setEditInfobox] = useState<Record<string, string>>({});
   const [editTimelineMarkers, setEditTimelineMarkers] = useState<any[]>([]);
   const [editContent, setEditContent] = useState("");
@@ -205,25 +202,12 @@ export function ArticleView() {
       setEditCategory(article.category || "");
       const allCats = getAllArticleCategories(article);
       setEditExtraCategories(allCats.length > 0 ? allCats : [article.category || "Personajes"]);
-      
-      const currentImg = article.image_url || (article as any).imageUrl || "";
-      if (currentImg && isBlockedGeoImage(currentImg)) {
-        setIsBlockedImage(true);
-        setEditCoverImage("");
-        // Automatically remove blocked image from article in persistent storage
-        const updated = { ...article, image_url: "" };
-        saveArticleDirectly(updated);
-      } else {
-        setIsBlockedImage(false);
-        setEditCoverImage(currentImg);
-      }
-
-      setEditInfoboxImages(getArticleInfoboxImages(article));
-      setEditInfobox(article.infobox ? normalizeInfobox(article.infobox) : {});
+      setEditCoverImage(article.image_url || "");
+      setEditInfobox(article.infobox ? { ...article.infobox } : {});
       setEditTimelineMarkers(Array.isArray(article.timeline_markers) ? [...article.timeline_markers] : []);
       setEditContent(article.content || "");
     }
-  }, [article, saveArticleDirectly]);
+  }, [article]);
 
   const handleSaveArticleVisual = async () => {
     if (!article) return;
@@ -241,8 +225,7 @@ export function ArticleView() {
       summary: editSummary.trim(),
       category: editCategory.trim(),
       extra_categories: finalExtras,
-      image_url: (editInfoboxImages.length > 0 && editInfoboxImages[0]?.url) ? editInfoboxImages[0].url : editCoverImage.trim(),
-      infobox_images: editInfoboxImages,
+      image_url: editCoverImage.trim(),
       infobox: editInfobox,
       timeline_markers: editTimelineMarkers,
       content: editContent,
@@ -970,7 +953,7 @@ export function ArticleView() {
       setLoading(true);
       const res = await syncFetch(`/api/articles/${article.id}`, { method: "DELETE" });
       if (res.ok) {
-        navigate("/");
+        navigate("/dragopedia");
       } else {
         alert("No se pudo eliminar el artículo.");
         setLoading(false);
@@ -1013,8 +996,8 @@ export function ArticleView() {
   // Load active timeline marker details
   const safeTimeline = Array.isArray(article?.timeline_markers) ? article.timeline_markers : [];
   const activeTimelineMarker = safeTimeline.find(m => m && m.id === selectedTimelineId) || safeTimeline[0] || null;
-  const rawDisplayedImageUrl = (activeTimelineMarker && activeTimelineMarker.image_url) ? activeTimelineMarker.image_url : (article?.image_url || (article as any)?.imageUrl || "");
-  const displayedImageUrl = isBlockedImage || isBlockedGeoImage(rawDisplayedImageUrl) ? "" : getSafeImageUrl(rawDisplayedImageUrl);
+  const rawDisplayedImageUrl = (activeTimelineMarker && activeTimelineMarker.image_url) ? activeTimelineMarker.image_url : (article?.image_url || "");
+  const displayedImageUrl = getSafeImageUrl(rawDisplayedImageUrl);
 
   // Safe gallery item with proxied/safe URLs
   const safeGallery = Array.isArray(article?.gallery) ? article.gallery.filter(g => g && g.url).map(g => ({
@@ -1026,7 +1009,7 @@ export function ArticleView() {
   // Process HTML body and timeline content to safely proxy external blocked images and parse graph shortcodes
   const processedContent = useMemo(() => {
     if (!article?.content) return "<p>No hay descripción para este manuscrito místico.</p>";
-    let result = article.content.replace(/src=["']([^"']+)["']/g, (_match, url) => {
+    let result = article.content.replace(/src=["'](https?:\/\/[^"']+)["']/g, (_match, url) => {
       return `src="${getSafeImageUrl(url)}"`;
     });
     // Parse markdown shortcodes like [grafo type="magias"] or [grafo]
@@ -1043,7 +1026,7 @@ export function ArticleView() {
 
   const processedTimelineContent = useMemo(() => {
     if (!activeTimelineMarker?.content) return "";
-    return activeTimelineMarker.content.replace(/src=["']([^"']+)["']/g, (_match, url) => {
+    return activeTimelineMarker.content.replace(/src=["'](https?:\/\/[^"']+)["']/g, (_match, url) => {
       return `src="${getSafeImageUrl(url)}"`;
     });
   }, [activeTimelineMarker?.content]);
@@ -1147,20 +1130,80 @@ export function ArticleView() {
     return null;
   }, [article?.embedded_graph, article?.title, article?.slug]);
 
-  if (!article && loading) {
-    return (
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 lg:py-8 space-y-6 animate-pulse">
-        <div className="h-6 w-32 bg-secondary/60 rounded-md"></div>
-        <div className="h-10 w-2/3 bg-secondary/60 rounded-lg"></div>
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
-          <div className="flex-1 min-w-0 space-y-4 w-full">
-            <div className="h-24 bg-card/60 rounded-xl border border-border/50"></div>
-            <div className="h-64 bg-card/60 rounded-xl border border-border/50"></div>
-          </div>
-          <div className="w-full lg:w-[350px] xl:w-[380px] shrink-0 h-80 bg-card/60 rounded-xl border border-border/50"></div>
-        </div>
-      </div>
+  // Reading progress bar (smooth spring)
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
+  // Zen Reading Mode state synced with Layout
+  const [isZenMode, setIsZenMode] = useState(false);
+  useEffect(() => {
+    const onZen = (e: Event) => {
+      const detail = (e as CustomEvent<{ enabled: boolean }>).detail;
+      if (detail && typeof detail.enabled === "boolean") setIsZenMode(detail.enabled);
+    };
+    window.addEventListener("dragopedia-zen-mode", onZen);
+    return () => window.removeEventListener("dragopedia-zen-mode", onZen);
+  }, []);
+
+  const toggleZenMode = () => {
+    const next = !isZenMode;
+    setIsZenMode(next);
+    window.dispatchEvent(new CustomEvent("dragopedia-zen-mode", { detail: { enabled: next } }));
+  };
+
+  // Interactive Table of Contents (TOC) extracted from rendered h2/h3 headings
+  const [tocItems, setTocItems] = useState<Array<{ id: string; text: string; level: number }>>([]);
+  const [activeTocId, setActiveTocId] = useState<string>("");
+
+  useEffect(() => {
+    const container = wikiContentRef.current;
+    if (!container || !article) {
+      setTocItems([]);
+      return;
+    }
+    const headings = Array.from(container.querySelectorAll("h2, h3")) as HTMLElement[];
+    const items: Array<{ id: string; text: string; level: number }> = [];
+    headings.forEach((h, idx) => {
+      const text = (h.textContent || "").trim();
+      if (!text) return;
+      const slugId =
+        "sec-" +
+        text
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") +
+        `-${idx}`;
+      h.id = slugId;
+      h.style.scrollMarginTop = "5.5rem";
+      items.push({ id: slugId, text, level: h.tagName === "H3" ? 3 : 2 });
+    });
+    setTocItems(items);
+    if (items.length > 0) setActiveTocId(items[0].id);
+
+    if (items.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) {
+          setActiveTocId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-80px 0px -65% 0px", threshold: 0.1 }
     );
+    headings.forEach((h) => observer.observe(h));
+    return () => observer.disconnect();
+  }, [article?.id, processedContent, isVisualEditMode]);
+
+  // Infobox media tabs (Retrato / Aspectos adicionales / Mapa)
+  const [infoboxMediaTab, setInfoboxMediaTab] = useState<string>("portrait");
+  useEffect(() => {
+    setInfoboxMediaTab("portrait");
+  }, [article?.slug]);
+
+  if (!article && loading) {
+    return <ArticleSkeleton />;
   }
 
   if (!article) {
@@ -1172,7 +1215,7 @@ export function ArticleView() {
           El artículo con identificador de registro <strong className="text-foreground">"{slug}"</strong> no pudo ser hallado en la Biblioteca Imperial de Tarot. Puede haber sido destruido o no haber sido redactado aún.
         </p>
         <Link 
-          to="/" 
+          to="/dragopedia" 
           className="inline-block text-xs font-semibold px-4 py-2 bg-secondary text-foreground hover:bg-secondary/80 rounded-md border border-border"
         >
           Volver a la Biblioteca
@@ -1182,36 +1225,58 @@ export function ArticleView() {
   }
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 py-6 lg:py-8 space-y-8">
+    <div className={`p-6 lg:p-8 space-y-8 mx-auto transition-all duration-300 ${isZenMode ? "max-w-[980px]" : "max-w-[1100px]"}`}>
+      {/* Top Luminous Reading Progress Bar */}
+      <motion.div
+        style={{
+          scaleX: smoothProgress,
+          backgroundColor: themeColor,
+          boxShadow: `0 0 12px ${themeColor}99`,
+        }}
+        className="fixed top-14 left-0 right-0 h-[2.5px] z-40 origin-left pointer-events-none"
+      />
       
       {/* Breadcrumbs & Actions bar */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-muted-foreground pb-4 border-b border-border/40">
-        <div className="flex items-center gap-2">
-          <Link to="/" className="hover:text-foreground transition-colors">Inicio</Link>
-          <span>/</span>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-muted-foreground pb-4 border-b border-border/50">
+        <div className="flex items-center gap-2 flex-wrap">
+          <Link to="/" className="hover:text-primary transition-colors font-medium">Inicio</Link>
+          <span className="text-border">/</span>
           {currentCategory ? (
-            <Link to={`/categoria/${currentCategory.slug}`} className="hover:text-foreground transition-colors">
+            <Link to={`/categoria/${currentCategory.slug}`} className="hover:text-primary transition-colors font-medium">
               {currentCategory.name}
             </Link>
           ) : (
             <span>{activeDisplayCategoryName}</span>
           )}
-          <span>/</span>
-          <span className="text-foreground font-medium">{article.title}</span>
+          <span className="text-border">/</span>
+          <span className="text-foreground font-semibold px-2 py-0.5 rounded-md bg-secondary/50 border border-border/60">{article.title}</span>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <button
+            type="button"
+            onClick={toggleZenMode}
+            title={isZenMode ? "Salir del Modo Lectura (Esc)" : "Activar Modo Lectura Inmersiva (oculta menús y widgets)"}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all font-semibold cursor-pointer shadow-sm ${
+              isZenMode
+                ? "bg-primary text-primary-foreground border-primary shadow-primary/20"
+                : "bg-secondary/70 hover:bg-secondary text-foreground hover:text-primary border-border/80 hover:border-primary/40"
+            }`}
+          >
+            {isZenMode ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5 text-primary" />}
+            <span>{isZenMode ? "Salir Zen" : "Modo Lectura"}</span>
+          </button>
+          <button
             onClick={() => setShowPrintModal(true)}
             title="Exportar a PDF / Imprimir manuscrito para sesión de rol"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 transition-all font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/70 hover:bg-secondary text-foreground hover:text-primary border border-border/80 hover:border-primary/40 transition-all font-semibold cursor-pointer shadow-sm"
           >
-            <Printer className="h-3.5 w-3.5" />
+            <Printer className="h-3.5 w-3.5 text-primary" />
             <span>Ficha / Imprimir</span>
           </button>
           <Link
             to={`/editar/${article.slug}`}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary/20 hover:bg-primary/30 border border-primary/40 text-primary transition-all font-bold"
+            className="aaa-shimmer-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/45 text-primary transition-all font-bold shadow-sm shadow-primary/10"
           >
             <Edit className="h-3.5 w-3.5" />
             <span>Modo Edición</span>
@@ -1269,11 +1334,11 @@ export function ArticleView() {
         </div>
       )}
 
-      {/* Main Layout: Left Detailed Content expands to full remaining space, Right Infobox Sidebar */}
-      <div className="flex flex-col lg:flex-row gap-8 items-start w-full">
+      {/* Main Grid: Left Detailed Content, Right Infobox Sidebar */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         
         {/* Left column: Wiki Content & Timeline */}
-        <div className="flex-1 min-w-0 space-y-8 w-full">
+        <div className="lg:col-span-2 space-y-8">
           
           {/* Main Title Banner */}
           <div>
@@ -1371,15 +1436,17 @@ export function ArticleView() {
                 </div>
               </div>
             ) : (
-              <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest" style={{ color: themeColor }}>
-                  {activeDisplayCategoryName}
-                </span>
-                <div className="flex items-center gap-3 mt-1.5">
-                  <h1 className="font-heading text-2.5xl lg:text-3.5xl font-extrabold text-foreground tracking-wide">
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] uppercase font-bold tracking-widest backdrop-blur-sm" style={{ color: themeColor, borderColor: `${themeColor}55`, backgroundColor: `${themeColor}14` }}>
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: themeColor }} />
+                  <span>{activeDisplayCategoryName}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <h1 className="font-heading text-3xl lg:text-4xl font-extrabold text-foreground tracking-wide leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
                     {article.title}
                   </h1>
                 </div>
+                <div className="h-[2px] w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${themeColor}, transparent)` }} />
               </div>
             )}
           </div>
@@ -1400,7 +1467,7 @@ export function ArticleView() {
               />
             </div>
           ) : article.summary ? (
-            <p className="text-sm text-muted-foreground/90 italic leading-relaxed border-l-3 pl-4 py-1 bg-secondary/10 rounded-r" style={{ borderLeftColor: themeColor }}>
+            <p className="text-sm sm:text-[15px] text-foreground/80 italic leading-relaxed border-l-[3px] pl-4 pr-4 py-3 bg-gradient-to-r from-secondary/35 via-secondary/15 to-transparent rounded-r-xl shadow-xs" style={{ borderLeftColor: themeColor }}>
               {article.summary}
             </p>
           ) : null}
@@ -1424,9 +1491,9 @@ export function ArticleView() {
             </div>
           )}
 
-          {/* Interactive Timeline with Dots */}
+          {/* Interactive Timeline with Dots & Smooth Unfold Animation */}
           {article.timeline_markers && article.timeline_markers.length > 0 && (
-            <div className="bg-card/45 border border-border/50 rounded-xl p-5 md:p-6 mb-2 transition-all overflow-hidden">
+            <div className="bg-gradient-to-br from-card/80 via-card/60 to-secondary/20 border border-border/70 hover:border-primary/35 rounded-2xl p-5 md:p-6 mb-2 transition-colors overflow-hidden shadow-lg shadow-black/20 ring-1 ring-inset ring-white/[0.04]">
               <div
                 role="button"
                 tabIndex={0}
@@ -1437,124 +1504,142 @@ export function ArticleView() {
                     toggleTimelineMinimized();
                   }
                 }}
-                className={`flex items-center justify-between cursor-pointer select-none ${
-                  isTimelineMinimized ? "" : "mb-6"
-                }`}
+                className="flex items-center justify-between cursor-pointer select-none group"
                 title={isTimelineMinimized ? "Desplegar Línea Temporal" : "Minimizar Línea Temporal"}
               >
                 <div className="flex items-center gap-2.5">
-                  <Calendar className="h-4.5 w-4.5 text-primary shrink-0" />
-                  <span className="font-heading font-bold text-xs uppercase tracking-widest text-foreground">
-                    Línea Temporal (Puntos de Interés)
-                  </span>
+                  <div className="h-7 w-7 rounded-lg bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
+                    <Calendar className="h-4 w-4 text-primary shrink-0" />
+                  </div>
+                  <div>
+                    <span className="font-heading font-bold text-xs uppercase tracking-widest text-foreground group-hover:text-primary transition-colors block">
+                      Línea Temporal (Puntos de Interés)
+                    </span>
+                    <span className="text-[10px] text-muted-foreground">
+                      {article.timeline_markers.length} {article.timeline_markers.length === 1 ? "hito registrado" : "hitos registrados"}
+                    </span>
+                  </div>
                 </div>
                 <ChevronDown
-                  className={`h-5 w-5 text-primary shrink-0 transition-transform duration-300 ease-in-out ${
+                  className={`h-5 w-5 text-primary shrink-0 transition-transform duration-300 ${
                     isTimelineMinimized ? "rotate-0" : "rotate-180"
                   }`}
                   strokeWidth={2.5}
                 />
               </div>
 
-              {/* Contenedor animado fluido de la línea temporal */}
-              <div
-                className={`grid transition-[grid-template-rows,opacity] duration-400 ease-in-out ${
-                  isTimelineMinimized
-                    ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                    : "grid-rows-[1fr] opacity-100"
-                }`}
-              >
-                <div className="overflow-hidden min-h-0">
-                  <div className="w-full">
-                    <div className="px-4 sm:px-8 pt-2 pb-9">
-                    <div className="relative flex items-center justify-between w-full">
-                      {/* Track container strictly between first and last dot centers */}
-                      <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-0.5 bg-border rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-primary transition-all duration-300"
-                          style={{
-                            width: `${
-                              article.timeline_markers.length > 1
-                                ? Math.min(
-                                    100,
-                                    Math.max(
-                                      0,
-                                      (Math.max(0, article.timeline_markers.findIndex((m) => m.id === selectedTimelineId)) /
-                                        (article.timeline_markers.length - 1)) *
-                                        100
-                                    )
-                                  )
-                                : 0
-                            }%`
-                          }}
-                        />
+              <AnimatePresence initial={false}>
+                {!isTimelineMinimized && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full overflow-hidden"
+                  >
+                    <div className="pt-6">
+                      <div className="px-4 sm:px-8 pt-2 pb-9">
+                        <div className="relative flex items-center justify-between w-full">
+                          {/* Track container strictly between first and last dot centers */}
+                          <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-0.5 bg-border rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-primary transition-all duration-300"
+                              style={{
+                                width: `${
+                                  article.timeline_markers.length > 1
+                                    ? Math.min(
+                                        100,
+                                        Math.max(
+                                          0,
+                                          (Math.max(0, article.timeline_markers.findIndex((m) => m.id === selectedTimelineId)) /
+                                            (article.timeline_markers.length - 1)) *
+                                            100
+                                        )
+                                      )
+                                    : 0
+                                }%`
+                              }}
+                            />
+                          </div>
+
+                          {article.timeline_markers.map((marker, idx) => {
+                            const isSelected = selectedTimelineId === marker.id;
+                            const total = article.timeline_markers!.length;
+                            const isFirst = idx === 0;
+                            const isLast = idx === total - 1 && total > 1;
+
+                            return (
+                              <div key={marker.id} className="relative flex flex-col items-center z-10">
+                                {/* Interactive Point Button */}
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedTimelineId(marker.id)}
+                                  className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative focus:outline-none cursor-pointer ${
+                                    isSelected
+                                      ? "bg-background border-primary scale-125 shadow-[0_0_14px_rgba(45,212,191,0.55)]"
+                                      : "bg-secondary border-border hover:border-primary/60 hover:scale-110"
+                                  }`}
+                                  title={marker.label}
+                                >
+                                  <div
+                                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                                      isSelected ? "bg-primary" : "bg-transparent"
+                                    }`}
+                                  />
+                                </button>
+
+                                {/* Solo mostrar el texto del punto seleccionado, alineado para no salirse de la cajetilla */}
+                                {isSelected && (
+                                  <motion.div
+                                    initial={{ opacity: 0, y: 4 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    className={`absolute top-8 whitespace-nowrap max-w-[220px] sm:max-w-[280px] truncate ${
+                                      isFirst
+                                        ? "left-0 text-left"
+                                        : isLast
+                                        ? "right-0 text-right"
+                                        : "left-1/2 -translate-x-1/2 text-center"
+                                    }`}
+                                  >
+                                    <span className="text-[10px] md:text-[11px] font-heading font-bold uppercase tracking-wider text-primary">
+                                      {marker.label}
+                                    </span>
+                                  </motion.div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
 
-                      {article.timeline_markers.map((marker, idx) => {
-                        const isSelected = selectedTimelineId === marker.id;
-                        const total = article.timeline_markers!.length;
-                        const isFirst = idx === 0;
-                        const isLast = idx === total - 1 && total > 1;
-
-                        return (
-                          <div key={marker.id} className="relative flex flex-col items-center z-10">
-                            {/* Interactive Point Button */}
-                            <button
-                              type="button"
-                              onClick={() => setSelectedTimelineId(marker.id)}
-                              className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative focus:outline-none cursor-pointer ${
-                                isSelected
-                                  ? "bg-background border-primary scale-125 shadow-[0_0_12px_rgba(var(--primary-rgb),0.6)]"
-                                  : "bg-secondary border-border hover:border-primary/60 hover:scale-110"
-                              }`}
-                              title={marker.label}
-                            >
-                              <div
-                                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                                  isSelected ? "bg-primary" : "bg-transparent"
-                                }`}
-                              />
-                            </button>
-
-                            {/* Solo mostrar el texto del punto seleccionado, alineado para no salirse de la cajetilla */}
-                            {isSelected && (
-                              <div
-                                className={`absolute top-8 whitespace-nowrap max-w-[220px] sm:max-w-[280px] truncate ${
-                                  isFirst
-                                    ? "left-0 text-left"
-                                    : isLast
-                                    ? "right-0 text-right"
-                                    : "left-1/2 -translate-x-1/2 text-center"
-                                }`}
-                              >
-                                <span className="text-[10px] md:text-[11px] font-heading font-bold uppercase tracking-wider text-primary">
-                                  {marker.label}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                      {/* Contenido del hito seleccionado en la línea temporal */}
+                      <AnimatePresence mode="wait">
+                        {activeTimelineMarker && activeTimelineMarker.content && (
+                          <motion.div
+                            key={activeTimelineMarker.id}
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                            className="mt-2 p-4 rounded-xl bg-primary/[0.06] border border-primary/20 shadow-inner"
+                          >
+                            <h4 className="font-heading font-bold text-xs text-primary uppercase tracking-wider mb-1.5">
+                              Hito: {activeTimelineMarker.label}
+                            </h4>
+                            <div 
+                              className="text-xs md:text-sm text-muted-foreground/95 leading-relaxed prose prose-invert max-w-none break-words"
+                              dangerouslySetInnerHTML={{ __html: processedTimelineContent }}
+                            />
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
-                  </div>
-
-                  {/* Contenido del hito seleccionado en la línea temporal */}
-                  {activeTimelineMarker && activeTimelineMarker.content && (
-                    <div className="mt-2 p-4 rounded-lg bg-primary/5 border border-primary/10">
-                      <h4 className="font-heading font-bold text-xs text-primary uppercase tracking-wider mb-1.5">
-                        Hito: {activeTimelineMarker.label}
-                      </h4>
-                      <div 
-                        className="text-xs md:text-sm text-muted-foreground/95 leading-relaxed prose prose-invert max-w-none break-words"
-                        dangerouslySetInnerHTML={{ __html: processedTimelineContent }}
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
-        )}
+          )}
 
           {/* Location Map Section - Justo debajo de la línea temporal */}
           {article.map_url && (() => {
@@ -1613,14 +1698,31 @@ export function ArticleView() {
                 </div>
 
                 <div className="w-full h-[480px] md:h-[540px] overflow-hidden rounded-xl border border-border bg-[#06080e] shadow-xl relative map-embed-viewport">
-                  <iframe
-                    src={cleanUrl}
-                    title="Mapa de Ubicación Interactivo"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full border-0 origin-center transition-transform duration-200"
-                    style={{ transform: `scale(${mapZoomLevel})` }}
-                    allow="geolocation; fullscreen; accelerometer; gyroscope"
-                  />
+                  {(() => {
+                    const isCarto = cleanUrl.includes("cartocraft") || cleanUrl.includes("#/map/") || cleanUrl.startsWith("/mundo");
+                    const hashMatch = cleanUrl.match(/#\/map\/([^/?#]+)/);
+                    const extractedMapId = hashMatch?.[1] ? decodeURIComponent(hashMatch[1]) : null;
+                    if (isCarto) {
+                      return (
+                        <CartoCraftApp
+                          key={`article-map-${extractedMapId || "home"}`}
+                          embedded
+                          initialMapId={extractedMapId}
+                          defaultNoUi={Boolean(extractedMapId)}
+                        />
+                      );
+                    }
+                    return (
+                      <iframe
+                        src={cleanUrl}
+                        title="Mapa de Ubicación Interactivo"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full border-0 origin-center transition-transform duration-200"
+                        style={{ transform: `scale(${mapZoomLevel})` }}
+                        allow="geolocation; fullscreen; accelerometer; gyroscope"
+                      />
+                    );
+                  })()}
                 </div>
               </div>
             );
@@ -1688,10 +1790,9 @@ export function ArticleView() {
                   title="Haz clic para ampliar la imagen"
                 >
                   <img 
-                    src={getSafeImageUrl(currentGalleryItem.url)} 
+                    src={currentGalleryItem.url} 
                     alt="Gallery item" 
                     referrerPolicy="no-referrer"
-                    onError={(e) => handleImageErrorWithFallback(e, currentGalleryItem.url)}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1719,10 +1820,9 @@ export function ArticleView() {
                         }`}
                       >
                         <img 
-                          src={getSafeImageUrl(img.url)} 
+                          src={img.url} 
                           alt="Thumbnail" 
                           referrerPolicy="no-referrer"
-                          onError={(e) => handleImageErrorWithFallback(e, img.url)}
                           className="w-full h-full object-cover"
                         />
                       </button>
@@ -1736,56 +1836,125 @@ export function ArticleView() {
         </div>
 
         {/* Right column: Wiki Infobox Sidebar Table */}
-        <aside className="w-full lg:w-[350px] xl:w-[380px] shrink-0 space-y-6">
+        <motion.aside
+          initial={{ opacity: 0, x: 14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-6 lg:sticky lg:top-20"
+        >
           
-          <div className="bg-card border border-border rounded-xl overflow-hidden shadow-lg">
+          <div className="bg-gradient-to-b from-card via-card to-secondary/20 border border-border/80 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 ring-1 ring-inset ring-white/[0.05]">
             {/* Infobox Header Title */}
             <div 
-              className="p-4 text-center font-heading font-bold text-sm tracking-widest text-foreground border-b border-border bg-gradient-to-r from-card to-secondary/30"
-              style={{ borderTop: `4px solid ${themeColor}` }}
+              className="p-4 text-center font-heading font-bold text-sm tracking-[0.14em] uppercase text-foreground border-b border-border/70 bg-gradient-to-r from-card via-secondary/35 to-card"
+              style={{ borderTop: `3px solid ${themeColor}` }}
             >
               {article.title}
             </div>
 
-            {/* Infobox image or multi-image gallery with tabs */}
-            <InfoboxImageGallery
-              images={editInfoboxImages}
-              articleTitle={article.title}
-              themeColor={themeColor}
-              isVisualEditMode={isVisualEditMode}
-              onImagesChange={async (newImages) => {
-                setEditInfoboxImages(newImages);
-                if (article) {
-                  const updated: WikiArticle = {
-                    ...article,
-                    infobox_images: newImages,
-                    image_url: newImages[0]?.url || "",
-                  };
-                  await saveArticleDirectly(updated);
-                  setArticle(updated);
-                  showToast("Imágenes de la ficha actualizadas con éxito.", "success");
-                }
-              }}
-              onImageClick={(item) => {
-                setModalImage({ url: item.url, alt: item.alt, caption: item.caption });
-              }}
-              onRemoveMainImage={async () => {
-                if (window.confirm("¿Seguro que deseas quitar la imagen principal?")) {
-                  const newImages = editInfoboxImages.slice(1);
-                  setEditInfoboxImages(newImages);
-                  if (article) {
-                    const updated = {
-                      ...article,
-                      infobox_images: newImages,
-                      image_url: newImages[0]?.url || "",
-                    };
-                    await saveArticleDirectly(updated);
-                    setArticle(updated);
-                    showToast("Imagen retirada con éxito.", "info");
-                  }
-                }
-              }}
-            />
+            {/* Infobox Media Tabs (when gallery images or map exist) */}
+            {(safeGallery.length > 0 || Boolean(article.map_url)) && (
+              <div className="flex items-center gap-1 px-2.5 py-2 bg-secondary/35 border-b border-border/60 overflow-x-auto">
+                {[
+                  { id: "portrait", label: "Retrato" },
+                  ...safeGallery.slice(0, 2).map((g, idx) => ({
+                    id: `gallery-${idx}`,
+                    label: g.caption ? g.caption.slice(0, 14) : `Aspecto ${idx + 2}`,
+                  })),
+                  ...(article.map_url ? [{ id: "map", label: "Mapa" }] : []),
+                ].map((tab) => {
+                  const isActive = infoboxMediaTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setInfoboxMediaTab(tab.id)}
+                      className={`relative px-2.5 py-1 rounded-md text-[10px] font-heading font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0 ${
+                        isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="infobox-media-tab"
+                          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                          className="absolute inset-0 rounded-md bg-primary/15 border border-primary/30 pointer-events-none"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Core Infobox image / switched tab media */}
+            {infoboxMediaTab === "map" && article.map_url ? (
+              <div className="p-5 bg-secondary/20 border-b border-border/70 flex flex-col items-center justify-center gap-3 text-center">
+                <div className="h-12 w-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center">
+                  <Compass className="h-6 w-6 text-primary" />
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Este tomo tiene una ubicación interactiva registrada en la cartografía.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => openFloatingMap(getCleanMapUrl(article.map_url!), article.title)}
+                  className="px-3.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/40 text-primary text-xs font-semibold transition-all cursor-pointer"
+                >
+                  Abrir Mapa Interactivo
+                </button>
+              </div>
+            ) : infoboxMediaTab.startsWith("gallery-") && safeGallery[Number(infoboxMediaTab.split("-")[1])] ? (
+              (() => {
+                const gItem = safeGallery[Number(infoboxMediaTab.split("-")[1])];
+                return (
+                  <div
+                    onClick={() => setModalImage({ url: gItem.url, alt: gItem.caption || article.title, caption: gItem.caption || article.title })}
+                    className="w-full h-64 border-b border-border/70 overflow-hidden relative cursor-pointer group bg-black/40"
+                    title="Haz clic para ampliar la imagen"
+                  >
+                    <img
+                      src={gItem.url}
+                      alt={gItem.caption || article.title}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                  </div>
+                );
+              })()
+            ) : displayedImageUrl ? (
+              <div 
+                onClick={() => setModalImage({ url: displayedImageUrl, alt: article.title, caption: article.title })}
+                className="w-full h-64 border-b border-border/70 overflow-hidden relative cursor-pointer group bg-black/40"
+                title="Haz clic para ampliar la imagen"
+              >
+                <img 
+                  src={displayedImageUrl} 
+                  alt={article.title} 
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => handleImageErrorWithFallback(e, rawDisplayedImageUrl)}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  style={{
+                    objectPosition: `${article.image_position_x ?? 50}% ${article.image_position_y ?? 50}%`
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                <div className="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <span className="px-2.5 py-1 rounded-lg bg-black/75 text-[10px] font-bold text-white uppercase tracking-wider backdrop-blur-md flex items-center gap-1 border border-white/20 shadow-lg">
+                    <Eye className="h-3.5 w-3.5 text-primary" /> Ampliar
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="p-8 text-center bg-secondary/15 border-b border-border flex flex-col items-center justify-center gap-2">
+                <BookOpen className="h-10 w-10 text-muted-foreground/45" />
+                <span className="text-[10px] uppercase font-bold text-muted-foreground">Registro de Ilustración Vacío</span>
+              </div>
+            )}
 
             {/* Infobox fields table list */}
             {isVisualEditMode ? (
@@ -1854,7 +2023,7 @@ export function ArticleView() {
                         {key}
                       </td>
                       <td className="p-3 text-foreground break-words font-medium">
-                        {formatInfoboxValue(value)}
+                        {value}
                       </td>
                     </tr>
                   ))}
@@ -1866,6 +2035,50 @@ export function ArticleView() {
               </div>
             )}
           </div>
+
+          {/* Interactive Sticky Table of Contents (TOC) */}
+          {tocItems.length >= 2 && (
+            <div className="bg-card/65 backdrop-blur-md border border-border/80 rounded-2xl p-4 space-y-2.5 shadow-lg ring-1 ring-inset ring-white/[0.04]">
+              <h4 className="font-heading text-[11px] font-bold uppercase tracking-widest text-foreground flex items-center gap-2 pb-2 border-b border-border/50">
+                <BookOpen className="h-3.5 w-3.5 text-primary" />
+                <span>Índice del Tomo</span>
+              </h4>
+              <nav className="space-y-1 max-h-64 overflow-y-auto pr-1">
+                {tocItems.map((item) => {
+                  const isActive = activeTocId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById(item.id);
+                        if (el) {
+                          el.scrollIntoView({ behavior: "smooth", block: "start" });
+                          setActiveTocId(item.id);
+                        }
+                      }}
+                      className={`relative w-full text-left py-1.5 rounded-lg text-xs transition-colors cursor-pointer block truncate ${
+                        item.level === 3 ? "pl-5 pr-2 text-[11px]" : "pl-3 pr-2 font-medium"
+                      } ${
+                        isActive
+                          ? "text-primary font-semibold"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="toc-active-indicator"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 rounded-lg bg-primary/12 border-l-2 border-primary pointer-events-none"
+                        />
+                      )}
+                      <span className="relative z-10">{item.text}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          )}
 
           {/* Related Articles Box links list */}
           {article.related_article_ids && article.related_article_ids.length > 0 && (
@@ -1917,9 +2130,8 @@ export function ArticleView() {
                       <div className="h-10 w-10 shrink-0 rounded-md overflow-hidden border border-border bg-secondary/30 flex items-center justify-center relative">
                         {monsterImg ? (
                           <img 
-                            src={getSafeImageUrl(monsterImg)} 
+                            src={monsterImg} 
                             alt={monsterIndex} 
-                            onError={(e) => handleImageErrorWithFallback(e, monsterImg)}
                             className="h-full w-full object-cover transition-transform group-hover:scale-110 duration-300"
                             referrerPolicy="no-referrer"
                           />
@@ -2034,18 +2246,27 @@ export function ArticleView() {
             </div>
           )}
 
-        </aside>
+        </motion.aside>
 
       </div>
 
       {/* Related Articles styled like home categories */}
       {relatedArticlesList.length > 0 && (
-        <section className="space-y-5 pt-8 border-t border-border/40">
-          <div className="flex items-center gap-2">
-            <TarotLogo className="h-4.5 w-4.5 text-primary animate-pulse" style={{ color: themeColor }} />
-            <h2 className="font-heading font-semibold text-sm text-foreground tracking-wider uppercase">
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-5 pt-8 border-t border-border/50"
+        >
+          <div className="flex items-center gap-3">
+            <div className="h-7 w-7 rounded-lg bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
+              <TarotLogo className="h-4 w-4 text-primary animate-pulse" style={{ color: themeColor }} />
+            </div>
+            <h2 className="font-heading font-semibold text-sm text-foreground tracking-wider uppercase shrink-0">
               Artículos Relacionados
             </h2>
+            <div className="hidden sm:block flex-1 h-[1px] bg-gradient-to-r from-primary/35 via-border/60 to-transparent" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {relatedArticlesList.map((rel) => {
@@ -2056,8 +2277,12 @@ export function ArticleView() {
                 <Link
                   key={rel.slug}
                   to={`/articulo/${rel.slug}`}
-                  className="group bg-card border border-border/75 rounded-xl p-5 hover:border-primary/45 transition-all hover:bg-secondary/20 hover:shadow-sm flex flex-col justify-between"
+                  className="aaa-card-glint group bg-gradient-to-br from-card via-card to-secondary/20 border border-border/75 rounded-xl p-5 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/30 flex flex-col justify-between relative overflow-hidden"
                 >
+                  <div
+                    className="absolute inset-x-0 top-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity"
+                    style={{ background: `linear-gradient(90deg, transparent, ${catColor}, transparent)` }}
+                  />
                   <div>
                     <div className="h-9 w-9 rounded-lg bg-secondary flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">
                       <CatIcon className="h-4.5 w-4.5" style={{ color: catColor }} />
@@ -2083,7 +2308,7 @@ export function ArticleView() {
               );
             })}
           </div>
-        </section>
+        </motion.section>
       )}
 
       {/* Autoformat Popup Modal */}
@@ -2204,7 +2429,7 @@ export function ArticleView() {
                             const isNatural = v.name.toLowerCase().includes("online") || v.name.toLowerCase().includes("natural") || v.name.toLowerCase().includes("neural") || v.name.toLowerCase().includes("google");
                             return (
                               <option key={v.voiceURI} value={v.voiceURI}>
-                                {v.name} {isNatural ? "✨ (Online Natural)" : "👤 (Local)"}
+                                {v.name} {isNatural ? "(Online Natural)" : "(Local)"}
                               </option>
                             );
                           })}
@@ -2233,7 +2458,7 @@ export function ArticleView() {
                             const isNatural = v.name.toLowerCase().includes("online") || v.name.toLowerCase().includes("natural") || v.name.toLowerCase().includes("neural") || v.name.toLowerCase().includes("google");
                             return (
                               <option key={v.voiceURI} value={v.voiceURI}>
-                                {v.name} {isNatural ? "✨ (Online Natural)" : "👤 (Local)"}
+                                {v.name} {isNatural ? "(Online Natural)" : "(Local)"}
                               </option>
                             );
                           })}
@@ -2265,7 +2490,7 @@ export function ArticleView() {
                           const isNatural = v.name.toLowerCase().includes("online") || v.name.toLowerCase().includes("natural") || v.name.toLowerCase().includes("neural") || v.name.toLowerCase().includes("google");
                           return (
                             <option key={v.voiceURI} value={v.voiceURI}>
-                              {v.name} {isNatural ? "✨ (Online Natural)" : "👤 (Local)"}
+                              {v.name} {isNatural ? "(Online Natural)" : "(Local)"}
                             </option>
                           );
                         })}
@@ -2438,7 +2663,7 @@ export function ArticleView() {
                       : "bg-secondary/40 border-border/40 text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  🎙️ Narrador
+                  Narrador
                 </button>
                 <button
                   onClick={loadPodcastScript}
@@ -2448,7 +2673,7 @@ export function ArticleView() {
                       : "bg-secondary/40 border-border/40 text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  📻 Podcast AI
+                  Podcast AI
                 </button>
               </div>
             </div>
@@ -2577,9 +2802,8 @@ export function ArticleView() {
                         <div className="md:col-span-5 flex flex-col items-center justify-start">
                           <div className="border-4 border-[#b89a47] rounded-xl overflow-hidden shadow-xl bg-[#58180d]/5 w-full">
                             <img 
-                              src={getSafeImageUrl(selectedMonsterImg)} 
+                              src={selectedMonsterImg} 
                               alt={selectedMonster.name_es || selectedMonster.name} 
-                              onError={(e) => handleImageErrorWithFallback(e, selectedMonsterImg)}
                               className="w-full h-60 object-cover hover:scale-105 transition-transform duration-300"
                               referrerPolicy="no-referrer"
                             />

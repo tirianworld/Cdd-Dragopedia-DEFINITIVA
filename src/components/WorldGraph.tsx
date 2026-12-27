@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate, useSearchParams, useParams } from "react-router-dom";
+import { motion, AnimatePresence } from "motion/react";
 import { WikiArticle } from "../types";
 import { getCategoryColor } from "./Layout";
 import { syncFetch } from "../utils/syncArticles";
+import { getSafeImageUrl } from "../utils/imageUrl";
 import { 
   Sparkles, ZoomIn, ZoomOut, Maximize2, Search, Loader2, ArrowRight, ArrowLeft,
   Orbit, Layers, Compass, Star, Info, X, Edit, Plus, Link as LinkIcon, Trash2, Save,
@@ -12,7 +14,6 @@ import { useVisualEditor } from "../context/VisualEditorContext";
 import { PrimordialMagicGraph } from "./PrimordialMagicGraph";
 import { GraphsHub } from "./GraphsHub";
 import { GraphShareModal } from "./GraphShareModal";
-import { formatInfoboxValue } from "../utils/infoboxHelper";
 
 // Types for the celestial graph
 export interface ConstellationNode extends WikiArticle {
@@ -560,21 +561,18 @@ export function WorldGraph() {
   const { tabParam: routeTab } = useParams<{ tabParam?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = routeTab || searchParams.get("tab") || searchParams.get("view");
-  const [activeTab, setActiveTab] = useState<"hub" | "cosmos" | "magias">(() => {
-    if (rawTab === "cosmos") return "cosmos";
-    if (rawTab === "magias") return "magias";
+  const parseTab = (t: string | null | undefined): "hub" | "cosmos" | "magias" => {
+    if (t === "cosmos") return "cosmos";
+    if (t === "magias") return "magias";
     return "hub";
-  });
+  };
+  const [activeTab, setActiveTab] = useState<"hub" | "cosmos" | "magias">(() => parseTab(rawTab));
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   // Keep activeTab in sync with URL search params and route params (e.g. browser navigation)
   useEffect(() => {
     const currentTab = routeTab || searchParams.get("tab") || searchParams.get("view");
-    if (currentTab === "cosmos" || currentTab === "magias") {
-      setActiveTab(currentTab);
-    } else {
-      setActiveTab("hub");
-    }
+    setActiveTab(parseTab(currentTab));
   }, [routeTab, searchParams]);
 
   const handleTabChange = (tab: "hub" | "cosmos" | "magias") => {
@@ -967,6 +965,39 @@ export function WorldGraph() {
       });
   }, [updateTrigger, buildSpringBonds]);
 
+  // Auto-center Cosmos whenever switching into the cosmos tab from hub/magias/genealogia
+  useEffect(() => {
+    if (activeTab !== "cosmos" || loading) return;
+    const frame = requestAnimationFrame(() => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const hasStarParam = Boolean(
+        searchParams.get("star") || searchParams.get("astro") || searchParams.get("node") ||
+        searchParams.get("constellation") || searchParams.get("constelacion")
+      );
+      if (!hasStarParam) {
+        setPanZoom({
+          x: rect.width / 2,
+          y: rect.height / 2,
+          scale: rect.width < 768 ? 0.42 : 0.62
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab, loading]);
+
+  // Global mouseup guard so panning/dragging never gets stuck if pointer leaves viewport
+  useEffect(() => {
+    const onWindowMouseUp = () => {
+      setIsPanning(false);
+      setDraggingNodeId(null);
+      draggedTargetRef.current = null;
+    };
+    window.addEventListener("mouseup", onWindowMouseUp);
+    return () => window.removeEventListener("mouseup", onWindowMouseUp);
+  }, []);
+
   // Handle Star Drag Start
   const handleStarMouseDown = useCallback((e: React.MouseEvent, node: ConstellationNode) => {
     e.stopPropagation();
@@ -1045,27 +1076,40 @@ export function WorldGraph() {
     draggedTargetRef.current = null;
   }, []);
 
-  const handleZoomIn = () => {
-    setPanZoom((prev) => ({ ...prev, scale: Math.min(2.8, prev.scale * 1.25) }));
-  };
+  const zoomAroundCenter = useCallback((factor: number) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    const drawerOffset = rect && rect.width >= 1024 && selectedNode ? 384 : 0;
+    const cx = rect ? (rect.width - drawerOffset) / 2 : 0;
+    const cy = rect ? rect.height / 2 : 0;
+    setPanZoom((prev) => {
+      const newScale = Math.max(0.18, Math.min(3.2, prev.scale * factor));
+      if (!rect) return { ...prev, scale: newScale };
+      const ratio = newScale / prev.scale;
+      return {
+        x: cx - (cx - prev.x) * ratio,
+        y: cy - (cy - prev.y) * ratio,
+        scale: newScale
+      };
+    });
+  }, [selectedNode]);
 
-  const handleZoomOut = () => {
-    setPanZoom((prev) => ({ ...prev, scale: Math.max(0.18, prev.scale * 0.8) }));
-  };
+  const handleZoomIn = () => zoomAroundCenter(1.25);
+  const handleZoomOut = () => zoomAroundCenter(0.8);
 
   // Center on a specific constellation or whole sky
   const flyToConstellation = (cluster: ConstellationCluster | null) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const midX = rect.width / 2;
+    const drawerOffset = rect.width >= 1024 && selectedNode ? 384 : 0;
+    const midX = (rect.width - drawerOffset) / 2;
     const midY = rect.height / 2;
 
     if (!cluster) {
       setSelectedConstellationId(null);
       setPanZoom({
-        x: midX,
+        x: rect.width / 2,
         y: midY,
-        scale: rect.width < 768 ? 0.40 : 0.58
+        scale: rect.width < 768 ? 0.42 : 0.62
       });
       return;
     }
@@ -1079,11 +1123,12 @@ export function WorldGraph() {
     });
   };
 
-  // Fly to a specific star
+  // Fly to a specific star (accounting for right-hand drawer width on desktop)
   const flyToStar = (node: ConstellationNode) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const midX = rect.width / 2;
+    const drawerOffset = rect.width >= 1024 ? 384 : 0;
+    const midX = (rect.width - drawerOffset) / 2;
     const midY = rect.height / 2;
     const targetScale = 1.45;
 
@@ -1098,6 +1143,9 @@ export function WorldGraph() {
 
   const handleReset = () => {
     const { nodes: resetNodes, clusters: resetClusters } = buildRelationshipConstellations(articles);
+    nodesRef.current = resetNodes;
+    clustersRef.current = resetClusters;
+    buildSpringBonds(resetNodes, resetClusters);
     setNodes(resetNodes);
     setClusters(resetClusters);
     setSelectedConstellationId(null);
@@ -1107,7 +1155,7 @@ export function WorldGraph() {
       setPanZoom({
         x: rect.width / 2,
         y: rect.height / 2,
-        scale: rect.width < 768 ? 0.40 : 0.58
+        scale: rect.width < 768 ? 0.42 : 0.62
       });
     }
   };
@@ -1155,17 +1203,19 @@ export function WorldGraph() {
     return searchResults.map((n) => n.id);
   }, [searchQuery, searchResults]);
 
-  // Active highlighted star network (selected star + its connected neighbors)
+  // Active highlighted star network (bidirectional: both outgoing & incoming connected neighbors)
   const activeStarNetwork = useMemo(() => {
     const activeId = hoveredNodeId || selectedNode?.id;
     if (!activeId) return null;
-    const activeNode = nodeLookup[activeId];
-    if (!activeNode) return null;
+    if (!nodeLookup[activeId]) return null;
 
     const set = new Set<string>([activeId]);
-    (activeNode.related_article_ids || []).forEach(id => set.add(id));
+    links.forEach((l) => {
+      if (l.from.id === activeId) set.add(l.to.id);
+      else if (l.to.id === activeId) set.add(l.from.id);
+    });
     return set;
-  }, [hoveredNodeId, selectedNode, nodeLookup]);
+  }, [hoveredNodeId, selectedNode, nodeLookup, links]);
 
   if (activeTab === "hub") {
     return (
@@ -1173,6 +1223,90 @@ export function WorldGraph() {
         onSelectGraph={(tab) => handleTabChange(tab)}
         articlesCount={articles.length}
       />
+    );
+  }
+
+  const renderTabSwitcher = (
+    <div className="flex items-center gap-1 bg-[#080d18]/85 backdrop-blur-xl border border-primary/20 rounded-xl p-1 shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.06] pointer-events-auto interactive-ui">
+      {/* Return to Hub button */}
+      <button
+        onClick={() => handleTabChange("hub")}
+        className="px-3 py-1.5 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-[0.14em] flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-all cursor-pointer border-r border-border/60 pr-3"
+        title="Volver al compendio de grafos"
+      >
+        <ArrowLeft className="w-3 h-3 text-primary" />
+        <span>Compendio</span>
+      </button>
+
+      {/* Magias Primordiales Tab */}
+      <button
+        onClick={() => handleTabChange("magias")}
+        className={`relative px-3.5 py-1.5 rounded-lg text-[10px] font-heading font-bold uppercase tracking-[0.14em] flex items-center gap-2 transition-colors cursor-pointer ${
+          activeTab === "magias"
+            ? "text-white"
+            : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        {activeTab === "magias" && (
+          <motion.span
+            layoutId="graph-active-tab"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="absolute inset-0 rounded-lg bg-gradient-to-r from-purple-600/90 via-indigo-600/90 to-cyan-600/90 border border-purple-400/40 shadow-md shadow-purple-950/60 pointer-events-none"
+          />
+        )}
+        <span className="relative z-10">Magias Primordiales</span>
+        <span className="relative z-10 text-[9px] px-1.5 py-0.2 rounded bg-black/30 border border-white/15 font-mono">
+          6
+        </span>
+      </button>
+
+      {/* Grafo del Cosmos Tab */}
+      <button
+        onClick={() => handleTabChange("cosmos")}
+        className={`relative px-3.5 py-1.5 rounded-lg text-[10px] font-heading font-bold uppercase tracking-[0.14em] flex items-center gap-2 transition-colors cursor-pointer ${
+          activeTab === "cosmos"
+            ? "text-primary-foreground"
+            : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        {activeTab === "cosmos" && (
+          <motion.span
+            layoutId="graph-active-tab"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="absolute inset-0 rounded-lg bg-primary shadow-md shadow-primary/25 pointer-events-none"
+          />
+        )}
+        <span className="relative z-10">Cosmos</span>
+        <span className="relative z-10 text-[9px] px-1.5 py-0.2 rounded bg-black/25 font-mono">
+          {articles.length || 290}
+        </span>
+      </button>
+
+      {/* Share Graph Button */}
+      <button
+        type="button"
+        onClick={() => setIsShareModalOpen(true)}
+        className="px-3 py-1.5 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-primary hover:bg-secondary/60 transition-all cursor-pointer border-l border-border/60 pl-3"
+        title="Compartir este grafo por enlace (compatible con Discord)"
+      >
+        <span className="hidden sm:inline">Compartir</span>
+      </button>
+    </div>
+  );
+
+  if (activeTab === "magias") {
+    return (
+      <>
+        <PrimordialMagicGraph
+          wikiArticles={articles}
+          tabSelector={renderTabSwitcher}
+        />
+        <GraphShareModal
+          isOpen={isShareModalOpen}
+          onClose={() => setIsShareModalOpen(false)}
+          defaultGraph="magias"
+        />
+      </>
     );
   }
 
@@ -1192,79 +1326,6 @@ export function WorldGraph() {
           </p>
         </div>
       </div>
-    );
-  }
-
-  const renderTabSwitcher = (
-    <div className="flex items-center gap-1.5 bg-[#0c101c]/95 backdrop-blur-xl border border-border/90 rounded-2xl p-1 shadow-2xl pointer-events-auto interactive-ui">
-      {/* Return to Hub button */}
-      <button
-        onClick={() => handleTabChange("hub")}
-        className="px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-all cursor-pointer border-r border-border/60 pr-2.5"
-        title="Volver al compendio de grafos"
-      >
-        <ArrowLeft className="w-3.5 h-3.5 text-purple-400" />
-        <span className="font-semibold">Volver a Grafos</span>
-      </button>
-
-      {/* Magias Primordiales Tab */}
-      <button
-        onClick={() => handleTabChange("magias")}
-        className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-          activeTab === "magias"
-            ? "bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 text-white shadow-md shadow-purple-950/60 border border-purple-400/40"
-            : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
-        }`}
-      >
-        <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
-        <span>Magias Primordiales</span>
-        <span className="text-[9.5px] px-1.5 py-0.2 rounded-full bg-purple-950/70 border border-purple-500/40 text-purple-200 font-mono">
-          6 Polos
-        </span>
-      </button>
-
-      {/* Grafo del Cosmos Tab */}
-      <button
-        onClick={() => handleTabChange("cosmos")}
-        className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-          activeTab === "cosmos"
-            ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-            : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
-        }`}
-      >
-        <Orbit className="w-3.5 h-3.5" />
-        <span>Grafo del Cosmos</span>
-        <span className="text-[9.5px] px-1.5 py-0.2 rounded-full bg-black/30 font-mono">
-          {articles.length}
-        </span>
-      </button>
-
-      {/* Share Graph Button */}
-      <button
-        type="button"
-        onClick={() => setIsShareModalOpen(true)}
-        className="px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-all cursor-pointer border-l border-border/60 pl-2.5"
-        title="Compartir este grafo por enlace (compatible con Discord)"
-      >
-        <Share2 className="w-3.5 h-3.5 text-cyan-400" />
-        <span className="hidden sm:inline">Compartir</span>
-      </button>
-    </div>
-  );
-
-  if (activeTab === "magias") {
-    return (
-      <>
-        <PrimordialMagicGraph
-          wikiArticles={articles}
-          tabSelector={renderTabSwitcher}
-        />
-        <GraphShareModal
-          isOpen={isShareModalOpen}
-          onClose={() => setIsShareModalOpen(false)}
-          defaultGraph="magias"
-        />
-      </>
     );
   }
 
@@ -1362,41 +1423,39 @@ export function WorldGraph() {
           )}
         </div>
 
-        {/* Visual Clarity Toolbar */}
-        <div className="bg-[#0e1320]/80 backdrop-blur-md border border-border/80 p-1.5 rounded-xl shadow-xl flex items-center gap-1">
+        {/* Visual Clarity Toolbar (AAA Minimalist) */}
+        <div className="bg-[#080d18]/85 backdrop-blur-xl border border-primary/20 p-1 rounded-xl shadow-2xl ring-1 ring-inset ring-white/[0.05] flex items-center gap-1">
           {/* Toggle Inter-Constellation Ley Lines */}
           <button
             onClick={() => setShowInterLinks(!showInterLinks)}
             title={showInterLinks ? "Ocultar hebras entre constelaciones (Mayor Claridad)" : "Mostrar todas las hebras cruzadas"}
-            className={`px-2 py-1 rounded-lg text-[10px] font-medium flex items-center gap-1 transition-all ${
-              showInterLinks ? "bg-secondary/70 text-foreground" : "text-muted-foreground hover:bg-secondary/40"
+            className={`px-2.5 py-1 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              showInterLinks ? "bg-primary/15 text-primary border border-primary/30" : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
             }`}
           >
-            <Layers className="w-3 h-3 text-primary" />
-            <span className="hidden sm:inline">Hebras Cruzadas</span>
+            Hebras
           </button>
 
           {/* Toggle Nebulas */}
           <button
             onClick={() => setShowNebulas(!showNebulas)}
             title={showNebulas ? "Ocultar Nebulosas de Cúmulo" : "Mostrar Nebulosas"}
-            className={`px-2 py-1 rounded-lg text-[10px] font-medium flex items-center gap-1 transition-all ${
-              showNebulas ? "bg-secondary/70 text-foreground" : "text-muted-foreground hover:bg-secondary/40"
+            className={`px-2.5 py-1 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              showNebulas ? "bg-primary/15 text-primary border border-primary/30" : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
             }`}
           >
-            <Sparkles className="w-3 h-3 text-amber-400" />
-            <span className="hidden sm:inline">Nebulosas</span>
+            Nebulosas
           </button>
 
           {/* Toggle Grid */}
           <button
             onClick={() => setShowCoordinateGrid(!showCoordinateGrid)}
             title="Cuadrícula Celeste de Astrolabio"
-            className={`p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-all ${
-              showCoordinateGrid ? "text-primary" : ""
+            className={`px-2.5 py-1 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              showCoordinateGrid ? "bg-primary/15 text-primary border border-primary/30" : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"
             }`}
           >
-            <Compass className="w-3.5 h-3.5" />
+            Astrolabio
           </button>
 
           {/* Label density cycle */}
@@ -1407,38 +1466,39 @@ export function WorldGraph() {
               else setLabelDensity("major");
             }}
             title={`Etiquetas: ${labelDensity === "all" ? "Todas las Estrellas" : labelDensity === "major" ? "Solo Estrellas Alfa/Beta" : "Solo al Enfocar"}`}
-            className="px-2 py-1 rounded-lg text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 flex items-center gap-1"
+            className="px-2.5 py-1 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-all cursor-pointer"
           >
-            <Star className="w-3 h-3 text-yellow-400" />
-            <span className="capitalize">{labelDensity === "all" ? "Todas" : labelDensity === "major" ? "Principales" : "Foco"}</span>
+            {labelDensity === "all" ? "Todas" : labelDensity === "major" ? "Principales" : "Foco"}
           </button>
         </div>
       </div>
 
       {/* 4. Bottom Left Floating Controls */}
-      <div className="absolute bottom-4 left-4 z-20 flex items-center gap-1.5 bg-[#0e1320]/90 backdrop-blur-md border border-border/80 p-1.5 rounded-xl shadow-2xl pointer-events-auto interactive-ui">
+      <div className="absolute bottom-4 left-4 z-20 flex items-center gap-1 bg-[#080d18]/85 backdrop-blur-xl border border-primary/20 p-1.5 rounded-xl shadow-2xl ring-1 ring-inset ring-white/[0.05] pointer-events-auto interactive-ui">
         <button 
           onClick={handleZoomIn} 
           title="Acercar Telescopio"
-          className="p-2 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors cursor-pointer"
+          className="p-1.5 text-muted-foreground hover:text-primary hover:bg-secondary/60 rounded-lg transition-colors cursor-pointer"
         >
           <ZoomIn className="h-4 w-4" />
         </button>
+        <span className="text-[10px] font-mono text-muted-foreground px-1.5 min-w-[40px] text-center select-none">
+          {Math.round(panZoom.scale * 100)}%
+        </span>
         <button 
           onClick={handleZoomOut} 
           title="Alejar Telescopio"
-          className="p-2 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors cursor-pointer"
+          className="p-1.5 text-muted-foreground hover:text-primary hover:bg-secondary/60 rounded-lg transition-colors cursor-pointer"
         >
           <ZoomOut className="h-4 w-4" />
         </button>
-        <span className="w-px h-5 bg-border/60 mx-0.5" />
+        <span className="w-px h-4 bg-border/60 mx-1" />
         <button 
           onClick={handleReset} 
           title="Reorganizar Cosmos"
-          className="px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg flex items-center gap-1.5 transition-colors font-medium cursor-pointer"
+          className="px-3 py-1.5 text-[10px] font-heading font-bold uppercase tracking-[0.14em] text-muted-foreground hover:text-primary hover:bg-secondary/60 rounded-lg transition-colors cursor-pointer"
         >
-          <Maximize2 className="h-3.5 w-3.5 text-primary" />
-          <span>Alinear Cosmos</span>
+          Alinear Cosmos
         </button>
       </div>
 
@@ -1846,28 +1906,57 @@ export function WorldGraph() {
         </svg>
       </div>
 
-      {/* 6. Selected Star Lore Drawer / Astronomical Codex */}
+      {/* 6. Selected Star Lore Drawer / Astronomical Codex (AAA Animated) */}
+      <AnimatePresence>
       {selectedNode && (
-        <div className="w-full lg:w-88 shrink-0 bg-[#0c101c]/95 border-t lg:border-t-0 lg:border-l border-border backdrop-blur-xl p-6 flex flex-col justify-between z-30 shadow-2xl relative interactive-ui animate-in slide-in-from-right duration-300">
+        <motion.aside
+          key={selectedNode.id}
+          initial={{ x: 42, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: 42, opacity: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full lg:w-96 shrink-0 bg-[#080d18]/92 border-t lg:border-t-0 lg:border-l border-primary/20 backdrop-blur-2xl p-6 flex flex-col justify-between z-30 shadow-2xl shadow-black/60 relative interactive-ui ring-1 ring-inset ring-white/[0.04]"
+        >
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+            style={{ background: `linear-gradient(90deg, transparent, ${selectedNode.constellationColor}, transparent)` }}
+          />
           <button
             onClick={() => setSelectedNode(null)}
-            className="absolute top-4 right-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+            className="absolute top-4 right-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
             title="Cerrar Ficha Astral"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="space-y-5 overflow-y-auto max-h-[45vh] lg:max-h-full pr-1 scrollbar-thin">
+          <div className="space-y-5 overflow-y-auto max-h-[45vh] lg:max-h-full pr-1">
             {/* Constellation affiliation header */}
             <div className="flex items-center gap-2">
               <span 
-                className="w-2.5 h-2.5 rounded-full shadow-sm" 
-                style={{ backgroundColor: selectedNode.constellationColor }} 
+                className="w-2 h-2 rounded-full" 
+                style={{ backgroundColor: selectedNode.constellationColor, boxShadow: `0 0 10px ${selectedNode.constellationColor}99` }} 
               />
-              <span className="text-[10px] uppercase font-bold tracking-wider" style={{ color: selectedNode.constellationColor }}>
+              <span className="text-[10px] font-heading uppercase font-bold tracking-[0.2em]" style={{ color: selectedNode.constellationColor }}>
                 {selectedNode.constellationName}
               </span>
             </div>
+
+            {/* Optional Portrait Preview */}
+            {getSafeImageUrl(selectedNode.image_url) && (
+              <div className="w-full h-36 rounded-xl overflow-hidden border border-border/70 relative bg-black/40">
+                <img
+                  src={getSafeImageUrl(selectedNode.image_url)}
+                  alt={selectedNode.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    (e.currentTarget.parentElement as HTMLElement).style.display = "none";
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              </div>
+            )}
 
             {/* Title & Spectral Magnitude */}
             <div>
@@ -1909,7 +1998,7 @@ export function WorldGraph() {
                   {Object.entries(selectedNode.infobox).slice(0, 5).map(([k, v]) => (
                     <div key={k} className="grid grid-cols-2 text-xs">
                       <span className="text-muted-foreground font-medium">{k}</span>
-                      <span className="text-foreground truncate font-mono text-[11px]">{formatInfoboxValue(v)}</span>
+                      <span className="text-foreground truncate font-mono text-[11px]">{v}</span>
                     </div>
                   ))}
                 </div>
@@ -2036,14 +2125,14 @@ export function WorldGraph() {
 
             <button
               onClick={() => navigate(`/articulo/${selectedNode.slug}`)}
-              className="w-full h-10 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl flex items-center justify-center gap-2 text-xs font-semibold transition-all shadow-lg shadow-primary/20 active:scale-95 cursor-pointer"
+              className="aaa-shimmer-btn w-full h-10 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg flex items-center justify-center gap-2 text-[11px] font-heading font-bold uppercase tracking-[0.14em] transition-all shadow-lg shadow-primary/20 active:scale-95 cursor-pointer"
             >
               <span>Abrir Pergamino Completo</span>
-              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
-        </div>
+        </motion.aside>
       )}
+      </AnimatePresence>
 
       {/* Share Modal */}
       <GraphShareModal

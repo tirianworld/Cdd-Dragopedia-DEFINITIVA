@@ -250,7 +250,7 @@ export function EditableBannerWrapper({
       );
       if (onCustomImageChange) onCustomImageChange(savedUrl);
 
-      showToast(`✨ Banner guardado: figuras sin deformar y suelo alargado hasta los márgenes.`, "success", 4000);
+      showToast(`Banner guardado: figuras sin deformar y suelo alargado hasta los márgenes.`, "success", 4000);
       setIsBgModalOpen(false);
     } catch (err: any) {
       console.error("Error uploading processed banner:", err);
@@ -379,7 +379,7 @@ export function EditableBannerWrapper({
           );
           if (onCustomImageChange) onCustomImageChange(savedUrl);
 
-          showToast(`✨ Banner guardado: siluetas sin deformar y suelo alargado hasta los márgenes.`, "success", 4500);
+          showToast(`Banner guardado: siluetas sin deformar y suelo alargado hasta los márgenes.`, "success", 4500);
         } catch (err: any) {
           console.error("Error uploading banner image:", err);
           showToast(err?.message || "No se pudo guardar el banner.", "error");
@@ -525,7 +525,7 @@ export function EditableBannerWrapper({
     }
 
     if (commitImmediate) {
-      persistBannerSettings({ scale: clamped }, `✨ Escalado guardado (${clamped}%) para todos los dispositivos`);
+      persistBannerSettings({ scale: clamped }, `Escalado guardado (${clamped}%) para todos los dispositivos`);
       scaleInteractionTimeoutRef.current = setTimeout(() => {
         isInteractingWithScaleRef.current = false;
       }, 2000);
@@ -552,7 +552,7 @@ export function EditableBannerWrapper({
     }
 
     if (commitImmediate) {
-      persistBannerSettings({ offsetY: clamped }, `✨ Posición guardada (${clamped > 0 ? `+${clamped}` : clamped}px) para todos los dispositivos`);
+      persistBannerSettings({ offsetY: clamped }, `Posición guardada (${clamped > 0 ? `+${clamped}` : clamped}px) para todos los dispositivos`);
       scaleInteractionTimeoutRef.current = setTimeout(() => {
         isInteractingWithScaleRef.current = false;
       }, 2000);
@@ -578,7 +578,7 @@ export function EditableBannerWrapper({
     const nextFit: "contain" | "cover" = currentFit === "contain" ? "cover" : "contain";
     await persistBannerSettings(
       { fit: nextFit },
-      `✨ Ajuste cambiado a: ${nextFit === "contain" ? "Proporcional sin deformar" : "Cubrir completo"} (guardado para todos los dispositivos)`
+      `Ajuste cambiado a: ${nextFit === "contain" ? "Proporcional sin deformar" : "Cubrir completo"} (guardado para todos los dispositivos)`
     );
   };
 
@@ -589,8 +589,8 @@ export function EditableBannerWrapper({
     await persistBannerSettings(
       { transparent: nextVal },
       nextVal
-        ? "✨ Fondo transparente activado para todos los dispositivos."
-        : "✨ Fondo con tarjeta activado para todos los dispositivos."
+        ? "Fondo transparente activado para todos los dispositivos."
+        : "Fondo con tarjeta activado para todos los dispositivos."
     );
   };
 
@@ -601,8 +601,8 @@ export function EditableBannerWrapper({
     await persistBannerSettings(
       { tint: nextVal },
       nextVal
-        ? "✨ Filtro de color Antiguos (#232e33) activado para todos los dispositivos."
-        : "✨ Filtro desactivado (color original) para todos los dispositivos."
+        ? "Filtro de color Antiguos (#232e33) activado para todos los dispositivos."
+        : "Filtro desactivado (color original) para todos los dispositivos."
     );
   };
 
@@ -646,7 +646,7 @@ export function EditableBannerWrapper({
       );
       if (onCustomImageChange) onCustomImageChange(null);
 
-      showToast(`✨ Banner de "${label || bannerKey}" restablecido al diseño original para todos los dispositivos.`, "info", 3500);
+      showToast(`Banner de "${label || bannerKey}" restablecido al diseño original para todos los dispositivos.`, "info", 3500);
     } catch (err: any) {
       showToast("Error al restablecer el banner.", "error");
     } finally {
@@ -668,7 +668,7 @@ export function EditableBannerWrapper({
       try {
         const { dataUrl, removedClusters, removedPixels } = cleanStrayPixelsOnCanvas(img, 80);
         if (removedClusters === 0) {
-          showToast("✨ La silueta ya está limpia; no se encontraron píxeles sueltos ni motas.", "info", 3000);
+          showToast("La silueta ya está limpia; no se encontraron píxeles sueltos ni motas.", "info", 3000);
           setIsUploading(false);
           return;
         }
@@ -710,7 +710,7 @@ export function EditableBannerWrapper({
         if (onCustomImageChange) onCustomImageChange(savedUrl);
 
         showToast(
-          `✨ Se eliminaron automáticamente ${removedClusters} grupo(s) de píxeles sueltos (${removedPixels} px) fuera de las siluetas.`,
+          `Se eliminaron automáticamente ${removedClusters} grupo(s) de píxeles sueltos (${removedPixels} px) fuera de las siluetas.`,
           "success",
           4500
         );
@@ -799,7 +799,7 @@ export function EditableBannerWrapper({
         if (onCustomImageChange) onCustomImageChange(savedUrl);
 
         showToast(
-          `✨ Trazos calados y suelo alargado a los márgenes con éxito (${result.strokePixels.toLocaleString()} px de detalles).`,
+          `Trazos calados y suelo alargado a los márgenes con éxito (${result.strokePixels.toLocaleString()} px de detalles).`,
           "success",
           4500
         );
@@ -1221,7 +1221,7 @@ export function EditableBannerWrapper({
                         onClick={() => {
                           persistBannerSettings(
                             { scale: manualScale, offsetY: manualOffsetY },
-                            "✨ Escalado guardado para todos los dispositivos con éxito."
+                            "Escalado guardado para todos los dispositivos con éxito."
                           );
                           setIsScalePopoverOpen(false);
                           isInteractingWithScaleRef.current = false;

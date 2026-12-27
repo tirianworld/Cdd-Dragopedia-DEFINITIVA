@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { X, Send, BookOpen, FilePlus, Loader2, Minimize2, Maximize2, Edit2, Paperclip, FileText, Check, History, Plus, MessageSquare, Trash2, ArrowLeft, ExternalLink, Menu, Orbit, Sparkles, Compass } from "lucide-react";
+import { X, Send, BookOpen, FilePlus, Loader2, Minimize2, Maximize2, Edit2, Paperclip, FileText, Check, History, Plus, MessageSquare, Trash2, ArrowLeft, ExternalLink, Menu, Orbit, Sparkles, Compass, Copy, RefreshCw, Volume2, VolumeX, Mic, MicOff, Square, Pin, Download, Search, BookMarked } from "lucide-react";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { TarotLogo, TarotAISeal } from "./TarotLogo";
 import { renderTarotContent, extractCleanChatMessage } from "../utils/tarotFormatter";
@@ -45,20 +45,53 @@ interface PendingEdit {
   changeInstructions?: string;
 }
 
+interface WikiSource {
+  title: string;
+  slug: string;
+  category?: string;
+  summary?: string;
+  reason?: string;
+}
+
+interface AgentProcessStep {
+  id: string;
+  title: string;
+  tool: string;
+  status: "done" | "warning";
+  durationMs: number;
+  summary: string;
+  metrics?: string;
+}
+
 interface ChatMessage {
   role: "user" | "model";
   text: string;
   suggestedAction?: SuggestedAction | null;
   executionResult?: ExecutionResult | null;
   attachedFileName?: string;
+  sources?: WikiSource[];
+  responseMode?: string;
+  agentSteps?: AgentProcessStep[];
+  engineUsed?: "llm_wiki_agent" | "local_wiki_agent";
+  followUps?: string[];
 }
 
 interface ChatThread {
   id: string;
   title: string;
   createdAt: number;
+  pinned?: boolean;
   history: ChatMessage[];
 }
+
+type TarotResponseMode = "preciso" | "profundo" | "resumen" | "comparar";
+
+const RESPONSE_MODES: { id: TarotResponseMode; label: string; desc: string }[] = [
+  { id: "preciso", label: "Preciso", desc: "Respuesta directa y exacta" },
+  { id: "profundo", label: "Profundo", desc: "Investigación exhaustiva en la wiki" },
+  { id: "resumen", label: "Resumen", desc: "Síntesis rápida en puntos clave" },
+  { id: "comparar", label: "Comparar", desc: "Análisis paralelo entre entidades" },
+];
 
 function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
   const [internalIsOpen, setInternalIsOpen] = useState(standalone ? true : false);
@@ -191,6 +224,72 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
   const [editingText, setEditingText] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+
+  // ChatGPT / Gemini power-user states (Wiki-Only)
+  const [responseMode, setResponseMode] = useState<TarotResponseMode>("preciso");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [threadSearch, setThreadSearch] = useState("");
+  const [renamingThreadId, setRenamingThreadId] = useState<string | null>(null);
+  const [renamingThreadTitle, setRenamingThreadTitle] = useState("");
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
+  const [isRecordingVoice, setIsRecordingVoice] = useState(false);
+  const [expandedStepsMap, setExpandedStepsMap] = useState<Record<number, boolean>>({});
+  const [liveAgentStage, setLiveAgentStage] = useState<number>(0);
+
+  // Animate live multi-process stage indicator while agent is working
+  useEffect(() => {
+    if (!isLoading) {
+      setLiveAgentStage(0);
+      return;
+    }
+    setLiveAgentStage(1);
+    const t1 = window.setTimeout(() => setLiveAgentStage(2), 450);
+    const t2 = window.setTimeout(() => setLiveAgentStage(3), 950);
+    const t3 = window.setTimeout(() => setLiveAgentStage(4), 1550);
+    const t4 = window.setTimeout(() => setLiveAgentStage(5), 2200);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+      window.clearTimeout(t4);
+    };
+  }, [isLoading]);
+
+  const shouldUseEditChatEndpoint = (text: string, hasAttachment: boolean): boolean => {
+    if (hasAttachment) return true;
+    return /\b(crea un articulo|crear articulo|edita el articulo|editar articulo|modifica el articulo|borra el articulo|eliminar articulo|entrelaza todos|reconstruye la linea)\b/i.test(
+      text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    );
+  };
+
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const recognitionRef = useRef<any>(null);
+
+  // Auto-resize standalone textarea like ChatGPT / Gemini
+  useEffect(() => {
+    if (!textareaRef.current) return;
+    textareaRef.current.style.height = "auto";
+    textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 180)}px`;
+  }, [message]);
+
+  // Clean up speech synthesis & recognition on unmount
+  useEffect(() => {
+    return () => {
+      try {
+        window.speechSynthesis?.cancel();
+      } catch {
+        // ignore
+      }
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // ignore
+      }
+      abortControllerRef.current?.abort();
+    };
+  }, []);
   
   // Multimodal file attachment
   const [attachedFile, setAttachedFile] = useState<{
@@ -321,6 +420,194 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
     }
   };
 
+  const handleTogglePinThread = (threadId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setThreads((prev) =>
+      prev.map((t) => (t.id === threadId ? { ...t, pinned: !t.pinned } : t))
+    );
+  };
+
+  const handleCommitRenameThread = (threadId: string) => {
+    const trimmed = renamingThreadTitle.trim();
+    if (trimmed) {
+      setThreads((prev) =>
+        prev.map((t) => (t.id === threadId ? { ...t, title: trimmed } : t))
+      );
+    }
+    setRenamingThreadId(null);
+    setRenamingThreadTitle("");
+  };
+
+  const stripHtmlToPlainText = (html: string): string => {
+    const div = document.createElement("div");
+    div.innerHTML = html || "";
+    return (div.textContent || div.innerText || "").replace(/\n{3,}/g, "\n\n").trim();
+  };
+
+  const handleCopyMessage = async (idx: number, rawText: string) => {
+    try {
+      const plain = stripHtmlToPlainText(renderTarotContent(rawText || ""));
+      await navigator.clipboard.writeText(plain);
+      setCopiedIdx(idx);
+      setTimeout(() => setCopiedIdx((prev) => (prev === idx ? null : prev)), 2000);
+    } catch {
+      // ignore clipboard error
+    }
+  };
+
+  const handleSpeakMessage = (idx: number, rawText: string) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speakingIdx === idx) {
+      window.speechSynthesis.cancel();
+      setSpeakingIdx(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const plain = stripHtmlToPlainText(renderTarotContent(rawText || ""));
+    if (!plain) return;
+    const utterance = new SpeechSynthesisUtterance(plain);
+    utterance.lang = "es-ES";
+    utterance.rate = 1.02;
+    utterance.onend = () => setSpeakingIdx(null);
+    utterance.onerror = () => setSpeakingIdx(null);
+    setSpeakingIdx(idx);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const handleToggleVoiceInput = () => {
+    if (typeof window === "undefined") return;
+    const SpeechRecognitionCtor =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognitionCtor) {
+      alert("Tu navegador no soporta dictado por voz.");
+      return;
+    }
+    if (isRecordingVoice) {
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // ignore
+      }
+      setIsRecordingVoice(false);
+      return;
+    }
+    const recognition = new SpeechRecognitionCtor();
+    recognition.lang = "es-ES";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onresult = (event: any) => {
+      const transcript = event?.results?.[0]?.[0]?.transcript || "";
+      if (transcript) {
+        setMessage((prev) => (prev ? `${prev} ${transcript}` : transcript));
+      }
+    };
+    recognition.onerror = () => setIsRecordingVoice(false);
+    recognition.onend = () => setIsRecordingVoice(false);
+    recognitionRef.current = recognition;
+    setIsRecordingVoice(true);
+    recognition.start();
+  };
+
+  const handleStopGeneration = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+      setIsLoading(false);
+    }
+  };
+
+  const handleExportMarkdown = () => {
+    const lines: string[] = [
+      `# ${activeThread.title} — Tarot AI (Solo Wiki)`,
+      `_Exportado el ${new Date().toLocaleString()}_`,
+      "",
+    ];
+    history.forEach((m) => {
+      lines.push(m.role === "model" ? "## Tarot AI" : "## Tú");
+      lines.push(stripHtmlToPlainText(m.role === "model" ? renderTarotContent(m.text || "") : m.text));
+      if (m.sources && m.sources.length > 0) {
+        lines.push("");
+        lines.push("**Fuentes de la Wiki:** " + m.sources.map((s) => `${s.title} (/articulo/${s.slug})`).join(" · "));
+      }
+      lines.push("");
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tarot-ai-${activeThread.title.toLowerCase().replace(/[^a-z0-9]+/gi, "-").slice(0, 32) || "consulta"}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRegenerateMessage = async (modelIdx: number) => {
+    if (isLoading) return;
+    // Find the nearest preceding user message
+    let userIdx = -1;
+    for (let i = modelIdx - 1; i >= 0; i--) {
+      if (history[i]?.role === "user") {
+        userIdx = i;
+        break;
+      }
+    }
+    if (userIdx === -1) return;
+    const promptText = history[userIdx].text;
+    const truncatedHistory = history.slice(0, userIdx);
+    setHistory([...truncatedHistory, history[userIdx]]);
+    setIsLoading(true);
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    try {
+      const endpoint = shouldUseEditChatEndpoint(promptText, false) ? "/api/ai/chat" : "/api/ai/agent";
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: promptText,
+          history: truncatedHistory.slice(-10),
+          clientCategories: getSerializableCategories(),
+          responseMode,
+          categoryFilter,
+        }),
+      });
+      if (!response.ok) throw new Error("Error al regenerar respuesta.");
+      const data = await response.json();
+      const rawExtracted =
+        (typeof data?.message === "string" && data.message.trim())
+          ? data.message
+          : (typeof data?.response === "string" && data.response.trim())
+            ? data.response
+            : "<p>Tarot no ha devuelto un texto legible.</p>";
+      setHistory((prev) => [
+        ...prev,
+        {
+          role: "model",
+          text: extractCleanChatMessage(rawExtracted),
+          suggestedAction: data.suggestedAction || null,
+          executionResult: data.executionResult || null,
+          sources: Array.isArray(data.sources) ? data.sources : [],
+          responseMode: data.responseMode || responseMode,
+          agentSteps: Array.isArray(data.agentSteps) ? data.agentSteps : undefined,
+          engineUsed: data.engineUsed,
+          followUps: Array.isArray(data.followUps) ? data.followUps : undefined,
+        },
+      ]);
+    } catch (error: any) {
+      if (error?.name !== "AbortError") {
+        setHistory((prev) => [
+          ...prev,
+          { role: "model", text: `<p class="text-red-400">Error al regenerar: ${error?.message || "Inténtalo de nuevo."}</p>` },
+        ]);
+      }
+    } finally {
+      abortControllerRef.current = null;
+      setIsLoading(false);
+    }
+  };
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -363,13 +650,19 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/ai/chat", {
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      const endpoint = shouldUseEditChatEndpoint(updatedText, false) ? "/api/ai/chat" : "/api/ai/agent";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           message: updatedText,
           history: truncatedHistory.slice(-10), // Context of previous messages
-          clientCategories: getSerializableCategories()
+          clientCategories: getSerializableCategories(),
+          responseMode,
+          categoryFilter
         })
       });
 
@@ -400,7 +693,12 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             role: "model",
             text: extractedText,
             suggestedAction: data.suggestedAction || null,
-            executionResult: data.executionResult || null
+            executionResult: data.executionResult || null,
+            sources: Array.isArray(data.sources) ? data.sources : [],
+            responseMode: data.responseMode || responseMode,
+            agentSteps: Array.isArray(data.agentSteps) ? data.agentSteps : undefined,
+            engineUsed: data.engineUsed,
+            followUps: Array.isArray(data.followUps) ? data.followUps : undefined
           }
         ]);
 
@@ -420,15 +718,17 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
         throw new Error(serverError);
       }
     } catch (error: any) {
+      if (error?.name === "AbortError") return;
       console.error("Tarot Chatbot Edit Error:", error);
       setHistory((prev) => [
         ...prev,
         {
           role: "model",
-          text: `<p className="text-red-400 font-medium">Error al consultar los archivos de Tarot:</p><p className="text-xs text-foreground/80 mt-1">${error.message || "Error al conectar con el servidor. Inténtalo de nuevo."}</p>`
+          text: `<p class="text-red-400 font-medium">Error al consultar los archivos de Tarot:</p><p class="text-xs text-foreground/80 mt-1">${error.message || "Error al conectar con el servidor. Inténtalo de nuevo."}</p>`
         }
       ]);
     } finally {
+      abortControllerRef.current = null;
       setIsLoading(false);
     }
   };
@@ -453,7 +753,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
           ...prev,
           {
             role: "model",
-            text: `<p class="text-primary font-medium">✨ Modificación aplicada con éxito en la enciclopedia real.</p>`,
+            text: `<p class="text-primary font-medium">Modificación aplicada con éxito en la enciclopedia real.</p>`,
             executionResult: data.executionResult || {
               success: true,
               action: pending.isBatch ? "batch_modify_articles" : pending.isNew ? "chat_direct_edit_create" : pending.isDelete ? "chat_direct_edit_delete" : "chat_direct_edit_update",
@@ -534,7 +834,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             ...prev,
             {
               role: "model",
-              text: "<p class=\"text-primary font-medium\">✨ Modificación aplicada con éxito en la enciclopedia real.</p>",
+              text: "<p class=\"text-primary font-medium\">Modificación aplicada con éxito en la enciclopedia real.</p>",
               executionResult: data.executionResult || null
             }
           ]);
@@ -579,14 +879,21 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
         base64Data: currentAttachment.base64Data
       } : null;
 
-      const response = await fetch("/api/ai/chat", {
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      const endpoint = shouldUseEditChatEndpoint(userMessage, Boolean(payloadAttachment)) ? "/api/ai/chat" : "/api/ai/agent";
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           message: userMessage,
           history: history.slice(-10), // Limit history context
           attachment: payloadAttachment,
-          clientCategories: getSerializableCategories()
+          clientCategories: getSerializableCategories(),
+          responseMode,
+          categoryFilter
         })
       });
 
@@ -617,7 +924,12 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             role: "model",
             text: extractedText,
             suggestedAction: data.suggestedAction || null,
-            executionResult: data.executionResult || null
+            executionResult: data.executionResult || null,
+            sources: Array.isArray(data.sources) ? data.sources : [],
+            responseMode: data.responseMode || responseMode,
+            agentSteps: Array.isArray(data.agentSteps) ? data.agentSteps : undefined,
+            engineUsed: data.engineUsed,
+            followUps: Array.isArray(data.followUps) ? data.followUps : undefined
           }
         ]);
 
@@ -643,15 +955,17 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
         throw new Error(serverError);
       }
     } catch (error: any) {
+      if (error?.name === "AbortError") return;
       console.error("Tarot Chatbot Send Error:", error);
       setHistory((prev) => [
         ...prev,
         {
           role: "model",
-          text: `<p className="text-red-400 font-medium">Error al consultar los archivos de Tarot:</p><p className="text-xs text-foreground/80 mt-1">${error.message || "Error al conectar con el servidor. Inténtalo de nuevo."}</p>`
+          text: `<p class="text-red-400 font-medium">Error al consultar los archivos de Tarot:</p><p class="text-xs text-foreground/80 mt-1">${error.message || "Error al conectar con el servidor. Inténtalo de nuevo."}</p>`
         }
       ]);
     } finally {
+      abortControllerRef.current = null;
       setIsLoading(false);
     }
   };
@@ -814,7 +1128,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             {standalone && (
               <button
                 type="button"
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/dragopedia")}
                 className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-secondary hover:bg-secondary/80 text-foreground border border-border/50 transition-colors flex items-center gap-1.5 mr-2"
               >
                 <ArrowLeft className="w-3 h-3" />
@@ -1205,9 +1519,6 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             <p className="text-xs text-foreground/90 line-clamp-2">
               {pendingConfirmation.instructions || pendingConfirmation.changeInstructions || pendingConfirmation.summary || pendingConfirmation.title || "Aplicar cambios directamente sobre los artículos oficiales."}
             </p>
-            <p className="text-[11px] text-primary font-medium">
-              Contraseña de administrador requerida: <strong className="font-mono bg-primary/20 px-1 py-0.5 rounded">OKI</strong>
-            </p>
             <div className="flex items-center gap-2 pt-0.5">
               <button
                 type="button"
@@ -1221,7 +1532,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                     ? "Aplicar edición masiva"
                     : pendingConfirmation.isDelete
                     ? "Confirmar eliminación"
-                    : "Consagrar con OKI"}
+                    : "Aplicar al artículo real"}
                 </span>
               </button>
               <button
@@ -1262,8 +1573,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             onChange={(e) => setMessage(e.target.value)}
             placeholder={
               pendingConfirmation
-                ? "Introduce la contraseña 'OKI' o pulsa Consagrar..."
-                : "Pregunta a Tarot, o pídele crear o editar un tomo (clave: OKI)..."
+                ? "Escribe 'confirmar' (o 'cancelar')..."
+                : "Pregunta a Tarot, o pídele editar un tomo..."
             }
             className={`flex-1 text-xs bg-background border rounded-xl px-3 py-2.5 outline-none text-foreground placeholder:text-muted-foreground/60 transition-colors ${
               pendingConfirmation ? "border-primary/60 focus:border-primary" : "border-border/80 focus:border-primary/45"
@@ -1300,79 +1611,192 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
           </div>
         </div>
 
-        {/* New Chat Button */}
-        <div className="p-3">
+        {/* New Chat Button & Thread Search */}
+        <div className="p-3 space-y-2.5">
           <button
             type="button"
             onClick={() => {
               handleCreateNewThread();
               if (isMobile) setIsMobileSidebarOpen(false);
             }}
-            className="w-full py-2.5 px-3 rounded-xl bg-primary/10 hover:bg-primary/15 border border-primary/25 text-xs font-semibold text-primary flex items-center justify-center gap-2 transition-all cursor-pointer group"
+            className="aaa-shimmer-btn w-full py-2.5 px-3 rounded-xl bg-primary text-primary-foreground text-[11px] font-heading font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-all cursor-pointer group shadow-lg shadow-primary/20"
           >
-            <Plus className="w-4 h-4 transition-transform group-hover:rotate-90 duration-300" />
-            Nueva Consulta
+            <Plus className="w-3.5 h-3.5 transition-transform group-hover:rotate-90 duration-300" />
+            <span>Nueva Consulta</span>
           </button>
+
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-muted-foreground/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={threadSearch}
+              onChange={(e) => setThreadSearch(e.target.value)}
+              placeholder="Buscar en chats..."
+              className="w-full h-8 pl-8 pr-3 rounded-lg bg-[#05080f] border border-white/[0.08] focus:border-[#d4a853]/45 text-[11px] text-foreground placeholder:text-muted-foreground/50 outline-none transition-all"
+            />
+          </div>
         </div>
 
-        {/* Threads List */}
-        <div className="flex-1 overflow-y-auto px-3 pb-4 space-y-1.5 scrollbar-thin">
-          {threads.map((thread) => {
-            const isActive = thread.id === activeThreadId;
-            return (
-              <div
-                key={thread.id}
-                onClick={() => {
-                  setActiveThreadId(thread.id);
-                  if (isMobile) setIsMobileSidebarOpen(false);
-                }}
-                className={`w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2.5 cursor-pointer transition-all ${
-                  isActive
-                    ? "bg-primary/10 border-primary/25 text-foreground shadow-sm"
-                    : "bg-transparent border-transparent hover:bg-secondary/40 text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <MessageSquare className={`w-4 h-4 shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
-                  <span className="text-xs truncate font-medium">{thread.title}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => handleDeleteThread(thread.id, e)}
-                  className="p-1 rounded text-muted-foreground hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0"
-                  title="Borrar consulta"
+        {/* Threads List (Pinned + Recent) */}
+        <div className="flex-1 overflow-y-auto px-3 pb-4 space-y-3 scrollbar-thin">
+          {(() => {
+            const q = threadSearch.trim().toLowerCase();
+            const filtered = threads.filter((t) => {
+              if (!q) return true;
+              if (t.title.toLowerCase().includes(q)) return true;
+              return t.history.some((m) => (m.text || "").toLowerCase().includes(q));
+            });
+            const pinnedList = filtered.filter((t) => t.pinned);
+            const recentList = filtered.filter((t) => !t.pinned);
+
+            const renderThreadRow = (thread: ChatThread) => {
+              const isActive = thread.id === activeThreadId;
+              const isRenaming = renamingThreadId === thread.id;
+              return (
+                <div
+                  key={thread.id}
+                  onClick={() => {
+                    if (isRenaming) return;
+                    setActiveThreadId(thread.id);
+                    if (isMobile) setIsMobileSidebarOpen(false);
+                  }}
+                  className={`group/thread relative w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-all ${
+                    isActive
+                      ? "bg-white/[0.05] border-[#d4a853]/35 text-foreground shadow-sm"
+                      : "bg-transparent border-transparent hover:bg-white/[0.03] text-muted-foreground hover:text-foreground"
+                  }`}
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
+                  {isActive && (
+                    <motion.span
+                      layoutId="tarot-active-thread"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[#d4a853]"
+                    />
+                  )}
+                  <div className="flex items-center gap-2 min-w-0 flex-1 pl-1">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                        thread.pinned ? "bg-[#d4a853]" : isActive ? "bg-[#e5c174]" : "bg-white/20"
+                      }`}
+                    />
+                    {isRenaming ? (
+                      <input
+                        autoFocus
+                        type="text"
+                        value={renamingThreadTitle}
+                        onChange={(e) => setRenamingThreadTitle(e.target.value)}
+                        onBlur={() => handleCommitRenameThread(thread.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") handleCommitRenameThread(thread.id);
+                          if (e.key === "Escape") setRenamingThreadId(null);
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-full bg-[#05080f] border border-[#d4a853]/50 rounded px-1.5 py-0.5 text-xs text-foreground outline-none"
+                      />
+                    ) : (
+                      <span className="text-xs truncate font-medium">{thread.title}</span>
+                    )}
+                  </div>
+                  {!isRenaming && (
+                    <div className="flex items-center gap-0.5 opacity-0 group-hover/thread:opacity-100 transition-opacity shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => handleTogglePinThread(thread.id, e)}
+                        className={`p-1 rounded transition-colors cursor-pointer ${
+                          thread.pinned
+                            ? "text-[#e5c174] hover:bg-[#d4a853]/15"
+                            : "text-muted-foreground/60 hover:text-[#e5c174] hover:bg-white/[0.06]"
+                        }`}
+                        title={thread.pinned ? "Desfijar" : "Fijar chat"}
+                      >
+                        <Pin className="w-3 h-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setRenamingThreadId(thread.id);
+                          setRenamingThreadTitle(thread.title);
+                        }}
+                        className="p-1 rounded text-muted-foreground/60 hover:text-foreground hover:bg-white/[0.06] transition-colors cursor-pointer"
+                        title="Renombrar"
+                      >
+                        <Edit2 className="w-3 h-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => handleDeleteThread(thread.id, e)}
+                        className="p-1 rounded text-muted-foreground/60 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                        title="Borrar consulta"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            };
+
+            return (
+              <>
+                {pinnedList.length > 0 && (
+                  <div className="space-y-1">
+                    <p className="px-2 pb-1 text-[9px] font-heading font-semibold uppercase tracking-[0.22em] text-[#d4a853]/80">
+                      Fijados
+                    </p>
+                    {pinnedList.map(renderThreadRow)}
+                  </div>
+                )}
+                <div className="space-y-1">
+                  <p className="px-2 pb-1 text-[9px] font-heading font-semibold uppercase tracking-[0.22em] text-muted-foreground/70">
+                    Recientes
+                  </p>
+                  {recentList.length > 0 ? (
+                    recentList.map(renderThreadRow)
+                  ) : (
+                    <p className="px-2 py-2 text-[11px] text-muted-foreground/50 italic">
+                      Sin coincidencias.
+                    </p>
+                  )}
+                </div>
+              </>
             );
-          })}
+          })()}
         </div>
 
         {/* Sidebar Footer Operations */}
-        <div className="p-3 border-t border-border/40 bg-[#101216] space-y-1.5">
+        <div className="p-3 border-t border-white/[0.07] bg-[#060911] space-y-1">
+          <button
+            type="button"
+            onClick={handleExportMarkdown}
+            className="w-full py-2 px-3 rounded-lg hover:bg-white/[0.04] text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground flex items-center gap-2.5 transition-all cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-primary/80" />
+            <span>Exportar Chat (.md)</span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
               navigate("/tarot-ai");
               if (isMobile) setIsMobileSidebarOpen(false);
             }}
-            className="w-full py-2 px-3 rounded-xl hover:bg-secondary/40 text-xs text-muted-foreground hover:text-foreground flex items-center gap-2.5 transition-all cursor-pointer"
+            className="w-full py-2 px-3 rounded-lg hover:bg-white/[0.04] border border-transparent hover:border-[#d4a853]/30 text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-[#e5c174] flex items-center gap-2.5 transition-all cursor-pointer"
           >
-            <TarotLogo className="w-4 h-4 text-primary animate-pulse" />
-            <span>Analizador de Tarot</span>
+            <TarotLogo className="w-3.5 h-3.5 text-[#d4a853]" />
+            <span>Escriba de Tarot AI</span>
           </button>
 
           <button
             type="button"
             onClick={() => {
-              navigate("/");
+              navigate("/dragopedia");
               if (isMobile) setIsMobileSidebarOpen(false);
             }}
-            className="w-full py-2 px-3 rounded-xl hover:bg-secondary/40 text-xs text-muted-foreground hover:text-foreground flex items-center gap-2.5 transition-all cursor-pointer"
+            className="w-full py-2 px-3 rounded-lg hover:bg-white/[0.04] text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground flex items-center gap-2.5 transition-all cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 text-muted-foreground" />
-            <span>Volver a la Dragopedia</span>
+            <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>Volver a Dragopedia</span>
           </button>
         </div>
       </div>
@@ -1381,12 +1805,19 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
 
   if (standalone) {
     return (
-      <div id="tarot-standalone" className="w-full h-screen bg-[#0B0D11] text-foreground flex overflow-hidden font-sans relative">
-        {/* Ambient background glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(200,169,110,0.03),transparent_70%)] pointer-events-none" />
+      <div id="tarot-standalone" className="w-full h-screen bg-[#05080f] text-foreground flex overflow-hidden font-body relative">
+        {/* Ambient Obsidian / Gold / Cyan Atmospheric Vignette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 50% at 60% 0%, rgba(45, 212, 191, 0.055) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 85% 95%, rgba(212, 168, 83, 0.05) 0%, transparent 60%)",
+          }}
+        />
         
         {/* Desktop Sidebar */}
-        <div className="hidden md:flex w-72 bg-[#101216] border-r border-border/40 flex-col h-full shrink-0 relative z-20">
+        <div className="hidden md:flex w-72 bg-[#070b14]/95 backdrop-blur-xl border-r border-white/[0.07] flex-col h-full shrink-0 relative z-20">
           {renderStandaloneSidebar()}
         </div>
 
@@ -1397,18 +1828,18 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
               {/* Backdrop */}
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.5 }}
+                animate={{ opacity: 0.6 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setIsMobileSidebarOpen(false)}
-                className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 md:hidden"
+                className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 md:hidden"
               />
               {/* Sliding Panel */}
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: 0 }}
                 exit={{ x: "-100%" }}
-                transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                className="fixed top-0 bottom-0 left-0 w-72 bg-[#101216] border-r border-border/40 z-50 flex flex-col h-full md:hidden shadow-2xl"
+                transition={{ type: "spring", damping: 28, stiffness: 220 }}
+                className="fixed top-0 bottom-0 left-0 w-72 bg-[#070b14] border-r border-white/[0.1] z-50 flex flex-col h-full md:hidden shadow-2xl"
               >
                 {renderStandaloneSidebar(true)}
               </motion.div>
@@ -1417,96 +1848,125 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
         </AnimatePresence>
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col h-full min-w-0 relative bg-[#0B0D11] z-10">
+        <div className="flex-1 flex flex-col h-full min-w-0 relative bg-transparent z-10">
           {/* Header */}
-          <div className="h-14 border-b border-border/40 flex items-center justify-between px-4 bg-[#101216]/50 shrink-0">
-            <div className="flex items-center gap-2">
+          <div className="h-14 border-b border-white/[0.06] flex items-center justify-between px-4 sm:px-6 bg-[#060911]/80 backdrop-blur-xl shrink-0">
+            <div className="flex items-center gap-3">
               {/* Mobile hamburger */}
               <button
                 type="button"
                 onClick={() => setIsMobileSidebarOpen(true)}
-                className="p-1.5 rounded-lg border border-border/40 hover:bg-[#101216]/80 text-muted-foreground hover:text-foreground md:hidden transition-all"
+                className="p-1.5 rounded-lg border border-white/[0.1] hover:bg-white/[0.05] text-muted-foreground hover:text-foreground md:hidden transition-all"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              
+
               <div className="flex items-center gap-2.5">
-                <div className="relative">
-                  <div className="w-8 h-8 rounded-full border border-primary/20 flex items-center justify-center bg-primary/5">
-                    <TarotAISeal className="w-6 h-6" />
-                  </div>
-                  <div className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-[#0B0D11]" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-semibold text-xs text-foreground flex items-center gap-1">
-                    Tarot AI
-                    <TarotLogo className="w-3 h-3 text-primary animate-pulse" />
-                  </h3>
-                  <p className="text-[9px] text-muted-foreground font-mono">Bibliotecario de Kaliria</p>
-                </div>
+                <TarotAISeal className="w-6 h-6" />
+                <span className="font-heading font-bold text-xs uppercase tracking-[0.14em] text-foreground">
+                  Tarot AI
+                </span>
+                <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300/90 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  Solo Wiki
+                </span>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setInlineGraphTarget({ isOpen: true, graphType: "cosmos" })}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-950/40 border border-cyan-500/40 hover:bg-cyan-900/60 text-cyan-200 transition-colors flex items-center gap-1.5 cursor-pointer"
-                title="Ver Grafos Cósmicos y de Magias Primordiales"
+              {/* Clean Wiki Category Scope Selector */}
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="hidden lg:block h-8 px-3 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] focus:border-[#d4a853]/40 text-[11px] font-medium text-foreground/85 outline-none cursor-pointer whitespace-nowrap"
+                title="Limitar la búsqueda a una categoría de la wiki"
               >
-                <Orbit className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="hidden sm:inline">Ver Grafos</span>
-              </button>
+                <option value="all" className="bg-[#080c16]">Toda la Wiki</option>
+                {(mergedCategories || [])
+                  .filter((c) => !c.parentId && !c.parentSlug)
+                  .map((c) => (
+                    <option key={c.id || c.slug} value={c.name} className="bg-[#080c16]">
+                      {c.name}
+                    </option>
+                  ))}
+              </select>
 
               <button
                 type="button"
-                onClick={() => navigate("/")}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#101216] border border-border/40 hover:bg-secondary text-foreground transition-colors flex items-center gap-1.5"
+                onClick={() => navigate("/dragopedia")}
+                className="px-3 py-1.5 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-[0.14em] bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] text-muted-foreground hover:text-foreground transition-all flex items-center gap-1.5 cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Volver a la Dragopedia</span>
+                <ArrowLeft className="w-3 h-3" />
+                <span className="hidden sm:inline">Dragopedia</span>
               </button>
             </div>
           </div>
 
           {/* Chat Messages / Workspace */}
-          <div className="flex-1 overflow-y-auto px-4 py-6 space-y-6 min-h-0 relative scrollbar-thin">
-            {/* If only welcome message, show landing style */}
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 min-h-0 relative scrollbar-thin">
+            {/* If only welcome message, show AAA Sanctuary Landing */}
             {history.length <= 1 ? (
-              <div className="max-w-3xl mx-auto h-full flex flex-col items-center justify-center py-10">
+              <div className="max-w-3xl mx-auto h-full flex flex-col items-center justify-center py-8">
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="flex flex-col items-center text-center space-y-4 px-4"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col items-center text-center space-y-5 px-4 w-full"
                 >
-                  <div className="w-20 h-20 rounded-full border border-primary/20 flex items-center justify-center bg-primary/5 shadow-[0_0_30px_rgba(200,169,110,0.15)] animate-pulse-slow">
-                    <TarotAISeal className="w-16 h-16" />
+                  {/* Sacred Astrolabe Seal */}
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute w-28 h-28 rounded-full border border-[#d4a853]/18 border-dashed animate-spin [animation-duration:45s]" />
+                    <div className="w-20 h-20 rounded-full border border-[#d4a853]/40 flex items-center justify-center bg-[#090e1a] shadow-[0_0_50px_rgba(212,168,83,0.18)]">
+                      <TarotAISeal className="w-14 h-14" />
+                    </div>
                   </div>
-                  <div>
-                    <h1 className="font-heading font-bold text-2xl md:text-3xl text-foreground tracking-tight">Tarot AI</h1>
-                    <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto leading-relaxed">
-                      El Gran Bibliotecario de la Dragopedia de Kaliria está a tu disposición para desvelar mitos, organizar conocimientos y registrar códices místicas.
+
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-center gap-3 text-[10px] font-heading font-semibold uppercase tracking-[0.28em] text-[#d4a853]/90">
+                      <span className="w-6 h-[1px] bg-[#d4a853]/60" />
+                      <span>Gran Biblioteca de Kaliria</span>
+                      <span className="w-6 h-[1px] bg-[#d4a853]/60" />
+                    </div>
+                    <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-foreground tracking-[0.06em]">
+                      Tarot AI
+                    </h1>
+                    <p className="text-xs sm:text-sm text-muted-foreground/80 max-w-md mx-auto leading-relaxed font-light">
+                      Agente multi-proceso conectado exclusivamente a los archivos de Dragopedia.
                     </p>
                   </div>
 
-                  {/* Sugerencias Rápidas de Lore y Taxonomía */}
-                  <div className="pt-2 flex flex-wrap gap-2 justify-center max-w-xl">
+                  {/* AAA 2x2 Agent Multi-Process Mission Monoliths */}
+                  <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
                     {[
-                      "¿Quiénes son Caldo de Dragón en Aeros?",
-                      "¿A qué categoría y subcategoría pertenece Caldo de Dragón C1?",
-                      "¿Quiénes son los héroes de Aeros antes de reencarnar?",
-                      "¿Qué subcategorías componen a los Jugadores?"
-                    ].map((promptText) => (
+                      {
+                        tag: "INVESTIGACIÓN MULTI-TOMO",
+                        prompt: "¿Quiénes son Caldo de Dragón en Aeros?",
+                      },
+                      {
+                        tag: "AUDITORÍA DE WIKI",
+                        prompt: "Audita el estado de la wiki: tomos sin resumen, sin portada y huérfanos",
+                      },
+                      {
+                        tag: "RED DE RELACIONES",
+                        prompt: "Analiza las relaciones y conexiones de Auros Díaz en la wiki",
+                      },
+                      {
+                        tag: "COMPARATIVA CANÓNICA",
+                        prompt: "Compara los continentes Aeros y Kaliria según la wiki",
+                      },
+                    ].map((item) => (
                       <button
-                        key={promptText}
+                        key={item.prompt}
                         type="button"
-                        onClick={() => {
-                          setMessage(promptText);
-                        }}
-                        className="text-[11px] px-3 py-1.5 rounded-full bg-card/80 border border-border/70 hover:border-primary/50 hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-all cursor-pointer shadow-sm text-left"
+                        onClick={() => setMessage(item.prompt)}
+                        className="aaa-card-glint group text-left p-4 rounded-xl bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.08] hover:border-[#d4a853]/45 transition-all cursor-pointer ring-1 ring-inset ring-white/[0.03] hover:-translate-y-0.5 shadow-lg"
                       >
-                        {promptText}
+                        <span className="block text-[9px] font-mono uppercase tracking-[0.2em] text-[#d4a853]/85 mb-1.5">
+                          {item.tag}
+                        </span>
+                        <span className="block text-xs text-foreground/85 group-hover:text-foreground leading-relaxed font-light">
+                          {item.prompt}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -1517,13 +1977,16 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 {history.map((msg, idx) => {
                   const isModel = msg.role === "model";
                   return (
-                    <div
+                    <motion.div
                       key={idx}
-                      className={`flex flex-col ${isModel ? "items-start" : "items-end"} w-full animate-fadeIn`}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className={`flex flex-col ${isModel ? "items-start" : "items-end"} w-full`}
                     >
                       {/* Role label & edit button */}
-                      <div className="flex items-center gap-2 mb-1 px-1">
-                        <span className="text-[9px] uppercase tracking-wider text-muted-foreground font-mono">
+                      <div className="flex items-center gap-2 mb-1.5 px-0.5">
+                        <span className={`text-[10px] uppercase tracking-[0.16em] font-mono ${isModel ? "text-[#e5c174]/80" : "text-muted-foreground/75"}`}>
                           {isModel ? "Tarot AI" : "Tú"}
                         </span>
                         {!isModel && editingIdx !== idx && (
@@ -1533,7 +1996,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                               setEditingIdx(idx);
                               setEditingText(msg.text);
                             }}
-                            className="text-muted-foreground hover:text-primary transition-colors p-0.5 rounded cursor-pointer"
+                            className="text-muted-foreground hover:text-[#e5c174] transition-colors p-0.5 rounded cursor-pointer"
                             title="Editar consulta"
                           >
                             <Edit2 className="w-2.5 h-2.5" />
@@ -1541,13 +2004,61 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                         )}
                       </div>
 
+                      {/* Compact Collapsible Agent Steps Pill (like ChatGPT "Thought for Xs") */}
+                      {isModel && msg.agentSteps && msg.agentSteps.length > 0 && (
+                        <div className="mb-3 w-full">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedStepsMap((prev) => ({ ...prev, [idx]: !prev[idx] }))
+                            }
+                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-[10.5px] text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            <span>{msg.agentSteps.length} procesos completados</span>
+                            <span className="text-white/25">·</span>
+                            <span className="text-[10px] text-muted-foreground/75">
+                              {expandedStepsMap[idx] ? "Ocultar" : "Ver detalle"}
+                            </span>
+                          </button>
+
+                          {expandedStepsMap[idx] && (
+                            <div className="mt-2 px-3.5 py-2.5 rounded-xl bg-[#070b14]/90 border border-white/[0.07] space-y-1.5">
+                              {msg.agentSteps.map((st, sIdx) => (
+                                <div
+                                  key={st.id || sIdx}
+                                  className="flex items-start justify-between gap-3 py-1 text-[11px] border-b border-white/[0.04] last:border-b-0"
+                                >
+                                  <div className="flex items-start gap-2 min-w-0">
+                                    <span
+                                      className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                                        st.status === "warning" ? "bg-[#d4a853]" : "bg-emerald-400"
+                                      }`}
+                                    />
+                                    <div className="min-w-0">
+                                      <span className="font-medium text-foreground/90">{st.title}</span>
+                                      <p className="text-[10.5px] text-muted-foreground/75 leading-snug mt-0.5">
+                                        {st.summary}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <span className="shrink-0 font-mono text-[9.5px] text-muted-foreground/60">
+                                    {st.metrics ? `${st.metrics} · ` : ""}{st.durationMs}ms
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       {/* Content Bubble */}
                       {!isModel && editingIdx === idx ? (
-                        <div className="w-full bg-[#101216] border border-primary/20 rounded-2xl p-3.5 space-y-2 text-left shadow-lg">
+                        <div className="w-full bg-[#0a0f1c] border border-[#d4a853]/35 rounded-2xl p-3.5 space-y-2 text-left shadow-xl">
                           <textarea
                             value={editingText}
                             onChange={(e) => setEditingText(e.target.value)}
-                            className="w-full text-xs bg-[#0B0D11] border border-border focus:border-primary/40 rounded-xl p-3 outline-none text-foreground resize-none min-h-[80px]"
+                            className="w-full text-xs bg-[#05080f] border border-white/[0.1] focus:border-[#d4a853]/50 rounded-xl p-3 outline-none text-foreground resize-none min-h-[80px]"
                             rows={3}
                             disabled={isLoading}
                           />
@@ -1555,28 +2066,26 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                             <button
                               type="button"
                               onClick={() => setEditingIdx(null)}
-                              className="px-2.5 py-1.5 rounded-xl border border-border text-[10px] text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg border border-white/[0.1] text-[10px] font-heading uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/[0.05] transition-colors cursor-pointer"
                             >
-                              <X className="w-3 h-3" />
-                              <span>Cancelar</span>
+                              Cancelar
                             </button>
                             <button
                               type="button"
                               onClick={() => handleEditSubmit(idx)}
                               disabled={!editingText.trim() || isLoading}
-                              className="px-3 py-1.5 rounded-xl bg-primary text-primary-foreground font-semibold text-[10px] hover:bg-primary/90 transition-colors flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground font-heading uppercase tracking-wider font-bold text-[10px] hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                             >
-                              <Check className="w-3 h-3" />
-                              <span>Reenviar</span>
+                              Reenviar
                             </button>
                           </div>
                         </div>
                       ) : (
                         <div
-                          className={`w-full rounded-2xl px-5 py-4 text-xs leading-relaxed transition-all shadow-sm ${
+                          className={`transition-all ${
                             isModel
-                              ? "bg-[#101216]/50 border border-border/30 text-foreground select-text markdown-body"
-                              : "bg-primary/10 border border-primary/20 text-foreground select-text text-left ml-auto max-w-[85%]"
+                              ? "w-full text-[13.5px] leading-7 text-foreground/95 select-text markdown-body"
+                              : "rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed bg-white/[0.06] border border-white/[0.09] text-foreground select-text text-left ml-auto max-w-[80%]"
                           }`}
                         >
                           {isModel ? (
@@ -1678,19 +2187,137 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                           )}
                         </div>
                       )}
-                    </div>
+                      {/* Clean Inline Wiki Sources */}
+                      {isModel && msg.sources && msg.sources.length > 0 && (
+                        <div className="mt-4 pt-3 border-t border-white/[0.06] w-full flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground/65 mr-1">
+                            Fuentes
+                          </span>
+                          {msg.sources.slice(0, 6).map((src) => (
+                            <button
+                              key={src.slug}
+                              type="button"
+                              onClick={() => navigate(`/articulo/${src.slug}`)}
+                              className="px-2.5 py-0.5 rounded-full bg-white/[0.03] hover:bg-[#d4a853]/12 border border-white/[0.08] hover:border-[#d4a853]/40 text-[11px] text-muted-foreground hover:text-[#e5c174] transition-all cursor-pointer truncate max-w-[190px]"
+                              title={`${src.title}${src.category ? ` · ${src.category}` : ""}`}
+                            >
+                              {src.title}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Subtle Message Action Toolbar */}
+                      {isModel && idx > 0 && (
+                        <div className="mt-2 flex items-center gap-1 opacity-70 hover:opacity-100 transition-opacity">
+                          <button
+                            type="button"
+                            onClick={() => handleCopyMessage(idx, msg.text)}
+                            className="px-2 py-1 rounded-md text-[10px] font-mono text-muted-foreground/75 hover:text-foreground hover:bg-white/[0.05] flex items-center gap-1 transition-colors cursor-pointer"
+                            title="Copiar respuesta"
+                          >
+                            {copiedIdx === idx ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-400" />
+                                <span className="text-emerald-400">Copiado</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" />
+                                <span>Copiar</span>
+                              </>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleRegenerateMessage(idx)}
+                            disabled={isLoading}
+                            className="px-2 py-1 rounded-md text-[10px] font-mono text-muted-foreground/75 hover:text-foreground hover:bg-white/[0.05] flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-40"
+                            title="Regenerar con el modo actual"
+                          >
+                            <RefreshCw className="w-3 h-3" />
+                            <span>Regenerar</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleSpeakMessage(idx, msg.text)}
+                            className={`px-2 py-1 rounded-md text-[10px] font-mono flex items-center gap-1 transition-colors cursor-pointer ${
+                              speakingIdx === idx
+                                ? "text-[#e5c174] bg-[#d4a853]/12"
+                                : "text-muted-foreground/75 hover:text-foreground hover:bg-white/[0.05]"
+                            }`}
+                            title={speakingIdx === idx ? "Detener lectura" : "Leer en voz alta"}
+                          >
+                            {speakingIdx === idx ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+                            <span>{speakingIdx === idx ? "Detener" : "Escuchar"}</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Follow-up suggestions on latest AI message */}
+                      {isModel && idx === history.length - 1 && !isLoading && (
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          {(msg.followUps && msg.followUps.length > 0
+                            ? msg.followUps
+                            : [
+                                "Profundiza con más datos de la wiki",
+                                "Resume en puntos clave",
+                                "¿Qué otros artículos de la wiki se conectan con esto?",
+                              ]
+                          ).map((followUp) => (
+                            <button
+                              key={followUp}
+                              type="button"
+                              onClick={() => setMessage(followUp)}
+                              className="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-[#d4a853]/12 border border-white/[0.08] hover:border-[#d4a853]/40 text-[10.5px] text-muted-foreground hover:text-[#e5c174] transition-all cursor-pointer"
+                            >
+                              {followUp}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </motion.div>
                   );
                 })}
               </div>
             )}
 
-            {/* Typing Loader Indicator */}
+            {/* Live Multi-Process Agent Execution Indicator */}
             {isLoading && (
               <div className="max-w-3xl mx-auto flex flex-col items-start animate-fadeIn">
-                <span className="text-[9px] uppercase tracking-wider text-muted-foreground mb-1 px-1 font-mono">Tarot AI</span>
-                <div className="bg-[#101216]/50 border border-primary/10 rounded-2xl px-5 py-4 flex items-center gap-3 text-xs text-muted-foreground w-full">
-                  <Loader2 className="w-4 h-4 text-primary animate-spin" />
-                  <span>Consultando los viejos pergaminos...</span>
+                <span className="text-[9px] uppercase tracking-[0.18em] text-[#e5c174]/85 mb-1.5 px-1 font-mono">
+                  Agente Tarot AI · Ejecutando procesos
+                </span>
+                <div className="bg-[#0a0f1c]/90 border border-[#d4a853]/30 rounded-2xl p-4 w-full shadow-xl space-y-2.5">
+                  {[
+                    { step: 1, label: "Planificando flujo y herramientas del agente", tool: "plan_workflow" },
+                    { step: 2, label: "Escaneando árbol taxonómico de la wiki", tool: "scan_taxonomy" },
+                    { step: 3, label: "Recuperación multi-salto en manuscritos", tool: "multi_hop_wiki_search" },
+                    { step: 4, label: "Ejecutando proceso especializado de análisis", tool: "cross_reference" },
+                    { step: 5, label: "Sintetizando respuesta verificada Solo Wiki", tool: "synthesize_wiki_only" },
+                  ].map((s) => {
+                    const done = liveAgentStage > s.step;
+                    const active = liveAgentStage === s.step;
+                    return (
+                      <div key={s.step} className="flex items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2.5">
+                          {done ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          ) : active ? (
+                            <Loader2 className="w-3.5 h-3.5 text-[#e5c174] animate-spin shrink-0" />
+                          ) : (
+                            <span className="w-2 h-2 rounded-full bg-white/15 ml-1 mr-0.5 shrink-0" />
+                          )}
+                          <span className={done ? "text-foreground/85" : active ? "text-[#e5c174] font-medium" : "text-muted-foreground/45"}>
+                            {s.label}
+                          </span>
+                        </div>
+                        <code className="text-[9px] font-mono text-muted-foreground/55">{s.tool}</code>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -1699,7 +2326,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
           </div>
 
           {/* Sticky Bottom Form & File Preview Container */}
-          <div className="p-4 bg-gradient-to-t from-[#0B0D11] via-[#0B0D11] to-transparent shrink-0">
+          <div className="p-4 bg-gradient-to-t from-[#05080f] via-[#05080f]/95 to-transparent shrink-0">
             <div className="max-w-3xl mx-auto w-full space-y-3">
               {/* Attached File Preview Chip */}
               {attachedFile && (
@@ -1756,9 +2383,6 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                   <p className="text-xs text-foreground/90 leading-relaxed">
                     {pendingConfirmation.instructions || pendingConfirmation.changeInstructions || pendingConfirmation.summary || pendingConfirmation.title || "Aplicar cambios directamente sobre los artículos oficiales."}
                   </p>
-                  <p className="text-[11px] text-primary font-medium">
-                    Contraseña de administrador requerida: <strong className="font-mono bg-primary/20 px-1.5 py-0.5 rounded">OKI</strong>
-                  </p>
                   <div className="flex items-center gap-3 pt-1">
                     <button
                       type="button"
@@ -1772,7 +2396,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                           ? "Aplicar edición masiva"
                           : pendingConfirmation.isDelete
                           ? "Confirmar eliminación"
-                          : "Consagrar con OKI"}
+                          : "Aplicar al artículo real"}
                       </span>
                     </button>
                     <button
@@ -1788,8 +2412,11 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 </div>
               )}
 
-              {/* Chat Input Floating Card */}
-              <form onSubmit={handleSend} className="bg-[#101216] border border-border/50 focus-within:border-primary/40 rounded-3xl p-2 flex items-center gap-2.5 relative transition-all shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)]">
+              {/* Power Composer Card (ChatGPT / Gemini Style · Solo Wiki) */}
+              <form
+                onSubmit={handleSend}
+                className="bg-[#090e1a]/95 backdrop-blur-xl border border-white/[0.12] focus-within:border-[#d4a853]/50 rounded-2xl p-2.5 space-y-2 relative transition-all shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/[0.04]"
+              >
                 <input
                   type="file"
                   ref={fileInputRef}
@@ -1797,46 +2424,109 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                   accept="image/*,.pdf,.doc,.docx,.txt,.md,.json,.js,.ts,.html,.css,.xml,.yaml,.yml"
                   className="hidden"
                 />
-                
-                {/* File Attachment Button */}
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="p-3 rounded-2xl border border-border/60 hover:border-primary/30 hover:bg-secondary/40 text-muted-foreground hover:text-foreground transition-all shrink-0 cursor-pointer"
-                  title="Adjuntar manuscrito (Imagen, PDF, Word, Texto...)"
-                  disabled={isLoading}
-                >
-                  <Paperclip className="w-4 h-4" />
-                </button>
 
-                {/* Text Field */}
-                <input
-                  type="text"
+                {/* Multiline Auto-Growing Textarea (Enter sends, Shift+Enter newline) */}
+                <textarea
+                  ref={textareaRef}
+                  rows={1}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      if ((message.trim() || attachedFile) && !isLoading) {
+                        handleSend();
+                      }
+                    }
+                  }}
                   placeholder={
                     pendingConfirmation
-                      ? "Introduce la contraseña 'OKI' o pulsa Consagrar..."
-                      : "Escribe tu consulta o pide crear/editar un tomo (clave: OKI)..."
+                      ? "Escribe 'confirmar' (o 'cancelar')..."
+                      : categoryFilter !== "all"
+                      ? `Pregunta sobre «${categoryFilter}»...`
+                      : "Pregunta sobre la wiki Dragopedia..."
                   }
-                  className="flex-1 text-xs bg-transparent border-0 outline-none text-foreground placeholder:text-muted-foreground/50 py-2"
+                  className="w-full text-xs sm:text-[13px] bg-transparent border-0 outline-none text-foreground placeholder:text-muted-foreground/50 px-2 pt-1 pb-0.5 resize-none max-h-[180px] leading-relaxed"
                   disabled={isLoading}
                 />
 
-                {/* Send Button */}
-                <button
-                  type="submit"
-                  disabled={(!message.trim() && !attachedFile) || isLoading}
-                  className="p-3 rounded-2xl bg-primary hover:bg-primary/95 text-primary-foreground disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center shrink-0 cursor-pointer shadow-md"
-                  title="Enviar consulta"
-                >
-                  <Send className="w-4 h-4" />
-                </button>
+                {/* Bottom Utility Bar: Modes + Attach + Voice + Send/Stop */}
+                <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06]">
+                  {/* Left: Mode Selector Pills */}
+                  <div className="flex items-center gap-1 flex-wrap">
+                    {RESPONSE_MODES.map((m) => {
+                      const active = responseMode === m.id;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setResponseMode(m.id)}
+                          title={m.desc}
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer ${
+                            active
+                              ? "bg-[#d4a853]/18 text-[#e5c174] border border-[#d4a853]/45"
+                              : "text-muted-foreground/75 hover:text-foreground hover:bg-white/[0.04] border border-transparent"
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Right: Attach + Mic + Send/Stop */}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="p-2 rounded-xl border border-white/[0.08] hover:border-[#d4a853]/40 hover:bg-white/[0.04] text-muted-foreground hover:text-[#e5c174] transition-all cursor-pointer"
+                      title="Adjuntar archivo (Imagen, PDF, Word, Texto...)"
+                      disabled={isLoading}
+                    >
+                      <Paperclip className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleVoiceInput}
+                      className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                        isRecordingVoice
+                          ? "bg-red-500/20 border-red-400/60 text-red-300 animate-pulse"
+                          : "border-white/[0.08] hover:border-[#d4a853]/40 hover:bg-white/[0.04] text-muted-foreground hover:text-[#e5c174]"
+                      }`}
+                      title={isRecordingVoice ? "Detener dictado" : "Dictar consulta por voz"}
+                      disabled={isLoading}
+                    >
+                      {isRecordingVoice ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                    </button>
+
+                    {isLoading ? (
+                      <button
+                        type="button"
+                        onClick={handleStopGeneration}
+                        className="px-3 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/50 text-red-200 text-[10px] font-heading font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer"
+                        title="Detener generación"
+                      >
+                        <Square className="w-3 h-3 fill-current" />
+                        <span>Detener</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        disabled={!message.trim() && !attachedFile}
+                        className="aaa-shimmer-btn p-2 px-3.5 rounded-xl bg-primary hover:bg-primary/95 text-primary-foreground disabled:opacity-35 disabled:cursor-not-allowed transition-all flex items-center justify-center cursor-pointer shadow-lg shadow-primary/20"
+                        title="Enviar consulta (Enter)"
+                      >
+                        <Send className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
               </form>
 
               {/* Disclaimer */}
-              <p className="text-[10px] text-center text-muted-foreground/60 leading-relaxed max-w-xl mx-auto">
-                Tarot AI puede cometer descuidos místicos. Los cambios directos al lore se aplican mediante contraseña de administrador.
+              <p className="text-[10px] text-center text-muted-foreground/45">
+                Fuente exclusiva: Dragopedia.
               </p>
             </div>
           </div>
@@ -1855,16 +2545,17 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 30 }}
+              initial={{ opacity: 0, scale: 0.9, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.85, y: 30 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className={`rounded-2xl bg-card border border-primary/20 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col backdrop-blur-lg bg-card/95 transition-all duration-300 ${
+              exit={{ opacity: 0, scale: 0.9, y: 24 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className={`relative rounded-2xl bg-[#070b14]/95 border border-white/[0.12] ring-1 ring-inset ring-white/[0.04] shadow-[0_24px_65px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col backdrop-blur-2xl transition-all duration-300 ${
                 isFullscreen 
                   ? "fixed inset-4 md:inset-10 w-auto h-auto max-w-none max-h-none mb-0 z-[60]" 
-                  : "w-96 max-w-[calc(100vw-2.5rem)] h-[550px] max-h-[80vh] mb-4"
+                  : "w-96 max-w-[calc(100vw-2.5rem)] h-[560px] max-h-[80vh] mb-4"
               }`}
             >
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4a853]/65 to-transparent z-30" />
               {renderInnerContent()}
             </motion.div>
           )}
@@ -1873,13 +2564,13 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
         {/* Launcher Button */}
         <motion.button
           id="tarot-launcher-button"
-          whileHover={{ scale: 1.08 }}
+          whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.94 }}
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-14 h-14 rounded-full flex items-center justify-center border transition-all duration-300 shadow-lg cursor-pointer ${
+          className={`w-14 h-14 rounded-full flex items-center justify-center border transition-all duration-300 shadow-2xl cursor-pointer backdrop-blur-xl ${
             isOpen
-              ? "bg-secondary text-foreground border-border"
-              : "bg-primary/15 hover:bg-primary/25 text-primary border-primary/40 hover:border-primary/60 shadow-[0_0_20px_rgba(200,169,110,0.25)]"
+              ? "bg-[#0a0f1c] text-foreground border-white/[0.15]"
+              : "bg-[#080d18]/90 hover:bg-[#0c1322] text-[#e5c174] border-[#d4a853]/45 hover:border-[#d4a853]/80 shadow-[0_0_30px_rgba(212,168,83,0.22)]"
           }`}
           title="Consultar al Gran Bibliotecario Tarot"
         >
@@ -1901,7 +2592,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
 export function TarotChatbot(props: { standalone?: boolean }) {
   return (
     <ErrorBoundary
-      fallbackTitle="El Oráculo Tarot ha sufrido una interrupción"
+      fallbackTitle="Tarot AI ha sufrido una interrupción"
       onReset={() => {
         try {
           localStorage.removeItem("tarot_chats_history");

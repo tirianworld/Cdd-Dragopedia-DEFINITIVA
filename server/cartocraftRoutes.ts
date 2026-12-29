@@ -103,7 +103,11 @@ async function resolveImageBuffer(imageUrl: string): Promise<{ imageBuffer: Buff
   return { mimeType, imageBuffer: Buffer.from(arrayBuffer) };
 }
 
-export function registerCartocraftRoutes(app: Express) {
+export interface CartocraftRouteOptions {
+  generateText?: (messages: any[], wantsJson: boolean, temperature?: number) => Promise<string>;
+}
+
+export function registerCartocraftRoutes(app: Express, options?: CartocraftRouteOptions) {
   app.post("/api/generate-ambient-effect", async (req, res) => {
     try {
       const { prompt } = req.body;
@@ -648,7 +652,7 @@ Estructura requerida del JSON:
     }
   }
 
-  // GitHub save endpoint
+  // Local-first save endpoint (persists strictly locally without online GitHub fetch)
   app.post("/api/save-github", async (req: Request, res: Response) => {
     try {
       const body = req.body && typeof req.body === "object" ? req.body : {};
@@ -670,103 +674,39 @@ Estructura requerida del JSON:
         walls,
       };
 
-      // 1. Save locally to public/data/maps.json and src/data/maps.json
+      // Save locally to public/data/maps.json and src/data/maps.json
       persistLocalMapsJson(mapsData);
 
-      // 2. Commit files to GitHub repo
-      const result = await pushFileToGitHub(
-        "src/data/maps.json",
-        JSON.stringify(mapsData, null, 2),
-        `Actualizar mapas y capas cartográficas (${nowStr})`
-      );
-
-      console.log("Datos de mapas sincronizados exitosamente con GitHub:", result?.commit?.sha);
+      console.log(`[CartoCraft Local] ${maps.length} mapas guardados localmente en maps.json.`);
       res.json({
         success: true,
-        message: "¡Mapas y cambios guardados y sincronizados con éxito en GitHub!",
-        commitSha: result?.commit?.sha,
+        source: "local",
+        message: "Mapas y efectos guardados localmente en Dragopedia.",
       });
     } catch (err: any) {
-      console.error("Error guardando en GitHub:", err);
+      console.error("Error guardando mapas localmente:", err);
       res.status(500).json({ success: false, error: err.message });
     }
   });
 
-  // Pull / Sync latest data from GitHub with full effects and animation layers (falls back to local JSON)
+  // Load latest data strictly from local storage (zero online GitHub reads)
   const handleLoadGitHub = async (_req: Request, res: Response) => {
     try {
-      const token = getGitHubToken();
-      const headers: Record<string, string> = {
-        "User-Agent": "CartoCraftApp",
-        "Cache-Control": "no-cache",
-      };
-      if (token) {
-        headers["Authorization"] = `token ${token}`;
-      }
-
-      console.log("Cargando mapas, efectos y animaciones desde GitHub (theworldoftirian/dragopedia)...");
-      let parsed: any = null;
-      let sha: string | undefined = undefined;
-
-      try {
-        const getRes = await fetch(
-          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/src/data/maps.json?ref=main&_t=${Date.now()}`,
-          { headers }
-        );
-        if (getRes.ok) {
-          const fileData: any = await getRes.json();
-          const content = Buffer.from(fileData.content, "base64").toString("utf-8");
-          parsed = JSON.parse(content);
-          sha = fileData.sha;
-        }
-      } catch (ghErr) {
-        console.warn("GitHub fetch failed, falling back to local maps.json:", ghErr);
-      }
-
-      if (!parsed) {
-        const localData = readLocalMapsJson();
-        if (localData) {
-          return res.json({
-            success: true,
-            data: localData,
-            source: "local",
-          });
-        }
-        const errorMsg = !token
-          ? "No se pudo acceder a GitHub ni al archivo local maps.json."
-          : "No se encontró archivo maps.json en GitHub.";
-        return res.status(404).json({
-          success: false,
-          error: errorMsg,
-          message: errorMsg,
+      const localData = readLocalMapsJson();
+      if (localData) {
+        console.log(`[CartoCraft Local] Cargados ${localData.maps?.length || 0} mapas desde almacenamiento local.`);
+        return res.json({
+          success: true,
+          data: localData,
+          source: "local",
         });
       }
-
-      // Preserve local /images/cloud/... cover images when available
-      const localExisting = readLocalMapsJson();
-      if (localExisting && Array.isArray(localExisting.maps) && Array.isArray(parsed.maps)) {
-        const localMapById = new Map<string, any>();
-        localExisting.maps.forEach((lm: any) => {
-          if (lm?.id) localMapById.set(lm.id, lm);
-        });
-        parsed.maps.forEach((m: any) => {
-          const lm = localMapById.get(m.id);
-          if (lm?.cover_image && String(lm.cover_image).startsWith("/images/")) {
-            m.cover_image = lm.cover_image;
-          }
-        });
-      }
-
-      persistLocalMapsJson(parsed);
-
-      console.log(`Datos de GitHub cargados con éxito. ${parsed.maps?.length || 0} mapas y sus efectos actualizados.`);
-      res.json({
-        success: true,
-        data: parsed,
-        sha,
+      return res.status(404).json({
+        success: false,
+        error: "No se encontró el archivo local maps.json.",
       });
     } catch (err: any) {
-      console.error("Error cargando desde GitHub:", err);
+      console.error("Error cargando mapas locales:", err);
       res.status(500).json({ success: false, error: err.message });
     }
   };
@@ -789,35 +729,136 @@ Estructura requerida del JSON:
       };
 
       persistLocalMapsJson(mapsData);
-      console.log("Successfully wrote updated CartoCraft map dataset locally.");
-
-      let gitHubSynced = false;
-      let gitHubError = "";
-      if (getGitHubToken()) {
-        try {
-          await pushFileToGitHub(
-            "src/data/maps.json",
-            JSON.stringify(mapsData, null, 2),
-            `Actualización automática de mapas (${nowStr})`
-          );
-          gitHubSynced = true;
-        } catch (ghErr: any) {
-          gitHubError = ghErr.message;
-          console.warn("Auto-sync a GitHub falló:", ghErr.message);
-        }
-      }
+      console.log("[CartoCraft Local] Guardados permanentemente los mapas en almacenamiento local.");
 
       res.json({
         success: true,
-        message: gitHubSynced
-          ? "Ajustes guardados permanentemente y sincronizados en GitHub."
-          : "Ajustes guardados permanentemente en el archivo local de mapas.",
-        gitHubSynced,
-        gitHubError,
+        source: "local",
+        message: "Ajustes guardados permanentemente en el archivo local de mapas.",
+        gitHubSynced: false,
       });
     } catch (err: any) {
       console.error("Error saving hardcoded data:", err);
       res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  // POST /api/cartocraft/travel-estimate
+  // IA assistant for calculating travel time & transport type between two points on a map
+  app.post("/api/cartocraft/travel-estimate", async (req: Request, res: Response) => {
+    try {
+      const {
+        mapName = "Mapa",
+        mapType = "Continente",
+        mapScaleWidth = "",
+        avoidedWater = false,
+        pointA,
+        pointB,
+        distancePct = 0,
+        distanceKm = 0,
+        waterRatio = 0,
+        selectedMode = "auto",
+        isPlanar = false,
+        nearbyLocations = [],
+        fallbackEstimate,
+      } = req.body || {};
+
+      if (!pointA || !pointB) {
+        return res.status(400).json({ success: false, error: "Faltan los puntos A y B." });
+      }
+
+      if (!options?.generateText) {
+        return res.json({
+          success: true,
+          source: "local",
+          estimate: fallbackEstimate || null,
+        });
+      }
+
+      const waterPct = Math.round(Math.max(0, Math.min(1, Number(waterRatio) || 0)) * 100);
+      const landPct = 100 - waterPct;
+      const modeNames: Record<string, string> = {
+        auto: "Automático (IA elige lo óptimo según terreno/mar)",
+        foot: "A pie",
+        horse: "Caballo",
+        wagon: "Carreta / Diligencia",
+        ship: "Barco",
+        air: "Montura aérea / Aeronave",
+        portal: "Portal mágico (instantáneo)",
+      };
+
+      const systemPrompt = `Eres un navegador cartográfico experto para campañas de fantasía (D&D / Dracopedia).
+Calcula una estimación realista de tiempo y transporte entre dos puntos de un mapa usando el terreno detectado (tierra vs mar) y el medio de transporte pedido.
+Velocidades orientativas:
+- A pie: ~38 km/día (~4.5 km/h marchando 8h)
+- Caballo: ~75 km/día
+- Carreta / Diligencia: ~50 km/día
+- Barco de vela: ~145 km/día (puede rodear costas si hay tierra)
+- Montura aérea / Aeronave: ~260 km/día (línea recta)
+- Portal mágico: instantáneo (unos minutos de conjuro o paso entre arcos; indica "Instantáneo (1-5 min)" y advierte que requiere conexión arcana o coste de conjuro).
+Si el usuario pidió "auto" y hay mar significativo (>18%) junto con tierra (>18%), recomienda una ruta combinada (p. ej. caballo/carreta en tierra y barco en mar).
+Responde SIEMPRE con un objeto JSON válido (sin texto adicional) con esta estructura exacta:
+{
+  "recommendedMode": "ship" | "horse" | "wagon" | "foot" | "air" | "portal",
+  "recommendedLabel": "Nombre corto del transporte o combinación",
+  "estimatedTime": "Ej: 6 días y 8 horas o Instantáneo (1-5 min)",
+  "estimatedDistanceKm": 820,
+  "summary": "1-2 frases concisas justificando la ruta entre A y B.",
+  "segments": [
+    { "mode": "horse" | "wagon" | "foot" | "ship" | "air" | "portal", "label": "Etiqueta corta", "duration": "Ej: 2 días", "detail": "Descripción breve del tramo" }
+  ],
+  "hazards": "1 frase breve con consejo o riesgo de viaje según el terreno."
+}`;
+
+      const userPrompt = `Mapa: "${mapName}" (Tipo detectado: ${mapType}${mapScaleWidth ? `, ancho aprox: ${mapScaleWidth}` : ""})
+Escala planar casi infinita: ${isPlanar ? "SÍ — este mapa representa un plano interior/exterior casi infinito donde las distancias mortales son inmensurables (meses, años o eones a pie/caballo/barco; recomienda 'portal' en modo automático)" : "NO — respeta la escala real del mapa (si es ciudad, pueblo o interior, habla en metros y minutos!)"}
+Rodeo terrestre evitando agua (sin barco): ${avoidedWater ? "SÍ — la ruta ya ha sido desviada 100% por tierra para evitar el agua; NO menciones tomar barco." : "NO"}
+Punto A: ${pointA.label ? `${pointA.label} ` : ""}(${Number(pointA.x).toFixed(1)}%, ${Number(pointA.y).toFixed(1)}%)
+Punto B: ${pointB.label ? `${pointB.label} ` : ""}(${Number(pointB.x).toFixed(1)}%, ${Number(pointB.y).toFixed(1)}%)
+Distancia real de la ruta: ${Number(distancePct).toFixed(1)}% (${isPlanar ? "escala casi infinita ∞" : Number(distanceKm) < 1 ? `~${Math.round(Number(distanceKm) * 1000)} m` : `~${Number(distanceKm).toFixed(1)} km`})
+Terreno de la ruta trazada: ${landPct}% tierra, ${waterPct}% mar/agua
+Transporte seleccionado por el usuario: ${modeNames[selectedMode] || modeNames.auto}
+Lugares cercanos a la ruta: ${Array.isArray(nearbyLocations) && nearbyLocations.length > 0 ? nearbyLocations.slice(0, 6).join(", ") : "Ninguno marcado"}
+Genera el cálculo de viaje en español.`;
+
+      const rawText = await options.generateText(
+        [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        true,
+        0.25
+      );
+
+      const parsed = extractJSON(String(rawText || ""));
+      return res.json({
+        success: true,
+        source: "ai",
+        estimate: {
+          recommendedMode: parsed.recommendedMode || fallbackEstimate?.recommendedMode || "horse",
+          recommendedLabel: parsed.recommendedLabel || fallbackEstimate?.recommendedLabel || "Caballo",
+          estimatedTime: parsed.estimatedTime || fallbackEstimate?.estimatedTime || "—",
+          estimatedDistanceKm:
+            typeof parsed.estimatedDistanceKm === "number" && Number.isFinite(parsed.estimatedDistanceKm)
+              ? Math.round(parsed.estimatedDistanceKm)
+              : Math.round(Number(distanceKm) || 0),
+          distanceLabel: isPlanar ? "Casi infinita (∞)" : undefined,
+          isPlanar: Boolean(isPlanar),
+          summary: parsed.summary || fallbackEstimate?.summary || "",
+          segments: Array.isArray(parsed.segments) && parsed.segments.length > 0
+            ? parsed.segments.slice(0, 4)
+            : fallbackEstimate?.segments || [],
+          hazards: parsed.hazards || fallbackEstimate?.hazards || "",
+          isAi: true,
+        },
+      });
+    } catch (err: any) {
+      console.warn("[CartoCraft Travel AI] Fallback to local estimate:", err?.message || err);
+      return res.json({
+        success: true,
+        source: "local",
+        estimate: req.body?.fallbackEstimate || null,
+      });
     }
   });
 }

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useVisualEditor } from "../context/VisualEditorContext";
 import { PrimordialMagicGraph } from "./PrimordialMagicGraph";
+import { InnerPlanesGraph } from "./InnerPlanesGraph";
 import { GraphsHub } from "./GraphsHub";
 import { GraphShareModal } from "./GraphShareModal";
 
@@ -557,16 +558,17 @@ export function WorldGraph() {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [selectedConstellationId, setSelectedConstellationId] = useState<string | null>(null);
 
-  // Tab mode: "hub" (Graphs collection), "magias" (6 Primordial Magics graph) or "cosmos" (World constellation graph)
+  // Tab mode: "hub" (Graphs collection), "magias" (6 Primordial Magics graph), "planos" (Inner Planes graph) or "cosmos" (World constellation graph)
   const { tabParam: routeTab } = useParams<{ tabParam?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = routeTab || searchParams.get("tab") || searchParams.get("view");
-  const parseTab = (t: string | null | undefined): "hub" | "cosmos" | "magias" => {
+  const parseTab = (t: string | null | undefined): "hub" | "cosmos" | "magias" | "planos" => {
     if (t === "cosmos") return "cosmos";
     if (t === "magias") return "magias";
+    if (t === "planos") return "planos";
     return "hub";
   };
-  const [activeTab, setActiveTab] = useState<"hub" | "cosmos" | "magias">(() => parseTab(rawTab));
+  const [activeTab, setActiveTab] = useState<"hub" | "cosmos" | "magias" | "planos">(() => parseTab(rawTab));
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   // Keep activeTab in sync with URL search params and route params (e.g. browser navigation)
@@ -575,7 +577,7 @@ export function WorldGraph() {
     setActiveTab(parseTab(currentTab));
   }, [routeTab, searchParams]);
 
-  const handleTabChange = (tab: "hub" | "cosmos" | "magias") => {
+  const handleTabChange = (tab: "hub" | "cosmos" | "magias" | "planos") => {
     setActiveTab(tab);
     setSearchParams((prev) => {
       const p = new URLSearchParams(prev);
@@ -1260,6 +1262,28 @@ export function WorldGraph() {
         </span>
       </button>
 
+      {/* Planos Interiores Tab */}
+      <button
+        onClick={() => handleTabChange("planos")}
+        className={`relative px-3.5 py-1.5 rounded-lg text-[10px] font-heading font-bold uppercase tracking-[0.14em] flex items-center gap-2 transition-colors cursor-pointer ${
+          activeTab === "planos"
+            ? "text-white"
+            : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        {activeTab === "planos" && (
+          <motion.span
+            layoutId="graph-active-tab"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="absolute inset-0 rounded-lg bg-gradient-to-r from-emerald-600/85 via-teal-600/85 to-sky-600/85 border border-teal-400/40 shadow-md shadow-teal-950/60 pointer-events-none"
+          />
+        )}
+        <span className="relative z-10">Planos</span>
+        <span className="relative z-10 text-[9px] px-1.5 py-0.2 rounded bg-black/30 border border-white/15 font-mono">
+          24
+        </span>
+      </button>
+
       {/* Grafo del Cosmos Tab */}
       <button
         onClick={() => handleTabChange("cosmos")}
@@ -1293,6 +1317,14 @@ export function WorldGraph() {
       </button>
     </div>
   );
+
+  if (activeTab === "planos") {
+    return (
+      <InnerPlanesGraph
+        tabSelector={renderTabSwitcher}
+      />
+    );
+  }
 
   if (activeTab === "magias") {
     return (

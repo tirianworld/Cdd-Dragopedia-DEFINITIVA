@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { WeatherEffectConfig, Wall } from "../types";
+import { ensureSpritesLoaded, getSprite, SpriteId } from "../utils/particleSprites";
 
 export interface FoundryParticle {
   x: number;
@@ -22,7 +23,7 @@ export interface FoundryParticle {
   layer: number; // 0 = background, 1 = mid, 2 = foreground
   swayAmp: number;
   swayFreq: number;
-  leafType?: number; // 0 = maple, 1 = oak, 2 = birch
+  leafType?: number; // 0 = maple, 1 = oak, 2 = birch (also used as sprite variant)
 }
 
 export interface SubEmitterSplash {
@@ -69,6 +70,12 @@ export function hexToRgb(hex: string): { r: number; g: number; b: number } | nul
   return null;
 }
 
+function normalizeOpaqueColor(color: string): string {
+  const rgb = hexToRgb(color);
+  if (!rgb) return color;
+  return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+}
+
 export function colorsAreSimilar(
   r1: number,
   g1: number,
@@ -85,305 +92,154 @@ export function colorsAreSimilar(
   return percentDiff <= tolerance;
 }
 
-// ----------------- FOUNDRY VTT SPRITE DRAWING FUNCTIONS -----------------
-
-// 1. Dendritic 6-branch Hexagonal Snowflake Sprite
-export function drawFoundrySnowflake(ctx: CanvasRenderingContext2D, size: number, color: string, layer: number) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = Math.max(0.8, size * 0.12);
-  ctx.lineCap = "round";
-
-  if (layer === 0) {
-    // Soft distant blurry snowflake
-    ctx.beginPath();
-    ctx.arc(0, 0, size * 0.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    return;
-  }
-
-  // Crisp foreground crystalline snowflake
-  for (let i = 0; i < 6; i++) {
-    ctx.rotate(Math.PI / 3);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, size);
-    // Outer V-branches
-    ctx.moveTo(0, size * 0.65);
-    ctx.lineTo(size * 0.35, size * 0.85);
-    ctx.moveTo(0, size * 0.65);
-    ctx.lineTo(-size * 0.35, size * 0.85);
-    // Inner V-branches
-    ctx.moveTo(0, size * 0.35);
-    ctx.lineTo(size * 0.22, size * 0.5);
-    ctx.moveTo(0, size * 0.35);
-    ctx.lineTo(-size * 0.22, size * 0.5);
-    ctx.stroke();
-  }
-
-  // Center crystalline core
-  ctx.beginPath();
-  ctx.arc(0, 0, size * 0.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+// Helper to draw a centered raster sprite canvas
+function drawCenteredSprite(
+  ctx: CanvasRenderingContext2D,
+  spriteId: SpriteId,
+  width: number,
+  height: number,
+  tintColor?: string,
+  offsetX: number = 0,
+  offsetY: number = 0
+): boolean {
+  const sprite = getSprite(spriteId, tintColor ? normalizeOpaqueColor(tintColor) : undefined);
+  if (!sprite) return false;
+  ctx.drawImage(sprite, offsetX - width / 2, offsetY - height / 2, width, height);
+  return true;
 }
 
-// 2. High-Velocity Rain Needle Streak
-export function drawFoundryRainStreak(ctx: CanvasRenderingContext2D, size: number, color: string, vx: number, vy: number) {
+// ----------------- RASTER VFX SPRITE DRAWING FUNCTIONS -----------------
+
+// 1. Macro Crystalline & Bokeh Snowflake Sprites
+export function drawFoundrySnowflake(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  layer: number,
+  variant: number = 0
+) {
+  const spriteId: SpriteId =
+    layer === 0 ? "snow_bokeh" : variant % 2 === 0 ? "snow_hex" : "snow_dendrite";
+  const drawDim = layer === 0 ? size * 2.4 : size * 2.7;
+  drawCenteredSprite(ctx, spriteId, drawDim, drawDim, color);
+}
+
+// 2. High-Velocity Raindrop Motion Streak Sprite
+export function drawFoundryRainStreak(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  vx: number,
+  vy: number
+) {
   ctx.save();
   const angle = Math.atan2(vy, vx);
   ctx.rotate(angle);
-  const length = Math.max(size * 2.2, Math.sqrt(vx * vx + vy * vy) * 3.8);
-
-  const grad = ctx.createLinearGradient(0, 0, length, 0);
-  grad.addColorStop(0, "rgba(255,255,255,0)");
-  grad.addColorStop(0.6, color);
-  grad.addColorStop(1, "#ffffff");
-
-  ctx.strokeStyle = grad;
-  ctx.lineWidth = Math.max(0.9, size * 0.16);
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(-length, 0);
-  ctx.lineTo(0, 0);
-  ctx.stroke();
+  const length = Math.max(size * 3.4, Math.sqrt(vx * vx + vy * vy) * 4.2);
+  const thickness = Math.max(size * 1.15, 7);
+  drawCenteredSprite(ctx, "rain_streak", length, thickness, color, -length * 0.35, 0);
   ctx.restore();
 }
 
-// 3. Botanical Autumn Maple & Oak Leaf Sprites (with 3D pitch/roll tumbling)
-export function drawFoundryLeaf(ctx: CanvasRenderingContext2D, size: number, color: string, leafType: number = 0, pitch: number = 0) {
-  ctx.save();
-  // 3D Pitch perspective compression
-  const scaleX = Math.cos(pitch);
-  ctx.scale(scaleX, 1);
-
-  ctx.fillStyle = color;
-  ctx.strokeStyle = "rgba(40, 20, 10, 0.4)";
-  ctx.lineWidth = 0.6;
-
-  if (leafType === 0) {
-    // Canadian Maple Leaf
-    ctx.beginPath();
-    ctx.moveTo(0, -size * 1.2); // Top tip
-    ctx.lineTo(size * 0.35, -size * 0.6);
-    ctx.lineTo(size * 0.85, -size * 0.65);
-    ctx.lineTo(size * 0.5, -size * 0.2);
-    ctx.lineTo(size * 0.95, size * 0.25);
-    ctx.lineTo(size * 0.4, size * 0.45);
-    ctx.lineTo(size * 0.6, size * 0.9);
-    ctx.lineTo(0, size * 0.7); // Stem base
-    ctx.lineTo(-size * 0.6, size * 0.9);
-    ctx.lineTo(-size * 0.4, size * 0.45);
-    ctx.lineTo(-size * 0.95, size * 0.25);
-    ctx.lineTo(-size * 0.5, -size * 0.2);
-    ctx.lineTo(-size * 0.85, -size * 0.65);
-    ctx.lineTo(-size * 0.35, -size * 0.6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Central Stem Vein
-    ctx.beginPath();
-    ctx.moveTo(0, size * 0.95);
-    ctx.lineTo(0, -size * 0.9);
-    ctx.stroke();
-  } else if (leafType === 1) {
-    // Oak Leaf (lobed)
-    ctx.beginPath();
-    ctx.moveTo(0, -size * 1.1);
-    ctx.quadraticCurveTo(size * 0.5, -size * 0.8, size * 0.3, -size * 0.5);
-    ctx.quadraticCurveTo(size * 0.75, -size * 0.2, size * 0.4, 0.1);
-    ctx.quadraticCurveTo(size * 0.7, size * 0.5, size * 0.2, size * 0.8);
-    ctx.lineTo(0, size * 1.1);
-    ctx.lineTo(-size * 0.2, size * 0.8);
-    ctx.quadraticCurveTo(-size * 0.7, size * 0.5, -size * 0.4, 0.1);
-    ctx.quadraticCurveTo(-size * 0.75, -size * 0.2, -size * 0.3, -size * 0.5);
-    ctx.quadraticCurveTo(-size * 0.5, -size * 0.8, 0, -size * 1.1);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Vein
-    ctx.beginPath();
-    ctx.moveTo(0, size * 1.15);
-    ctx.lineTo(0, -size * 0.85);
-    ctx.stroke();
-  } else {
-    // Birch / Aspen Leaf
-    ctx.beginPath();
-    ctx.moveTo(0, -size * 1.2);
-    ctx.quadraticCurveTo(size * 0.85, -size * 0.2, 0, size * 0.9);
-    ctx.quadraticCurveTo(-size * 0.85, -size * 0.2, 0, -size * 1.2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(0, size * 1.05);
-    ctx.lineTo(0, -size * 0.9);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-// 4. Delicate Cherry Blossom / Sakura Petal Sprite
-export function drawFoundrySakuraPetal(ctx: CanvasRenderingContext2D, size: number, color: string, pitch: number = 0) {
+// 3. Painted Botanical Maple, Oak & Birch Leaf Sprites (with 3D pitch/roll tumbling)
+export function drawFoundryLeaf(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  leafType: number = 0,
+  pitch: number = 0
+) {
   ctx.save();
   const scaleX = Math.cos(pitch);
   ctx.scale(scaleX, 1);
-
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(0, size);
-  ctx.bezierCurveTo(-size * 0.85, size * 0.2, -size * 0.7, -size * 0.8, -size * 0.15, -size * 1.1);
-  // Notched tip characteristic of sakura petals
-  ctx.lineTo(0, -size * 0.9);
-  ctx.lineTo(size * 0.15, -size * 1.1);
-  ctx.bezierCurveTo(size * 0.7, -size * 0.8, size * 0.85, size * 0.2, 0, size);
-  ctx.closePath();
-  ctx.fill();
+  const spriteId: SpriteId =
+    leafType === 0 ? "leaf_maple" : leafType === 1 ? "leaf_oak" : "leaf_birch";
+  const drawDim = size * 2.8;
+  drawCenteredSprite(ctx, spriteId, drawDim, drawDim, color);
   ctx.restore();
 }
 
-// 5. Hot Glowing Fiery Ember & Cinder Sprite
-export function drawFoundryEmber(ctx: CanvasRenderingContext2D, size: number, color: string, phase: number = 0) {
+// 4. Translucent Cherry Blossom / Sakura Petal Sprite
+export function drawFoundrySakuraPetal(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  pitch: number = 0
+) {
   ctx.save();
-  // Outer fiery glow
-  const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.8);
-  grad.addColorStop(0, "#ffffff");
-  grad.addColorStop(0.2, "#fff59d");
-  grad.addColorStop(0.45, color);
-  grad.addColorStop(1, "rgba(255, 60, 0, 0)");
-  ctx.fillStyle = grad;
-
-  ctx.beginPath();
-  // Organic irregular ember polygon
-  const points = 5;
-  for (let i = 0; i < points; i++) {
-    const angle = (i / points) * Math.PI * 2;
-    const r = size * (0.8 + 0.25 * Math.sin(angle * 3 + phase));
-    const px = Math.cos(angle) * r;
-    const py = Math.sin(angle) * r;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.closePath();
-  ctx.fill();
-
-  // White incandescence center
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.arc(0, 0, size * 0.35, 0, Math.PI * 2);
-  ctx.fill();
+  const scaleX = Math.cos(pitch);
+  ctx.scale(scaleX, 1);
+  const drawDim = size * 2.5;
+  drawCenteredSprite(ctx, "sakura_petal", drawDim, drawDim, color);
   ctx.restore();
 }
 
-// 6. Bioluminescent Forest Firefly Sprite
-export function drawFoundryFirefly(ctx: CanvasRenderingContext2D, size: number, color: string, phase: number = 0) {
-  ctx.save();
-  const pulse = 0.8 + 0.3 * Math.sin(phase);
-  const glowRad = size * 2.8 * pulse;
-
-  // Soft atmospheric halo
-  const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, glowRad);
-  grad.addColorStop(0, "#ffffff");
-  grad.addColorStop(0.3, color);
-  grad.addColorStop(0.7, color.replace("rgb", "rgba").replace(")", ", 0.25)"));
-  grad.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = grad;
-
-  ctx.beginPath();
-  ctx.arc(0, 0, glowRad, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Vibrant inner core
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.arc(0, 0, size * 0.45, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+// 5. Incandescent Molten Ember & Cinder Sprite
+export function drawFoundryEmber(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  phase: number = 0
+) {
+  const flicker = 0.88 + 0.24 * Math.sin(phase * 2.4);
+  const drawDim = size * 4.2 * flicker;
+  drawCenteredSprite(ctx, "ember", drawDim, drawDim, color);
 }
 
-// 7. Volumetric Rolling Multi-Lobed Fog & Mist Cloud Bank
+// 6. Bioluminescent Forest Firefly Orb Sprite
+export function drawFoundryFirefly(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  phase: number = 0
+) {
+  const pulse = 0.85 + 0.25 * Math.sin(phase);
+  const drawDim = size * 4.8 * pulse;
+  drawCenteredSprite(ctx, "firefly", drawDim, drawDim, color);
+}
+
+// 7. Volumetric Curling Fog Mist & Painted Cloud Sprites
 export function drawFoundryFogBlob(
   ctx: CanvasRenderingContext2D,
   size: number,
   color: string,
   layer: number = 1,
-  phase: number = 0
+  phase: number = 0,
+  isCloud: boolean = false
 ) {
   ctx.save();
-  const rgb = hexToRgb(color) || { r: 203, g: 213, b: 225 };
-  const baseColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b},`;
+
+  if (isCloud) {
+    // Rich painted cumulus clouds & atmospheric overcast banks
+    const flip = Math.sin(phase * 10) >= 0 ? 1 : -1;
+    ctx.scale(flip, 1);
+    if (layer === 2) {
+      drawCenteredSprite(ctx, "fog_tendril", size * 2.8, size * 1.9, color);
+    } else if (layer === 0) {
+      drawCenteredSprite(ctx, "fog_wisp", size * 2.9, size * 2.3, color);
+    } else {
+      drawCenteredSprite(ctx, "cloud_parchment", size * 2.9, size * 2.15, color);
+    }
+    ctx.restore();
+    return;
+  }
 
   if (layer === 0) {
-    // Layer 0: Ground Mist Blanket - wide, low-contrast, ultra-soft expansive floor mist
-    ctx.scale(1.4, 0.7);
-    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.6);
-    grad.addColorStop(0, `${baseColor} 0.38)`);
-    grad.addColorStop(0.35, `${baseColor} 0.22)`);
-    grad.addColorStop(0.7, `${baseColor} 0.08)`);
-    grad.addColorStop(1, `${baseColor} 0)`);
-    ctx.fillStyle = grad;
-
-    ctx.beginPath();
-    ctx.arc(0, 0, size * 1.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    return;
+    // Layer 0: Wide soft ground mist blanket
+    drawCenteredSprite(ctx, "fog_wisp", size * 3.4, size * 2.2, color);
+  } else if (layer === 2) {
+    // Layer 2: Sinuous elongated mist tendril
+    ctx.rotate(Math.sin(phase) * 0.25);
+    drawCenteredSprite(ctx, "fog_tendril", size * 3.1, size * 2.0, color);
+  } else {
+    // Layer 1: Mid-altitude curling volumetric fog bank
+    drawCenteredSprite(ctx, "fog_wisp", size * 2.8, size * 2.8, color);
   }
 
-  if (layer === 2) {
-    // Layer 2: Wispy Sinuous Mist Tendril - elongated flowing ribbon
-    ctx.rotate(Math.sin(phase) * 0.35);
-    ctx.scale(1.8, 0.55);
-
-    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.3);
-    grad.addColorStop(0, `${baseColor} 0.45)`);
-    grad.addColorStop(0.4, `${baseColor} 0.25)`);
-    grad.addColorStop(0.8, `${baseColor} 0.06)`);
-    grad.addColorStop(1, `${baseColor} 0)`);
-    ctx.fillStyle = grad;
-
-    ctx.beginPath();
-    ctx.arc(0, 0, size * 1.1, 0, Math.PI * 2);
-    ctx.arc(size * 0.4, -size * 0.2, size * 0.65, 0, Math.PI * 2);
-    ctx.arc(-size * 0.4, size * 0.2, size * 0.75, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    return;
-  }
-
-  // Layer 1: Volumetric Fractal Billowing Cloud Bank (Multi-lobed Gaussian puff)
-  const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.4);
-  grad.addColorStop(0, `${baseColor} 0.48)`);
-  grad.addColorStop(0.25, `${baseColor} 0.36)`);
-  grad.addColorStop(0.6, `${baseColor} 0.16)`);
-  grad.addColorStop(0.88, `${baseColor} 0.04)`);
-  grad.addColorStop(1, `${baseColor} 0)`);
-  ctx.fillStyle = grad;
-
-  ctx.beginPath();
-  // Central dense core
-  ctx.arc(0, 0, size * 0.75, 0, Math.PI * 2);
-
-  // Organic surrounding billowing lobes
-  const numLobes = 6;
-  for (let i = 0; i < numLobes; i++) {
-    const angle = (i / numLobes) * Math.PI * 2 + Math.sin(phase + i) * 0.2;
-    const dist = size * (0.42 + 0.18 * Math.sin(i * 2.3 + phase));
-    const lobeRadius = size * (0.48 + 0.14 * Math.cos(i * 1.7 + phase));
-    const lx = Math.cos(angle) * dist;
-    const ly = Math.sin(angle) * dist;
-    ctx.arc(lx, ly, lobeRadius, 0, Math.PI * 2);
-  }
-  ctx.fill();
   ctx.restore();
 }
 
-// 8. God Rays / Sunbeams Light Shaft with Atmospheric Scattering & Dust Motes
+// 8. Volumetric God Rays / Sunbeam Shaft Sprite (with suspended dust motes)
 export function drawFoundrySunbeam(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -392,62 +248,50 @@ export function drawFoundrySunbeam(
   phase: number = 0
 ) {
   ctx.save();
-  const rgb = hexToRgb(color) || { r: 254, g: 240, b: 138 };
-  const baseColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b},`;
-
-  const grad = ctx.createLinearGradient(0, -width / 2, 0, width / 2);
-  grad.addColorStop(0, `${baseColor} 0)`);
-  grad.addColorStop(0.25, `${baseColor} 0.25)`);
-  grad.addColorStop(0.5, `${baseColor} 0.55)`);
-  grad.addColorStop(0.75, `${baseColor} 0.25)`);
-  grad.addColorStop(1, `${baseColor} 0)`);
-
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.moveTo(-width * 0.2, 0);
-  ctx.lineTo(width * 0.2, 0);
-  ctx.lineTo(width * 1.1, length);
-  ctx.lineTo(-width * 1.1, length);
-  ctx.closePath();
-  ctx.fill();
-
-  // Floating illuminated dust motes within the light beam
-  const numMotes = 5;
-  ctx.fillStyle = "#ffffff";
-  for (let i = 0; i < numMotes; i++) {
-    const moteY = length * ((0.15 + i * 0.18 + Math.sin(phase + i) * 0.08) % 1.0);
-    const moteSpread = width * (0.2 + (moteY / length) * 0.7);
-    const moteX = Math.sin(phase * 1.2 + i * 2.1) * moteSpread * 0.6;
-    const moteAlpha = 0.4 + 0.4 * Math.sin(phase * 2.0 + i * 1.5);
-    const moteSize = 1.2 + 0.8 * Math.sin(i);
-
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, moteAlpha));
-    ctx.beginPath();
-    ctx.arc(moteX, moteY, moteSize, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
+  const sway = Math.sin(phase * 0.45) * 0.04;
+  ctx.rotate(sway);
+  const drawW = width * 2.6;
+  const drawH = length;
+  drawCenteredSprite(ctx, "sunbeam", drawW, drawH, color, 0, drawH * 0.5);
   ctx.restore();
 }
 
-// 9. Underwater Caustics & Bubbles
+// 9. Translucent Shimmering Underwater Bubble Sprite
 export function drawFoundryBubble(ctx: CanvasRenderingContext2D, size: number, color: string) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.2;
-  ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-  ctx.beginPath();
-  ctx.arc(0, 0, size, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
+  const drawDim = size * 2.5;
+  drawCenteredSprite(ctx, "bubble", drawDim, drawDim, color);
+}
 
-  // Highlight
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.ellipse(-size * 0.35, -size * 0.35, size * 0.25, size * 0.12, Math.PI / 4, 0, Math.PI * 2);
-  ctx.fill();
+// 10. Wind-Blown Desert Sand & Dust Puff Sprite
+export function drawFoundrySandPuff(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  vx: number,
+  vy: number
+) {
+  ctx.save();
+  const angle = Math.atan2(vy, vx);
+  ctx.rotate(angle);
+  const drawW = size * 5.2;
+  const drawH = size * 3.2;
+  drawCenteredSprite(ctx, "sand_puff", drawW, drawH, color);
+  ctx.restore();
+}
+
+// 11. Backlit Forest Moth / Fly Sprite (with rapid wing-flutter modulation)
+export function drawFoundryMoth(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  color: string,
+  t: number,
+  phase: number
+) {
+  ctx.save();
+  const flap = 0.65 + 0.35 * Math.sin(t * 24 + phase * 5);
+  ctx.scale(1, flap);
+  const drawDim = size * 3.0;
+  drawCenteredSprite(ctx, "moth", drawDim, drawDim, color);
   ctx.restore();
 }
 
@@ -646,11 +490,14 @@ export default function WeatherEffect({
 
       case "autumn_leaves":
       case "leaves_orange":
-      case "leaves_green":
+      case "leaves_green": {
         size = (12 + Math.random() * 8) * (sizeScale || 1.0);
         vx = Math.cos(rad) * (2.2 + Math.random() * 1.8) * speedScale;
         vy = Math.sin(rad) * (2.0 + Math.random() * 1.5) * speedScale;
-        const leafHues = ["#d94823", "#e58e26", "#f1c40f", "#b71540", "#78281f"];
+        const leafHues =
+          effType === "leaves_green"
+            ? ["#2ecc71", "#27ae60", "#52b788", "#74c69d", "#40916c"]
+            : ["#d94823", "#e58e26", "#f1c40f", "#b71540", "#a63a1e"];
         color = tintColor || leafHues[Math.floor(Math.random() * leafHues.length)];
         swayAmp = 25 + Math.random() * 35;
         swayFreq = 1.2 + Math.random() * 0.8;
@@ -658,9 +505,10 @@ export default function WeatherEffect({
         pitchSpeed = 0.03 + Math.random() * 0.05;
         maxAlpha = (0.8 + Math.random() * 0.2) * (opacityVal || 0.95);
         break;
+      }
 
       case "cherry_blossoms":
-      case "petals_pink":
+      case "petals_pink": {
         size = (10 + Math.random() * 6) * (sizeScale || 1.0);
         vx = Math.cos(rad) * (2.0 + Math.random() * 1.5) * speedScale;
         vy = Math.sin(rad) * (1.8 + Math.random() * 1.2) * speedScale;
@@ -672,9 +520,10 @@ export default function WeatherEffect({
         pitchSpeed = 0.04 + Math.random() * 0.04;
         maxAlpha = (0.75 + Math.random() * 0.25) * (opacityVal || 0.9);
         break;
+      }
 
       case "embers":
-        size = (3 + Math.random() * 6) * (sizeScale || 1.0);
+        size = (4 + Math.random() * 6) * (sizeScale || 1.0);
         if (!randomY) py = currentH + 10;
         vx = (Math.random() - 0.5) * 1.5 * speedScale;
         vy = -(2.5 + Math.random() * 3.5) * speedScale; // Rising up
@@ -685,7 +534,7 @@ export default function WeatherEffect({
         break;
 
       case "fireflies":
-        size = (4 + Math.random() * 5) * (sizeScale || 1.0);
+        size = (5 + Math.random() * 5) * (sizeScale || 1.0);
         vx = (Math.random() - 0.5) * 0.8 * speedScale;
         vy = (Math.random() - 0.5) * 0.8 * speedScale;
         color = tintColor || "#bef264";
@@ -694,50 +543,62 @@ export default function WeatherEffect({
         maxAlpha = (0.7 + Math.random() * 0.3) * (opacityVal || 0.95);
         break;
 
+      case "flies":
+        size = (7 + Math.random() * 6) * (sizeScale || 1.0);
+        vx = (Math.random() - 0.5) * 1.6 * speedScale;
+        vy = (Math.random() - 0.5) * 1.6 * speedScale;
+        color = tintColor || "#d6d3c4";
+        swayAmp = 22;
+        swayFreq = 2.4 + Math.random() * 1.6;
+        maxAlpha = (0.65 + Math.random() * 0.3) * (opacityVal || 0.85);
+        break;
+
       case "fog":
-        // 3-layer volumetric mist distribution
+        // 3-layer volumetric mist distribution with responsive scaling
         layer = Math.floor(Math.random() * 3);
         if (layer === 0) {
           // Layer 0: Ground Mist Blanket
-          size = (180 + Math.random() * 160) * (sizeScale || 1.0);
+          size = (210 + Math.random() * 170) * (sizeScale || 1.0);
           vx = Math.cos(rad) * (0.35 + Math.random() * 0.3) * speedScale;
           vy = Math.sin(rad) * (0.12 + Math.random() * 0.15) * speedScale;
-          maxAlpha = (0.28 + Math.random() * 0.22) * (opacityVal || 0.65);
+          maxAlpha = (0.32 + Math.random() * 0.22) * (opacityVal || 0.65);
         } else if (layer === 2) {
           // Layer 2: Wispy Sinuous Tendril
-          size = (100 + Math.random() * 110) * (sizeScale || 1.0);
+          size = (130 + Math.random() * 120) * (sizeScale || 1.0);
           vx = Math.cos(rad) * (0.75 + Math.random() * 0.45) * speedScale;
           vy = Math.sin(rad) * (0.25 + Math.random() * 0.3) * speedScale;
-          maxAlpha = (0.35 + Math.random() * 0.25) * (opacityVal || 0.65);
+          maxAlpha = (0.38 + Math.random() * 0.24) * (opacityVal || 0.65);
         } else {
-          // Layer 1: Mid-Altitude Rolling Cloud Bank
-          size = (140 + Math.random() * 130) * (sizeScale || 1.0);
+          // Layer 1: Mid-Altitude Rolling Fog Bank
+          size = (165 + Math.random() * 145) * (sizeScale || 1.0);
           vx = Math.cos(rad) * (0.55 + Math.random() * 0.4) * speedScale;
           vy = Math.sin(rad) * (0.18 + Math.random() * 0.22) * speedScale;
-          maxAlpha = (0.32 + Math.random() * 0.25) * (opacityVal || 0.65);
+          maxAlpha = (0.35 + Math.random() * 0.24) * (opacityVal || 0.65);
         }
         color = tintColor || "#cbd5e1";
-        rotSpeed = (Math.random() - 0.5) * 0.008;
+        rotSpeed = (Math.random() - 0.5) * 0.004;
         swayAmp = 12 + Math.random() * 18;
         swayFreq = 0.5 + Math.random() * 0.5;
         break;
 
       case "sandstorm":
-      case "sand":
-        size = (4 + Math.random() * 8) * (sizeScale || 1.0);
+      case "sand": {
+        size = (6 + Math.random() * 10) * (sizeScale || 1.0);
         vx = -Math.abs(Math.cos(rad) * (16 + Math.random() * 10) * speedScale);
         vy = (Math.random() - 0.4) * 4 * speedScale;
         const sandHues = ["#d4a373", "#e9c46a", "#f4a261", "#e76f51", "#ccd5ae"];
         color = tintColor || sandHues[Math.floor(Math.random() * sandHues.length)];
-        maxAlpha = (0.65 + Math.random() * 0.35) * (opacityVal || 0.8);
+        maxAlpha = (0.55 + Math.random() * 0.35) * (opacityVal || 0.8);
         break;
+      }
 
       case "sunbeams":
-        size = (140 + Math.random() * 100) * (sizeScale || 1.0);
-        vx = 0.1 * speedScale;
-        vy = 0.1 * speedScale;
+        size = (150 + Math.random() * 110) * (sizeScale || 1.0);
+        vx = 0.12 * speedScale;
+        vy = 0.04 * speedScale;
         color = tintColor || "#fef08a";
-        maxAlpha = 0.5 * (opacityVal || 0.55);
+        maxAlpha = 0.52 * (opacityVal || 0.55);
+        py = -40;
         break;
 
       case "caustics":
@@ -745,21 +606,21 @@ export default function WeatherEffect({
         if (!randomY) py = currentH + 10;
         vx = (Math.random() - 0.5) * 0.8 * speedScale;
         vy = -(1.2 + Math.random() * 1.8) * speedScale; // Rising bubbles
-        color = tintColor || "#38bdf8";
+        color = tintColor || "#7dd3fc";
         swayAmp = 10;
         swayFreq = 1.8;
-        maxAlpha = 0.75 * (opacityVal || 0.75);
+        maxAlpha = 0.78 * (opacityVal || 0.75);
         break;
 
       case "clouds":
         size = (240 + Math.random() * 200) * (sizeScale || 1.0);
         vx = Math.cos(rad) * 0.75 * speedScale;
         vy = Math.sin(rad) * 0.35 * speedScale;
-        color = tintColor || "rgba(15, 23, 42, 0.45)";
-        maxAlpha = 0.4 * (opacityVal || 0.45);
-        rotSpeed = (Math.random() - 0.5) * 0.005;
-        swayAmp = 15;
-        swayFreq = 0.4;
+        color = tintColor || "#475569";
+        maxAlpha = (0.36 + Math.random() * 0.18) * (opacityVal || 0.55);
+        rotSpeed = 0;
+        swayAmp = 14;
+        swayFreq = 0.35;
         break;
 
       default:
@@ -791,11 +652,18 @@ export default function WeatherEffect({
     };
   };
 
+  // Preload all raster particle & cloud sprites once on mount
+  useEffect(() => {
+    ensureSpritesLoaded();
+  }, []);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    ensureSpritesLoaded();
 
     // Normalizing active configs
     const activeConfigs: WeatherEffectConfig[] = [];
@@ -839,9 +707,21 @@ export default function WeatherEffect({
 
       for (const conf of activeConfigs) {
         const eff = conf.effect || "rain";
+        let baseCount = 90;
+        const scaleFactor = Math.max(0.35, Math.min(2.5, Math.sqrt(conf.scale ?? 1.0)));
+        if (eff === "fog") {
+          baseCount = Math.round(26 / scaleFactor);
+        } else if (eff === "clouds") {
+          baseCount = Math.round(18 / scaleFactor);
+        } else if (eff === "sunbeams") {
+          baseCount = Math.round(14 / scaleFactor);
+        } else if (eff === "flies") {
+          baseCount = 45;
+        }
+
         const count = Math.min(
           350,
-          Math.max(10, Math.round(((conf.quantity ?? 100) / 100) * (eff === "fog" || eff === "clouds" || eff === "sunbeams" ? 18 : 90)))
+          Math.max(6, Math.round(((conf.quantity ?? 100) / 100) * baseCount))
         );
 
         for (let i = 0; i < count; i++) {
@@ -900,22 +780,28 @@ export default function WeatherEffect({
         lightningRef.current.intensity *= Math.pow(lightningRef.current.decay, dt * 60);
       }
 
-      // 2. Render Sub-Emitter Splashes (Rain impact ripples)
+      // 2. Render Sub-Emitter Splashes using photorealistic splash crown & ripple sprite
       if (splashes.length > 0) {
         ctx.save();
+        ctx.globalCompositeOperation = "screen";
         for (let sIdx = splashes.length - 1; sIdx >= 0; sIdx--) {
           const sp = splashes[sIdx];
           sp.radius += sp.speed * dt * 60;
-          sp.alpha -= 0.025 * dt * 60;
+          sp.alpha -= 0.028 * dt * 60;
           if (sp.alpha <= 0 || sp.radius >= sp.maxRadius) {
             splashes.splice(sIdx, 1);
             continue;
           }
-          ctx.strokeStyle = sp.color.replace("rgb", "rgba").replace(")", `, ${sp.alpha * 0.7})`);
-          ctx.lineWidth = Math.max(0.8, (1.0 - sp.radius / sp.maxRadius) * 2.0);
-          ctx.beginPath();
-          ctx.ellipse(sp.x, sp.y, sp.radius, sp.radius * 0.4, 0, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.globalAlpha = Math.max(0, Math.min(1, sp.alpha * 0.85));
+          drawCenteredSprite(
+            ctx,
+            "rain_splash",
+            sp.radius * 2.8,
+            sp.radius * 1.4,
+            sp.color,
+            sp.x,
+            sp.y
+          );
         }
         ctx.restore();
       }
@@ -931,14 +817,23 @@ export default function WeatherEffect({
         let moveX = p.vx * dt * 60;
         let moveY = p.vy * dt * 60;
 
-        if (p.effect === "snow" || p.effect === "autumn_leaves" || p.effect === "cherry_blossoms") {
+        if (
+          p.effect === "snow" ||
+          p.effect === "autumn_leaves" ||
+          p.effect === "leaves_orange" ||
+          p.effect === "leaves_green" ||
+          p.effect === "cherry_blossoms" ||
+          p.effect === "petals_pink"
+        ) {
           moveX += Math.sin(t * p.swayFreq + p.phase) * (p.swayAmp * 0.04);
         } else if (p.effect === "embers") {
-          // Brownian micro-turbulence
           moveX += (Math.sin(t * p.swayFreq + p.phase) + (Math.random() - 0.5) * 0.6) * 1.2;
         } else if (p.effect === "fireflies") {
           moveX += Math.cos(t * p.swayFreq + p.phase) * 0.8;
           moveY += Math.sin(t * p.swayFreq * 0.8 + p.phase) * 0.8;
+        } else if (p.effect === "flies") {
+          moveX += Math.cos(t * p.swayFreq + p.phase) * 1.4;
+          moveY += Math.sin(t * p.swayFreq * 1.3 + p.phase) * 1.2;
         } else if (p.effect === "fog" || p.effect === "clouds") {
           // Aerodynamic atmospheric curl-drift and rolling convection
           moveX += Math.sin(t * (p.swayFreq || 0.4) + p.phase + p.y * 0.002) * (p.swayAmp || 12) * 0.05;
@@ -951,56 +846,80 @@ export default function WeatherEffect({
         // Check occlusion / wall collision for rain/snow/leaves
         if (p.effect === "rain" || p.effect === "storm") {
           if (isColorBlocked(p.x, p.y, undefined, 25)) {
-            // Spawn impact splash
             if (splashes.length < 60) {
               splashes.push({
                 x: p.x,
                 y: p.y,
-                radius: 2,
-                maxRadius: 8 + Math.random() * 8,
-                alpha: 0.85,
+                radius: 3,
+                maxRadius: 10 + Math.random() * 10,
+                alpha: 0.9,
                 color: p.color || "#d0e8ee",
-                speed: 0.8 + Math.random() * 0.4,
+                speed: 0.85 + Math.random() * 0.4,
               });
             }
-            // Recycle particle
             p.x = Math.random() * latestW;
             p.y = -10;
             continue;
           }
         }
 
-        // Boundary checks and respawning
+        // Dynamic boundary margin & continuous wrapping for atmospheric layers
+        const isContinuousAtmospheric =
+          p.effect === "fog" || p.effect === "clouds" || p.effect === "sunbeams";
+        const margin = isContinuousAtmospheric
+          ? Math.max(280, (p.baseSize || p.size || 140) * 1.9)
+          : 200;
+
         const isOutOfBounds =
-          p.x < -200 ||
-          p.x > latestW + 200 ||
-          p.y < -200 ||
-          p.y > latestH + 200 ||
-          p.age >= p.lifetime;
+          p.x < -margin ||
+          p.x > latestW + margin ||
+          p.y < -margin ||
+          p.y > latestH + margin ||
+          (!isContinuousAtmospheric && p.age >= p.lifetime);
 
         if (isOutOfBounds) {
           if (p.effect === "rain" || p.effect === "storm") {
-            // Splash on ground bottom
             if (p.y >= latestH && splashes.length < 60) {
               splashes.push({
                 x: p.x,
                 y: latestH - 2,
-                radius: 2,
-                maxRadius: 10 + Math.random() * 6,
-                alpha: 0.8,
+                radius: 3,
+                maxRadius: 12 + Math.random() * 7,
+                alpha: 0.85,
                 color: p.color || "#d0e8ee",
-                speed: 0.8,
+                speed: 0.85,
               });
             }
           }
 
-          // Respawn at top or edge based on direction
           p.age = 0;
           if (p.effect === "embers" || p.effect === "caustics") {
             p.x = Math.random() * latestW;
             p.y = latestH + 10;
+          } else if (p.effect === "sunbeams") {
+            p.x = Math.random() * latestW;
+            p.y = -40;
+          } else if (p.effect === "fog" || p.effect === "clouds") {
+            if (p.vx >= 0 && p.x > latestW + margin) {
+              p.x = -margin * 0.85;
+              p.y = Math.random() * latestH;
+            } else if (p.vx < 0 && p.x < -margin) {
+              p.x = latestW + margin * 0.85;
+              p.y = Math.random() * latestH;
+            } else if (p.vy >= 0 && p.y > latestH + margin) {
+              p.y = -margin * 0.85;
+              p.x = Math.random() * latestW;
+            } else if (p.vy < 0 && p.y < -margin) {
+              p.y = latestH + margin * 0.85;
+              p.x = Math.random() * latestW;
+            } else {
+              p.x = -margin * 0.85;
+              p.y = Math.random() * latestH;
+            }
+          } else if (p.effect === "flies" || p.effect === "fireflies") {
+            p.x = Math.random() * latestW;
+            p.y = Math.random() * latestH;
           } else if (p.vx < -5) {
-            // Blizzard / Sandstorm from right to left
             p.x = latestW + 10;
             p.y = Math.random() * latestH;
           } else {
@@ -1013,30 +932,44 @@ export default function WeatherEffect({
         // Render Particle Sprite
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation);
+
+        // Apply appropriate orientation per particle type
+        if (p.effect === "sunbeams") {
+          // Gentle natural diagonal god-ray angle
+          ctx.rotate(-0.32 + Math.sin(p.phase) * 0.08);
+        } else if (p.effect === "clouds") {
+          // Keep painted cumulus clouds upright with subtle organic sway
+          ctx.rotate(Math.sin(t * 0.15 + p.phase) * 0.05);
+        } else if (p.effect === "flies") {
+          ctx.rotate(Math.atan2(moveY, moveX) + Math.PI / 2);
+        } else if (
+          p.effect !== "rain" &&
+          p.effect !== "storm" &&
+          p.effect !== "sandstorm" &&
+          p.effect !== "sand"
+        ) {
+          ctx.rotate(p.rotation);
+        }
 
         let renderAlpha = p.alpha;
         if (p.effect === "fireflies") {
           renderAlpha = p.maxAlpha * (0.25 + 0.75 * Math.pow(Math.sin(t * 1.8 + p.phase), 2));
         } else if (p.effect === "embers") {
-          // Fade as it rises
           renderAlpha = p.maxAlpha * Math.max(0.1, 1.0 - (latestH - p.y) / (latestH * 1.1));
         } else if (p.effect === "sunbeams") {
           renderAlpha = p.maxAlpha * (0.65 + 0.35 * Math.sin(t * 0.8 + p.phase));
-        } else if (p.effect === "fog") {
-          const lifeRatio = p.lifetime > 0 ? p.age / p.lifetime : 0.5;
-          const edgeFade = Math.sin(Math.min(1, Math.max(0, lifeRatio)) * Math.PI);
-          renderAlpha = p.maxAlpha * (0.8 + 0.2 * Math.sin(t * 0.5 + p.phase)) * Math.max(0.3, edgeFade);
+        } else if (p.effect === "fog" || p.effect === "clouds") {
+          renderAlpha = p.maxAlpha * (0.82 + 0.18 * Math.sin(t * 0.45 + p.phase));
         }
 
         ctx.globalAlpha = Math.max(0, Math.min(1, renderAlpha));
 
-        // Use additive blend mode for glowing elements
+        // Use screen blend mode for luminous & atmospheric glow elements
         if (p.effect === "embers" || p.effect === "fireflies" || p.effect === "sunbeams") {
           ctx.globalCompositeOperation = "screen";
         }
 
-        const dynamicFogSize = (p.baseSize || p.size) * (0.92 + 0.16 * Math.sin(t * 0.5 + p.phase));
+        const dynamicFogSize = (p.baseSize || p.size) * (0.94 + 0.12 * Math.sin(t * 0.45 + p.phase));
 
         switch (p.effect) {
           case "rain":
@@ -1046,7 +979,7 @@ export default function WeatherEffect({
 
           case "snow":
           case "blizzard":
-            drawFoundrySnowflake(ctx, p.size, p.color, p.layer);
+            drawFoundrySnowflake(ctx, p.size, p.color, p.layer, p.leafType || 0);
             break;
 
           case "autumn_leaves":
@@ -1061,19 +994,23 @@ export default function WeatherEffect({
             break;
 
           case "embers":
-            drawFoundryEmber(ctx, p.size, p.color, p.phase);
+            drawFoundryEmber(ctx, p.size, p.color, p.phase + t * 1.5);
             break;
 
           case "fireflies":
-            drawFoundryFirefly(ctx, p.size, p.color, p.phase);
+            drawFoundryFirefly(ctx, p.size, p.color, p.phase + t * 1.2);
+            break;
+
+          case "flies":
+            drawFoundryMoth(ctx, p.size, p.color, t, p.phase);
             break;
 
           case "fog":
-            drawFoundryFogBlob(ctx, dynamicFogSize, p.color, p.layer, p.phase + t * 0.3);
+            drawFoundryFogBlob(ctx, dynamicFogSize, p.color, p.layer, p.phase + t * 0.3, false);
             break;
 
           case "sunbeams":
-            drawFoundrySunbeam(ctx, p.size, latestH * 1.4, p.color, p.phase + t * 0.8);
+            drawFoundrySunbeam(ctx, p.size, latestH * 1.45, p.color, p.phase + t * 0.8);
             break;
 
           case "caustics":
@@ -1081,17 +1018,13 @@ export default function WeatherEffect({
             break;
 
           case "clouds":
-            drawFoundryFogBlob(ctx, dynamicFogSize, p.color, p.layer ?? 1, p.phase + t * 0.2);
+            drawFoundryFogBlob(ctx, dynamicFogSize, p.color, p.layer ?? 1, p.phase + t * 0.15, true);
             break;
 
           case "sandstorm":
           case "sand":
           default:
-            // Sand / particulate streak
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.size * 1.4, p.size * 0.6, 0, 0, Math.PI * 2);
-            ctx.fill();
+            drawFoundrySandPuff(ctx, p.size, p.color, p.vx || -1, p.vy || 0);
             break;
         }
 

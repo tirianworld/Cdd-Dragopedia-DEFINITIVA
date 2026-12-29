@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   Flame, Users, MapPin, Calendar, Sparkles, Shield, Heart, Gem, PawPrint,
-  Menu, X, Search, FilePlus, Network, Compass, HelpCircle, BookOpen, SlidersHorizontal, Database, MessageSquare, Book,
+  Menu, X, Search, FilePlus, Network, Compass, HelpCircle, BookOpen, SlidersHorizontal, Database, MessageSquare, Book, Route,
   ChevronDown, Wand2, Layers, Home, GripVertical
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -59,6 +59,18 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [travelPlannerOpen, setTravelPlannerOpen] = useState(false);
+  const [travelPlannerHasRoute, setTravelPlannerHasRoute] = useState(false);
+
+  useEffect(() => {
+    const handleTravelState = (e: Event) => {
+      const detail = (e as CustomEvent<{ isOpen?: boolean; hasRoute?: boolean }>).detail;
+      if (typeof detail?.isOpen === "boolean") setTravelPlannerOpen(detail.isOpen);
+      if (typeof detail?.hasRoute === "boolean") setTravelPlannerHasRoute(detail.hasRoute);
+    };
+    window.addEventListener("dracopedia:travel-planner-state", handleTravelState);
+    return () => window.removeEventListener("dracopedia:travel-planner-state", handleTravelState);
+  }, []);
   const location = useLocation();
   const navigate = useNavigate();
   const { mergedCategories, reorderCategories } = useCategories();
@@ -489,6 +501,27 @@ export function Layout({ children }: LayoutProps) {
                 className="w-full h-8 pl-8 pr-2.5 text-xs bg-secondary/65 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 focus:border-primary/50 transition-all"
               />
             </form>
+
+            {location.pathname === "/mundo" && (
+              <button
+                type="button"
+                id="travel-planner-toggle-btn"
+                onClick={() => window.dispatchEvent(new CustomEvent("dracopedia:toggle-travel-planner"))}
+                title={travelPlannerOpen ? "Cerrar ruta y transporte" : "Calcular ruta y transporte (A → B)"}
+                aria-label="Calcular ruta y transporte"
+                aria-pressed={travelPlannerOpen}
+                className={`relative w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer shrink-0 focus:outline-none focus:ring-1 focus:ring-primary/45 ${
+                  travelPlannerOpen
+                    ? "bg-primary/15 border-primary/50 text-primary"
+                    : "bg-secondary/50 border-border/80 text-muted-foreground hover:text-foreground hover:border-primary/40 hover:bg-secondary/80"
+                }`}
+              >
+                <Route className="h-3.5 w-3.5" strokeWidth={1.9} />
+                {!travelPlannerOpen && travelPlannerHasRoute && (
+                  <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-primary" />
+                )}
+              </button>
+            )}
 
             <div className="relative">
               {(() => {
@@ -1171,12 +1204,12 @@ export function Layout({ children }: LayoutProps) {
           </motion.div>
         </main>
 
-        {/* Global Tarot AI Chatbot Widget */}
-        {!zenMode && <TarotChatbot />}
+        {/* Global Tarot AI Chatbot Widget (hidden on Explorar Mundo map canvas) */}
+        {!zenMode && location.pathname !== "/mundo" && <TarotChatbot />}
 
 
-        {/* Global Ambient Fantasy Radio */}
-        {!zenMode && <ScribeRadio />}
+        {/* Global Ambient Fantasy Radio (hidden on Explorar Mundo map canvas) */}
+        {!zenMode && location.pathname !== "/mundo" && <ScribeRadio />}
 
         {/* Secret Visual Editor Floating HUD */}
         <VisualEditorHUD />

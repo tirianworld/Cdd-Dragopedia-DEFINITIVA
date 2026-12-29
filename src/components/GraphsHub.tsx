@@ -5,7 +5,7 @@ import { GraphShareModal } from "./GraphShareModal";
 import { DiscordBotModal } from "./DiscordBotModal";
 
 interface GraphsHubProps {
-  onSelectGraph: (tab: "magias" | "cosmos") => void;
+  onSelectGraph: (tab: "magias" | "cosmos" | "planos") => void;
   articlesCount?: number;
 }
 
@@ -71,7 +71,7 @@ export function GraphsHub({ onSelectGraph, articlesCount = 0 }: GraphsHubProps) 
             <div className="flex flex-col sm:items-end gap-4 shrink-0">
               <div className="flex items-center gap-6 px-4 py-2.5 rounded-xl bg-[#0a0f1a]/80 border border-white/[0.07] backdrop-blur-md">
                 <div className="flex flex-col">
-                  <span className="font-mono text-base font-bold text-foreground leading-none">02</span>
+                  <span className="font-mono text-base font-bold text-foreground leading-none">03</span>
                   <span className="text-[9px] font-heading uppercase tracking-[0.2em] text-muted-foreground mt-1">
                     Atlas
                   </span>
@@ -113,7 +113,7 @@ export function GraphsHub({ onSelectGraph, articlesCount = 0 }: GraphsHubProps) 
         </motion.header>
 
         {/* 2. Flagship Atlas Monoliths */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* ATLAS I: Magias Primordiales */}
           <motion.article
             initial={{ opacity: 0, y: 18 }}
@@ -440,6 +440,105 @@ export function GraphsHub({ onSelectGraph, articlesCount = 0 }: GraphsHubProps) 
                   >
                     Compartir
                   </button>
+                </div>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* ATLAS III: Planos Interiores */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => onSelectGraph("planos")}
+            className="aaa-card-glint group relative flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.09] hover:border-teal-400/50 overflow-hidden transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] cursor-pointer ring-1 ring-inset ring-white/[0.04]"
+          >
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-teal-400/65 to-transparent opacity-60 group-hover:opacity-100 transition-opacity z-20" />
+
+            {/* Instrument Viewport */}
+            <div className="relative w-full h-64 sm:h-72 bg-[#060911] border-b border-white/[0.07] overflow-hidden flex items-center justify-center">
+              <span className="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/20" />
+              <span className="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t border-r border-white/20" />
+              <span className="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-white/20" />
+              <span className="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/20" />
+
+              <div className="absolute top-4 left-5 right-5 z-10 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase">
+                <span className="text-teal-300/90 font-semibold">ATLAS III · MULTIVERSO</span>
+                <span className="flex items-center gap-2 text-muted-foreground/80">
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                  <span>PLANOS</span>
+                </span>
+              </div>
+
+              <svg
+                className="w-full h-full absolute inset-0 opacity-90 group-hover:scale-[1.04] transition-transform duration-700 ease-out pointer-events-none"
+                viewBox="-220 -160 440 320"
+              >
+                <defs>
+                  <radialGradient id="planesHubAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.22" />
+                    <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx={0} cy={0} r={130} fill="url(#planesHubAura)" />
+                <ellipse cx={0} cy={0} rx={155} ry={108} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={0.9} />
+                <ellipse cx={0} cy={0} rx={104} ry={72} fill="none" stroke="rgba(168,85,247,0.32)" strokeWidth={0.9} strokeDasharray="3 4" />
+                <ellipse cx={0} cy={0} rx={52} ry={38} fill="none" stroke="rgba(45,212,191,0.5)" strokeWidth={1.1} />
+                {/* Material core */}
+                <circle cx={0} cy={0} r={12} fill="#070c16" stroke="#67e8f9" strokeWidth={2} />
+                <circle cx={0} cy={0} r={4.5} fill="#67e8f9" />
+                {/* Cardinal Elemental nodes */}
+                <circle cx={0} cy={-108} r={7} fill="#38bdf8" />
+                <circle cx={155} cy={0} r={7} fill="#d97706" />
+                <circle cx={0} cy={108} r={7} fill="#f97316" />
+                <circle cx={-155} cy={0} r={7} fill="#60a5fa" />
+                {/* Echo nodes */}
+                <circle cx={-72} cy={-50} r={5} fill="#94a3b8" />
+                <circle cx={102} cy={-6} r={5} fill="#34d399" />
+                <circle cx={-44} cy={64} r={5} fill="#a855f7" />
+              </svg>
+
+              <div className="absolute bottom-3.5 left-5 right-5 z-10 flex items-center justify-between text-[9.5px] font-mono uppercase tracking-[0.18em] text-muted-foreground/75">
+                <span>4 ANILLOS · ELEMENTALES</span>
+                <span>24 PLANOS</span>
+              </div>
+            </div>
+
+            {/* Editorial Content Body */}
+            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+              <div className="space-y-3">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-foreground tracking-[0.05em] group-hover:text-teal-300 transition-colors">
+                  Planos Interiores
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">
+                  Esquema interactivo basado en el mapa real de los planos: desde el Plano Material
+                  y el Astral hasta los Ecos, los 4 Elementales, 6 Semiplanos y 9 Quasiplanos con
+                  enlaces directos a sus mapas.
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                <div className="grid grid-cols-3 border-y border-white/[0.07] py-3 text-center">
+                  <div>
+                    <span className="font-mono text-sm font-bold text-foreground block">24</span>
+                    <span className="text-[9px] font-heading uppercase tracking-[0.18em] text-muted-foreground">Planos</span>
+                  </div>
+                  <div className="border-x border-white/[0.07]">
+                    <span className="font-mono text-sm font-bold text-teal-300 block">4</span>
+                    <span className="text-[9px] font-heading uppercase tracking-[0.18em] text-muted-foreground">Elementales</span>
+                  </div>
+                  <div>
+                    <span className="font-mono text-sm font-bold text-foreground block">15</span>
+                    <span className="text-[9px] font-heading uppercase tracking-[0.18em] text-muted-foreground">Semi/Quasi</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-heading font-bold uppercase tracking-[0.18em] text-teal-300 group-hover:text-white transition-colors inline-flex items-center gap-2">
+                    <span>Abrir Planos Interiores</span>
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </span>
                 </div>
               </div>
             </div>

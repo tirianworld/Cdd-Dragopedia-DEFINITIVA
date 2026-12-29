@@ -31,6 +31,7 @@ interface MapHeaderProps {
   onTabChange?: (tab: string | null) => void;
   sharedRootMapId?: string | null;
   onOpenEffectClipboard?: () => void;
+  isDmMode?: boolean;
 }
 
 export default function MapHeader({
@@ -60,6 +61,7 @@ export default function MapHeader({
   onTabChange,
   sharedRootMapId,
   onOpenEffectClipboard,
+  isDmMode = false,
 }: MapHeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -244,7 +246,8 @@ export default function MapHeader({
         )}
       </div>
 
-      {/* Quick Visual Filters & Control Center */}
+      {/* Quick Visual Filters & Control Center (solo en Modo DM) */}
+      {isDmMode && (
       <div className="pointer-events-auto flex items-center gap-1.5 ml-auto bg-[#080d18]/88 backdrop-blur-xl border border-white/[0.1] ring-1 ring-inset ring-white/[0.04] px-2 py-1.5 rounded-xl shadow-2xl">
         {/* Toggle markers */}
         <button
@@ -417,6 +420,7 @@ export default function MapHeader({
           </>
         )}
       </div>
+      )}
 
       <EmbedModal
         isOpen={showEmbedModal}

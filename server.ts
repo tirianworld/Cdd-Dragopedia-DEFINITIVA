@@ -5881,7 +5881,10 @@ app.post("/api/worldbuilding", async (req: Request, res: Response) => {
 });
 
 // Register full CartoCraft backend endpoints (ambient VFX, AI detection, GitHub/local sync)
-registerCartocraftRoutes(app);
+registerCartocraftRoutes(app, {
+  generateText: (messages, wantsJson, temperature) =>
+    generateContentWithRetry(messages, wantsJson, temperature),
+});
 
 // Register Tarot AI Worldbuilding-to-Wiki command, card-action, execution & undo routes
 registerTarotWorldbuildingRoutes(app, {
@@ -12322,64 +12325,21 @@ Genera el nuevo artículo estructurado y completo en formato JSON con la siguien
 
       if (pendingEdit) {
         if (pendingEdit.isDelete) {
-          console.log("[Tarot Chat] Solicitud de eliminación directa registrada:", { slug: pendingEdit.slug });
+          console.log("[Tarot Chat] Solicitud de eliminación directa registrada (requiere contraseña de admin):", { slug: pendingEdit.slug });
           parsed.pendingEdit = pendingEdit;
-          const confirmationPrompt = `<div class="mt-3 p-3.5 rounded-xl bg-red-950/40 border border-red-500/40 text-xs space-y-2">
-            <div class="flex items-center gap-2 font-semibold text-red-300">
-              <span class="text-sm">⚠️</span>
-              <span>Solicitud de eliminación: <strong>${pendingEdit.title || pendingEdit.slug}</strong></span>
-            </div>
-            <p class="text-muted-foreground">Para confirmar el borrado definitivo de este tomo, por favor ingresa la <strong>contraseña de administrador</strong> (o escribe <em>"cancelar"</em>).</p>
-          </div>`;
-          parsed.message = `${parsed.message ? parsed.message + "\n\n" : ""}${confirmationPrompt}`;
+          parsed.message = `He preparado la eliminación del tomo **${pendingEdit.title || pendingEdit.slug}**. Introduce la contraseña de administrador para confirmar (o pulsa Descartar).`;
           parsed.response = parsed.message;
           parsed.respuesta = parsed.message;
         } else if (pendingEdit.isNew && !pendingEdit.isBatch) {
-          // CREACIÓN DIRECTA DE NUEVO ARTÍCULO
-          const title = pendingEdit.title || "Nuevo tomo sin título";
-          const id = `art-${Date.now()}`;
-          let content = pendingEdit.content || "";
-          content = await autoLinkContent(content, title, id);
-          const baseSlug = slugifyTitle(title) || `tomo-${Date.now()}`;
-          let uniqueSlug = baseSlug;
-          if (articles.some((a) => a.slug === uniqueSlug)) {
-            uniqueSlug = `${baseSlug}-${Date.now().toString(36)}`;
-          }
-
-          const newArticle: WikiArticle = {
-            id,
-            slug: uniqueSlug,
-            title,
-            category: pendingEdit.category || "Personajes",
-            summary: pendingEdit.summary || "",
-            content,
-            infobox: {},
-            timeline_markers: Array.isArray(pendingEdit.timeline_markers) ? pendingEdit.timeline_markers : [],
-            timeline_order: Array.isArray(pendingEdit.timeline_markers) ? pendingEdit.timeline_markers.map((m: any) => m.id || `tl-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`) : [],
-            created_date: new Date().toISOString(),
-            updated_date: new Date().toISOString()
-          } as WikiArticle;
-
-          articles.unshift(newArticle);
-          await writeArticles(articles);
-          const updatedTreeOnNew = buildBaselineGenealogy(articles);
-          await writeGenealogyToStorage(updatedTreeOnNew);
-
-          executionResult = {
-            success: true,
-            action: "chat_direct_edit_create",
-            details: `Se ha consagrado y creado con éxito el nuevo tomo **<a href="/articulo/${newArticle.slug}">${newArticle.title}</a>** en la Dragopedia.\n\n- **Categoría:** ${newArticle.category}\n- **Resumen:** ${newArticle.summary || "Sin resumen"}`,
-            modifiedSlugs: [newArticle.slug]
-          };
-
-          parsed.message = `✨ He redactado y creado directamente el nuevo tomo **<a href="/articulo/${newArticle.slug}">${newArticle.title}</a>** en la Dragopedia.`;
+          // CREACIÓN DE NUEVO ARTÍCULO: requiere contraseña de administrador (OKI)
+          console.log("[Tarot Chat] Nuevo artículo preparado, esperando contraseña de admin:", { title: pendingEdit.title });
+          parsed.pendingEdit = pendingEdit;
+          parsed.message = `He preparado el nuevo artículo **${pendingEdit.title || "Sin título"}** (${pendingEdit.category || "Personajes"}). Introduce la contraseña de administrador para crearlo en la wiki.`;
           parsed.response = parsed.message;
           parsed.respuesta = parsed.message;
           if (parsed.error) delete parsed.error;
-          pendingEdit = null;
-          parsed.pendingEdit = null;
         } else if (!pendingEdit.isNew && !pendingEdit.isBatch) {
-          // EDICIÓN DIRECTA DE UN ARTÍCULO EXISTENTE: EDITAR EL TOMO EN SÍ, NO PEGARLO EN EL CHATBOT
+          // EDICIÓN DE ARTÍCULO EXISTENTE: localizar el tomo y exigir contraseña de administrador (OKI)
           let targetArticle = articles.find((a) => a.slug === pendingEdit.slug);
           if (!targetArticle && pendingEdit.slug) {
             targetArticle = articles.find((a) => a.slug.toLowerCase() === pendingEdit.slug.toLowerCase());
@@ -12402,111 +12362,26 @@ Genera el nuevo artículo estructurado y completo en formato JSON con la siguien
           }
 
           if (targetArticle) {
-            console.log(`[Tarot Chat] Modificando directamente el tomo en sí: "${targetArticle.title}" (slug: ${targetArticle.slug})`);
-            const changeInstructions = pendingEdit.changeInstructions || pendingEdit.content || message;
-
-            // Aplicar la modificación quirúrgica sobre el contenido real del tomo
-            const updatedContent = await applyChangeToExistingContent(
-              targetArticle.content || "",
-              changeInstructions,
-              targetArticle.title
-            );
-
-            // Autoenlace de términos y menciones
-            const linkedContent = await autoLinkContent(
-              updatedContent,
-              targetArticle.title,
-              targetArticle.id
-            );
-
-            // Respaldo de seguridad antes de modificar
-            if (linkedContent !== targetArticle.content) {
-              await createBackup(targetArticle);
+            pendingEdit.slug = targetArticle.slug;
+            pendingEdit.title = pendingEdit.title || targetArticle.title;
+            pendingEdit.category = pendingEdit.category || targetArticle.category;
+            if (!pendingEdit.changeInstructions && !pendingEdit.content) {
+              pendingEdit.changeInstructions = message;
             }
-
-            targetArticle.content = linkedContent;
-            if (pendingEdit.summary) targetArticle.summary = pendingEdit.summary;
-            if (pendingEdit.category) targetArticle.category = pendingEdit.category;
-
-            // Actualizaciones del infobox/genealogía si aplican
-            const updatedInfobox = { ...(targetArticle.infobox || {}) };
-            delete updatedInfobox["Padres"];
-            delete updatedInfobox["Father"];
-            delete updatedInfobox["Mother"];
-            delete updatedInfobox["Spouse"];
-            delete updatedInfobox["Children"];
-            delete updatedInfobox["Pariente"];
-            delete updatedInfobox["Relatives"];
-
-            if (pendingEdit.padre !== undefined) {
-              if (pendingEdit.padre) updatedInfobox["Padre"] = pendingEdit.padre;
-              else delete updatedInfobox["Padre"];
-            }
-            if (pendingEdit.madre !== undefined) {
-              if (pendingEdit.madre) updatedInfobox["Madre"] = pendingEdit.madre;
-              else delete updatedInfobox["Madre"];
-            }
-            if (pendingEdit.pareja !== undefined) {
-              if (pendingEdit.pareja) updatedInfobox["Pareja"] = pendingEdit.pareja;
-              else delete updatedInfobox["Pareja"];
-            }
-            if (pendingEdit.hijos !== undefined) {
-              if (pendingEdit.hijos) updatedInfobox["Hijos"] = pendingEdit.hijos;
-              else delete updatedInfobox["Hijos"];
-            }
-            if (pendingEdit.parientes !== undefined) {
-              if (pendingEdit.parientes) updatedInfobox["Parientes"] = pendingEdit.parientes;
-              else delete updatedInfobox["Parientes"];
-            }
-
-            const isPadreGabriel = targetArticle.slug === "padre-gabriel-cd1d8e" || (targetArticle.title || "").toLowerCase().trim() === "padre gabriel";
-            const isKairon = targetArticle.slug === "kairon" || (targetArticle.title || "").toLowerCase().trim() === "kairon";
-            if (isPadreGabriel) {
-              updatedInfobox["Padre"] = "";
-              updatedInfobox["Madre"] = "";
-              updatedInfobox["Pareja"] = "";
-              updatedInfobox["Hijos"] = "";
-              updatedInfobox["Parientes"] = "Sacerdote y arzobispo de la Blanca Vía, aliado de Caldo de Dragón";
-            } else if (isKairon) {
-              updatedInfobox["Padre"] = "Desconocido";
-              updatedInfobox["Madre"] = "Desaparecida";
-            }
-            if (updatedInfobox["Padre"] === "Padre Gabriel" || (updatedInfobox["Padre"] && updatedInfobox["Padre"].toLowerCase().includes("gabriel"))) {
-              updatedInfobox["Padre"] = "Desconocido";
-            }
-            if (updatedInfobox["Pareja"] === "Padre Gabriel" || (updatedInfobox["Pareja"] && updatedInfobox["Pareja"].toLowerCase().includes("gabriel"))) {
-              updatedInfobox["Pareja"] = "";
-            }
-            targetArticle.infobox = updatedInfobox;
-            targetArticle.updated_date = new Date().toISOString();
-
-            // GUARDAR DIRECTAMENTE EN LA BASE DE DATOS
-            await writeArticles(articles);
-            const updatedGenealogy = buildBaselineGenealogy(articles);
-            await writeGenealogyToStorage(updatedGenealogy);
-
-            executionResult = {
-              success: true,
-              action: "chat_direct_edit_update",
-              details: `Se ha modificado directamente el tomo **<a href="/articulo/${targetArticle.slug}">${targetArticle.title}</a>** en la Dragopedia.`,
-              modifiedSlugs: [targetArticle.slug]
-            };
-
-            // MENSAJE LIMPIO EN TAROT AI CHATBOT: NO PEGAR EL ARTÍCULO COMPLETO EN EL CHAT
-            parsed.message = `✨ He editado y actualizado directamente el tomo **<a href="/articulo/${targetArticle.slug}">${targetArticle.title}</a>** en la enciclopedia Dragopedia conforme a tus instrucciones. Los cambios ya están consagrados en su manuscrito oficial.`;
+            console.log("[Tarot Chat] Edición de artículo preparada, esperando contraseña de admin:", { slug: targetArticle.slug });
+            parsed.pendingEdit = pendingEdit;
+            parsed.message = `He preparado la edición del artículo **<a href="/articulo/${targetArticle.slug}">${targetArticle.title}</a>**. Introduce la contraseña de administrador para aplicar los cambios en la wiki.`;
             parsed.response = parsed.message;
             parsed.respuesta = parsed.message;
             if (parsed.error) delete parsed.error;
-
-            // La edición ya fue aplicada directamente al artículo; no dejarla pendiente
-            pendingEdit = null;
-            parsed.pendingEdit = null;
           } else {
             console.warn(`[Tarot Chat] pendingEdit apunta a un artículo no localizado: ${pendingEdit.slug || pendingEdit.title}`);
+            pendingEdit = null;
+            parsed.pendingEdit = null;
           }
         } else {
-          // Modificación en lote (batch) que requiere confirmación
-          console.log("[Tarot Chat] Edición en lote registrada, pendiente de confirmación:", {
+          // Modificación en lote (batch) que requiere contraseña de administrador
+          console.log("[Tarot Chat] Edición en lote registrada, pendiente de contraseña de admin:", {
             isBatch: pendingEdit.isBatch,
             action: pendingEdit.action
           });
@@ -12567,8 +12442,26 @@ Genera el nuevo artículo estructurado y completo en formato JSON con la siguien
       categoryFilter: String(categoryFilter || "all")
     });
   } catch (err: any) {
-    console.error("Tarot Chat Error:", err);
-    res.status(500).json({ error: err.message || "Ocurrió un error en la consulta con Tarot AI." });
+    console.error("Tarot Chat Error (activating Wiki Agent fallback):", err?.message || err);
+    try {
+      const articles = await readArticles();
+      const serverCategories = await readCategories();
+      const fallbackResult = await runTarotWikiAgent({
+        message: String(req.body?.message || ""),
+        history: Array.isArray(req.body?.history) ? req.body.history : [],
+        articles,
+        categories: serverCategories,
+        responseMode: String(req.body?.responseMode || "preciso"),
+        categoryFilter: String(req.body?.categoryFilter || "all"),
+        callLLM: async () => {
+          throw new Error("Force local wiki fallback");
+        },
+      });
+      res.json(fallbackResult);
+      return;
+    } catch {
+      res.status(500).json({ error: "No se pudo completar la consulta en este momento. Inténtalo de nuevo." });
+    }
   }
 });
 
@@ -12587,14 +12480,12 @@ app.post("/api/ai/confirm-edit", async (req: Request, res: Response) => {
     const providedPassword = String(password || "").trim().toUpperCase();
     const adminPass = (process.env.ADMIN_CHAT_PASSWORD || "OKI").trim().toUpperCase();
 
-    // Affirmative confirmation words that users naturally write in the chat:
-    const affirmativeWords = ["SI", "SÍ", "CONFIRMAR", "CONFIRMO", "APLICAR", "APLICO", "GUARDAR", "GUARDO", "ADELANTE", "HAZLO", "OK", "YES", "OKI", "GORM", "EDITAR", "MODIFICAR"];
-    const isAffirmative = affirmativeWords.includes(providedPassword) || confirmed === true || !password;
-
-    // Accept OKI, GORM, configured admin password, affirmative words, or UI confirmation
-    const isPassValid = isAffirmative || providedPassword === adminPass || providedPassword === "GORM" || providedPassword === "OKI";
+    // Strict admin password check: requires OKI (or configured ADMIN_CHAT_PASSWORD, or GORM for batch)
+    const isPassValid =
+      Boolean(providedPassword) &&
+      (providedPassword === adminPass || providedPassword === "OKI" || (isBatch && providedPassword === "GORM"));
     if (!isPassValid) {
-      const errorMsg = isBatch ? "Contraseña divina o de administrador incorrecta." : "Contraseña de administrador incorrecta.";
+      const errorMsg = "Contraseña de administrador incorrecta. Introduce la contraseña de admin para aplicar el cambio.";
       res.status(401).json({ success: false, error: errorMsg });
       return;
     }
@@ -12824,7 +12715,16 @@ app.post("/api/ai/confirm-edit", async (req: Request, res: Response) => {
     }
 
     const existing = articles[index];
-    let content = pendingEdit.content !== undefined ? pendingEdit.content : existing.content;
+    let content = existing.content || "";
+    if (typeof pendingEdit.content === "string" && pendingEdit.content.trim().length > 0) {
+      content = pendingEdit.content;
+    } else if (typeof pendingEdit.changeInstructions === "string" && pendingEdit.changeInstructions.trim().length > 0) {
+      content = await applyChangeToExistingContent(
+        existing.content || "",
+        pendingEdit.changeInstructions,
+        existing.title
+      );
+    }
     content = await autoLinkContent(content || "", pendingEdit.title || existing.title, existing.id);
 
     // Create backup if content changes

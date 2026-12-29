@@ -122,7 +122,14 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                     ...m,
                     text: m?.text || m?.message || m?.response || ""
                   }))
-                  .filter((m: any) => m && typeof m.text === "string" && m.text.trim())
+                  .filter(
+                    (m: any) =>
+                      m &&
+                      typeof m.text === "string" &&
+                      m.text.trim() &&
+                      !m.text.includes("Invalid API Key") &&
+                      !m.text.includes("invalid_api_key")
+                  )
               : []
           })).filter(t => t.history.length > 0);
 
@@ -236,6 +243,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
   const [isRecordingVoice, setIsRecordingVoice] = useState(false);
   const [expandedStepsMap, setExpandedStepsMap] = useState<Record<number, boolean>>({});
   const [liveAgentStage, setLiveAgentStage] = useState<number>(0);
+  const [adminPasswordInput, setAdminPasswordInput] = useState("");
+  const [adminPasswordError, setAdminPasswordError] = useState("");
 
   // Animate live multi-process stage indicator while agent is working
   useEffect(() => {
@@ -258,9 +267,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
 
   const shouldUseEditChatEndpoint = (text: string, hasAttachment: boolean): boolean => {
     if (hasAttachment) return true;
-    return /\b(crea un articulo|crear articulo|edita el articulo|editar articulo|modifica el articulo|borra el articulo|eliminar articulo|entrelaza todos|reconstruye la linea)\b/i.test(
-      text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    );
+    const norm = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return /\b(entrelaza todos|reconstruye la linea|reconstruye los arboles|edicion masiva)\b/i.test(norm);
   };
 
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -733,14 +741,20 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
     }
   };
 
-  const handleConfirmPendingEdit = async (pending: PendingEdit) => {
+  const handleConfirmPendingEdit = async (pending: PendingEdit, passwordOverride?: string) => {
+    const passToSend = (passwordOverride !== undefined ? passwordOverride : adminPasswordInput).trim();
+    if (!passToSend) {
+      setAdminPasswordError("Introduce la contraseña de administrador para confirmar.");
+      return;
+    }
+    setAdminPasswordError("");
     setIsLoading(true);
     try {
       const response = await fetch("/api/ai/confirm-edit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          password: "OKI",
+          password: passToSend,
           confirmed: true,
           pendingEdit: pending
         })
@@ -749,38 +763,39 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
       const data = await response.json();
       if (response.ok && data.success) {
         setPendingConfirmation(null);
+        setAdminPasswordInput("");
+        setAdminPasswordError("");
+        const createdSlug = data?.article?.slug || data?.executionResult?.modifiedSlugs?.[0] || pending.slug;
+        const createdTitle = data?.article?.title || pending.title || createdSlug;
         setHistory((prev) => [
           ...prev,
           {
             role: "model",
-            text: `<p class="text-primary font-medium">Modificación aplicada con éxito en la enciclopedia real.</p>`,
+            text: pending.isNew && createdSlug
+              ? `<p>Artículo creado en la wiki: <a href="/articulo/${createdSlug}">${createdTitle}</a>.</p>`
+              : pending.isDelete
+              ? `<p>Artículo eliminado de la wiki.</p>`
+              : createdSlug
+              ? `<p>Artículo actualizado en la wiki: <a href="/articulo/${createdSlug}">${createdTitle}</a>.</p>`
+              : `<p>Modificación aplicada con éxito en la wiki.</p>`,
             executionResult: data.executionResult || {
               success: true,
               action: pending.isBatch ? "batch_modify_articles" : pending.isNew ? "chat_direct_edit_create" : pending.isDelete ? "chat_direct_edit_delete" : "chat_direct_edit_update",
               details: pending.isBatch
                 ? "Se han modificado múltiples tomos en lote según tus instrucciones."
-                : `El tomo **${pending.title || pending.slug}** ha sido actualizado directamente en los registros reales de la Dragopedia.`,
-              modifiedSlugs: pending.targetSlugs || [pending.slug || ""]
+                : `El tomo **${createdTitle}** ha sido guardado en la Dragopedia.`,
+              modifiedSlugs: pending.targetSlugs || (createdSlug ? [createdSlug] : [])
             }
           }
         ]);
         window.dispatchEvent(new CustomEvent("wiki-articles-updated"));
         window.dispatchEvent(new CustomEvent("genealogy-tree-updated"));
       } else {
-        setHistory((prev) => [
-          ...prev,
-          {
-            role: "model",
-            text: `<p class="text-red-400 font-medium">Error al aplicar la modificación:</p><p class="text-xs text-muted-foreground mt-1">${data.error || "Error interno al aplicar el cambio."}</p>`
-          }
-        ]);
+        setAdminPasswordError(data.error || "Contraseña de administrador incorrecta.");
       }
     } catch (err: any) {
       console.error(err);
-      setHistory((prev) => [
-        ...prev,
-        { role: "model", text: `<p class="text-red-400">Error de conexión al aplicar el cambio.</p>` }
-      ]);
+      setAdminPasswordError("Error de conexión al verificar la contraseña.");
     } finally {
       setIsLoading(false);
     }
@@ -788,9 +803,11 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
 
   const handleCancelPendingEdit = () => {
     setPendingConfirmation(null);
+    setAdminPasswordInput("");
+    setAdminPasswordError("");
     setHistory((prev) => [
       ...prev,
-      { role: "model", text: "<p>Petición cancelada. El tomo permanece sin modificar.</p>" }
+      { role: "model", text: "<p>Petición cancelada. La wiki permanece sin cambios.</p>" }
     ]);
   };
 
@@ -1519,31 +1536,55 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             <p className="text-xs text-foreground/90 line-clamp-2">
               {pendingConfirmation.instructions || pendingConfirmation.changeInstructions || pendingConfirmation.summary || pendingConfirmation.title || "Aplicar cambios directamente sobre los artículos oficiales."}
             </p>
-            <div className="flex items-center gap-2 pt-0.5">
-              <button
-                type="button"
+            <div className="flex flex-col gap-2 pt-0.5">
+              <input
+                type="password"
+                value={adminPasswordInput}
+                onChange={(e) => {
+                  setAdminPasswordInput(e.target.value);
+                  if (adminPasswordError) setAdminPasswordError("");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleConfirmPendingEdit(pendingConfirmation);
+                  }
+                }}
+                placeholder="Contraseña de admin..."
                 disabled={isLoading}
-                onClick={() => handleConfirmPendingEdit(pendingConfirmation)}
-                className="flex-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-              >
-                <Check className="w-3.5 h-3.5" />
-                <span>
-                  {pendingConfirmation.isBatch
-                    ? "Aplicar edición masiva"
-                    : pendingConfirmation.isDelete
-                    ? "Confirmar eliminación"
-                    : "Aplicar al artículo real"}
-                </span>
-              </button>
-              <button
-                type="button"
-                disabled={isLoading}
-                onClick={handleCancelPendingEdit}
-                className="py-1.5 px-3 rounded-lg bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-foreground text-xs font-medium border border-border transition-all flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-                <span>Descartar</span>
-              </button>
+                className="w-full h-8 px-2.5 rounded-lg bg-[#05080f] border border-white/[0.12] focus:border-[#d4a853]/60 text-xs text-foreground placeholder:text-muted-foreground/50 outline-none"
+              />
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={isLoading || !adminPasswordInput.trim()}
+                  onClick={() => handleConfirmPendingEdit(pendingConfirmation)}
+                  className="flex-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  <span>
+                    {pendingConfirmation.isBatch
+                      ? "Autorizar lote"
+                      : pendingConfirmation.isDelete
+                      ? "Autorizar borrado"
+                      : pendingConfirmation.isNew
+                      ? "Autorizar y crear"
+                      : "Autorizar y guardar"}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={handleCancelPendingEdit}
+                  className="py-1.5 px-3 rounded-lg bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-foreground text-xs font-medium border border-border transition-all flex items-center justify-center gap-1 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Descartar</span>
+                </button>
+              </div>
+              {adminPasswordError && (
+                <p className="text-[11px] text-red-400 font-medium">{adminPasswordError}</p>
+              )}
             </div>
           </div>
         )}
@@ -1868,7 +1909,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 </span>
                 <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300/90 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Solo Wiki
+                  Wiki + Grafos
                 </span>
               </div>
             </div>
@@ -1939,20 +1980,20 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                   <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
                     {[
                       {
-                        tag: "INVESTIGACIÓN MULTI-TOMO",
-                        prompt: "¿Quiénes son Caldo de Dragón en Aeros?",
+                        tag: "GRAFO DE MAGIAS",
+                        prompt: "Explícame el Grafo de Magias Primordiales, la Magia Áurea y la Magia Qliphática",
                       },
                       {
-                        tag: "AUDITORÍA DE WIKI",
-                        prompt: "Audita el estado de la wiki: tomos sin resumen, sin portada y huérfanos",
+                        tag: "GRAFO DEL COSMOS",
+                        prompt: "¿Cuáles son las estrellas alfa más conectadas del Grafo del Cosmos?",
                       },
                       {
                         tag: "RED DE RELACIONES",
-                        prompt: "Analiza las relaciones y conexiones de Auros Díaz en la wiki",
+                        prompt: "Analiza las relaciones y conexiones de Auros Díaz en la wiki y genealogía",
                       },
                       {
-                        tag: "COMPARATIVA CANÓNICA",
-                        prompt: "Compara los continentes Aeros y Kaliria según la wiki",
+                        tag: "AUDITORÍA DE WIKI",
+                        prompt: "Audita el estado de toda la wiki: tomos sin resumen, sin portada y huérfanos",
                       },
                     ].map((item) => (
                       <button
@@ -2358,57 +2399,80 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 </div>
               )}
 
-              {/* Pending Edit Action Card */}
+              {/* Pending Edit Action Card (Admin Password Gate: OKI) */}
               {pendingConfirmation && (
-                <div className="p-4 rounded-2xl bg-primary/10 border border-primary/40 shadow-lg flex flex-col gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150">
+                <div className="p-4 rounded-2xl bg-[#0a0f1c]/95 border border-[#d4a853]/45 shadow-2xl flex flex-col gap-3 ring-1 ring-inset ring-white/[0.04]">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 font-bold text-sm text-primary">
-                      <Sparkles className="w-4 h-4 text-primary shrink-0 animate-pulse" />
+                    <div className="flex items-center gap-2 font-heading font-bold text-xs uppercase tracking-[0.14em] text-[#e5c174]">
+                      <span className="w-2 h-2 rounded-full bg-[#d4a853] animate-pulse" />
                       <span>
                         {pendingConfirmation.isBatch
                           ? "Modificación masiva en lote"
                           : pendingConfirmation.isNew
-                          ? "Nuevo tomo preparado"
-                          : pendingConfirmation.isDelete
-                          ? "Confirmar borrado de tomo"
-                          : "Modificación lista para el tomo real"}
-                      </span>
-                    </div>
-                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-primary/20 text-primary border border-primary/30 max-w-[200px] truncate">
-                      {pendingConfirmation.isBatch
-                        ? (pendingConfirmation.category ? `Cat: ${pendingConfirmation.category}` : pendingConfirmation.targetSlugs?.length ? `${pendingConfirmation.targetSlugs.length} tomos` : "Múltiples tomos")
-                        : (pendingConfirmation.slug || pendingConfirmation.title)}
-                    </span>
-                  </div>
-                  <p className="text-xs text-foreground/90 leading-relaxed">
-                    {pendingConfirmation.instructions || pendingConfirmation.changeInstructions || pendingConfirmation.summary || pendingConfirmation.title || "Aplicar cambios directamente sobre los artículos oficiales."}
-                  </p>
-                  <div className="flex items-center gap-3 pt-1">
-                    <button
-                      type="button"
-                      disabled={isLoading}
-                      onClick={() => handleConfirmPendingEdit(pendingConfirmation)}
-                      className="flex-1 py-2 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                    >
-                      <Check className="w-4 h-4" />
-                      <span>
-                        {pendingConfirmation.isBatch
-                          ? "Aplicar edición masiva"
+                          ? "Nuevo artículo preparado"
                           : pendingConfirmation.isDelete
                           ? "Confirmar eliminación"
-                          : "Aplicar al artículo real"}
+                          : "Edición lista para aplicar"}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-[#d4a853]/12 text-[#e5c174] border border-[#d4a853]/30 max-w-[220px] truncate">
+                      {pendingConfirmation.isBatch
+                        ? (pendingConfirmation.category ? `Cat: ${pendingConfirmation.category}` : pendingConfirmation.targetSlugs?.length ? `${pendingConfirmation.targetSlugs.length} tomos` : "Múltiples tomos")
+                        : (pendingConfirmation.title || pendingConfirmation.slug)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {pendingConfirmation.instructions || pendingConfirmation.changeInstructions || pendingConfirmation.summary || pendingConfirmation.title || "Aplicar cambios directamente sobre la wiki Dragopedia."}
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+                    <input
+                      type="password"
+                      value={adminPasswordInput}
+                      onChange={(e) => {
+                        setAdminPasswordInput(e.target.value);
+                        if (adminPasswordError) setAdminPasswordError("");
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleConfirmPendingEdit(pendingConfirmation);
+                        }
+                      }}
+                      placeholder="Contraseña de admin..."
+                      disabled={isLoading}
+                      className="h-9 px-3 rounded-xl bg-[#05080f] border border-white/[0.12] focus:border-[#d4a853]/60 text-xs text-foreground placeholder:text-muted-foreground/50 outline-none sm:w-48"
+                    />
+                    <button
+                      type="button"
+                      disabled={isLoading || !adminPasswordInput.trim()}
+                      onClick={() => handleConfirmPendingEdit(pendingConfirmation)}
+                      className="aaa-shimmer-btn flex-1 h-9 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-[11px] font-heading font-bold uppercase tracking-[0.12em] shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                      <span>
+                        {pendingConfirmation.isBatch
+                          ? "Autorizar lote"
+                          : pendingConfirmation.isDelete
+                          ? "Autorizar borrado"
+                          : pendingConfirmation.isNew
+                          ? "Autorizar y crear"
+                          : "Autorizar y guardar"}
                       </span>
                     </button>
                     <button
                       type="button"
                       disabled={isLoading}
                       onClick={handleCancelPendingEdit}
-                      className="py-2 px-4 rounded-xl bg-secondary hover:bg-secondary/80 text-muted-foreground hover:text-foreground text-xs font-medium border border-border transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="h-9 px-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground text-[11px] font-heading uppercase tracking-wider border border-white/[0.1] transition-all cursor-pointer"
                     >
-                      <X className="w-3.5 h-3.5" />
-                      <span>Descartar</span>
+                      Descartar
                     </button>
                   </div>
+
+                  {adminPasswordError && (
+                    <p className="text-[11px] text-red-400 font-medium">{adminPasswordError}</p>
+                  )}
                 </div>
               )}
 

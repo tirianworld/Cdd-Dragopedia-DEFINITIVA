@@ -2155,6 +2155,8 @@ interface MapContainerProps {
   onCancelZonePainting?: () => void;
   focusTargetMarker?: Marker | null;
   onFocusMarkerDone?: () => void;
+  hideControls?: boolean;
+  travelOverlay?: React.ReactNode;
 }
 
 export default function MapContainer({
@@ -2215,6 +2217,8 @@ export default function MapContainer({
   onCancelZonePainting,
   focusTargetMarker,
   onFocusMarkerDone,
+  hideControls = false,
+  travelOverlay = null,
 }: MapContainerProps) {
   const isAnimationPlaying = isPlaying && generatedFrames && generatedFrames.length > 0;
 
@@ -3626,12 +3630,14 @@ export default function MapContainer({
           {showMarkers && (
             <>
               <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
                 className="absolute inset-0 w-full h-full pointer-events-none"
                 style={{ zIndex: 8 }}
               >
                 {markers.map((m) => {
                   if (!m.area_points || m.area_points.length < 3) return null;
-                  const pointsStr = m.area_points.map((p) => `${p.x}%,${p.y}%`).join(" ");
+                  const pointsStr = m.area_points.map((p) => `${p.x},${p.y}`).join(" ");
                   const color = m.area_color || "#E67E22";
                   const opacity = m.area_opacity ?? 0.25;
 
@@ -3643,6 +3649,7 @@ export default function MapContainer({
                       fillOpacity={opacity}
                       stroke={color}
                       strokeWidth="2"
+                      vectorEffect="non-scaling-stroke"
                       strokeDasharray="4 2"
                       style={{
                         filter: `drop-shadow(0 0 6px ${color}80)`,
@@ -3997,6 +4004,9 @@ export default function MapContainer({
             </div>
           )}
 
+          {/* Travel Planner A -> B route & pins overlay */}
+          {travelOverlay}
+
           {/* Floating pending marker placement visualizer */}
           {pendingMarkerPos && (
             <div
@@ -4202,7 +4212,8 @@ export default function MapContainer({
         )}
       </AnimatePresence>
 
-      {/* Floating Zoom & Centering Controls (Convenient for mobile touch and desktop) */}
+      {/* Floating Zoom & Centering Controls (hidden outside DM mode) */}
+      {!hideControls && (
       <div className="fixed bottom-6 right-4 sm:right-6 z-30 flex flex-col gap-1.5 p-1 rounded-2xl bg-void/90 backdrop-blur-xl border border-umber/60 shadow-2xl">
         <button
           type="button"
@@ -4252,6 +4263,7 @@ export default function MapContainer({
           <RotateCcw size={14} />
         </button>
       </div>
+      )}
 
       {/* Outermost floating navigation constraints notifications */}
       <AnimatePresence>

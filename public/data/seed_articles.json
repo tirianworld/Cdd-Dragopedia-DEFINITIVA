@@ -1,5 +1,38 @@
 [
   {
+    "id": "art-1798448820721",
+    "slug": "magia-qliphatica",
+    "title": "Magia Qliphática",
+    "category": "Magias",
+    "summary": "La Magia Qliphática es una magia de 2ª Generación surgida de la convergencia entre la magia extraplanar y la magia profana. En el Grafo de Magias Primordiales ocupa la posición opuesta a la [[Magia Áurea|magia-aurea].",
+    "content": "<p>Magia Qliphática</p>\n<h2>Origen y Naturaleza</h2>\n<p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href=\"/articulo/magia-extraplanar\">magia extraplanar</a> y la <a href=\"/articulo/magia-oscura\">magia profana</a>. En el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> ocupa la posición opuesta a la [[Magia Áurea|magia-aurea].</p>\n<p>Ambas magias son dos caras de la misma moneda: opuestas en esencia, pero hermanas en su origen cósmico. Mientras la <a href=\"/articulo/magia-aurea\">Magia Áurea</a> encarna el orden sagrado y la luz divina, la Qliphática abraza la sombra y el caos como su manifestación inherente. Así como existe el <strong><a href=\"/articulo/arbol-aureo-mrf9a5jc\">Árbol Áureo</a></strong>, símbolo de la creación pura, también existe el <strong>Qliphoth</strong>, su opuesto en el panteón profano, que gobierna las fuerzas de corrupción y conecta los planos de alineamiento malvado.</p>\n<h2>Ramas Canónicas</h2>\n<ul>\n<li><strong>Sombras:</strong> Lo opuesto a las <a href=\"/articulo/magia-aurea\">Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</li>\n</ul>\n<ul>\n<li><strong>Corrupción:</strong> Degradación y perversión de la energía vital, <a href=\"/articulo/ki-energia-vital\">ki-energía vital</a> y espiritual.</li>\n</ul>\n<ul>\n<li><strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</li>\n</ul>\n<h2>Simbolismo</h2>\n<p>El color granate morado oscuro que define a la <strong>Magia Qliphática</strong> en el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> simboliza la dualidad entre lo corrupto y lo sagrado, la sombra que se alza frente a la luz de la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>. Este tono encapsula la esencia de lo prohibido, lo prohibido y lo caótico, reflejando su naturaleza como fuerza opuesta al orden cósmico y la pureza.</p>\n<p>Es un color que evoca la decadencia, la maldad inherente y el poder destructivo inherente a su esencia, pero también la belleza oscura y el misterio que rodea a sus manifestaciones más poderosas.</p>",
+    "infobox": {},
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-28T09:07:03.100Z",
+    "updated_date": "2026-12-28T09:37:24.891Z",
+    "extra_categories": [
+      "Magias"
+    ],
+    "image_position_x": 50,
+    "image_position_y": 50,
+    "gallery": [],
+    "tags": [],
+    "related_article_ids": [],
+    "monsters": [],
+    "monster_images": {},
+    "spells": [],
+    "spell_images": {},
+    "filters": {
+      "campaña": [],
+      "continente": [],
+      "plano": [],
+      "criatura": [],
+      "entidad": []
+    },
+    "image_url": "/images/uploads/Magia_Qliph_tica-1798450509845_vkpag.png"
+  },
+  {
     "id": "art-1792327400020",
     "slug": "primordial-reflejo",
     "title": "Primordial Reflejo",

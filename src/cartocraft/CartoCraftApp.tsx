@@ -22,6 +22,22 @@ import MarkerForm from "./components/MarkerForm";
 import MarkerDrawer from "./components/MarkerDrawer";
 import LightForm from "./components/LightForm";
 import EffectClipboardModal from "./components/EffectClipboardModal";
+import TravelPlannerPanel from "./components/TravelPlannerPanel";
+import TravelRouteOverlay from "./components/TravelRouteOverlay";
+import {
+  RoutePoint,
+  RouteTerrainSpan,
+  TravelEstimate,
+  TravelMode,
+  TravelPoint,
+  analyzeRouteTerrain,
+  buildLocalTravelEstimate,
+  detectMapScale,
+  findNearbyRouteMarkers,
+  findNearestMarkerLabel,
+  isPlanarMap,
+} from "./utils/travelPlanner";
+import { useVisualEditor } from "../context/VisualEditorContext";
 
 export interface CartoCraftAppProps {
   initialMapId?: string | null;
@@ -61,19 +77,8 @@ const DEFAULT_COVER_BY_ID: Record<string, string> = Object.fromEntries(
   ])
 );
 
-const LOCAL_MAP_FALLBACK_BY_NAME: Record<string, string> = {
-  aeros: "/images/maps/aeros.jpg",
-  avalon: "/images/maps/avalon.jpg",
-  kaliria: "/images/maps/kaliria.jpg",
-};
-
 function normalizeMapCovers(list: Map[]): Map[] {
   return list.map((m) => {
-    const nameKey = (m.name || "").trim().toLowerCase();
-    const localMapImg = LOCAL_MAP_FALLBACK_BY_NAME[nameKey];
-    if (localMapImg && (!m.cover_image || String(m.cover_image).includes("/images/cloud/") || String(m.cover_image).includes("imgur.com"))) {
-      return { ...m, cover_image: localMapImg };
-    }
     const localCover = DEFAULT_COVER_BY_ID[m.id];
     if (localCover && (!m.cover_image || String(m.cover_image).includes("imgur.com"))) {
       return { ...m, cover_image: localCover };
@@ -121,6 +126,33 @@ export default function CartoCraftApp({
   const [showLights, setShowLights] = useState(true);
   const [hideHelpers, setHideHelpers] = useState(false);
   const [markerSearchQuery, setMarkerSearchQuery] = useState("");
+  const { isVisualEditMode } = useVisualEditor();
+  const [isDmAuthenticated, setIsDmAuthenticated] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem("dm_authenticated") === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const syncDmMode = () => {
+      try {
+        setIsDmAuthenticated(sessionStorage.getItem("dm_authenticated") === "true");
+      } catch {
+        setIsDmAuthenticated(false);
+      }
+    };
+    window.addEventListener("focus", syncDmMode);
+    window.addEventListener("storage", syncDmMode);
+    return () => {
+      window.removeEventListener("focus", syncDmMode);
+      window.removeEventListener("storage", syncDmMode);
+    };
+  }, []);
+
+  // All map editing buttons & left-click marker creation are active in Modo Edición Secreto (or DM Sanctum)
+  const isDmMode = isVisualEditMode || isDmAuthenticated;
 
   // Zoom & Pan Workspace state
   const [zoom, setZoom] = useState(1);
@@ -168,6 +200,37 @@ export default function CartoCraftApp({
 
   // Painted Place Marker Zone States
   const [isPaintingZone, setIsPaintingZone] = useState(false);
+
+  // Travel Planner (A -> B Route & AI Transport Calculator)
+  const [isTravelPanelOpen, setIsTravelPanelOpen] = useState(false);
+  const [travelPointA, setTravelPointA] = useState<TravelPoint | null>(null);
+  const [travelPointB, setTravelPointB] = useState<TravelPoint | null>(null);
+  const [travelMode, setTravelMode] = useState<TravelMode>("auto");
+  const [travelWaterRatio, setTravelWaterRatio] = useState(0);
+  const [travelSpans, setTravelSpans] = useState<RouteTerrainSpan[]>([]);
+  const [travelRoutePoints, setTravelRoutePoints] = useState<RoutePoint[]>([]);
+  const [travelIsLandUnreachable, setTravelIsLandUnreachable] = useState(false);
+  const [travelEstimate, setTravelEstimate] = useState<TravelEstimate | null>(null);
+  const [isCalculatingTravelAi, setIsCalculatingTravelAi] = useState(false);
+  const travelReqIdRef = useRef(0);
+
+  // Sync travel planner toggle button inside the top navigation bar (Layout.tsx)
+  useEffect(() => {
+    const onToggle = () => setIsTravelPanelOpen((prev) => !prev);
+    window.addEventListener("dracopedia:toggle-travel-planner", onToggle);
+    return () => window.removeEventListener("dracopedia:toggle-travel-planner", onToggle);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("dracopedia:travel-planner-state", {
+        detail: {
+          isOpen: isTravelPanelOpen,
+          hasRoute: Boolean(travelPointA || travelPointB),
+        },
+      })
+    );
+  }, [isTravelPanelOpen, travelPointA, travelPointB]);
   const [paintMode, setPaintMode] = useState<"freehand" | "polygon" | "magic_wand">("freehand");
   const [paintTolerance, setPaintTolerance] = useState(25);
   const [zonePaintPoints, setZonePaintPoints] = useState<Array<{ x: number; y: number }>>([]);
@@ -236,6 +299,8 @@ export default function CartoCraftApp({
   };
 
   useEffect(() => {
+    const preload = new Image();
+    preload.src = "/images/clouds/cartoon_cloud_puff.png";
     return () => {
       cloudTimersRef.current.forEach((id) => window.clearTimeout(id));
     };
@@ -362,7 +427,7 @@ export default function CartoCraftApp({
     const loadedMarkers = safeStorageGet("carto_markers");
     const loadedLights = safeStorageGet("carto_lights");
     const loadedWalls = safeStorageGet("carto_walls");
-    const isClonedImported = safeStorageGet("cartocraft_cloned_imported_v4") === "true";
+    const isClonedImported = safeStorageGet("cartocraft_cloned_imported_v11") === "true";
 
     let hydratedFromLocal = false;
     if (loadedFolders && loadedMaps && isClonedImported) {
@@ -417,7 +482,7 @@ export default function CartoCraftApp({
             safeStorageSet("carto_markers", JSON.stringify(nextMarkers));
             safeStorageSet("carto_lights", JSON.stringify(nextLights));
             safeStorageSet("carto_walls", JSON.stringify(nextWalls));
-            safeStorageSet("cartocraft_cloned_imported_v4", "true");
+            safeStorageSet("cartocraft_cloned_imported_v11", "true");
           }
         })
         .catch(() => {
@@ -427,7 +492,7 @@ export default function CartoCraftApp({
           safeStorageSet("carto_markers", JSON.stringify(DEFAULT_MARKERS));
           safeStorageSet("carto_lights", JSON.stringify(DEFAULT_LIGHTS));
           safeStorageSet("carto_walls", JSON.stringify(DEFAULT_WALLS));
-          safeStorageSet("cartocraft_cloned_imported_v4", "true");
+          safeStorageSet("cartocraft_cloned_imported_v6", "true");
         });
     }
 
@@ -584,7 +649,83 @@ export default function CartoCraftApp({
       setZoom(activeMap.initial_zoom || 1);
       setPan({ x: 0, y: 0 });
     }
+    setTravelPointA(null);
+    setTravelPointB(null);
+    setTravelEstimate(null);
+    setTravelWaterRatio(0);
+    setTravelSpans([]);
+    setTravelRoutePoints([]);
+    setTravelIsLandUnreachable(false);
   }, [activeMapId]);
+
+  const activeMapScale = detectMapScale(activeMap || null, maps);
+
+  const computeTravelRoute = async (
+    ptA: TravelPoint,
+    ptB: TravelPoint,
+    mode: TravelMode,
+    useAi = true
+  ) => {
+    const reqId = ++travelReqIdRef.current;
+    const terrain = await analyzeRouteTerrain(activeMap || null, ptA, ptB, mode, maps);
+    if (reqId !== travelReqIdRef.current) return;
+
+    const planar = terrain.mapScale.type === "planar";
+    setTravelWaterRatio(terrain.waterRatio);
+    setTravelSpans(terrain.spans);
+    setTravelRoutePoints(terrain.routePoints);
+    setTravelIsLandUnreachable(terrain.isLandUnreachable);
+    const localEst = buildLocalTravelEstimate(
+      terrain.distanceKm,
+      terrain.waterRatio,
+      mode,
+      {
+        mapScale: terrain.mapScale,
+        distancePct: terrain.distancePct,
+        avoidedWater: terrain.avoidedWater,
+        isLandUnreachable: terrain.isLandUnreachable,
+      }
+    );
+    setTravelEstimate(localEst);
+
+    if (!useAi || terrain.isLandUnreachable) return;
+    setIsCalculatingTravelAi(true);
+    try {
+      const nearby = findNearbyRouteMarkers(terrain.routePoints, activeMapMarkers);
+      const res = await fetch("/api/cartocraft/travel-estimate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mapName: activeMap?.name || "Mapa",
+          mapType: terrain.mapScale.label,
+          mapScaleWidth: terrain.mapScale.widthLabel,
+          avoidedWater: terrain.avoidedWater,
+          isLandUnreachable: terrain.isLandUnreachable,
+          pointA: ptA,
+          pointB: ptB,
+          distancePct: terrain.distancePct,
+          distanceKm: terrain.distanceKm,
+          waterRatio: terrain.waterRatio,
+          selectedMode: mode,
+          isPlanar: planar,
+          nearbyLocations: nearby,
+          fallbackEstimate: localEst,
+        }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (reqId !== travelReqIdRef.current) return;
+      if (data?.estimate) {
+        setTravelEstimate(data.estimate);
+      }
+    } catch {
+      // Keep fast local estimate on network error
+    } finally {
+      if (reqId === travelReqIdRef.current) {
+        setIsCalculatingTravelAi(false);
+      }
+    }
+  };
 
   // Clear animation frames on map change
   useEffect(() => {
@@ -1093,7 +1234,7 @@ export default function CartoCraftApp({
                   <button
                     onClick={() => {
                       if (confirm("¿Estás seguro de que quieres restablecer todos los mapas al estado original? Esto borrará tus cambios locales.")) {
-                        safeStorageRemove("cartocraft_cloned_imported_v4");
+                        safeStorageRemove("cartocraft_cloned_imported_v6");
                         safeStorageRemove("cartocraft_cloned_imported_v3");
                         safeStorageRemove("cartocraft_cloned_imported_v2");
                         window.location.reload();
@@ -1169,8 +1310,8 @@ export default function CartoCraftApp({
           </AnimatePresence>
           {activeMap ? (
             <>
-              {/* Header Navigation Controller */}
-              {!isNoUi && (
+              {/* Header Navigation Controller (solo en Modo DM) */}
+              {!isNoUi && isDmMode && (
                 <MapHeader
                   map={activeMap}
                   parentMap={parentMap}
@@ -1198,6 +1339,7 @@ export default function CartoCraftApp({
                   onTabChange={setActiveSideTab}
                   sharedRootMapId={sharedRootMapId}
                   onOpenEffectClipboard={() => setShowEffectClipboardModal(true)}
+                  isDmMode={isDmMode}
                 />
               )}
 
@@ -1264,6 +1406,7 @@ export default function CartoCraftApp({
                   
                   focusTargetMarker={focusTargetMarker}
                   onFocusMarkerDone={() => setFocusTargetMarker(null)}
+                  hideControls={!isDmMode}
                   
                   isPaintingZone={isPaintingZone}
                   paintMode={paintMode}
@@ -1280,8 +1423,38 @@ export default function CartoCraftApp({
                   onCancelZonePainting={() => {
                     setIsPaintingZone(false);
                   }}
+                  travelOverlay={
+                    isTravelPanelOpen || travelPointA || travelPointB ? (
+                      <TravelRouteOverlay
+                        pointA={travelPointA}
+                        pointB={travelPointB}
+                        routePoints={travelRoutePoints}
+                        selectedMode={travelMode}
+                        spans={travelSpans}
+                        isPlanar={isPlanarMap(activeMap || null)}
+                        isLandUnreachable={travelIsLandUnreachable}
+                      />
+                    ) : null
+                  }
                   
                   onMapClick={(pctX, pctY, scrX, scrY) => {
+                    if (isTravelPanelOpen) {
+                      const label = findNearestMarkerLabel({ x: pctX, y: pctY }, activeMapMarkers);
+                      const clickedPt: TravelPoint = { x: pctX, y: pctY, label };
+                      if (!travelPointA || (travelPointA && travelPointB)) {
+                        setTravelPointA(clickedPt);
+                        setTravelPointB(null);
+                        setTravelEstimate(null);
+                        setTravelWaterRatio(0);
+                        setTravelSpans([]);
+                        setTravelRoutePoints([]);
+                        setTravelIsLandUnreachable(false);
+                      } else {
+                        setTravelPointB(clickedPt);
+                        computeTravelRoute(travelPointA, clickedPt, travelMode, true);
+                      }
+                      return;
+                    }
                     if (drawingWalls || pickingSmartObstacle || pickingMagicWindZone || isPaintingZone) return;
                     if (pickingMovingPartPos && activeMapId && activeMap) {
                       const newPart = {
@@ -1298,11 +1471,13 @@ export default function CartoCraftApp({
                       setPickingMovingPartPos(false);
                       return;
                     }
-                    // Check if clicking map resets selections or triggers new place form
+                    // Check if clicking map resets selections or (only in DM mode) triggers new place form
                     setViewingMarker(null);
                     setEditingMarker(null);
                     setEditingLight(null);
-                    setPendingMarkerPos({ x: pctX, y: pctY });
+                    if (isDmMode) {
+                      setPendingMarkerPos({ x: pctX, y: pctY });
+                    }
                   }}
                   onMarkerClick={(marker) => {
                     setViewingMarker(marker);
@@ -1389,8 +1564,8 @@ export default function CartoCraftApp({
                   }}
                 />
 
-                {/* Sidebar Tab Controller Panels */}
-                {!isNoUi && (
+                {/* Sidebar Tab Controller Panels (solo en Modo DM) */}
+                {!isNoUi && isDmMode && (
                   <MapSidebar
                     activeTab={activeSideTab}
                     onTabChange={setActiveSideTab}
@@ -1548,8 +1723,52 @@ export default function CartoCraftApp({
                 )}
               </div>
 
-              {/* Floating Bottom Quick Toggles Footer */}
+              {/* Floating Bottom Quick Toggles Footer (solo en Modo DM) */}
               {!isNoUi && (
+                <TravelPlannerPanel
+                  isOpen={isTravelPanelOpen}
+                  onToggle={() => setIsTravelPanelOpen((prev) => !prev)}
+                  pointA={travelPointA}
+                  pointB={travelPointB}
+                  selectedMode={travelMode}
+                  onSelectMode={(mode) => {
+                    setTravelMode(mode);
+                    if (travelPointA && travelPointB) {
+                      computeTravelRoute(travelPointA, travelPointB, mode, true);
+                    }
+                  }}
+                  waterRatio={travelWaterRatio}
+                  estimate={travelEstimate}
+                  mapScale={activeMapScale}
+                  isCalculatingAi={isCalculatingTravelAi}
+                  onSwapPoints={() => {
+                    if (!travelPointA || !travelPointB) return;
+                    const nextA = travelPointB;
+                    const nextB = travelPointA;
+                    setTravelPointA(nextA);
+                    setTravelPointB(nextB);
+                    computeTravelRoute(nextA, nextB, travelMode, true);
+                  }}
+                  onClearPoints={() => {
+                    travelReqIdRef.current++;
+                    setTravelPointA(null);
+                    setTravelPointB(null);
+                    setTravelEstimate(null);
+                    setTravelWaterRatio(0);
+                    setTravelSpans([]);
+                    setTravelRoutePoints([]);
+                    setTravelIsLandUnreachable(false);
+                    setIsCalculatingTravelAi(false);
+                  }}
+                  onRecalculateAi={() => {
+                    if (travelPointA && travelPointB) {
+                      computeTravelRoute(travelPointA, travelPointB, travelMode, true);
+                    }
+                  }}
+                />
+              )}
+
+              {!isNoUi && isDmMode && (
                 <div className="absolute bottom-4 left-16 z-20 flex items-center gap-2">
                   <button
                     onClick={() => setShowMarkers(!showMarkers)}
@@ -1616,8 +1835,8 @@ export default function CartoCraftApp({
                 </div>
               )}
 
-              {/* Live Zoom Indicator bottom center */}
-              {!isNoUi && (
+              {/* Live Zoom Indicator bottom center (solo en Modo DM) */}
+              {!isNoUi && isDmMode && (
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
                   <div className="px-3.5 py-1.5 rounded-xl bg-[#080d18]/85 backdrop-blur-xl border border-white/[0.08] text-muted-foreground font-mono text-[10px] tracking-[0.2em] uppercase shadow-xl">
                     Escala · {Math.round(zoom * 100)}%
@@ -1751,33 +1970,33 @@ export default function CartoCraftApp({
           />
         )}
 
-        {/* Clash of Clans Style Cloud Transition Overlay */}
+        {/* AAA Cartoony Fantasy Cloud Transition Overlay */}
         {cloudTransition.isActive && (
           <motion.div
             key="cloud-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { delay: 0.2, duration: 0.6 } }}
+            exit={{ opacity: 0, transition: { delay: 0.18, duration: 0.55, ease: "easeOut" } }}
             className="fixed inset-0 z-[9999] pointer-events-auto overflow-hidden"
           >
-            {/* Warm sepia-aged paper vignette backdrop */}
+            {/* Soft sky-mist atmospheric backdrop that guarantees 100% gapless coverage at peak */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-              className="absolute inset-0 bg-[#160f0a]/50 backdrop-blur-[3px] z-0 pointer-events-none"
+              transition={{ duration: 0.38 }}
+              className="absolute inset-0 bg-[#dce6f5]/55 backdrop-blur-[5px] z-0 pointer-events-none"
             />
 
-            {/* Central golden-sepia dust burst that builds cartographic mystery */}
+            {/* Subtle warm sunlit center bloom behind the billowing cartoony clouds */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: [0, 0.45, 0.85, 0.45, 0], scale: [0.5, 1.25, 1.9, 1.55, 1] }}
-              transition={{ duration: 1.8, ease: "easeInOut" }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle,rgba(217,119,6,0.22)_0%,rgba(139,92,26,0.03)_50%,transparent_100%)] pointer-events-none filter blur-[40px] z-10"
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: [0, 0.75, 0.95, 0.55, 0], scale: [0.6, 1.15, 1.6, 1.4, 1.1] }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] h-[90vh] rounded-full bg-[radial-gradient(circle,rgba(255,252,240,0.92)_0%,rgba(219,232,250,0.72)_45%,transparent_80%)] pointer-events-none z-10"
             />
 
-            {/* Scatter cloud elements covering the entire screen organically */}
+            {/* Multi-layered hand-painted cartoony clouds sweeping in from all sides */}
             {CLOUD_DATA.map((cloud, index) => (
               <CloudPuff
                 key={index}
@@ -1788,6 +2007,8 @@ export default function CartoCraftApp({
                 exitY={cloud.exitY}
                 delay={cloud.delay}
                 rotate={cloud.rotate}
+                flipX={cloud.flipX}
+                layer={cloud.layer}
               />
             ))}
           </motion.div>
@@ -1797,39 +2018,37 @@ export default function CartoCraftApp({
   );
 }
 
-// Organic staggered cloud configurations for a fully covered screen transition
-const CLOUD_DATA = [
-  // Top-Left corner
-  { style: { top: "-15%", left: "-15%", width: "45vw", height: "45vh" }, initX: -500, initY: -400, exitX: -700, exitY: -550, delay: 0.0, rotate: -6 },
-  { style: { top: "5%", left: "-20%", width: "50vw", height: "50vh" }, initX: -600, initY: -200, exitX: -800, exitY: -250, delay: 0.08, rotate: 4 },
-  { style: { top: "-20%", left: "15%", width: "42vw", height: "40vh" }, initX: -300, initY: -500, exitX: -400, exitY: -700, delay: 0.04, rotate: -3 },
+// Multi-depth staggered cartoony cloud configurations for total gapless AAA screen coverage
+const CLOUD_DATA: Array<{
+  style: React.CSSProperties;
+  initX: number;
+  initY: number;
+  exitX: number;
+  exitY: number;
+  delay: number;
+  rotate: number;
+  flipX?: boolean;
+  layer: "back" | "mid" | "front";
+}> = [
+  // Back parallax layer (huge soft clouds filling every edge & gap)
+  { style: { top: "-22%", left: "-24%", width: "78vw" }, initX: -650, initY: -360, exitX: -900, exitY: -500, delay: 0.0, rotate: -4, layer: "back" },
+  { style: { top: "-22%", right: "-24%", width: "78vw" }, initX: 650, initY: -360, exitX: 900, exitY: -500, delay: 0.02, rotate: 5, flipX: true, layer: "back" },
+  { style: { bottom: "-24%", left: "-24%", width: "80vw" }, initX: -650, initY: 360, exitX: -920, exitY: 500, delay: 0.01, rotate: 3, flipX: true, layer: "back" },
+  { style: { bottom: "-24%", right: "-24%", width: "80vw" }, initX: 650, initY: 360, exitX: 920, exitY: 500, delay: 0.03, rotate: -4, layer: "back" },
 
-  // Top-Right corner
-  { style: { top: "-15%", right: "-15%", width: "45vw", height: "45vh" }, initX: 500, initY: -400, exitX: 700, exitY: -550, delay: 0.02, rotate: 7 },
-  { style: { top: "5%", right: "-20%", width: "50vw", height: "50vh" }, initX: 600, initY: -200, exitX: 800, exitY: -250, delay: 0.1, rotate: -5 },
-  { style: { top: "-20%", right: "15%", width: "42vw", height: "40vh" }, initX: 300, initY: -500, exitX: 400, exitY: -700, delay: 0.06, rotate: 4 },
+  // Mid layer (lush billowing walls rushing from left, right, top & bottom)
+  { style: { top: "14%", left: "-26%", width: "72vw" }, initX: -760, initY: -40, exitX: -1020, exitY: -60, delay: 0.04, rotate: -2, layer: "mid" },
+  { style: { top: "14%", right: "-26%", width: "72vw" }, initX: 760, initY: 40, exitX: 1020, exitY: 60, delay: 0.05, rotate: 3, flipX: true, layer: "mid" },
+  { style: { top: "-16%", left: "14%", width: "72vw" }, initX: 0, initY: -560, exitX: -120, exitY: -780, delay: 0.06, rotate: 2, layer: "mid" },
+  { style: { bottom: "-16%", left: "14%", width: "72vw" }, initX: 0, initY: 560, exitX: 120, exitY: 780, delay: 0.06, rotate: -2, flipX: true, layer: "mid" },
+  { style: { top: "30%", left: "6%", width: "68vw" }, initX: -520, initY: 240, exitX: -760, exitY: 320, delay: 0.08, rotate: 4, layer: "mid" },
+  { style: { top: "24%", right: "6%", width: "68vw" }, initX: 520, initY: -240, exitX: 760, exitY: -320, delay: 0.09, rotate: -3, flipX: true, layer: "mid" },
 
-  // Middle Left / Right
-  { style: { top: "25%", left: "-15%", width: "52vw", height: "50vh" }, initX: -600, initY: 0, exitX: -900, exitY: 0, delay: 0.05, rotate: -3 },
-  { style: { top: "25%", right: "-15%", width: "52vw", height: "50vh" }, initX: 600, initY: 0, exitX: 900, exitY: 0, delay: 0.12, rotate: 6 },
-
-  // Center / Intermediate overlap
-  { style: { top: "20%", left: "12%", width: "48vw", height: "45vh" }, initX: -400, initY: -300, exitX: -600, exitY: -400, delay: 0.14, rotate: 5 },
-  { style: { top: "20%", right: "12%", width: "48vw", height: "45vh" }, initX: 400, initY: -300, exitX: 600, exitY: -400, delay: 0.09, rotate: -4 },
-
-  // Bottom-Left corner
-  { style: { bottom: "-15%", left: "-15%", width: "45vw", height: "45vh" }, initX: -500, initY: 400, exitX: -700, exitY: 550, delay: 0.03, rotate: 5 },
-  { style: { bottom: "5%", left: "-20%", width: "50vw", height: "50vh" }, initX: -600, initY: 200, exitX: -800, exitY: 250, delay: 0.11, rotate: -4 },
-  { style: { bottom: "-20%", left: "15%", width: "42vw", height: "40vh" }, initX: -300, initY: 500, exitX: -400, exitY: 700, delay: 0.05, rotate: 3 },
-
-  // Bottom-Right corner
-  { style: { bottom: "-15%", right: "-15%", width: "45vw", height: "45vh" }, initX: 500, initY: 400, exitX: 700, exitY: 550, delay: 0.04, rotate: -6 },
-  { style: { bottom: "5%", right: "-20%", width: "50vw", height: "50vh" }, initX: 600, initY: 200, exitX: 800, exitY: 250, delay: 0.07, rotate: 5 },
-  { style: { bottom: "-20%", right: "15%", width: "42vw", height: "40vh" }, initX: 300, initY: 500, exitX: 400, exitY: 700, delay: 0.1, rotate: -3 },
-
-  // Absolute Center Fillers (ensuring total opaque screen-block)
-  { style: { top: "30%", left: "26%", width: "50vw", height: "46vh" }, initX: 0, initY: 400, exitX: 0, exitY: 800, delay: 0.15, rotate: 2 },
-  { style: { top: "30%", right: "26%", width: "50vw", height: "46vh" }, initX: 0, initY: -400, exitX: 0, exitY: -800, delay: 0.16, rotate: -2 },
+  // Front hero layer (crisp foreground puffs sealing the center with juicy overshoot)
+  { style: { top: "10%", left: "16%", width: "68vw" }, initX: -320, initY: -420, exitX: -620, exitY: -560, delay: 0.1, rotate: -5, layer: "front" },
+  { style: { bottom: "8%", right: "14%", width: "68vw" }, initX: 320, initY: 420, exitX: 620, exitY: 560, delay: 0.11, rotate: 4, flipX: true, layer: "front" },
+  { style: { top: "22%", left: "18%", width: "66vw" }, initX: 0, initY: 360, exitX: 0, exitY: 680, delay: 0.12, rotate: 1, layer: "front" },
+  { style: { top: "4%", right: "22%", width: "60vw" }, initX: 280, initY: -380, exitX: 580, exitY: -620, delay: 0.13, rotate: -2, flipX: true, layer: "front" },
 ];
 
 const CloudPuff: React.FC<{
@@ -1840,46 +2059,42 @@ const CloudPuff: React.FC<{
   exitY: number;
   delay: number;
   rotate: number;
-}> = ({ style, initX, initY, exitX, exitY, delay, rotate }) => {
+  flipX?: boolean;
+  layer: "back" | "mid" | "front";
+}> = ({ style, initX, initY, exitX, exitY, delay, rotate, flipX = false, layer }) => {
+  const zIndex = layer === "front" ? 30 : layer === "mid" ? 20 : 12;
+  const filter =
+    layer === "back"
+      ? "brightness(0.92) saturate(0.9) drop-shadow(0 18px 28px rgba(70, 92, 130, 0.25))"
+      : layer === "mid"
+      ? "brightness(1.0) drop-shadow(0 22px 32px rgba(60, 82, 120, 0.32))"
+      : "brightness(1.05) drop-shadow(0 26px 38px rgba(45, 65, 105, 0.38))";
+
   return (
     <motion.div
-      initial={{ x: initX, y: initY, scale: 0.3, opacity: 0, rotate: rotate - 12 }}
-      animate={{ x: 0, y: 0, scale: 1.25, opacity: 1, rotate: rotate }}
-      exit={{ x: exitX, y: exitY, scale: 0.3, opacity: 0, rotate: rotate + 12 }}
+      initial={{ x: initX, y: initY, scale: 0.55, opacity: 0, rotate: rotate - 10 }}
+      animate={{ x: 0, y: 0, scale: layer === "front" ? 1.18 : 1.24, opacity: 1, rotate }}
+      exit={{ x: exitX, y: exitY, scale: 0.72, opacity: 0, rotate: rotate + 10 }}
       transition={{
         type: "spring",
-        stiffness: 42,
-        damping: 13,
-        delay: delay,
+        stiffness: layer === "front" ? 72 : 58,
+        damping: layer === "front" ? 15 : 14,
+        mass: 0.9,
+        delay,
       }}
-      className="absolute pointer-events-none select-none z-30"
-      style={style}
+      className="absolute pointer-events-none select-none will-change-transform"
+      style={{ ...style, zIndex }}
     >
-      <div className="relative w-full h-full min-w-[220px] min-h-[140px]">
-        {/* Soft aged-wood burnt umber outline shadow for old paper texture depth */}
-        <div className="absolute inset-[3%] bg-[#24170d]/25 rounded-full filter blur-lg transform translate-y-6 scale-[1.05] z-0 pointer-events-none" />
-
-        {/* Base Parchment Body */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#fdfbf7] via-[#f7ebcf] to-[#e9cfa4] opacity-[0.98] rounded-full shadow-[inset_0_-10px_20px_rgba(84,59,39,0.18)] z-10" />
-
-        {/* Top/Back big puff */}
-        <div className="absolute top-[-32%] left-[18%] w-[64%] h-[64%] bg-gradient-to-b from-[#fdfbf7] to-[#f7ebcf] rounded-full z-20" />
-        
-        {/* Left shoulder puff */}
-        <div className="absolute left-[-18%] top-[12%] w-[56%] h-[56%] bg-gradient-to-br from-[#fdfbf7] via-[#f7ebcf] to-[#e9cfa4] rounded-full z-20" />
-        
-        {/* Right shoulder puff */}
-        <div className="absolute right-[-16%] top-[16%] w-[52%] h-[52%] bg-gradient-to-bl from-[#fdfbf7] via-[#f7ebcf] to-[#e9cfa4] rounded-full z-20" />
-        
-        {/* Top-Right helper puff to complete the cluster */}
-        <div className="absolute top-[-18%] right-[18%] w-[48%] h-[48%] bg-gradient-to-b from-[#fdfbf7] to-[#f7ebcf] rounded-full z-20" />
-
-        {/* Soft antique warm paper glow (matte highlight instead of modern bright shine) */}
-        <div className="absolute top-[8%] left-[20%] w-[60%] h-[15%] bg-[#fffefa]/45 rounded-full filter blur-[2px] z-30" />
-
-        {/* Vintage ink-wash tint on the lower belly of the cloud cluster */}
-        <div className="absolute bottom-[5%] left-[12%] w-[76%] h-[30%] bg-gradient-to-t from-[#825c3a]/18 to-transparent rounded-full filter blur-[3px] z-25 pointer-events-none" />
-      </div>
+      <img
+        src="/images/clouds/cartoon_cloud_puff.png"
+        alt=""
+        draggable={false}
+        className="w-full h-auto block select-none pointer-events-none"
+        style={{
+          transform: flipX ? "scaleX(-1)" : undefined,
+          filter,
+        }}
+      />
     </motion.div>
   );
 };

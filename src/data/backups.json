@@ -1,77 +1,139 @@
 [
   {
-    "id": "bak-art-1798448820721-1798450611450",
-    "articleId": "art-1798448820721",
-    "title": "Magia Qliphática",
-    "content": "<p>Magia Qliphática</p>\n<h2>Origen y Naturaleza</h2>\n<p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href=\"/articulo/magia-extraplanar\">magia extraplanar</a> y la <a href=\"/articulo/magia-oscura\">magia profana</a>. En el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> ocupa la posición opuesta a la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>, representada por un tono granate morado oscuro.</p>\n<p>Ambas magias son dos caras de la misma moneda: opuestas en esencia, pero hermanas en su origen cósmico. Mientras la <a href=\"/articulo/magia-aurea\">Magia Áurea</a> encarna el orden sagrado y la luz divina, la Qliphática abraza la sombra y el caos como su manifestación inherente. Así como existe el <strong><a href=\"/articulo/arbol-aureo-mrf9a5jc\">Árbol Áureo</a></strong>, símbolo de la creación pura, también existe el <strong>Qliphoth</strong>, su opuesto en el panteón profano, que gobierna las fuerzas de corrupción y conecta los planos de alineamiento malvado.</p>\n<h2>Ramas Canónicas</h2>\n<ul>\n<li><strong>Sombras:</strong> Lo opuesto a las <a href=\"/articulo/magia-aurea\">Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</li>\n</ul>\n<ul>\n<li><strong>Corrupción:</strong> Degradación y perversión de la energía vital, <a href=\"/articulo/ki-energia-vital\">ki-energía vital</a> y espiritual.</li>\n</ul>\n<ul>\n<li><strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</li>\n</ul>\n<h2>Simbolismo</h2>\n<p>El color granate morado oscuro que define a la <strong>Magia Qliphática</strong> en el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> simboliza la dualidad entre lo corrupto y lo sagrado, la sombra que se alza frente a la luz de la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>. Este tono encapsula la esencia de lo prohibido, lo prohibido y lo caótico, reflejando su naturaleza como fuerza opuesta al orden cósmico y la pureza.</p>\n<p>Es un color que evoca la decadencia, la maldad inherente y el poder destructivo inherente a su esencia, pero también la belleza oscura y el misterio que rodea a sus manifestaciones más poderosas.</p>",
-    "summary": "Se añadió contexto teológico y simbólico sobre la relación entre la Magia Qliphática y la Magia Áurea, vinculándolas como caras opuestas pero hermanas, y mencionando el Árbol Qliphoth como su equivalente profano al Árbol Aureo.",
-    "category": "Magias",
-    "tags": [],
-    "image_url": "/images/uploads/Magia_Qliph_tica-1798450509845_vkpag.png",
-    "infobox": {},
+    "id": "bak-castillo-de-drangleic-1798630627197",
+    "articleId": "castillo-de-drangleic",
+    "title": "Castillo de Drangleic",
+    "content": "<h2>Dependencias del Castillo</h2>\n<p>El <strong>Castillo de Drangleic</strong> es la sede de la corona humana y el refugio donde el rey Vendrick se recluyó tras el cierre de la ciudad.</p>\n<ul>\n<li><strong>El Recibidor y Sala de Reuniones:</strong> Custodiada por guardias de Drangleic; sobre su mesa reposaba la carta de advertencia de <strong>Laurence, vicario de la reina</strong>.</li>\n<li><strong>Biblioteca del Castillo:</strong> Alberga libros de historia de Kaliria y Drangleic, custodiados por eruditos del silencio.</li>\n<li><strong>Pozo de residuos:</strong> Conducto maloliente donde yacía el <strong>Anillo del Incrustado</strong>.</li>\n<li><strong>Sala del tesoro:</strong> Cámara sellada cuya llave se guardaba en la Academia de los Espejos.</li>\n<li><strong>Sala de la guardia y Despensa de pólvora:</strong> Almacenes llenos de armaduras oxidadas —donde se encontraba la espada ceremonial <strong>Joyosa</strong>— y barriles de pólvora habitados por una serpiente de fuego.</li>\n<li><strong>Sala del Trono:</strong> Aposento real cuyo techo reflejaba las imágenes manipuladas por el espejo; sus dos entradas quedaron selladas por grandes espejos hasta la derrota del Caballero del Espejo.</li>\n</ul>",
+    "summary": "Fortaleza real donde el rey Vendrick se encerró tras cerrar las puertas de la ciudad, con su sala del trono sellada por grandes espejos.",
+    "category": "Lugares",
+    "tags": [
+      "Castillo de Drangleic",
+      "Drangleic",
+      "Vendrick",
+      "Laurence"
+    ],
+    "image_url": "",
+    "infobox": {
+      "Nombre": "Castillo de Drangleic",
+      "Ubicación": "Ciudad de Drangleic",
+      "Residente": "Rey Vendrick, el Humano",
+      "Objetos notables": "Joyosa, Anillo del Incrustado, Carta de Laurence"
+    },
     "timeline_markers": [],
-    "createdAt": 1798450611450,
-    "expiresAt": 1798581600000
+    "createdAt": 1798630627197,
+    "expiresAt": 1798754400000
   },
   {
-    "id": "bak-art-1798448820721-1798450517386",
-    "articleId": "art-1798448820721",
-    "title": "Magia Qliphática",
-    "content": "<p>Magia Qliphática</p>\n<h2>Origen y Naturaleza</h2>\n<p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href=\"/articulo/magia-extraplanar\">magia extraplanar</a> y la <a href=\"/articulo/magia-oscura\">magia profana</a>. En el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> ocupa la posición opuesta a la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>, representada por un tono granate morado oscuro.</p>\n<p>Ambas magias son dos caras de la misma moneda: opuestas en esencia, pero hermanas en su origen cósmico. Mientras la <a href=\"/articulo/magia-aurea\">Magia Áurea</a> encarna el orden sagrado y la luz divina, la Qliphática abraza la sombra y el caos como su manifestación inherente. Así como existe el <strong><a href=\"/articulo/arbol-aureo-mrf9a5jc\">Árbol Áureo</a></strong>, símbolo de la creación pura, también existe el <strong>Qliphoth</strong>, su opuesto en el panteón profano, que gobierna las fuerzas de corrupción y conecta los planos de alineamiento malvado.</p>\n<h2>Ramas Canónicas</h2>\n<p>- <strong>Sombras:</strong> Lo opuesto a las <a href=\"/articulo/magia-aurea\">Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</p>\n<p>- <strong>Corrupción:</strong> Degradación y perversión de la energía vital, <a href=\"/articulo/ki-energia-vital\">ki-energía vital</a> y espiritual.</p>\n<p>- <strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</p>\n<h2>Simbolismo</h2>\n<p>El color granate morado oscuro que define a la <strong>Magia Qliphática</strong> en el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> simboliza la dualidad entre lo corrupto y lo sagrado, la sombra que se alza frente a la luz de la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>. Este tono encapsula la esencia de lo prohibido, lo prohibido y lo caótico, reflejando su naturaleza como fuerza opuesta al orden cósmico y la pureza.</p>\n<p>Es un color que evoca la decadencia, la maldad inherente y el poder destructivo inherente a su esencia, pero también la belleza oscura y el misterio que rodea a sus manifestaciones más poderosas.</p>",
-    "summary": "Se añadió contexto teológico y simbólico sobre la relación entre la Magia Qliphática y la Magia Áurea, vinculándolas como caras opuestas pero hermanas, y mencionando el Árbol Qliphoth como su equivalente profano al Árbol Aureo.",
-    "category": "Magias",
-    "tags": [],
-    "infobox": {},
+    "id": "bak-moira-norna-y-laima-hermanas-de-la-batalla-1798630454271",
+    "articleId": "moira-norna-y-laima-hermanas-de-la-batalla",
+    "title": "Moira, Norna y Laima (Hermanas de la Batalla)",
+    "content": "<h2>Historia</h2>\n<p>Poco antes de la llegada al trono del rey Vendrick, arribaron a las tierras exteriores de Drangleic tres hermanas: <strong>Moira</strong> (la mayor), <strong>Norna</strong> (la mediana) y <strong>Laima</strong> (la más joven). Descendientes de los elfos, habían nacido con apariencia de mantis religiosa debido a una maldición o deformación, por lo que habían sido expulsadas de todos los lugares que visitaban.</p>\n<p>En las tribus de renegados alrededor de Drangleic encontraron al fin un hogar donde fueron aceptadas sin prejuicios. Cuando Drangleic cerró sus puertas y cesó la protección sobre la zona exterior, bandidos y saqueadores amenazaron las tribus. Las tres hermanas asumieron entonces la defensa de cada una de las tres tribus, gobernando de forma coordinada y exigiendo superar su prueba a cualquier guerrero que quisiera entrar en la ciudad cerrada, pues nadie de sus tribus había regresado jamás de su interior.</p>\n\n<h2>Fichas de Combate (D&amp;D)</h2>\n<p>Las tres comparten <strong>CA 12</strong>, <strong>PV 50</strong>, <strong>Velocidad 40 pies</strong>, <strong>Desafío 4 (1.100 XP)</strong>, guja (10 [1d6+4] cortante/perforante), <em>Trabajo en equipo</em> (pueden asumir una tirada de salvación o apartar del golpe a una hermana), <em>Dash punzante</em> y <em>Velocidad tribal</em> (ataque extra de guja tras una hermana sin gastar turno):</p>\n<ul>\n<li><strong>Moira (la mayor):</strong> FUE 12, DES 13, CON 10, INT 14, SAB 16, CAR 9 (Salvaciones FUE +5, DES +5, SAB +8). Técnica propia: <strong>Danza renegada</strong> (proyectil volador de ida y vuelta, 1d8 cortante).</li>\n<li><strong>Norna (la mediana):</strong> FUE 15, DES 13, CON 10, INT 14, SAB 14, CAR 9 (Salvaciones FUE +8, DES +5, SAB +5; Atletismo superior). Técnica propia: <strong>Zambullida renegada</strong> (ataque aéreo en picado, 12 [1d8+4] contundente).</li>\n<li><strong>Laima (la menor):</strong> FUE 12, DES 16, CON 10, INT 14, SAB 14, CAR 9 (Salvaciones FUE +5, DES +8, SAB +5; Sigilo). Técnica propia: <strong>Veneno renegado</strong> (sustancia sobre el suelo que daña a todos salvo a las tres hermanas).</li>\n</ul>",
+    "summary": "Tres hermanas de ascendencia élfica nacidas con apariencia de mantis religiosa que se convirtieron en líderes y protectoras de las tribus exteriores de Drangleic.",
+    "category": "Personajes",
+    "tags": [
+      "Moira",
+      "Norna",
+      "Laima",
+      "Hermanas de la Batalla",
+      "Drangleic",
+      "Tribus"
+    ],
+    "image_url": "",
+    "infobox": {
+      "Nombre": "Moira, Norna y Laima",
+      "Título": "Hermanas de la Batalla",
+      "Linaje": "Descendientes de elfos (apariencia de mantis religiosa)",
+      "Afiliación": "Tribus exteriores de Drangleic",
+      "Alineamiento": "Legal bueno",
+      "Desafío (D&D)": "4 (1.100 XP) cada una · CA 12 · PV 50"
+    },
     "timeline_markers": [],
-    "createdAt": 1798450517386,
-    "expiresAt": 1798581600000
+    "createdAt": 1798630454271,
+    "expiresAt": 1798754400000
   },
   {
-    "id": "bak-art-1798448820721-1798449795892",
-    "articleId": "art-1798448820721",
-    "title": "Magia Qliphática",
-    "content": "<h2>Origen y Naturaleza</h2><p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href='/articulo/magia-extraplanar'>Magia Extraplanar</a> y la <a href='/articulo/magia-oscura'>Magia Profana</a>. En el <a href='/articulo/primordiales'>Grafo de Magias Primordiales</a> ocupa la posición opuesta a la <a href='/articulo/magia-aurea'>Magia Áurea</a>, representada por un tono granate morado oscuro. Ambas magias son dos caras de la misma moneda: opuestas en esencia, pero hermanas en su origen cósmico. Mientras la <a href='/articulo/magia-aurea'>Magia Áurea</a> encarna el orden sagrado y la luz divina, la Qliphática abraza la sombra y el caos como su manifestación inherente. Así como existe el <a href='/articulo/arbol-aureo-mrf9a5jc'>Árbol Áureo</a>, símbolo de la creación pura, también existe el <strong>Qliphoth</strong>, su opuesto en el panteón profano, que gobierna las fuerzas de corrupción y conecta los planos de alineamiento malvado.</p><h2>Ramas Canónicas</h2><ul><li><strong>Sombras:</strong> Lo opuesto a las <a href='/articulo/magia-aurea'>Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</li><li><strong>Corrupción:</strong> Degradación y perversión de la energía vital, <a href='/articulo/ki-energia-vital'>arcana</a> y espiritual.</li><li><strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</li></ul><h2>Simbolismo</h2><p>El color granate morado oscuro que define a la Magia Qliphática en el <a href='/articulo/primordiales'>Grafo de Magias Primordiales</a> simboliza la dualidad entre lo corrupto y lo sagrado, la sombra que se alza frente a la luz de la <a href='/articulo/magia-aurea'>Magia Áurea</a>. Este tono encapsula la esencia de lo prohibido, lo prohibido y lo caótico, reflejando su naturaleza como fuerza opuesta al orden cósmico y la pureza. Es un color que evoca la decadencia, la maldad inherente y el poder destructivo inherente a su esencia, pero también la belleza oscura y el misterio que rodea a sus manifestaciones más poderosas.</p>",
-    "summary": "Se añadió contexto teológico y simbólico sobre la relación entre la Magia Qliphática y la Magia Áurea, vinculándolas como caras opuestas pero hermanas, y mencionando el Árbol Qliphoth como su equivalente profano al Árbol Aureo.",
-    "category": "Magias",
-    "infobox": {},
+    "id": "bak-rey-vendrick-el-humano-1798630263365",
+    "articleId": "rey-vendrick-el-humano",
+    "title": "Rey Vendrick, el Humano",
+    "content": "<h2>Historia</h2>\n<p><strong>Vendrick</strong> heredó el trono de Drangleic tras haber recibido su educación fuera de la ciudad, en las tierras de <strong>Ashina</strong>, donde forjó una profunda amistad con su mentor de combate, <strong>Sir Alonne</strong>. Gracias a su formación más abierta, permitió que las tribus exteriores comerciaran y entraran durante el día en Drangleic.</p>\n<p>Engañado por el complot del espejo de los eruditos —que le mostraba a los no humanos cometiendo crímenes falsos en el techo de su sala del trono—, Vendrick perdió la confianza en su corte y acudió a <strong>La Capital</strong>. Allí, <strong>Laurence</strong> le otorgó la <strong>Marca del Silencio</strong> del Reloj Astral y le aconsejó cerrar las puertas de Drangleic hasta que reinara el silencio. Vendrick cerró la ciudad, pero el distanciamiento con Sir Alonne lo sumió en la tristeza y jamás llegó a tomar la decisión final, encerrándose en el Castillo de Drangleic.</p>",
+    "summary": "Rey de Drangleic educado en Ashina y portador de la Marca del Silencio entregada por Laurence, cuyo encierro sumió a la ciudad en un silencio eterno.",
+    "category": "Portadores de Marca",
+    "tags": [
+      "Vendrick",
+      "Drangleic",
+      "Portadores de Marca",
+      "Ashina",
+      "Sir Alonne",
+      "Laurence"
+    ],
+    "image_url": "https://i.imgur.com/Rnms5XB.png",
+    "infobox": {
+      "Nombre": "Rey Vendrick, el Humano",
+      "Título": "Rey de Drangleic",
+      "Educación": "Tierras de Ashina",
+      "Mentor": "Sir Alonne",
+      "Marca": "Marca del Silencio (Reloj Astral)",
+      "Arma": "Espadón del Soberano",
+      "Desafío (D&D)": "15 (13.000 XP) · CA 16 · PV 215"
+    },
     "timeline_markers": [],
-    "createdAt": 1798449795892,
-    "expiresAt": 1798581600000
+    "createdAt": 1798630263365,
+    "expiresAt": 1798754400000
   },
   {
-    "id": "bak-art-1798448820721-1798449761617",
-    "articleId": "art-1798448820721",
-    "title": "Magia Qliphática",
-    "content": "<h2>Origen y Naturaleza</h2><p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href=\"/articulo/magia-extraplanar\">Magia Extraplanar</a> y la <a href=\"/articulo/magia-profana\">Magia Profana</a>. En el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> ocupa la posición opuesta a la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>, representada por un tono granate morado oscuro.</p><h2>Ramas Canónicas</h2><ul><li><strong>Sombras:</strong> Lo opuesto a las <a href=\"/articulo/magia-aurea\">Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</li><li><strong>Corrupción:</strong> Degradación y perversión de la energía vital, <a href=\"/articulo/ki-energia-vital\">arcana</a> y espiritual.</li><li><strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</li></ul><h2>Simbolismo</h2><p>El color granate morado oscuro que define a la Magia Qliphática en el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> simboliza la dualidad entre lo corrupto y lo sagrado, la sombra que se alza frente a la luz de la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>. Este tono encapsula la esencia de lo prohibido, lo prohibido y lo caótico, reflejando su naturaleza como fuerza opuesta al orden cósmico y la pureza. Es un color que evoca la decadencia, la maldad inherente y el poder destructivo inherente a su esencia, pero también la belleza oscura y el misterio que rodea a sus manifestaciones más poderosas.</p>",
-    "summary": "Se añadió una nueva sección titulada 'Simbolismo' que explica el significado del color granate morado oscuro en el Grafo de Magias Primordiales.",
-    "category": "Magias",
-    "infobox": {},
+    "id": "bak-rey-vendrick-el-humano-1798630244457",
+    "articleId": "rey-vendrick-el-humano",
+    "title": "Rey Vendrick, el Humano",
+    "content": "<h2>Historia</h2>\n<p><strong>Vendrick</strong> heredó el trono de Drangleic tras haber recibido su educación fuera de la ciudad, en las tierras de <strong>Ashina</strong>, donde forjó una profunda amistad con su mentor de combate, <strong>Sir Alonne</strong>. Gracias a su formación más abierta, permitió que las tribus exteriores comerciaran y entraran durante el día en Drangleic.</p>\n<p>Engañado por el complot del espejo de los eruditos —que le mostraba a los no humanos cometiendo crímenes falsos en el techo de su sala del trono—, Vendrick perdió la confianza en su corte y acudió a <strong>La Capital</strong>. Allí, <strong>Laurence</strong> le otorgó la <strong>Marca del Silencio</strong> del Reloj Astral y le aconsejó cerrar las puertas de Drangleic hasta que reinara el silencio. Vendrick cerró la ciudad, pero el distanciamiento con Sir Alonne lo sumió en la tristeza y jamás llegó a tomar la decisión final, encerrándose en el Castillo de Drangleic.</p>\n\n<h2>Atributos y Combate (D&amp;D)</h2>\n<ul>\n<li><strong>Clase de Armadura:</strong> 16 · <strong>Puntos de Vida:</strong> 215 · <strong>Velocidad:</strong> 30 pies · <strong>Desafío:</strong> 15 (13.000 XP).</li>\n<li><strong>Características:</strong> FUE 20 (+5), DES 17 (+3), CON 19 (+4), INT 18 (+4), SAB 15 (+2), CAR 16 (+3).</li>\n<li><strong>Salvaciones:</strong> FUE +10, DES +9, CAR +10, SAB +11 · <strong>Habilidades:</strong> Atletismo, Acrobacias, Arcanos.</li>\n<li><strong>Resistencias e Inmunidades:</strong> Resistente a perforante y cortante de armas no mágicas y fuego. Inmune a encantado y locura.</li>\n<li><strong>Idiomas:</strong> Común, ashinian.</li>\n</ul>\n\n<h2>Rasgos y Acciones</h2>\n<ul>\n<li><strong>Meditación en batalla:</strong> Inmune a intimidado, encantado y asustado.</li>\n<li><strong>Dinastía humana:</strong> Puede ordenar a cualquier humano hacer algo y este responderá de inmediato.</li>\n<li><strong>Espadón del Soberano:</strong> Ataque cortante, contundente o perforante de 20 (8+2d6); quien es tocado pierde la capacidad del habla durante 1 turno. Multiataque de tres golpes.</li>\n<li><strong>Marca del Silencio:</strong> Marca del Reloj Astral que llena de tristeza al enemigo, impidiéndole pensar y guiando sus acciones al azar (activada bajo el 25% de vida).</li>\n<li><strong>Barrida total:</strong> Barrida con el Espadón del Soberano en cualquier dirección que aturde al objetivo.</li>\n<li><strong>Soledad concentrada:</strong> Proyectil que al impactar debilita en un 50% al objetivo.</li>\n<li><strong>Acciones legendarias:</strong> <em>Marca astral</em>, <em>Poder de la corona</em> (3 usos, aplica Dinastía humana) y <em>Resistencia legendaria</em> (3 usos).</li>\n</ul>",
+    "summary": "Rey de Drangleic educado en Ashina y portador de la Marca del Silencio entregada por Laurence, cuyo encierro sumió a la ciudad en un silencio eterno.",
+    "category": "Portadores de Marca",
+    "tags": [
+      "Vendrick",
+      "Drangleic",
+      "Portadores de Marca",
+      "Ashina",
+      "Sir Alonne",
+      "Laurence"
+    ],
+    "image_url": "",
+    "infobox": {
+      "Nombre": "Rey Vendrick, el Humano",
+      "Título": "Rey de Drangleic",
+      "Educación": "Tierras de Ashina",
+      "Mentor": "Sir Alonne",
+      "Marca": "Marca del Silencio (Reloj Astral)",
+      "Arma": "Espadón del Soberano",
+      "Desafío (D&D)": "15 (13.000 XP) · CA 16 · PV 215"
+    },
     "timeline_markers": [],
-    "createdAt": 1798449761617,
-    "expiresAt": 1798581600000
+    "createdAt": 1798630244457,
+    "expiresAt": 1798754400000
   },
   {
-    "id": "bak-art-1798448820721-1798449617410",
-    "articleId": "art-1798448820721",
-    "title": "Magia Qliphática",
-    "content": "<h2>Origen y Naturaleza</h2><p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href=\"/articulo/magia-extraplanar\">Magia Extraplanar</a> y la <a href=\"/articulo/magia-profana\">Magia Profana</a>. En el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> ocupa la posición opuesta a la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>, representada por un tono granate morado oscuro.</p><h2>Ramas Canónicas</h2><ul><li><strong>Sombras:</strong> Lo opuesto a las <a href=\"/articulo/magia-aurea\">Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</li><li><strong>Corrupción:</strong> Degradación y perversión de la energía vital, <a href=\"/articulo/ki-energia-vital\">arcana</a> y espiritual.</li><li><strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</li></ul>",
-    "summary": "Fusión de 2ª Generación nacida de la Magia Extraplanar y la Magia Profana, opuesta a la Magia Áurea en el Grafo de Magias Primordiales.",
-    "category": "Magias",
-    "infobox": {},
+    "id": "bak-sir-alonne-1798630171284",
+    "articleId": "sir-alonne",
+    "title": "Sir Alonne",
+    "content": "<h2>Lore</h2>\n<p><strong>Sir Alonne</strong> fue el mentor en combate del rey Vendrick. Ambos forjaron una gran amistad y compenetración, hasta el punto de que Alonne abandonó <strong>Ashina</strong> para acompañarlo, algo que inicialmente no fue bien visto por su gente aunque acabaron aceptándolo. Nunca fue visto en Drangleic sin su armadura, lo que despertó sospechas sobre si realmente era humano.</p>\n<p>Alonne enseñó a Vendrick el arte de la meditación en batalla. Cuando el rey dudó ante la crisis de Drangleic y, en lugar de meditar, acudió a Laurence, Alonne sufrió una profunda decepción e hizo un <strong>voto de silencio</strong>: si sus enseñanzas no eran escuchadas, no valía la pena hablar. Aunque siguió cumpliendo su pacto de lealtad como un soldado más, dejó de tratar a Vendrick como a un amigo, lo que entristeció profundamente al monarca. Desde entonces, Sir Alonne permanece sentado meditando en el Bastión de la Guardia, mirando por el balcón hacia el este en memoria de la tierra en la que debió quedarse.</p>\n\n<h2>Atributos y Combate (D&amp;D)</h2>\n<ul>\n<li><strong>Constitución:</strong> Mediano, neutral bueno · <strong>CA:</strong> 13 · <strong>PV:</strong> 170 · <strong>Velocidad:</strong> 45 pies · <strong>Desafío:</strong> 11 (7.200 XP).</li>\n<li><strong>Características:</strong> FUE 15 (+2), DES 17 (+3), CON 15 (+2), INT 16 (+3), SAB 15 (+2), CAR 13 (+1).</li>\n<li><strong>Salvaciones:</strong> FUE +5, DES +7, INT +6 · <strong>Habilidades:</strong> Atletismo, Acrobacias, Percepción, Intimidación.</li>\n<li><strong>Resistencias:</strong> Veneno, daño cortante y perforante de armas no mágicas · <strong>Idiomas:</strong> Común, ashinian.</li>\n</ul>\n\n<h2>Habilidades Especiales</h2>\n<ul>\n<li><strong>Tradición guerrera:</strong> Tras superar una tirada de salvación, puede contraatacar instantáneamente anulando el daño dirigido hacia él.</li>\n<li><strong>Mentor de la espada:</strong> Domina estilos orientales y occidentales, eligiendo si su katana inflige daño cortante, perforante o contundente.</li>\n<li><strong>Pasos del Este:</strong> Sus pasos son completamente imperceptibles al oído, veloces y precisos.</li>\n<li><strong>Meditación en batalla:</strong> Inmune a intimidado, encantado y asustado.</li>\n<li><strong>Multiataque y Katana:</strong> Dos ataques (+7, alcance 5 pies, 15 [1d8+7]) seguidos de un gran salto hacia atrás.</li>\n<li><strong>Posición de la Luna creciente:</strong> Postura defensiva con los ojos cerrados que desvía cualquier ataque físico empujando al atacante, reduce a la mitad el daño mágico y otorga inmunidad mental.</li>\n</ul>",
+    "summary": "Maestro espadachín originario de Ashina, mentor en combate del rey Vendrick y capitán silencioso que medita en el Bastión de la Guardia de Drangleic mirando hacia el este.",
+    "category": "Personajes",
+    "tags": [
+      "Sir Alonne",
+      "Drangleic",
+      "Ashina",
+      "Vendrick",
+      "Bastión de la Guardia"
+    ],
+    "image_url": "",
+    "infobox": {
+      "Nombre": "Sir Alonne",
+      "Origen": "Ashina",
+      "Afiliación": "Guardia de Drangleic / Rey Vendrick",
+      "Arma": "Katana del Silencio",
+      "Alineamiento": "Neutral bueno",
+      "Desafío (D&D)": "11 (7.200 XP) · CA 13 · PV 170"
+    },
     "timeline_markers": [],
-    "createdAt": 1798449617410,
-    "expiresAt": 1798581600000
-  },
-  {
-    "id": "bak-art-1798448820721-1798449443044",
-    "articleId": "art-1798448820721",
-    "title": "Magia Qliphática",
-    "content": "<h2>Origen y Naturaleza</h2><p>La <strong>Magia Qliphática</strong> es una magia de 2ª Generación surgida de la convergencia entre la <a href=\"/articulo/magia-extraplanar\">Magia Extraplanar</a> y la <a href=\"/articulo/magia-profana\">Magia Profana</a>. En el <a href=\"/articulo/primordiales\">Grafo de Magias Primordiales</a> ocupa la posición opuesta a la <a href=\"/articulo/magia-aurea\">Magia Áurea</a>, representada por un tono granate morado oscuro.</p><h2>Ramas Canónicas</h2><ul><li><strong>Sombras:</strong> Lo opuesto a las <a href=\"/articulo/magia-aurea\">Leyendas de la Magia Áurea</a>; permite crear versiones corruptas de héroes y traer de vuelta a grandes villanos y tiranos.</li><li><strong>Corrupción:</strong> Degradación y perversión de la energía vital, arcana y espiritual.</li><li><strong>Descomposición:</strong> Ruina acelerada y disolución de la materia y el orden natural.</li></ul>",
-    "summary": "Fusión de 2ª Generación nacida de la Magia Extraplanar y la Magia Profana, opuesta a la Magia Áurea en el Grafo de Magias Primordiales.",
-    "category": "Magias",
-    "infobox": {},
-    "timeline_markers": [],
-    "createdAt": 1798449443044,
-    "expiresAt": 1798581600000
+    "createdAt": 1798630171284,
+    "expiresAt": 1798754400000
   }
 ]

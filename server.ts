@@ -2454,7 +2454,7 @@ async function generateContentWithGroqRetry(
         model: modelToUse,
         messages: messagesToSend as any,
         temperature: temperature !== undefined ? temperature : 0.7,
-        max_tokens: 4096,
+        max_tokens: 8192,
         response_format: wantsJson ? { type: "json_object" } : undefined,
       });
 
@@ -2612,7 +2612,7 @@ async function callOpenAICompatibleChat(
   for (const model of modelList) {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 50000); // 50s timeout
+      const timeoutId = setTimeout(() => controller.abort(), 90000); // 90s timeout
 
       const res = await fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
@@ -2625,7 +2625,7 @@ async function callOpenAICompatibleChat(
           model,
           messages: messagesToSend,
           temperature,
-          max_tokens: 4096,
+          max_tokens: 8192,
           ...(wantsJson ? { response_format: { type: "json_object" } } : {}),
         }),
       });
@@ -8713,10 +8713,74 @@ Tu salida debe ser un objeto JSON con una propiedad "entities" que sea un array 
   }
 
   // Normal text or file analysis: divide in parts (de poco en poco) if long!
-  const chunks = splitTextIntoChunks(contentToAnalyze, 25000);
+  // 11,500 chars keeps every chunk's JSON response well within output token limits
+  const chunks = splitTextIntoChunks(contentToAnalyze, 11500);
   if (chunks.length > 1) {
     console.log(`Tarot AI dividiendo documento en ${chunks.length} partes para lectura de poco en poco sin límites de tamaño ni errores 413.`);
   }
+
+  // Recovers complete entity objects even if an LLM JSON response is truncated mid-string
+  const recoverEntitiesFromJson = (raw: string): any[] => {
+    const cleaned = raw
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+    try {
+      const parsed = JSON.parse(cleaned);
+      if (parsed && Array.isArray(parsed.entities)) return parsed.entities;
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      // Fallback: extract every complete JSON object inside "entities": [ ... ]
+    }
+
+    const arrStartMatch = cleaned.match(/"entities"\s*:\s*\[/);
+    const startPos = arrStartMatch
+      ? (arrStartMatch.index ?? 0) + arrStartMatch[0].length
+      : cleaned.indexOf("[") + 1;
+    if (startPos <= 0) return [];
+
+    const recovered: any[] = [];
+    let inString = false;
+    let escaped = false;
+    let depth = 0;
+    let objStart = -1;
+
+    for (let idx = startPos; idx < cleaned.length; idx++) {
+      const ch = cleaned[idx];
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch === "\\") {
+          escaped = true;
+        } else if (ch === '"') {
+          inString = false;
+        }
+        continue;
+      }
+      if (ch === '"') {
+        inString = true;
+      } else if (ch === "{") {
+        if (depth === 0) objStart = idx;
+        depth++;
+      } else if (ch === "}") {
+        depth--;
+        if (depth === 0 && objStart !== -1) {
+          const candidate = cleaned.slice(objStart, idx + 1);
+          try {
+            const obj = JSON.parse(candidate);
+            if (obj && typeof obj === "object" && obj.title) {
+              recovered.push(obj);
+            }
+          } catch {
+            // skip malformed fragment
+          }
+          objStart = -1;
+        }
+      }
+    }
+    return recovered;
+  };
 
   const allEntities: any[] = [];
   const systemInstruction = `Eres Tarot, el Gran Bibliotecario y Archivista del universo de fantasía oscura mística "Caldo de Dragón". Ten en cuenta que el mundo de este universo no tiene nombre, y se compone de dos continentes principales (Aeros y Kaliria) y una isla mítica y sobrenatural llamada Avalon.
@@ -8754,9 +8818,9 @@ Tu salida debe ser un objeto JSON con una propiedad "entities" que sea un array 
       });
       const textResponse = response.text;
       if (textResponse) {
-        const parsed = JSON.parse(textResponse.trim());
-        if (parsed && Array.isArray(parsed.entities)) {
-          allEntities.push(...parsed.entities);
+        const extracted = recoverEntitiesFromJson(textResponse);
+        if (extracted.length > 0) {
+          allEntities.push(...extracted);
         }
       }
     } catch (chunkErr: any) {

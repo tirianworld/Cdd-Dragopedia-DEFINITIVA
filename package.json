@@ -5,7 +5,8 @@
     "type": "module",
     "scripts": {
         "dev": "tsx server.ts",
-        "build": "vite build",
+        "build": "vite build && node scripts/generate-seo-ssg.mjs",
+        "seo": "node scripts/generate-seo-ssg.mjs",
         "start": "node server.ts",
         "clean": "rm -rf dist build",
         "lint": "tsc --noEmit"

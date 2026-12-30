@@ -1,0 +1,45 @@
+# Dragopedia — Caldo de Dragón (caldodedragon.es)
+# Indexación abierta para buscadores e inteligencias artificiales
+
+User-agent: *
+Allow: /
+Disallow: /dm
+Disallow: /admin
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+Sitemap: https://caldodedragon.es/sitemap.xml
+# Índice optimizado para modelos de lenguaje (LLMs):
+# https://caldodedragon.es/llms.txt
+# https://caldodedragon.es/llms-full.txt

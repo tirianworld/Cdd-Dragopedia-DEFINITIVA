@@ -1,5 +1,589 @@
 [
   {
+    "id": "rey-vendrick-el-humano",
+    "slug": "rey-vendrick-el-humano",
+    "title": "Rey Vendrick, el Humano",
+    "category": "Portadores de Marca",
+    "summary": "Rey de Drangleic educado en Ashina y portador de la Marca del Silencio entregada por Laurence, cuyo encierro sumió a la ciudad en un silencio eterno.",
+    "content": "<p>Rey Vendrick, el Humano</p>\n<h2>Historia</h2>\n<p><strong>Vendrick</strong> heredó el trono de <strong>Drangleic</strong> tras haber recibido su educación fuera de la ciudad, en las tierras de <strong>Ashina</strong>, donde forjó una profunda amistad con su mentor de combate, <strong>Sir Alonne</strong>. Gracias a su formación más abierta, permitió que las tribus exteriores comerciaran y entraran durante el día en <strong>Drangleic</strong>.</p>\n<p>Engañado por el complot del <strong>espejo de los eruditos</strong> —que le mostraba a los no humanos cometiendo crímenes falsos en el techo de su sala del trono—, <strong>Vendrick</strong> perdió la confianza en su corte y acudió a <strong>La Capital</strong>. Allí, <strong>Laurence</strong> le otorgó la <strong>Marca del Silencio</strong> del <a href=\"/articulo/reloj-astral\">Reloj Astral</a> y le aconsejó cerrar las puertas de <strong>Drangleic</strong> hasta que reinara el silencio.</p>\n<p><strong>Vendrick</strong> cerró la ciudad, pero el distanciamiento con <strong>Sir Alonne</strong> lo sumió en la tristeza y jamás llegó a tomar la decisión final, encerrándose en el <strong>Castillo de Drangleic</strong>.</p>",
+    "infobox": {
+      "Nombre": "Rey Vendrick, el Humano",
+      "Título": "Rey de Drangleic",
+      "Educación": "Tierras de Ashina",
+      "Mentor": "Sir Alonne",
+      "Marca": "Marca del Silencio (Reloj Astral)",
+      "Arma": "Espadón del Soberano",
+      "Desafío (D&D)": "15 (13.000 XP) · CA 16 · PV 215"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:31:03.254Z",
+    "extra_categories": [
+      "Portadores de Marca"
+    ],
+    "gallery": [],
+    "tags": [
+      "Vendrick",
+      "Drangleic",
+      "Portadores de Marca",
+      "Ashina",
+      "Sir Alonne",
+      "Laurence"
+    ],
+    "related_article_ids": [],
+    "image_url": "https://i.imgur.com/Rnms5XB.png",
+    "image_position_x": 50,
+    "image_position_y": 50,
+    "monsters": [],
+    "monster_images": {},
+    "spells": [],
+    "spell_images": {},
+    "filters": {
+      "campaña": [],
+      "continente": [],
+      "plano": [],
+      "criatura": [],
+      "entidad": []
+    }
+  },
+  {
+    "id": "sir-alonne",
+    "slug": "sir-alonne",
+    "title": "Sir Alonne",
+    "category": "Personajes",
+    "summary": "Maestro espadachín originario de Ashina, mentor en combate del rey Vendrick y capitán silencioso que medita en el Bastión de la Guardia de Drangleic mirando hacia el este.",
+    "content": "<h2>Lore</h2>\n<p><strong>Sir Alonne</strong> fue el mentor en combate del rey Vendrick. Ambos forjaron una gran amistad y compenetración, hasta el punto de que Alonne abandonó <strong>Ashina</strong> para acompañarlo, algo que inicialmente no fue bien visto por su gente aunque acabaron aceptándolo. Nunca fue visto en Drangleic sin su armadura, lo que despertó sospechas sobre si realmente era humano.</p>\n<p>Alonne enseñó a Vendrick el arte de la meditación en batalla. Cuando el rey dudó ante la crisis de Drangleic y, en lugar de meditar, acudió a Laurence, Alonne sufrió una profunda decepción e hizo un <strong>voto de silencio</strong>: si sus enseñanzas no eran escuchadas, no valía la pena hablar. Aunque siguió cumpliendo su pacto de lealtad como un soldado más, dejó de tratar a Vendrick como a un amigo, lo que entristeció profundamente al monarca. Desde entonces, Sir Alonne permanece sentado meditando en el Bastión de la Guardia, mirando por el balcón hacia el este en memoria de la tierra en la que debió quedarse.</p>\n<h2>Atributos y Combate (D&amp;D)</h2>\n<ul>\n<li><strong>Constitución:</strong> Mediano, neutral bueno · <strong>CA:</strong> 13 · <strong>PV:</strong> 170 · <strong>Velocidad:</strong> 45 pies · <strong>Desafío:</strong> 11 (7.200 XP).</li>\n</ul>\n<ul>\n<li><strong>Características:</strong> FUE 15 (+2), DES 17 (+3), CON 15 (+2), INT 16 (+3), SAB 15 (+2), CAR 13 (+1).</li>\n</ul>\n<ul>\n<li><strong>Salvaciones:</strong> FUE +5, DES +7, INT +6 · <strong>Habilidades:</strong> Atletismo, Acrobacias, Percepción, Intimidación.</li>\n</ul>\n<ul>\n<li><strong>Resistencias:</strong> Veneno, daño cortante y perforante de armas no mágicas · <strong>Idiomas:</strong> Común, ashinian.</li>\n</ul>\n<h2>Habilidades Especiales</h2>\n<ul>\n<li><strong>Tradición guerrera:</strong> Tras superar una tirada de salvación, puede contraatacar instantáneamente anulando el daño dirigido hacia él.</li>\n</ul>\n<ul>\n<li><strong>Mentor de la espada:</strong> Domina estilos orientales y occidentales, eligiendo si su katana inflige daño cortante, perforante o contundente.</li>\n</ul>\n<ul>\n<li><strong>Pasos del Este:</strong> Sus pasos son completamente imperceptibles al oído, veloces y precisos.</li>\n</ul>\n<ul>\n<li><strong>Meditación en batalla:</strong> Inmune a intimidado, encantado y asustado.</li>\n</ul>\n<ul>\n<li><strong>Multiataque y Katana:</strong> Dos ataques (+7, alcance 5 pies, 15 [1d8+7]) seguidos de un gran salto hacia atrás.</li>\n</ul>\n<ul>\n<li><strong>Posición de la Luna creciente:</strong> Postura defensiva con los ojos cerrados que desvía cualquier ataque físico empujando al atacante, reduce a la mitad el daño mágico y otorga inmunidad mental.</li>\n</ul>",
+    "infobox": {
+      "Nombre": "Sir Alonne",
+      "Origen": "Ashina",
+      "Afiliación": "Guardia de Drangleic / Rey Vendrick",
+      "Arma": "Katana del Silencio",
+      "Alineamiento": "Neutral bueno",
+      "Desafío (D&D)": "11 (7.200 XP) · CA 13 · PV 170"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:29:31.184Z",
+    "extra_categories": [
+      "Personajes"
+    ],
+    "gallery": [],
+    "tags": [
+      "Sir Alonne",
+      "Drangleic",
+      "Ashina",
+      "Vendrick",
+      "Bastión de la Guardia"
+    ],
+    "related_article_ids": [],
+    "image_url": "https://i.imgur.com/8xZDIRt.png",
+    "image_position_x": 50,
+    "image_position_y": 50,
+    "monsters": [],
+    "monster_images": {},
+    "spells": [],
+    "spell_images": {},
+    "filters": {
+      "campaña": [],
+      "continente": [],
+      "plano": [],
+      "criatura": [],
+      "entidad": []
+    }
+  },
+  {
+    "id": "moira-norna-y-laima-hermanas-de-la-batalla",
+    "slug": "moira-norna-y-laima-hermanas-de-la-batalla",
+    "title": "Moira, Norna y Laima",
+    "category": "Personajes",
+    "summary": "Tres hermanas de ascendencia élfica nacidas con apariencia de mantis religiosa que se convirtieron en líderes y protectoras de las tribus exteriores de Drangleic.",
+    "content": "<p>Moira, Norna y Laima (Hermanas de la Batalla)</p>\n<h2>Historia</h2>\n<p>Poco antes de la llegada al trono del rey <strong>Vendrick</strong>, arribaron a las tierras exteriores de <a href=\"/articulo/drangleic\">Drangleic</a> tres hermanas: <strong>Moira</strong> (la mayor), <strong>Norna</strong> (la mediana) y <strong>Laima</strong> (la más joven). Descendientes de los elfos, habían nacido con apariencia de mantis religiosa debido a una maldición o deformación, por lo que habían sido expulsadas de todos los lugares que visitaban.</p>\n<p>En las tribus de renegados alrededor de <a href=\"/articulo/drangleic\">Drangleic</a> encontraron al fin un hogar donde fueron aceptadas sin prejuicios. Cuando <a href=\"/articulo/drangleic\">Drangleic</a> cerró sus puertas y cesó la protección sobre la zona exterior, bandidos y saqueadores amenazaron las tribus. Las tres hermanas asumieron entonces la defensa de cada una de las tres tribus, gobernando de forma coordinada y exigiendo superar su prueba a cualquier guerrero que quisiera entrar en la ciudad cerrada, pues nadie de sus tribus había regresado jamás de su interior.</p>",
+    "infobox": {
+      "Nombre": "Moira, Norna y Laima",
+      "Título": "Hermanas de la Batalla",
+      "Linaje": "Descendientes de elfos (apariencia de mantis religiosa)",
+      "Afiliación": "Tribus exteriores de Drangleic",
+      "Alineamiento": "Legal bueno",
+      "Desafío (D&D)": "4 (1.100 XP) cada una · CA 12 · PV 50"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:34:34.859Z",
+    "extra_categories": [
+      "Personajes"
+    ],
+    "gallery": [],
+    "tags": [
+      "Moira",
+      "Norna",
+      "Laima",
+      "Hermanas de la Batalla",
+      "Drangleic",
+      "Tribus"
+    ],
+    "related_article_ids": [],
+    "image_url": "https://i.imgur.com/f9IXDYv.png",
+    "image_position_x": 50,
+    "image_position_y": 50,
+    "monsters": [],
+    "monster_images": {},
+    "spells": [],
+    "spell_images": {},
+    "filters": {
+      "campaña": [],
+      "continente": [],
+      "plano": [],
+      "criatura": [],
+      "entidad": []
+    }
+  },
+  {
+    "id": "tribus-de-las-hermanas",
+    "slug": "tribus-de-las-hermanas",
+    "title": "Tribus de las Hermanas",
+    "category": "Organizaciones",
+    "summary": "Las tres comunidades exteriores de renegados asentadas alrededor de Drangleic, protegidas y gobernadas conjuntamente por Moira, Norna y Laima.",
+    "content": "<h2>Origen</h2>\n<p>Debido a que Drangleic era una ciudad exclusivamente humana, los pueblos y renegados que habitaban sus alrededores se organizaron en tres tribus pacíficas. Durante el reinado aperturista de Vendrick llegaron a comerciar dentro de la ciudad, pero tras el cierre de las puertas quedaron desprotegidas frente a saqueadores hasta que las <strong>Hermanas de la Batalla</strong> asumieron su defensa.</p>\n<h2>Las Tres Tribus</h2>\n<ul>\n<li><strong>Tribu de Moira (hermana mayor):</strong> Habitan principalmente <strong>dracónidos y kenkus</strong>. Cuenta con mercado, tabernas, escuela y forja.</li>\n<li><strong>Tribu de Norna (hermana mediana):</strong> Habitan varios <strong>aarakocras y gnomos</strong>. Dispone de mercado de víveres y forja propia.</li>\n<li><strong>Tribu de Laima (hermana menor):</strong> Compuesta sobre todo por <strong>enanos</strong>, junto con algunos <strong>genasi y tiflins</strong>, con su propia taberna comunitaria.</li>\n</ul>",
+    "infobox": {
+      "Nombre": "Tribus de las Hermanas",
+      "Ubicación": "Alrededores de Drangleic (Kaliria)",
+      "Líderes": "Moira, Norna y Laima",
+      "Composición": "Enanos, genasi, tiflins, aarakocras, gnomos, dracónidos y kenkus"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Tribus",
+      "Drangleic",
+      "Moira",
+      "Norna",
+      "Laima"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "siegbert-de-catarina",
+    "slug": "siegbert-de-catarina",
+    "title": "Siegbert de Catarina",
+    "category": "Personajes",
+    "summary": "Caballero afable originario de Catarina refugiado en una casa de la Avenida de Thorol en Drangleic, célebre por su hospitalidad y su Estofado de Catarina.",
+    "content": "<h2>Descripción</h2>\n<p><strong>Siegbert de Catarina</strong> es un caballero hospitalario y afable que habita en una casa en el centro de la <strong>Avenida de Thorol</strong>, dentro de la ciudad de Drangleic. Acoge a los viajeros que logran cruzar la avenida, ofreciéndoles comida, bebida y porciones de su famoso <strong>Estofado de Catarina</strong> para el camino.</p>",
+    "infobox": {
+      "Nombre": "Siegbert de Catarina",
+      "Origen": "Catarina",
+      "Ubicación": "Avenida de Thorol (Drangleic)",
+      "Especialidad": "Estofado de Catarina"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:35:46.551Z",
+    "extra_categories": [
+      "Personajes"
+    ],
+    "gallery": [],
+    "tags": [
+      "Siegbert de Catarina",
+      "Drangleic",
+      "Estofado de Catarina"
+    ],
+    "related_article_ids": [],
+    "image_url": "https://static.wikia.nocookie.net/dark-souls/images/1/16/Siegward_de_Catarina.png/revision/latest?cb=20170527023448&path-prefix=es",
+    "image_position_x": 50,
+    "image_position_y": 50,
+    "monsters": [],
+    "monster_images": {},
+    "spells": [],
+    "spell_images": {},
+    "filters": {
+      "campaña": [],
+      "continente": [],
+      "plano": [],
+      "criatura": [],
+      "entidad": []
+    }
+  },
+  {
+    "id": "bastion-de-la-guardia-de-drangleic",
+    "slug": "bastion-de-la-guardia-de-drangleic",
+    "title": "Bastión de la Guardia de Drangleic",
+    "category": "Lugares",
+    "summary": "Cuartel militar de la guardia de Drangleic donde se custodia la Armadura Ceremonial real y donde Sir Alonne permanece en vigilia silenciosa.",
+    "content": "<h2>Estancias del Bastión</h2>\n<p>El <strong>Bastión de la Guardia</strong> es la fortaleza militar encargada de proteger la ciudad y el acceso al Castillo de Drangleic.</p>\n<ul>\n<li><strong>Entrada de la guardia:</strong> Acceso principal con escaleras cerradas hacia los niveles superiores.</li>\n<li><strong>Sala de armas y pozo de presos:</strong> Custodiada por estatuas de gárgolas; ocultaba la llave del ala norte dentro de una cabeza de dragón.</li>\n<li><strong>Ala Norte:</strong> Custodiada por un Helmed Horror, donde se guardaba la llave de las escaleras.</li>\n<li><strong>Antesala del capitán:</strong> Sala previa a los aposentos del capitán donde se exhibe la <strong>Armadura Ceremonial de Drangleic</strong>.</li>\n<li><strong>Sala del Capitán:</strong> Balcón orientado hacia el este donde <strong>Sir Alonne</strong> medita en silencio recordando Ashina.</li>\n</ul>",
+    "infobox": {
+      "Nombre": "Bastión de la Guardia de Drangleic",
+      "Ubicación": "Ciudad de Drangleic",
+      "Comandante": "Sir Alonne",
+      "Objetos notables": "Katana del Silencio, Armadura Ceremonial de Drangleic"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Bastión de la Guardia",
+      "Drangleic",
+      "Sir Alonne"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "castillo-de-drangleic",
+    "slug": "castillo-de-drangleic",
+    "title": "Castillo de Drangleic",
+    "category": "Lugares",
+    "summary": "Fortaleza real donde el rey Vendrick se encerró tras cerrar las puertas de la ciudad, con su sala del trono sellada por grandes espejos.",
+    "content": "<h2>Dependencias del Castillo</h2>\n<p>El <strong>Castillo de Drangleic</strong> es la sede de la corona humana y el refugio donde el rey Vendrick se recluyó tras el cierre de la ciudad.</p>\n<ul>\n<li><strong>El Recibidor y Sala de Reuniones:</strong> Custodiada por guardias de Drangleic; sobre su mesa reposaba la carta de advertencia de <strong>Laurence, vicario de la reina</strong>.</li>\n</ul>\n<ul>\n<li><strong>Biblioteca del Castillo:</strong> Alberga libros de historia de Kaliria y Drangleic, custodiados por eruditos del silencio.</li>\n</ul>\n<ul>\n<li><strong>Pozo de residuos:</strong> Conducto maloliente donde yacía el <strong>Anillo del Incrustado</strong>.</li>\n</ul>\n<ul>\n<li><strong>Sala del tesoro:</strong> Cámara sellada cuya llave se guardaba en la Academia de los Espejos.</li>\n</ul>\n<ul>\n<li><strong>Sala de la guardia y Despensa de pólvora:</strong> Almacenes llenos de armaduras oxidadas —donde se encontraba la espada ceremonial <strong>Joyosa</strong>— y barriles de pólvora habitados por una serpiente de fuego.</li>\n</ul>\n<ul>\n<li><strong>Sala del Trono:</strong> Aposento real cuyo techo reflejaba las imágenes manipuladas por el espejo; sus dos entradas quedaron selladas por grandes espejos hasta la derrota del Caballero del Espejo.</li>\n</ul>",
+    "infobox": {
+      "Nombre": "Castillo de Drangleic",
+      "Ubicación": "Ciudad de Drangleic",
+      "Residente": "Rey Vendrick, el Humano",
+      "Objetos notables": "Joyosa, Anillo del Incrustado, Carta de Laurence"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:37:07.090Z",
+    "extra_categories": [
+      "Lugares"
+    ],
+    "gallery": [],
+    "tags": [
+      "Castillo de Drangleic",
+      "Drangleic",
+      "Vendrick",
+      "Laurence"
+    ],
+    "related_article_ids": [],
+    "image_url": "https://static.wikia.nocookie.net/dark-souls/images/2/2e/Castillo_de_Drangleic.jpg/revision/latest/scale-to-width-down/1200?cb=20161127223812&path-prefix=es",
+    "image_position_x": 50,
+    "image_position_y": 50,
+    "monsters": [],
+    "monster_images": {},
+    "spells": [],
+    "spell_images": {},
+    "filters": {
+      "campaña": [],
+      "continente": [],
+      "plano": [],
+      "criatura": [],
+      "entidad": []
+    }
+  },
+  {
+    "id": "nator",
+    "slug": "nator",
+    "title": "Nator",
+    "category": "Eventos",
+    "summary": "Festividad anual de Drangleic conocida como la Fiesta de la Naturaleza, que celebra la abundancia de la tierra y la armonía mágica de la ciudad.",
+    "content": "<h2>Descripción</h2>\n<p><strong>Nator</strong> es la festividad anual más importante de Drangleic, dedicada a celebrar la generosidad de los recursos naturales y la armonía mágica entre la ciudad y su entorno. Durante la celebración, las calles se adornan con flores encantadas, guirnaldas y elementos naturales imbuidos de magia.</p>\n<h2>Actividades y Tradiciones</h2>\n<ul>\n<li><strong>Banquete de la Tierra:</strong> Gran reunión comunitaria con manjares locales para honrar la fertilidad de la región.</li>\n<li><strong>Ceremonia de Gratitud:</strong> Discursos, cánticos y velas encendidas en agradecimiento a la tierra y a los seres mágicos que la protegen.</li>\n<li><strong>Carrera de la Cosecha:</strong> Competición juvenil para recolectar los primeros frutos, simbolizando el aprovechamiento sabio de los recursos.</li>\n<li><strong>Competencia Gastronómica:</strong> Certamen entre cocineros locales con ingredientes mágicos de la región.</li>\n<li><strong>Danza de las Estaciones:</strong> Coreografía que representa el ciclo de las estaciones y el flujo mágico del tiempo.</li>\n</ul>",
+    "infobox": {
+      "Nombre": "Nator (Fiesta de la Naturaleza)",
+      "Ubicación": "Drangleic",
+      "Periodicidad": "Anual",
+      "Tradiciones": "Banquete de la Tierra, Ceremonia de Gratitud, Carrera de la Cosecha, Danza de las Estaciones"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Nator",
+      "Drangleic",
+      "Festividades",
+      "Cultura"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "festin-aldrivan",
+    "slug": "festin-aldrivan",
+    "title": "Festín Aldriván",
+    "category": "Objetos",
+    "summary": "Plato emblemático de la gastronomía de Drangleic que combina carnes de caza asadas, salsa de hierbas silvestres, pan rústico y Gemas de la Huerta Encantada.",
+    "content": "<h2>Descripción</h2>\n<p>El <strong>Festín Aldriván</strong> es el plato más representativo de la riqueza natural y tradición artesanal de Drangleic, concebido como homenaje a la caza y a la tierra mágica de la región.</p>\n<h2>Ingredientes y Preparación</h2>\n<ul>\n<li><strong>Carne de caza variada:</strong> Mezcla de venado, jabalí y conejo locales sazonados con hierbas aromáticas y asados lentamente.</li>\n<li><strong>Gemas de la Huerta Encantada:</strong> Verduras de temporada cultivadas en la región —zanahorias de colores vivos, patatas mágicas y cebollas doradas— cocidas al vapor.</li>\n<li><strong>Salsa de hierbas silvestres:</strong> Elaborada con hierbas de los bosques cercanos para realzar la carne y las verduras.</li>\n<li><strong>Pan de grano rústico:</strong> Pan artesanal crujiente servido en una canasta tejida junto a la fuente de madera tallada a mano.</li>\n</ul>",
+    "infobox": {
+      "Nombre": "Festín Aldriván",
+      "Tipo": "Gastronomía tradicional",
+      "Origen": "Drangleic",
+      "Ingredientes": "Venado, jabalí, conejo, hierbas silvestres, pan rústico y verduras mágicas"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Festín Aldriván",
+      "Drangleic",
+      "Gastronomía"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "anillo-del-incrustado",
+    "slug": "anillo-del-incrustado",
+    "title": "Anillo del Incrustado",
+    "category": "Objetos",
+    "summary": "Anillo hallado en el pozo de residuos del Castillo de Drangleic que aumenta en un 10% el daño recibido a cambio de anular por completo el daño por caída.",
+    "content": "<h2>Propiedades</h2>\n<p>El <strong>Anillo del Incrustado</strong> incrementa el daño recibido por su portador en un 10%, pero a cambio le permite caer desde grandes alturas sin sufrir ningún daño. Fue hallado en el fondo del pozo de residuos del Castillo de Drangleic.</p>",
+    "infobox": {
+      "Nombre": "Anillo del Incrustado",
+      "Tipo": "Anillo mágico",
+      "Ubicación": "Pozo de residuos del Castillo de Drangleic",
+      "Efecto": "+10% daño recibido; inmunidad total a daño por caída desde grandes alturas"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Anillo del Incrustado",
+      "Drangleic",
+      "Objetos"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "joyosa",
+    "slug": "joyosa",
+    "title": "Joyosa",
+    "category": "Objetos",
+    "summary": "Espada ceremonial utilizada para nombrar a los reyes de Drangleic en su cargo, cuyos últimos hombros reales fueron los del rey Vendrick.",
+    "content": "<h2>Descripción</h2>\n<p><strong>Joyosa</strong> es la espada ceremonial que se empleaba para investir y nombrar a los reyes de Drangleic en su cargo. Los últimos hombros sobre los que reposó fueron los del rey Vendrick, y quedó guardada entre las armaduras viejas de la sala de la guardia del Castillo de Drangleic.</p>",
+    "infobox": {
+      "Nombre": "Joyosa",
+      "Tipo": "Espada ceremonial",
+      "Origen": "Reino de Drangleic",
+      "Ubicación": "Sala de la guardia del Castillo de Drangleic"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Joyosa",
+      "Drangleic",
+      "Vendrick",
+      "Armas"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "estofado-de-catarina",
+    "slug": "estofado-de-catarina",
+    "title": "Estofado de Catarina",
+    "category": "Objetos",
+    "summary": "Célebre manjar de la ciudad de Catarina ofrecido por Siegbert en Drangleic, tan delicioso que restaura todos los puntos de vida.",
+    "content": "<h2>Descripción</h2>\n<p>Una delicia tradicional de la ciudad de Catarina compartida por el caballero <strong>Siegbert de Catarina</strong> en la Avenida de Thorol. Aunque es mejor no preguntar por sus ingredientes exactos, resulta tan reconfortante y sabroso que recupera por completo todos los puntos de vida de quien lo consume.</p>",
+    "infobox": {
+      "Nombre": "Estofado de Catarina",
+      "Tipo": "Consumible / Gastronomía",
+      "Origen": "Ciudad de Catarina",
+      "Efecto": "Recupera todos los puntos de vida"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Estofado de Catarina",
+      "Siegbert de Catarina",
+      "Drangleic",
+      "Objetos"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "baston-de-los-espejos",
+    "slug": "baston-de-los-espejos",
+    "title": "Bastón de los Espejos",
+    "category": "Objetos",
+    "summary": "Bastón arcano usado por los eruditos más ancianos de Drangleic que potencia la magia defensiva reduciendo en 1 su requisito de efectividad.",
+    "content": "<h2>Propiedades</h2>\n<p>El <strong>Bastón de los Espejos</strong> era utilizado por los eruditos más ancianos de Drangleic. Potencia la magia defensiva reduciendo su requisito de efectividad en 1 en todas las ocasiones. Uno de estos bastones reposaba en la fuente de la Plaza de las Dos Luces.</p>",
+    "infobox": {
+      "Nombre": "Bastón de los Espejos",
+      "Tipo": "Bastón arcano",
+      "Origen": "Eruditos ancianos de Drangleic",
+      "Efecto": "Reduce en 1 el requisito de efectividad de la magia defensiva"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Bastón de los Espejos",
+      "Drangleic",
+      "Espejos",
+      "Objetos"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "katana-del-silencio",
+    "slug": "katana-del-silencio",
+    "title": "Katana del Silencio",
+    "category": "Objetos",
+    "summary": "Katana forjada con filo desgarrador (d12) portada únicamente por Sir Alonne, tan delicada que cualquier golpe imperfecto o alteración la rompe.",
+    "content": "<h2>Propiedades</h2>\n<p>La <strong>Katana del Silencio</strong> es un arma única que solo ha empuñado un guerrero hasta la fecha: <strong>Sir Alonne</strong>. Su hoja está tan finamente forjada que cualquier golpe que no sea perfecto —o cualquier intento de alterar el arma— la quebrará, demostrando la maestría de su portador. A cambio, posee un filo desgarrador (<strong>d12</strong>).</p>",
+    "infobox": {
+      "Nombre": "Katana del Silencio",
+      "Tipo": "Arma (Katana · d12)",
+      "Portador": "Sir Alonne",
+      "Ubicación": "Bastión de la Guardia de Drangleic"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Katana del Silencio",
+      "Sir Alonne",
+      "Drangleic",
+      "Armas"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "armadura-ceremonial-de-drangleic",
+    "slug": "armadura-ceremonial-de-drangleic",
+    "title": "Armadura Ceremonial de Drangleic",
+    "category": "Objetos",
+    "summary": "Armadura única y brillante utilizada por los reyes de Drangleic durante su coronación, conservada en el Bastión de la Guardia.",
+    "content": "<h2>Descripción</h2>\n<p>Armadura única y muy brillante que vestían los reyes de Drangleic en el momento de ser nombrados en el cargo. Aunque no resulta óptima para el combate real, representa el esplendor ceremonial de la monarquía de Drangleic y se conserva en la antesala del capitán del Bastión de la Guardia.</p>",
+    "infobox": {
+      "Nombre": "Armadura Ceremonial de Drangleic",
+      "Tipo": "Armadura ceremonial",
+      "Ubicación": "Antesala del capitán (Bastión de la Guardia)"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Armadura Ceremonial de Drangleic",
+      "Drangleic",
+      "Objetos"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "cristal-del-recuerdo",
+    "slug": "cristal-del-recuerdo",
+    "title": "Cristal del Recuerdo",
+    "category": "Objetos",
+    "summary": "Experimento inestable de la Academia de los Espejos de un solo uso que permite presenciar y escuchar lo ocurrido en el pasado de un lugar.",
+    "content": "<h2>Propiedades</h2>\n<p>Los <strong>Cristales del Recuerdo</strong> fueron fruto de un experimento de la Academia de los Espejos. Debido a su naturaleza inestable se rompen tras un único uso, pero permiten volver a ver un lugar tal como fue en el pasado, incluyendo los sonidos y voces de lo que allí ocurrió.</p>",
+    "infobox": {
+      "Nombre": "Cristal del Recuerdo",
+      "Tipo": "Objeto arcano consumible",
+      "Origen": "Academia de los Espejos (Drangleic)",
+      "Efecto": "Permite ver y escuchar el pasado de un lugar (1 uso)"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Cristal del Recuerdo",
+      "Academia de los Espejos",
+      "Drangleic",
+      "Objetos"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "esfera-de-control",
+    "slug": "esfera-de-control",
+    "title": "Esfera de Control",
+    "category": "Objetos",
+    "summary": "Esfera reluciente custodiada en la sala redonda de la Academia de los Espejos que emana un poder destinado a reprimir algo.",
+    "content": "<h2>Descripción</h2>\n<p>Reluciente artefacto esférico situado en la sala redonda de la <strong>Academia de los Espejos</strong>. Emana un poder extraño, como si hubiera sido creada para reprimir una fuerza o entidad, y resulta de utilidad durante el enfrentamiento contra el <strong>Caballero del Espejo</strong>.</p>",
+    "infobox": {
+      "Nombre": "Esfera de Control",
+      "Tipo": "Artefacto arcano",
+      "Ubicación": "Sala redonda de la Academia de los Espejos"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Esfera de Control",
+      "Academia de los Espejos",
+      "Caballero del Espejo",
+      "Drangleic"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
+    "id": "casco-del-engano",
+    "slug": "casco-del-engano",
+    "title": "Casco del Engaño",
+    "category": "Objetos",
+    "summary": "Casco maldito de la Academia de los Espejos que priva de emociones y habla a quien lo viste, tomando el control de su portador.",
+    "content": "<h2>Descripción</h2>\n<p>Un casco peligroso y maldito vinculado a la Academia de los Espejos que priva de emociones a quien lo lleva, le impide hablar y toma el control absoluto sobre él. Ningún ser vivo se ha atrevido jamás a ponérselo.</p>",
+    "infobox": {
+      "Nombre": "Casco del Engaño",
+      "Tipo": "Objeto maldito",
+      "Origen": "Academia de los Espejos (Drangleic)"
+    },
+    "timeline_markers": [],
+    "timeline_order": [],
+    "created_date": "2026-12-30T11:23:54.666127+00:00",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
+    "extra_categories": [],
+    "gallery": [],
+    "tags": [
+      "Casco del Engaño",
+      "Academia de los Espejos",
+      "Drangleic",
+      "Objetos"
+    ],
+    "related_article_ids": [],
+    "image_url": ""
+  },
+  {
     "id": "art-1798448820721",
     "slug": "magia-qliphatica",
     "title": "Magia Qliphática",
@@ -11341,9 +11925,9 @@
     "title": "Academia de los Espejos",
     "category": "Lugares",
     "summary": "Institución arcana de Drangleic dedicada a la investigación e instrucción en magia de espejos, reconocida como una de las academias más prestigiosas de Kaliria.",
-    "content": "<h2>Academia de los Espejos</h2><p>La <a href=\"/articulo/academia-de-los-espejos\">Academia de los Espejos</a>, conocida y prestigiosa en <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, la <a href=\"/articulo/academia-de-los-espejos\">Academia de los Espejos</a> de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> fue una institución arcana  en la ciudad de <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, dedicada exclusivamente al estudio y desarrollo de la <a href=\"/articulo/magia-de-los-espejos-mrfe8ahx\">Magia de los Espejos</a>. Reconocida como una de las academias más prestigiosas de <a href=\"/articulo/kaliria\">Kaliria</a>.</p><h3>Investigación y Enseñanza</h3><p>La academia se centraba en la manipulación de espejos como herramientas mágicas, explorando sus propiedades para reflejar no solo imágenes físicas, sino también eventos pasados, memorias y realidades alternativas. Sus miembros, en su mayoría <a href=\"/articulo/magos\" class=\"text-primary hover:underline font-semibold\">magos</a> y alquimistas de élite, desarrollaron técnicas avanzadas para capturar y proyectar fragmentos del tiempo y el espacio a través de superficies reflectantes.</p><h3>Artefactos Destacados</h3><p>Entre los logros más notables de la academia se encontraban:</p><ul><li><strong>Cristales del Recuerdo</strong>: Objetos cristalinos que, al ser activados, permitían visualizar el pasado de un lugar específico. Estos artefactos eran altamente valorados por su capacidad para revelar secretos históricos y eventos ocultos.</li></ul><ul><li><a href=\"/articulo/el-caballero-del-espejo-95b1cd\"><strong>El Caballero del Espejo</strong></a>: Un elemental de rayo creado por los eruditos de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> como respuesta a la apertura de la ciudad a no humanos. Este caballero portaba un escudo con un espejo encantado capaz de reflejar ataques físicos y mágicos, convirtiéndose en una defensa casi impenetrable. Su propósito era engañar y manipular, especialmente al <a href=\"/articulo/rey-allant-fb4cad\">Rey Allant</a>, mostrando imágenes falsas de crímenes cometidos por no humanos para justificar su persecución.</li></ul><h3>Relación con la Sociedad de <a href=\"/articulo/drangleic-869efe\">Drangleic</a></h3><p>La academia era una institución ampliamente reconocida en <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, con gran influencia entre la élite y el pueblo, aunque su naturaleza arcana y los secretos que manejaba la hacían objeto de respeto y temor. Sus miembros eran tolerados debido a su capacidad para proporcionar ventajas políticas y militares a la ciudad. La creación del <a href=\"/articulo/el-caballero-del-espejo-95b1cd\">Caballero del Espejo</a> y los <strong>Cristales del Recuerdo</strong> reflejaba la paranoia y el deseo de control de los líderes de <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, que buscaban mantener su autonomía y superioridad sobre otras razas y regiones.</p><h3>Destino Desconocido</h3><p>Tras el cierre de las puertas de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> por parte del <a href=\"/articulo/rey-allant-fb4cad\">Rey Allant</a> y la posterior caída de la ciudad, el destino de la <a href=\"/articulo/academia-de-los-espejos\">Academia de los Espejos</a> de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> quedó en el olvido. Se desconoce si sus artefactos y conocimientos sobrevivieron o si fueron destruidos durante los conflictos que marcaron el ocaso de la ciudad.</p>",
+    "content": "<h2>Academia de los Espejos</h2><p>La <a href=\"/articulo/academia-de-los-espejos\">Academia de los Espejos</a>, conocida y prestigiosa en <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, la <a href=\"/articulo/academia-de-los-espejos\">Academia de los Espejos</a> de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> fue una institución arcana  en la ciudad de <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, dedicada exclusivamente al estudio y desarrollo de la <a href=\"/articulo/magia-de-los-espejos-mrfe8ahx\">Magia de los Espejos</a>. Reconocida como una de las academias más prestigiosas de <a href=\"/articulo/kaliria\">Kaliria</a>.</p><h3>Investigación y Enseñanza</h3><p>La academia se centraba en la manipulación de espejos como herramientas mágicas, explorando sus propiedades para reflejar no solo imágenes físicas, sino también eventos pasados, memorias y realidades alternativas. Sus miembros, en su mayoría <a href=\"/articulo/magos\" class=\"text-primary hover:underline font-semibold\">magos</a> y alquimistas de élite, desarrollaron técnicas avanzadas para capturar y proyectar fragmentos del tiempo y el espacio a través de superficies reflectantes.</p><h3>Artefactos Destacados</h3><p>Entre los logros más notables de la academia se encontraban:</p><ul><li><strong>Cristales del Recuerdo</strong>: Objetos cristalinos que, al ser activados, permitían visualizar el pasado de un lugar específico. Estos artefactos eran altamente valorados por su capacidad para revelar secretos históricos y eventos ocultos.</li></ul><ul><li><a href=\"/articulo/el-caballero-del-espejo-95b1cd\"><strong>El Caballero del Espejo</strong></a>: Un elemental de rayo creado por los eruditos de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> como respuesta a la apertura de la ciudad a no humanos. Este caballero portaba un escudo con un espejo encantado capaz de reflejar ataques físicos y mágicos, convirtiéndose en una defensa casi impenetrable. Su propósito era engañar y manipular, especialmente al <a href=\"/articulo/rey-allant-fb4cad\">Rey Allant</a>, mostrando imágenes falsas de crímenes cometidos por no humanos para justificar su persecución.</li></ul><h3>Relación con la Sociedad de <a href=\"/articulo/drangleic-869efe\">Drangleic</a></h3><p>La academia era una institución ampliamente reconocida en <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, con gran influencia entre la élite y el pueblo, aunque su naturaleza arcana y los secretos que manejaba la hacían objeto de respeto y temor. Sus miembros eran tolerados debido a su capacidad para proporcionar ventajas políticas y militares a la ciudad. La creación del <a href=\"/articulo/el-caballero-del-espejo-95b1cd\">Caballero del Espejo</a> y los <strong>Cristales del Recuerdo</strong> reflejaba la paranoia y el deseo de control de los líderes de <a href=\"/articulo/drangleic-869efe\">Drangleic</a>, que buscaban mantener su autonomía y superioridad sobre otras razas y regiones.</p><h3>Destino Desconocido</h3><p>Tras el cierre de las puertas de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> por parte del <a href=\"/articulo/rey-allant-fb4cad\">Rey Allant</a> y la posterior caída de la ciudad, el destino de la <a href=\"/articulo/academia-de-los-espejos\">Academia de los Espejos</a> de <a href=\"/articulo/drangleic-869efe\">Drangleic</a> quedó en el olvido. Se desconoce si sus artefactos y conocimientos sobrevivieron o si fueron destruidos durante los conflictos que marcaron el ocaso de la ciudad.</p>\n<hr/>\n<h2>Estructura y Misterios de la Academia</h2>\n<h2>Arquitectura Imposible y Mecánica de los Espejos</h2>\n<p>Quienes entran en la <strong>Academia de los Espejos</strong> comienzan a escuchar susurros y sentir mareos. El espacio interior de la academia no coincide con su estructura exterior: sus distintas cámaras están enlazadas a través de espejos que transportan a quien los cruza hacia otras estancias o plantas superiores.</p>\n<p>En la primera sala, donde los académicos leen en absoluto silencio, una inscripción advierte de forma críptica:</p>\n<blockquote><p><em>\"EL REFLEJO SE PROPONE EN LO QUE OTRO SITIO SE REFLEJA, Y LO QUE EN UN ESPEJO SE REFLEJA, CLARO SE VE, HASTA QUE A TRAVÉS DE ÉL DEJA DE REFLEJARSE.\"</em></p></blockquote>\n<h2>Salas y Fenómenos Notables</h2>\n<ul>\n<li><strong>Salas de lectura:</strong> Habitadas por académicos silenciosos; en una de ellas permanece el erudito <strong>Umdel</strong>, sumido en un estado hipnótico.</li>\n<li><strong>Sala de cristales rotos:</strong> Estancia inestable que tiembla periódicamente con el suelo cubierto de fragmentos cortantes.</li>\n<li><strong>Cámaras de los Recuerdos:</strong> Albergan entidades conocidas como <em>Recuerdos de los Reflejos</em> y los inestables <strong>Cristales del Recuerdo</strong>.</li>\n<li><strong>Sala redonda:</strong> Custodia la reluciente <strong>Esfera de Control</strong>, vinculada al combate contra el Caballero del Espejo.</li>\n</ul>",
     "created_date": "2026-07-10T20:10:01.103Z",
-    "updated_date": "2026-10-26T17:55:34.199Z",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
     "gallery": [],
     "infobox": {
       "Nombre": "Academia de los Espejos",
@@ -11357,9 +11941,17 @@
       "Miembros Notables": "Magos y alquimistas de élite",
       "Enemigos": "No humanos, Rey Allant",
       "Aliados": "Élite de Drangleic",
-      "Eventos Importantes": "Cierre de las puertas de Drangleic, caída de la ciudad"
+      "Eventos Importantes": "Cierre de las puertas de Drangleic, caída de la ciudad",
+      "Habitantes": "Académicos en silencio, Umdel, Recuerdos de los Reflejos",
+      "Guardián": "El Caballero del Espejo",
+      "Objetos notables": "Cristal del Recuerdo, Esfera de Control, Casco del Engaño"
     },
-    "tags": [],
+    "tags": [
+      "Drangleic",
+      "Academia de los Espejos",
+      "Espejos",
+      "Umdel"
+    ],
     "related_article_ids": [
       "art-1787665642246"
     ],
@@ -22801,10 +23393,16 @@
     "extra_categories": []
   },
   {
-    "summary": "",
+    "summary": "Artefacto viviente y elemental de rayo creado por los eruditos de Drangleic para engañar al rey Vendrick mediante su escudo-espejo mágico.",
     "image_url": "/images/covers/el-caballero-del-espejo-95b1cd.webp",
     "map_url": null,
-    "infobox": {},
+    "infobox": {
+      "Nombre": "El Caballero del Espejo",
+      "Origen": "Creado por los eruditos de Drangleic",
+      "Naturaleza": "Artefacto viviente / Elemental de rayo",
+      "Ubicación": "Academia de los Espejos (Drangleic)",
+      "Equipamiento": "Escudo con el espejo reforzado mágicamente"
+    },
     "filters": {
       "continente": [
         "Kaliria"
@@ -22818,8 +23416,13 @@
       "entidad": []
     },
     "title": "El Caballero del Espejo",
-    "content": "<h2><strong>Lore:</strong></h2><p>El Caballero del Espejo fue creado por los eruditos de <a href=\"/articulo/drangleic-869efe\" class=\"text-primary hover:underline font-semibold\">Drangleic</a>, quienes se quejaron de que el rey Vendrick permitiera el paso a los no humanos en su reino. En respuesta a esta inquietud, los eruditos diseñaron un artefacto mágico para engañar al rey. Este caballero lleva un escudo especial en el que se encuentra un espejo encantado. El espejo, reforzado con <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> poderosa, era capaz de reflejar tanto ataques físicos como <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a>, convirtiéndolo en una defensa casi impenetrable.</p><h2><strong>El Espejo:</strong></h2><p>El espejo que se encuentra en el escudo del Caballero del Espejo tenía un propósito claro: engañar al rey Vendrick mostrándole imágenes falsas de los no humanos cometiendo crímenes. Aunque estas imágenes eran completamente fabricadas, el objetivo era manipular al rey para que tomara decisiones en contra de los no humanos, justificando su persecución. La <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> del espejo era tan fuerte que podía reflejar la <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> de manera efectiva, lo que lo hacía un artefacto extremadamente peligroso y difícil de destruir.</p><h2><strong>El Caballero:</strong></h2><p>El Caballero del Espejo es un elemental de rayo que fue imbuido con la <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> del espejo. Su existencia cumple su propósito sin cuestionarlo.</p><p>Este caballero puede reflejar toda electricidad y convertirla en poderosos ataques de rayos, siendo un oponente formidable para aquellos que se atrevan a desafiarlo.</p><p>A pesar de su naturaleza como autómata, el Caballero del Espejo tiene un propósito definido: servir como instrumento del engaño, sin importar que se le prive de la capacidad de decidir o de cuestionar. Para él, el simple hecho de tener un propósito en este mundo es suficiente, aunque sea uno basado en la falsedad.</p>",
-    "tags": [],
+    "content": "<h2><strong>Lore:</strong></h2><p>El Caballero del Espejo fue creado por los eruditos de <a href=\"/articulo/drangleic-869efe\" class=\"text-primary hover:underline font-semibold\">Drangleic</a>, quienes se quejaron de que el rey Vendrick permitiera el paso a los no humanos en su reino. En respuesta a esta inquietud, los eruditos diseñaron un artefacto mágico para engañar al rey. Este caballero lleva un escudo especial en el que se encuentra un espejo encantado. El espejo, reforzado con <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> poderosa, era capaz de reflejar tanto ataques físicos como <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a>, convirtiéndolo en una defensa casi impenetrable.</p><h2><strong>El Espejo:</strong></h2><p>El espejo que se encuentra en el escudo del Caballero del Espejo tenía un propósito claro: engañar al rey Vendrick mostrándole imágenes falsas de los no humanos cometiendo crímenes. Aunque estas imágenes eran completamente fabricadas, el objetivo era manipular al rey para que tomara decisiones en contra de los no humanos, justificando su persecución. La <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> del espejo era tan fuerte que podía reflejar la <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> de manera efectiva, lo que lo hacía un artefacto extremadamente peligroso y difícil de destruir.</p><h2><strong>El Caballero:</strong></h2><p>El Caballero del Espejo es un elemental de rayo que fue imbuido con la <a href=\"/articulo/magia\" class=\"text-primary hover:underline font-semibold\">magia</a> del espejo. Su existencia cumple su propósito sin cuestionarlo.</p><p>Este caballero puede reflejar toda electricidad y convertirla en poderosos ataques de rayos, siendo un oponente formidable para aquellos que se atrevan a desafiarlo.</p><p>A pesar de su naturaleza como autómata, el Caballero del Espejo tiene un propósito definido: servir como instrumento del engaño, sin importar que se le prive de la capacidad de decidir o de cuestionar. Para él, el simple hecho de tener un propósito en este mundo es suficiente, aunque sea uno basado en la falsedad.</p>\n<hr/>\n<h2>Registro de Drangleic</h2>\n<h2>Origen y Propósito</h2>\n<p>El <strong>Caballero del Espejo</strong> fue un artefacto creado por los eruditos de Drangleic, contrarios a que el rey Vendrick permitiera la entrada de no humanos a la ciudad. En su escudo se encuentra engastado el espejo que proyectaba imágenes manipuladas en el techo de la sala del trono de Vendrick para incriminar a los miembros de las tribus exteriores.</p>\n<h2>Naturaleza y Habilidades</h2>\n<p>El espejo de su escudo fue reforzado con una poderosa magia capaz de reflejar conjuros y resistir ataques físicos. El caballero en sí es un <strong>elemental de rayo</strong>, capaz de reflejar toda electricidad y ejecutar ataques eléctricos. Nunca tuvo capacidad de decidir ni la deseó: le bastaba con cumplir un propósito en el mundo, aunque fuera engañar a un rey.</p>",
+    "tags": [
+      "Drangleic",
+      "Caballero del Espejo",
+      "Academia de los Espejos",
+      "Vendrick"
+    ],
     "related_article_ids": [
       "6a1f3b22a75acb5079869efe",
       "art-1787664906161"
@@ -22830,7 +23433,7 @@
     "is_featured": false,
     "id": "6a1f4ee17f8093d2db95b1cd",
     "created_date": "2026-06-02T21:45:05.596000",
-    "updated_date": "2026-08-23T16:05:36.970Z",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
     "created_by_id": "6a1582a600c89abf9b79b92a",
     "is_sample": false,
     "image_position_x": 50,
@@ -23253,10 +23856,19 @@
     "extra_categories": []
   },
   {
-    "summary": "",
+    "summary": "Ciudad humana y despensa agrícola y minera de Kaliria, gobernada por el rey Vendrick hasta que el complot del espejo y la Marca del Silencio la sumieron en el encierro perpetuo.",
     "image_url": "/images/uploads/drangleic_alternativo-1791546029617_j1r58.png",
     "map_url": "https://cartocraft.ai.studio/#/map/6a341f5b734bd6279387d003/no-ui?markers=false&lights=true&helpers=false&root=6a341f5b734bd6279387d003",
-    "infobox": {},
+    "infobox": {
+      "Nombre": "Drangleic",
+      "Tipo": "Ciudad-reino",
+      "Ubicación": "Interior de Kaliria, próxima al Desierto de Mariehamn",
+      "Gobernante": "Rey Vendrick, el Humano",
+      "Economía": "Materias primas (madera, metal, alimentos) y artesanía",
+      "Festividad": "Nator",
+      "Gastronomía": "Festín Aldriván",
+      "Estado": "Puertas cerradas; sumida en el silencio"
+    },
     "filters": {
       "campaña": [
         "las doce marcas"
@@ -23271,8 +23883,15 @@
       "entidad": []
     },
     "title": "Drangleic",
-    "content": "<p>textoDrangleic siempre fue una ciudad distante, no solo en términos geográficos, sino también en su relación con el resto de <a href=\"/kaliria\">Kaliria</a>. Aislada en su propio orgullo, la ciudad se caracterizaba por un sentimiento de inferioridad crónica que sus habitantes canalizaban de una manera distorsionada. Todo aquel que viviera fuera de Drangleic era mirado con desprecio, una visión exacerbada por la constante comparación con el resto del continente.</p>\n<p>Este sentimiento de desdén llevó a los habitantes de la ciudad a desarrollar una forma de odio hacia aquellos que vivían en las periferias, no solo por su estatus social más bajo, sino también por ser de razas no humanas. Con el paso del tiempo, los líderes de Drangleic comenzaron a adoptar una postura cada vez más elitista, auto proclamándose \"reyes de los humanos\", excluyendo de manera ilegítima a todos los demás pueblos y especies.</p>\n<h2>La Amenaza Latente de <a href=\"/la-capital\">La Capital</a></h2>\n<p>La anexión de Drangleic por parte de <em><a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">La Capital</a></em> siempre fue una amenaza inminente. A pesar de la creciente tensión, los reyes de Drangleic lograron mantener su autonomía gracias a su control sobre una de las cosechas más importantes del continente, que alimentaba a más de la mitad de la población de <a href=\"/kaliria\">Kaliria</a>. Para evitar la intervención de <a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">La Capital</a>, los reyes de Drangleic amenazaron con destruir dicha cosecha, creando una situación de constante temor y negociación. De este modo, la ciudad se mantuvo independiente, aunque en permanente confrontación con sus vecinos.</p>\n<h2>El Ascenso de <em>Vendrick</em></h2>\n<p>La situación social en Drangleic parecía mejorar cuando un joven rey, <em>Vendrick</em>, ascendió al trono. Educado en el Este, con una visión más abierta y progresista, parecía ser el gobernante que Drangleic necesitaba para cambiar la situación. Bajo su liderazgo, los no humanos comenzaron a moverse con más libertad por la ciudad, sin temor a ser atacados o marginados. Drangleic, en teoría, comenzaba a convertirse en un lugar donde la diversidad podría ser aceptada y respetada.</p>\n<p>Sin embargo, el sueño de una ciudad inclusiva y abierta se desmoronó cuando, un día, sin previo aviso ni explicación, el rey <em>Vendrick</em> cerró las puertas de Drangleic. Los muros de la ciudad se cerraron herméticamente, bloqueando el acceso no solo a los forasteros, sino también a aquellos que anteriormente habían sido aceptados. El fin del acceso al mundo exterior y la repentina reclusión de Drangleic marcaron el comienzo de una era de oscuridad y desesperanza para la ciudad, y su gente comenzó a vivir bajo un régimen de incertidumbre y desconfianza.</p>\n<h2>Religión Principal:</h2>\n<p>A pesar de las tensiones sociales, la religión jugaba un papel fundamental en la vida de los habitantes de Drangleic. Dos facciones religiosas dominaban el panorama espiritual de la ciudad:</p>\n<ul>\n<li><strong>Los Seguidores de la Luna</strong></li>\n</ul>\n<ul>\n<li><strong><a href=\"/articulo/guerreros-de-la-luz-solar\" class=\"text-primary hover:underline font-semibold\">Guerreros de la Luz Solar</a></strong></li>\n</ul>\n<h2>La Arboleda de <a href=\"/arbol-aureo-mrf9a5jc\">Aldriván</a></h2>\n<p>Drangleic domina la <em>Arboleda de Aldriván</em>, un vasto bosque que se extiende más allá de las fronteras de la ciudad.</p>\n<h2>El Gremio de Mercaderes</h2>\n<p>no esta completamente cerrada al mundo exterior. En la ciudad existe el <em>Gremio de Mercaderes</em>, un enclave comercial que operaba bajo estrictas regulaciones. Los mercaderes que formaban parte de este gremio tienen acceso a intercambiar bienes y conocimientos con el exterior.</p>",
-    "tags": [],
+    "content": "<p>textoDrangleic siempre fue una ciudad distante, no solo en términos geográficos, sino también en su relación con el resto de <a href=\"/kaliria\">Kaliria</a>. Aislada en su propio orgullo, la ciudad se caracterizaba por un sentimiento de inferioridad crónica que sus habitantes canalizaban de una manera distorsionada. Todo aquel que viviera fuera de Drangleic era mirado con desprecio, una visión exacerbada por la constante comparación con el resto del continente.</p>\n<p>Este sentimiento de desdén llevó a los habitantes de la ciudad a desarrollar una forma de odio hacia aquellos que vivían en las periferias, no solo por su estatus social más bajo, sino también por ser de razas no humanas. Con el paso del tiempo, los líderes de Drangleic comenzaron a adoptar una postura cada vez más elitista, auto proclamándose \"reyes de los humanos\", excluyendo de manera ilegítima a todos los demás pueblos y especies.</p>\n<h2>La Amenaza Latente de <a href=\"/la-capital\">La Capital</a></h2>\n<p>La anexión de Drangleic por parte de <em><a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">La Capital</a></em> siempre fue una amenaza inminente. A pesar de la creciente tensión, los reyes de Drangleic lograron mantener su autonomía gracias a su control sobre una de las cosechas más importantes del continente, que alimentaba a más de la mitad de la población de <a href=\"/kaliria\">Kaliria</a>. Para evitar la intervención de <a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">La Capital</a>, los reyes de Drangleic amenazaron con destruir dicha cosecha, creando una situación de constante temor y negociación. De este modo, la ciudad se mantuvo independiente, aunque en permanente confrontación con sus vecinos.</p>\n<h2>El Ascenso de <em>Vendrick</em></h2>\n<p>La situación social en Drangleic parecía mejorar cuando un joven rey, <em>Vendrick</em>, ascendió al trono. Educado en el Este, con una visión más abierta y progresista, parecía ser el gobernante que Drangleic necesitaba para cambiar la situación. Bajo su liderazgo, los no humanos comenzaron a moverse con más libertad por la ciudad, sin temor a ser atacados o marginados. Drangleic, en teoría, comenzaba a convertirse en un lugar donde la diversidad podría ser aceptada y respetada.</p>\n<p>Sin embargo, el sueño de una ciudad inclusiva y abierta se desmoronó cuando, un día, sin previo aviso ni explicación, el rey <em>Vendrick</em> cerró las puertas de Drangleic. Los muros de la ciudad se cerraron herméticamente, bloqueando el acceso no solo a los forasteros, sino también a aquellos que anteriormente habían sido aceptados. El fin del acceso al mundo exterior y la repentina reclusión de Drangleic marcaron el comienzo de una era de oscuridad y desesperanza para la ciudad, y su gente comenzó a vivir bajo un régimen de incertidumbre y desconfianza.</p>\n<h2>Religión Principal:</h2>\n<p>A pesar de las tensiones sociales, la religión jugaba un papel fundamental en la vida de los habitantes de Drangleic. Dos facciones religiosas dominaban el panorama espiritual de la ciudad:</p>\n<ul>\n<li><strong>Los Seguidores de la Luna</strong></li>\n</ul>\n<ul>\n<li><strong><a href=\"/articulo/guerreros-de-la-luz-solar\" class=\"text-primary hover:underline font-semibold\">Guerreros de la Luz Solar</a></strong></li>\n</ul>\n<h2>La Arboleda de <a href=\"/arbol-aureo-mrf9a5jc\">Aldriván</a></h2>\n<p>Drangleic domina la <em>Arboleda de Aldriván</em>, un vasto bosque que se extiende más allá de las fronteras de la ciudad.</p>\n<h2>El Gremio de Mercaderes</h2>\n<p>no esta completamente cerrada al mundo exterior. En la ciudad existe el <em>Gremio de Mercaderes</em>, un enclave comercial que operaba bajo estrictas regulaciones. Los mercaderes que formaban parte de este gremio tienen acceso a intercambiar bienes y conocimientos con el exterior.</p>\n<hr/>\n<h2>Crónica Oficial de Drangleic</h2>\n<h2>Historia de Drangleic</h2>\n<p><strong>Drangleic</strong> siempre fue la despensa de Kaliria gracias a su gran variedad natural. A diferencia de las demás ciudades multiétnicas de Kaliria, Drangleic fue fundada como una ciudad hecha por y para humanos. Ningún reino se opuso a ello, pues aunque no era la ciudad más rica ni la más poderosa, toda Kaliria dependía de una forma u otra de sus recursos.</p>\n<p>A los rechazados que debían vivir en la zona de Drangleic no se les permitía entrar en la ciudad, pero sí asentarse en sus alrededores. Así nació una cultura de pequeñas tribus y pueblos pacíficos en el exterior, algo que los antiguos reyes intentaron erradicar sin éxito al no encontrar excusas para expulsarlos.</p>\n<p>Cuando el <strong>rey Vendrick</strong> heredó el trono, su educación fuera de Drangleic —en las tierras de <strong>Ashina</strong>— le dio una visión mucho más abierta. Bajo su reinado se permitió a las tribus exteriores relacionarse con la ciudad, entrar durante el día y montar puestos en el mercado. Esto provocó el rechazo de los ciudadanos humanos, que sintieron amenazado su estatus.</p>\n<p>Los eruditos de Drangleic urdieron entonces un complot contra Vendrick y crearon al <strong>Caballero del Espejo</strong>, un ser portador de un espejo conectado al techo de la sala del trono. Lo que Vendrick desconocía era que el espejo alteraba la realidad para mostrar a todo ser no humano cometiendo actos criminales, con el objetivo de forzar al rey a expulsarlos.</p>\n<p>Desconcertado y sin fiarse de nadie en su corte, Vendrick viajó a <strong>La Capital</strong> en busca de consejo. Allí, <strong>Laurence</strong> le entregó una marca del Reloj Astral —la <strong>Marca del Silencio</strong>— y le aconsejó cerrar las puertas de Drangleic una noche y esperar hasta que solo se oyera el silencio para tomar su decisión final. Vendrick cerró las puertas, pero nunca llegó a tomar esa última decisión, y desde entonces el silencio reina en Drangleic.</p>\n\n<h2>Economía y Relaciones Exteriores</h2>\n<ul>\n<li><strong>Economía:</strong> Centrada en la exportación de materias primas a toda Kaliria (madera, metal y comida). Su proximidad al desierto de Mariehamn facilitó la extracción de metales. Con Vendrick, el mercado interno creció gracias a los puestos de artesanos de las tribus externas.</li>\n<li><strong>Relaciones exteriores:</strong> Mantuvo excelentes vínculos con La Capital como uno de sus mayores proveedores de materias primas, relaciones neutrales con otros reinos, buena sintonía personal de Vendrick con Ashina (limitada por la neutralidad del Este) y conflictos con los habitantes del desierto, que los consideraban intrusos.</li>\n</ul>\n\n<h2>Cultura: Festín Aldriván y Nator</h2>\n<p>La gastronomía tradicional destaca por el <strong>Festín Aldriván</strong> (carnes de caza variadas con salsa de hierbas silvestres, pan rústico y Gemas de la Huerta Encantada). Cada año la ciudad celebraba <strong>Nator</strong>, la Fiesta de la Naturaleza, con el Banquete de la Tierra, la Ceremonia de Gratitud, la Carrera de la Cosecha, la Competencia Gastronómica y la Danza de las Estaciones.</p>\n\n<h2>Lugares Principales de la Ciudad</h2>\n<ul>\n<li><strong>Puertas de Drangleic:</strong> Acceso principal rodeado de puestos de mercaderes y los mecanismos de cierre.</li>\n<li><strong>Plaza de las Dos Luces:</strong> Plaza central de la ciudad, en cuya fuente se hallaba un Bastón de los Espejos.</li>\n<li><strong>Academia de los Espejos:</strong> Centro de los eruditos y guarida del Caballero del Espejo.</li>\n<li><strong>Bastión de la Guardia:</strong> Cuartel militar custodiado por Sir Alonne.</li>\n<li><strong>Castillo de Drangleic:</strong> Fortaleza real donde se encerró el rey Vendrick.</li>\n<li><strong>Avenida de Thorol:</strong> Avenida de la ciudad donde se refugió el caballero Siegbert de Catarina.</li>\n</ul>\n\n<h2>Carta de Laurence a Vendrick</h2>\n<blockquote>\n<p><em>\"Vendrick: He recibido noticias de lo que ha hecho con Drangleic, tiene que saber que esto no es lo que le dije, ningún miembro del tribunal está de acuerdo con lo que está haciendo, y posiblemente tampoco lo esté ningún portador de marca. Está usted poniendo en riesgo toda la integridad de Kaliria, la gente comienza a tener hambre y la explotación de sus recursos ha quedado totalmente inutilizada. Madurar debéis, ahora ya no sois mortal como todos los humanos; vos sois inmortal ahora, e inmortal será su error si es que no toma una decisión RÁPIDO. — Laurence, vicario de la reina.\"</em></p>\n</blockquote>",
+    "tags": [
+      "Drangleic",
+      "Kaliria",
+      "Vendrick",
+      "Sir Alonne",
+      "Nator",
+      "Festín Aldriván"
+    ],
     "related_article_ids": [
       "art-1787664677442",
       "art-1783680242263"
@@ -23283,7 +23902,7 @@
     "is_featured": false,
     "id": "6a1f3b22a75acb5079869efe",
     "created_date": "2026-06-02T20:20:50.484000",
-    "updated_date": "2026-09-24T10:11:19.878Z",
+    "updated_date": "2026-12-30T11:23:54.666127+00:00",
     "created_by_id": "anonymous",
     "is_sample": false,
     "animation_frames": "{\"elements\":[{\"type\":\"ambient_particles\",\"color\":\"rgba(200, 200, 255, 0.2)\",\"base_x\":50,\"base_y\":30,\"width\":100,\"height\":50,\"frames\":[{\"offset_x\":-2,\"offset_y\":0,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":-1.5,\"offset_y\":-0.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":3.33},{\"offset_x\":-1,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":-0.5,\"offset_y\":-1.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":-2,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":13.33},{\"offset_x\":0.5,\"offset_y\":-2.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":16.67},{\"offset_x\":1,\"offset_y\":-3,\"opacity\":0.2,\"scale\":0.8,\"rotate\":0,\"custom_value\":20},{\"offset_x\":1.5,\"offset_y\":-3.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":23.33},{\"offset_x\":2,\"offset_y\":-4,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":26.67},{\"offset_x\":1.5,\"offset_y\":-4.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":30},{\"offset_x\":1,\"offset_y\":-5,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":0.5,\"offset_y\":-5.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":36.67},{\"offset_x\":0,\"offset_y\":-6,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":40},{\"offset_x\":-0.5,\"offset_y\":-6.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":43.33},{\"offset_x\":-1,\"offset_y\":-7,\"opacity\":0.2,\"scale\":0.8,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":-1.5,\"offset_y\":-7.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":50},{\"offset_x\":-2,\"offset_y\":-8,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":53.33},{\"offset_x\":-1.5,\"offset_y\":-8.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":56.67},{\"offset_x\":-1,\"offset_y\":-9,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":60},{\"offset_x\":-0.5,\"offset_y\":-9.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":63.33},{\"offset_x\":0,\"offset_y\":-10,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":66.67},{\"offset_x\":0.5,\"offset_y\":-10.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":70},{\"offset_x\":1,\"offset_y\":-11,\"opacity\":0.2,\"scale\":0.8,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":1.5,\"offset_y\":-11.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":76.67},{\"offset_x\":2,\"offset_y\":-12,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":80},{\"offset_x\":1.5,\"offset_y\":-12.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":83.33},{\"offset_x\":1,\"offset_y\":-13,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":0.5,\"offset_y\":-13.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":90},{\"offset_x\":0,\"offset_y\":-14,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":93.33},{\"offset_x\":-0.5,\"offset_y\":-14.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":96.67}]},{\"type\":\"glow_pulse\",\"color\":\"rgba(255, 180, 80, 0.5)\",\"base_x\":70,\"base_y\":60,\"width\":5,\"height\":5,\"frames\":[{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":3.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":13.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":16.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":20},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":23.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":26.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":30},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":36.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":40},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":43.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":50},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":53.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":56.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":60},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":63.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":66.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":70},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":76.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":80},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":83.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":90},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":93.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":96.67}]},{\"type\":\"flying_animal\",\"color\":\"rgba(30, 30, 30, 0.8)\",\"base_x\":20,\"base_y\":40,\"width\":20,\"height\":10,\"frames\":[{\"offset_x\":0,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":0},{\"offset_x\":2,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":3.33},{\"offset_x\":4,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":6,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":10},{\"offset_x\":8,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":13.33},{\"offset_x\":10,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":16.67},{\"offset_x\":12,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":20},{\"offset_x\":14,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":23.33},{\"offset_x\":16,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":26.67},{\"offset_x\":18,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":30},{\"offset_x\":20,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":22,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":36.67},{\"offset_x\":24,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":40},{\"offset_x\":26,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":43.33},{\"offset_x\":28,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":30,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":50},{\"offset_x\":32,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":53.33},{\"offset_x\":34,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":56.67},{\"offset_x\":36,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":60},{\"offset_x\":38,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":63.33},{\"offset_x\":40,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":66.67},{\"offset_x\":42,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":70},{\"offset_x\":44,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":46,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":76.67},{\"offset_x\":48,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":80},{\"offset_x\":50,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":83.33},{\"offset_x\":52,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":54,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":90},{\"offset_x\":56,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":93.33},{\"offset_x\":58,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":96.67}]}]}",

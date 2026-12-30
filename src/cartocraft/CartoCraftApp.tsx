@@ -24,6 +24,7 @@ import LightForm from "./components/LightForm";
 import EffectClipboardModal from "./components/EffectClipboardModal";
 import TravelPlannerPanel from "./components/TravelPlannerPanel";
 import TravelRouteOverlay from "./components/TravelRouteOverlay";
+import MapInfoCards from "./components/MapInfoCards";
 import {
   RoutePoint,
   RouteTerrainSpan,
@@ -212,7 +213,23 @@ export default function CartoCraftApp({
   const [travelIsLandUnreachable, setTravelIsLandUnreachable] = useState(false);
   const [travelEstimate, setTravelEstimate] = useState<TravelEstimate | null>(null);
   const [isCalculatingTravelAi, setIsCalculatingTravelAi] = useState(false);
+  const [isMapInfoCardsOpen, setIsMapInfoCardsOpen] = useState(false);
   const travelReqIdRef = useRef(0);
+
+  // Sync map info cards toggle button inside the top navigation bar (Layout.tsx)
+  useEffect(() => {
+    const onToggle = () => setIsMapInfoCardsOpen((prev) => !prev);
+    window.addEventListener("dracopedia:toggle-map-info-cards", onToggle);
+    return () => window.removeEventListener("dracopedia:toggle-map-info-cards", onToggle);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("dracopedia:map-info-cards-state", {
+        detail: { isOpen: isMapInfoCardsOpen },
+      })
+    );
+  }, [isMapInfoCardsOpen]);
 
   // Sync travel planner toggle button inside the top navigation bar (Layout.tsx)
   useEffect(() => {
@@ -1722,6 +1739,20 @@ export default function CartoCraftApp({
                   />
                 )}
               </div>
+
+              {/* Animated dismissible map info cards (top bar Info button) */}
+              {!isNoUi && (
+                <MapInfoCards
+                  isOpen={isMapInfoCardsOpen}
+                  activeMap={activeMap || null}
+                  allMaps={maps}
+                  markers={activeMapMarkers}
+                  mapScale={activeMapScale}
+                  onNavigateToMap={(mapId) => triggerCloudTransition(mapId)}
+                  onSelectMarker={(m) => setViewingMarker(m)}
+                  onAllDismissed={() => setIsMapInfoCardsOpen(false)}
+                />
+              )}
 
               {/* Floating Bottom Quick Toggles Footer (solo en Modo DM) */}
               {!isNoUi && (

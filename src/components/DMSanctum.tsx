@@ -510,30 +510,28 @@ export function DMSanctum() {
   // AUTHENTICATED DM SANCTUM WORKSPACE
   // =========================================================================
   return (
-    <div className="max-w-[1360px] mx-auto px-4 py-6 space-y-8">
-      {/* Sanctum Top Master Bar */}
-      <div className="bg-gradient-to-r from-card via-card/95 to-secondary/30 border border-primary/30 rounded-2xl p-5 sm:p-6 shadow-xl backdrop-blur-md relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="max-w-[1360px] mx-auto px-4 py-6 space-y-6">
+      {/* AAA Editorial Sanctum Header */}
+      <header className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.09] rounded-2xl p-5 sm:p-6 shadow-2xl overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4a853]/55 to-transparent" />
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <div className="p-2.5 rounded-xl bg-primary/20 border border-primary/35 text-primary shadow-inner shrink-0">
-              <TarotAISeal className="w-8 h-8" />
+          <div className="flex items-center gap-4">
+            <div className="p-2.5 rounded-xl bg-[#d4a853]/10 border border-[#d4a853]/30 text-[#e5c174] shrink-0">
+              <TarotAISeal className="w-7 h-7" />
             </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-heading text-xl sm:text-2xl font-bold text-foreground tracking-wide">
-                  Sanctum del Dungeon Master
-                </h1>
-                <span className="px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase rounded-full bg-primary/20 text-primary border border-primary/30">
-                  Acceso Nivel DM Supremo
-                </span>
-                <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
-                  Generador Directo por Prompt e Imágenes
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="w-4 h-px bg-[#d4a853]/60" />
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#e5c174] font-semibold">
+                  Atelier del Dungeon Master
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                Genera ilustraciones a partir de tu descripción y adjunta imágenes de apoyo como referencia visual directa.
+              <h1 className="font-heading text-xl sm:text-2xl font-extrabold text-foreground tracking-wide">
+                Sanctum del Dungeon Master
+              </h1>
+              <p className="text-xs text-muted-foreground">
+                Genera ilustraciones mediante descripción libre y referencias visuales directas.
               </p>
             </div>
           </div>
@@ -545,14 +543,14 @@ export function DMSanctum() {
                 localStorage.removeItem("dm_auth_token");
                 setIsAuthenticated(false);
               }}
-              className="px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground bg-secondary/60 hover:bg-secondary border border-border rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
+              className="h-9 px-3.5 text-xs font-medium text-muted-foreground hover:text-foreground bg-secondary/70 hover:bg-secondary border border-border rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>Cerrar Sesión DM</span>
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Main Tool Grid: Generator Form & Live Canvas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

@@ -1,17 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { X, Compass, BookOpen, ScrollText, ArrowUpRight, GripHorizontal, Skull } from "lucide-react";
+import { X, Compass, BookOpen, ScrollText, ArrowUpRight, GripHorizontal } from "lucide-react";
 import { Map as CartoMap, Marker } from "../types";
 import { MapScaleInfo } from "../utils/travelPlanner";
-import { getMonstersForMap, ThreatTier } from "../utils/zoneBestiary";
-
-const THREAT_BADGE_STYLES: Record<ThreatTier, string> = {
-  Bajo: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  Medio: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  Alto: "bg-orange-500/15 text-orange-300 border-orange-500/30",
-  Jefe: "bg-rose-500/20 text-rose-300 border-rose-500/40",
-};
 
 interface WikiArticleRecord {
   id?: string;
@@ -154,19 +146,13 @@ const POPUP_SLOTS: Array<{
     exit: { opacity: 0, x: -28, y: -10, scale: 0.9 },
   },
   {
-    // Popup 2: Top-right (Monstruos de la zona)
-    posClass: "fixed top-[4.6rem] right-4 sm:right-6",
-    initial: { opacity: 0, x: 24, y: -12, scale: 0.94 },
-    exit: { opacity: 0, x: 28, y: -10, scale: 0.9 },
-  },
-  {
-    // Popup 3: Bottom-left
+    // Popup 2: Bottom-left
     posClass: "fixed bottom-5 left-4 sm:left-6",
     initial: { opacity: 0, x: -24, y: 16, scale: 0.94 },
     exit: { opacity: 0, x: -28, y: 16, scale: 0.9 },
   },
   {
-    // Popup 4: Bottom-right
+    // Popup 3: Bottom-right
     posClass: "fixed bottom-5 right-4 sm:right-6",
     initial: { opacity: 0, x: 24, y: 16, scale: 0.94 },
     exit: { opacity: 0, x: 28, y: 16, scale: 0.9 },
@@ -373,77 +359,7 @@ export default function MapInfoCards({
       ),
     });
 
-    // Popup 2: Zone Monsters & Creatures Bestiary (Top-Right)
-    const zoneMonsters = getMonstersForMap(
-      activeMap.name,
-      parentMap?.name || null,
-      wikiArticles
-    );
-    if (zoneMonsters.length > 0) {
-      list.push({
-        id: "monsters",
-        eyebrow: "Bestiario de la zona",
-        title: "Monstruos y criaturas",
-        accent: "text-rose-300",
-        icon: <Skull className="h-3.5 w-3.5 text-rose-300" strokeWidth={1.9} />,
-        body: (
-          <div className="space-y-1.5 max-h-[230px] overflow-y-auto pr-0.5">
-            {zoneMonsters.map((m) => {
-              const isClickable = Boolean(m.wikiSlug);
-              const content = (
-                <>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-foreground group-hover:text-rose-200 truncate transition-colors inline-flex items-center gap-1">
-                      <span className="truncate">{m.name}</span>
-                      {isClickable && (
-                        <ArrowUpRight className="h-2.5 w-2.5 shrink-0 text-rose-300/80" />
-                      )}
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="font-mono text-[8.5px] uppercase tracking-wider text-muted-foreground">
-                        {m.type}
-                      </span>
-                      <span
-                        className={`px-1.5 py-[1px] rounded text-[8.5px] font-mono uppercase tracking-wider border ${THREAT_BADGE_STYLES[m.threat]}`}
-                      >
-                        {m.threat}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-[10px] text-muted-foreground/85 leading-snug mt-0.5 line-clamp-2">
-                    {m.note}
-                  </p>
-                </>
-              );
-
-              if (isClickable && m.wikiSlug) {
-                return (
-                  <button
-                    key={m.name}
-                    type="button"
-                    onClick={() => navigate(`/articulo/${encodeURIComponent(m.wikiSlug!)}`)}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg bg-secondary/45 hover:bg-secondary/85 border border-border/60 hover:border-rose-400/40 transition-colors cursor-pointer group"
-                  >
-                    {content}
-                  </button>
-                );
-              }
-
-              return (
-                <div
-                  key={m.name}
-                  className="px-2.5 py-1.5 rounded-lg bg-secondary/35 border border-border/50 group"
-                >
-                  {content}
-                </div>
-              );
-            })}
-          </div>
-        ),
-      });
-    }
-
-    // Popup 3: Wiki Infobox Facts
+    // Popup 2: Wiki Infobox Facts
     const infoboxPairs = primaryArticle ? extractInfoboxPairs(primaryArticle) : [];
     if (infoboxPairs.length > 0) {
       list.push({

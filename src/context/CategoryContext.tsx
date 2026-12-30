@@ -75,7 +75,7 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return mergeCategoryLists(parsed, defaults);
+          return mergeCategoryLists(defaults, parsed);
         }
       }
     } catch {}
@@ -118,24 +118,8 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
-          const merged = mergeCategoryLists(localStored, data);
-          saveCategoriesToStateAndStorage(merged);
+          saveCategoriesToStateAndStorage(data);
           setError(null);
-
-          // If localStorage has subcategories not yet saved on the server, push them automatically
-          const serverKeys = new Set(
-            data.map((c: WikiCategory) => ((c.slug || c.id || "").toLowerCase()))
-          );
-          const hasUnsyncedLocal = localStored.some(
-            (lc) => lc && (lc.slug || lc.id) && !serverKeys.has((lc.slug || lc.id).toLowerCase())
-          );
-          if (hasUnsyncedLocal) {
-            fetch("/api/categories/sync", {
-              method: "POST",
-              headers: getGitHubAuthHeaders(),
-              body: JSON.stringify({ categories: merged })
-            }).catch(() => {});
-          }
           return;
         }
       }
@@ -144,8 +128,7 @@ export function CategoryProvider({ children }: { children: React.ReactNode }) {
       if (staticRes.ok) {
         const staticData = await staticRes.json();
         if (Array.isArray(staticData) && staticData.length > 0) {
-          const merged = mergeCategoryLists(localStored, staticData);
-          saveCategoriesToStateAndStorage(merged);
+          saveCategoriesToStateAndStorage(staticData);
           setError(null);
         }
       }

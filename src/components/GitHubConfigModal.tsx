@@ -140,33 +140,32 @@ export function GitHubConfigModal({ isOpen, onClose, onSuccess }: GitHubConfigMo
         initial={{ scale: 0.95, opacity: 0, y: 12 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 12 }}
-        className="relative bg-card border border-border/80 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]"
+        className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.1] w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]"
       >
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border/60 bg-secondary/30 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shadow-sm">
-              <Github className="h-5 w-5" />
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] shrink-0">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+                Sincronización
+              </span>
+              {isConfigured && (
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <CheckCircle2 className="h-2.5 w-2.5" /> Conectado
+                </span>
+              )}
             </div>
-            <div>
-              <h2 className="font-heading font-bold text-base text-foreground tracking-wide flex items-center gap-2">
-                Conexión con GitHub
-                {isConfigured && (
-                  <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <CheckCircle2 className="h-2.5 w-2.5" /> Conectado
-                  </span>
-                )}
-              </h2>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Guarda automáticamente al crear, reordenar o asignar subcategorías.
-              </p>
-            </div>
+            <h2 className="font-heading font-bold text-base text-foreground tracking-wide">
+              Conexión con GitHub
+            </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+            className="w-7 h-7 rounded-full bg-secondary/60 hover:bg-secondary border border-border/70 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
 

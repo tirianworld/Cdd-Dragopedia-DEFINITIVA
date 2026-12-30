@@ -710,6 +710,7 @@ function EmissiveGlow({ imageSrc, color, similarity, speed, enabled }: EmissiveG
 // Water shimmer helper - Foundry VTT organic undulating wave shader
 interface WaterShimmerProps {
   imageSrc: string | undefined;
+  maskImageSrc?: string;
   colors: Array<{ color: string; similarity?: number; blend_mode?: string; wave_color?: string }>;
   speed: number;
   enabled: boolean;
@@ -720,6 +721,7 @@ interface WaterShimmerProps {
 
 function WaterShimmer({
   imageSrc,
+  maskImageSrc,
   colors,
   speed,
   enabled,
@@ -732,13 +734,50 @@ function WaterShimmer({
   const [maskCanvas, setMaskCanvas] = useState<HTMLCanvasElement | null>(null);
   const activeColors = colors.filter(c => c && c.color);
 
-  // Generate water mask with smooth falloff and anti-aliased transitions
+  // Generate water mask with smooth falloff and anti-aliased transitions (or load spatial mask directly)
   useEffect(() => {
-    if (!enabled || !imageSrc || activeColors.length === 0) {
+    if (!enabled || (!maskImageSrc && (!imageSrc || activeColors.length === 0))) {
       setMaskCanvas(null);
       return;
     }
     let active = true;
+
+    if (maskImageSrc) {
+      const mImg = new Image();
+      if (!maskImageSrc.startsWith("data:")) {
+        mImg.crossOrigin = "anonymous";
+      }
+      mImg.onload = () => {
+        if (!active) return;
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = mImg.naturalWidth;
+          canvas.height = mImg.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(mImg, 0, 0);
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const pixels = imgData.data;
+          const waveRgb = sz(waveColor || "#ffffff");
+          for (let i = 0; i < pixels.length; i += 4) {
+            const a = pixels[i + 3];
+            if (a > 0) {
+              pixels[i] = waveRgb.r;
+              pixels[i + 1] = waveRgb.g;
+              pixels[i + 2] = waveRgb.b;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          if (active) setMaskCanvas(canvas);
+        } catch (e) {
+          console.error("Error loading spatial water mask:", e);
+        }
+      };
+      mImg.src = maskImageSrc;
+      return () => {
+        active = false;
+      };
+    }
 
     const processImage = (img: HTMLImageElement) => {
       try {
@@ -838,7 +877,7 @@ function WaterShimmer({
     return () => {
       active = false;
     };
-  }, [imageSrc, JSON.stringify(activeColors), waveColor, enabled]);
+  }, [imageSrc, maskImageSrc, JSON.stringify(activeColors), waveColor, enabled]);
 
   // WebGL Foundry VTT Wave Simulation Renderer
   useEffect(() => {
@@ -3431,7 +3470,7 @@ export default function MapContainer({
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 overflow-hidden cursor-crosshair select-none bg-void"
+      className="absolute inset-0 overflow-hidden cursor-crosshair select-none bg-void"
       onPointerDown={handleMapPointerDown}
       onClick={handleMapClick}
       onPointerMove={handleContainerPointerMove}
@@ -3501,9 +3540,10 @@ export default function MapContainer({
             ))}
 
           {/* Water Shimmer layer */}
-          {map?.cover_image && imageLoaded && !isAnimationPlaying && (map.water_colors || []).length > 0 && (
+          {map?.cover_image && imageLoaded && !isAnimationPlaying && ((map.water_colors || []).length > 0 || !!map.water_mask_image) && (
             <WaterShimmer
               imageSrc={map.cover_image}
+              maskImageSrc={map.water_mask_image}
               colors={map.water_colors || []}
               speed={map.water_speed ?? 50}
               enabled={imageLoaded}

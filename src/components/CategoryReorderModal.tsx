@@ -95,66 +95,53 @@ export function CategoryReorderModal({ isOpen, onClose }: CategoryReorderModalPr
           initial={{ scale: 0.96, opacity: 0, y: 10 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.96, opacity: 0, y: 10 }}
-          className="relative bg-card border border-border/80 w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl shadow-2xl overflow-hidden z-10"
+          className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.1] w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl shadow-2xl overflow-hidden z-10"
         >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-border/60 bg-secondary/30 shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shadow-sm">
-                <SlidersHorizontal className="h-4.5 w-4.5" />
+          <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] shrink-0">
+            <div className="space-y-0.5 min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+                  Taxonomía del Atlas
+                </span>
+                {justSaved && (
+                  <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <Check className="h-2.5 w-2.5" /> Sincronizado
+                  </span>
+                )}
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="font-heading font-bold text-base text-foreground tracking-wide">
-                    Reordenar Categorías del Cosmos
-                  </h2>
-                  {justSaved && (
-                    <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 animate-in fade-in">
-                      <Check className="h-2.5 w-2.5" /> Guardado y Sincronizado en GitHub
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Arrastra o mueve cualquier categoría para fijar el orden y sincronizarlo en GitHub.
-                </p>
-              </div>
+              <h2 className="font-heading font-bold text-base text-foreground tracking-wide">
+                Reordenar Categorías
+              </h2>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsGitHubModalOpen(true)}
-                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border flex items-center gap-1.5 transition-colors ${
+                className={`text-[11px] font-medium px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 transition-colors cursor-pointer ${
                   githubConfig?.configured
-                    ? "bg-purple-500/10 border-purple-500/30 text-purple-300 hover:bg-purple-500/20"
-                    : "bg-secondary border-border text-muted-foreground hover:text-foreground"
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/15"
+                    : "bg-secondary/70 border-border text-muted-foreground hover:text-foreground"
                 }`}
                 title="Configurar repositorio y token de GitHub"
               >
                 <Github className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">GitHub: {githubConfig?.repo || "tirianworld/Cdd-Dragopedia-DEFINITIVA"}</span>
+                <span className="hidden sm:inline">GitHub</span>
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                className="w-7 h-7 rounded-full bg-secondary/60 hover:bg-secondary border border-border/70 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 title="Cerrar modal"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-        {/* Informative banner: Free reordering between custom and fixed */}
-        <div className="px-5 py-2.5 bg-accent/10 border-b border-accent/20 flex items-start gap-2.5 text-xs text-muted-foreground shrink-0">
-          <Sparkles className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-          <div className="leading-relaxed">
-            <span className="font-semibold text-foreground">Libertad total de posición: </span>
-            Puedes colocar categorías <span className="font-bold text-accent">personalizadas</span> por delante de las categorías <span className="font-semibold text-foreground">fijas</span> (por ejemplo, situar una categoría propia antes que <em>Personajes</em> o <em>Lugares</em>).
-          </div>
-        </div>
-
         {/* Action bar: Reset & Summary */}
-        <div className="px-5 py-2.5 bg-secondary/15 border-b border-border/40 flex items-center justify-between gap-3 text-xs shrink-0 flex-wrap">
+        <div className="px-5 py-2.5 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3 text-xs shrink-0 flex-wrap">
           <div className="text-muted-foreground font-medium flex items-center gap-2">
             <span>Total de categorías activas:</span>
             <span className="px-2 py-0.5 rounded bg-secondary font-mono font-bold text-foreground">

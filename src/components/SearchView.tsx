@@ -140,34 +140,72 @@ export function SearchView() {
     return 0;
   });
 
+  const hasActiveFilters = Boolean(selCategoria || selCampana || selContinente || selPlano || selCriatura);
+
   return (
-    <div className="p-6 lg:p-8 space-y-6">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+      {/* Breadcrumb */}
+      <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
         <Link to="/dragopedia" className="hover:text-foreground transition-colors">Inicio</Link>
-        <span>/</span>
-        <span className="text-foreground font-medium">Buscar</span>
+        <span className="opacity-40">/</span>
+        <span className="text-primary font-semibold uppercase tracking-wider text-[10px]">Búsqueda Global</span>
       </div>
 
-      <div className="pb-5 border-b border-border/60">
-        <h1 className="font-heading text-xl lg:text-3xl font-bold text-foreground flex items-center gap-2">
-          <Search className="h-5 w-5 text-primary" />
-          Búsqueda Global
-        </h1>
-        <p className="text-xs lg:text-sm text-muted-foreground mt-1">
-          {query 
-            ? `Resultados para "${query}" (${filteredArticles.length} coincidencias encontradas)` 
-            : "Explora todos los manuscritos registrados de Caldo de Dragón."}
-        </p>
-      </div>
+      {/* AAA Editorial Search Hero */}
+      <header className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.09] rounded-2xl p-5 sm:p-6 shadow-2xl overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              <span className="w-4 h-px bg-primary/60" />
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+                Archivo de la Dragopedia
+              </span>
+            </div>
+            <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-wide text-foreground">
+              {query ? `Resultados para "${query}"` : "Búsqueda Global"}
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              Explora y filtra todos los manuscritos registrados de Caldo de Dragón.
+            </p>
+          </div>
 
-      {/* Dropdown Filters (Desplegables) */}
-      <div className="bg-card border border-border/60 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 shadow-sm">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] text-right">
+              <span className="block font-mono text-lg font-bold text-foreground leading-none tabular-nums">
+                {sortedArticles.length}
+              </span>
+              <span className="block text-[9px] font-heading uppercase tracking-[0.18em] text-muted-foreground mt-1">
+                Coincidencias
+              </span>
+            </div>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelCategoria("");
+                  setSelCampana("");
+                  setSelContinente("");
+                  setSelPlano("");
+                  setSelCriatura("");
+                }}
+                className="h-10 px-3.5 rounded-xl bg-secondary/70 hover:bg-secondary border border-border text-[11px] font-medium text-foreground transition-colors cursor-pointer"
+              >
+                Limpiar filtros
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* AAA Dropdown Filters */}
+      <div className="bg-card/80 backdrop-blur-md border border-border/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 shadow-sm">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Categoría</label>
+          <label className="text-[10px] font-heading font-semibold text-muted-foreground uppercase tracking-[0.14em] block">Categoría</label>
           <select
             value={selCategoria}
             onChange={(e) => setSelCategoria(e.target.value)}
-            className="w-full h-8 px-2.5 bg-secondary border border-border/80 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 text-xs transition-all"
+            className="w-full h-9 px-2.5 bg-secondary/70 border border-border/80 rounded-lg text-foreground focus:outline-none focus:border-primary/50 text-xs transition-all"
           >
             <option value="">Todas las categorías</option>
             {mergedCategories.map((cat) => (
@@ -179,11 +217,11 @@ export function SearchView() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Campaña</label>
+          <label className="text-[10px] font-heading font-semibold text-muted-foreground uppercase tracking-[0.14em] block">Campaña</label>
           <select
             value={selCampana}
             onChange={(e) => setSelCampana(e.target.value)}
-            className="w-full h-8 px-2.5 bg-secondary border border-border/80 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 text-xs transition-all"
+            className="w-full h-9 px-2.5 bg-secondary/70 border border-border/80 rounded-lg text-foreground focus:outline-none focus:border-primary/50 text-xs transition-all"
           >
             <option value="">Todas las campañas</option>
             {(availableFilters.campaña || []).map(v => (
@@ -193,11 +231,11 @@ export function SearchView() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Continente</label>
+          <label className="text-[10px] font-heading font-semibold text-muted-foreground uppercase tracking-[0.14em] block">Continente</label>
           <select
             value={selContinente}
             onChange={(e) => setSelContinente(e.target.value)}
-            className="w-full h-8 px-2.5 bg-secondary border border-border/80 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 text-xs transition-all"
+            className="w-full h-9 px-2.5 bg-secondary/70 border border-border/80 rounded-lg text-foreground focus:outline-none focus:border-primary/50 text-xs transition-all"
           >
             <option value="">Todos los continentes</option>
             {(availableFilters.continente || []).map(v => (
@@ -207,11 +245,11 @@ export function SearchView() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Plano de Existencia</label>
+          <label className="text-[10px] font-heading font-semibold text-muted-foreground uppercase tracking-[0.14em] block">Plano</label>
           <select
             value={selPlano}
             onChange={(e) => setSelPlano(e.target.value)}
-            className="w-full h-8 px-2.5 bg-secondary border border-border/80 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 text-xs transition-all"
+            className="w-full h-9 px-2.5 bg-secondary/70 border border-border/80 rounded-lg text-foreground focus:outline-none focus:border-primary/50 text-xs transition-all"
           >
             <option value="">Todos los planos</option>
             {(availableFilters.plano || []).map(v => (
@@ -221,11 +259,11 @@ export function SearchView() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Criatura / Especie</label>
+          <label className="text-[10px] font-heading font-semibold text-muted-foreground uppercase tracking-[0.14em] block">Criatura / Especie</label>
           <select
             value={selCriatura}
             onChange={(e) => setSelCriatura(e.target.value)}
-            className="w-full h-8 px-2.5 bg-secondary border border-border/80 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 text-xs transition-all"
+            className="w-full h-9 px-2.5 bg-secondary/70 border border-border/80 rounded-lg text-foreground focus:outline-none focus:border-primary/50 text-xs transition-all"
           >
             <option value="">Todas las criaturas</option>
             {(availableFilters.criatura || []).map(v => (
@@ -235,14 +273,14 @@ export function SearchView() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Ordenar Por</label>
+          <label className="text-[10px] font-heading font-semibold text-muted-foreground uppercase tracking-[0.14em] block">Ordenar Por</label>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full h-8 px-2.5 bg-secondary border border-border/80 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-primary/45 text-xs transition-all font-medium text-primary"
+            className="w-full h-9 px-2.5 bg-secondary/70 border border-border/80 rounded-lg text-primary focus:outline-none focus:border-primary/50 text-xs transition-all font-medium"
           >
-            <option value="created_newest">Fecha de creación (Más nuevos)</option>
-            <option value="created_oldest">Fecha de creación (Más antiguos)</option>
+            <option value="created_newest">Más nuevos</option>
+            <option value="created_oldest">Más antiguos</option>
             <option value="name_asc">Nombre (A - Z)</option>
             <option value="name_desc">Nombre (Z - A)</option>
           </select>
@@ -256,8 +294,8 @@ export function SearchView() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 bg-card/20 rounded-xl border border-dashed border-border max-w-lg mx-auto mt-8">
-          <Search className="h-10 w-10 text-muted-foreground/45 mx-auto mb-3" />
+        <div className="text-center py-20 bg-card/30 rounded-2xl border border-border/70 max-w-lg mx-auto mt-8">
+          <Search className="h-9 w-9 text-muted-foreground/45 mx-auto mb-3" />
           <h3 className="font-heading font-semibold text-sm text-foreground">Sin resultados</h3>
           <p className="text-xs text-muted-foreground mt-2 px-6 leading-relaxed">
             No se encontraron crónicas o manuscritos que coincidan con la búsqueda de <strong className="text-foreground">"{query}"</strong> o los filtros activos. Intenta cambiar los desplegables o buscar términos como "Glimmerstone" o "Aeros".

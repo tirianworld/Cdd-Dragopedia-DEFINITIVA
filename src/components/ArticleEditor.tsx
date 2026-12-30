@@ -8,7 +8,7 @@ import { getCleanMapUrl } from "../utils/mapHelper";
 import { 
   ArrowLeft, ArrowRight, Save, Plus, Trash2, Calendar, Gem, Link2, Info, Loader2, Image, List, Check, Compass,
   Bold, Italic, HelpCircle, FileText, Layers, Settings, Eye, Code, Sparkles, Maximize2, Minimize2, RotateCcw, ExternalLink,
-  Wand2, Swords, ShieldCheck, ShieldAlert, Table, Undo2, AlertTriangle, CheckCircle2, ChevronRight, X, MessageSquare, GitMerge,
+  Wand2, Swords, ShieldCheck, ShieldAlert, Table, Undo2, AlertTriangle, CheckCircle2, ChevronRight, ChevronDown, X, MessageSquare, GitMerge,
   Network, Orbit, Sliders, UploadCloud
 } from "lucide-react";
 import { uploadImageToServerAndGitHub, readFileAsDataURL } from "../utils/localImageStorage";
@@ -76,6 +76,11 @@ export function ArticleEditor() {
 
   // Related articles state (holds list of selected article IDs)
   const [selectedRelatedIds, setSelectedRelatedIds] = useState<string[]>([]);
+  const [relatedSearch, setRelatedSearch] = useState("");
+  const [showCopilotBar, setShowCopilotBar] = useState(false);
+  const [showRelatedPanel, setShowRelatedPanel] = useState(false);
+  const [showBestiaryPanel, setShowBestiaryPanel] = useState(false);
+  const [showSpellsPanel, setShowSpellsPanel] = useState(false);
 
   // Monsters state (holds list of selected monster indexes)
   const [selectedMonsterIndexes, setSelectedMonsterIndexes] = useState<string[]>([]);
@@ -1262,53 +1267,82 @@ export function ArticleEditor() {
   }
 
   return (
-    <div className="p-4 lg:p-6 max-w-6xl mx-auto space-y-6">
-      {/* Back button & Wiki Navigation crumb */}
-      <div className="flex items-center justify-between">
-        <button 
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors font-medium bg-card border border-border px-3 py-1.5 rounded-lg"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Volver a la Wiki
-        </button>
-        <div className="text-[11px] text-muted-foreground flex items-center gap-1">
-          <span>Dragopedia</span>
-          <span>/</span>
-          <span className="text-primary font-bold">Colaborador de Wiki</span>
+    <div className="p-4 lg:p-6 max-w-6xl mx-auto space-y-5 overflow-x-hidden">
+      {/* AAA Sticky Editorial Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors font-medium bg-card/80 border border-border/80 px-3 py-1.5 rounded-lg cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Volver</span>
+          </button>
+          <div className="text-[11px] font-mono text-muted-foreground hidden sm:flex items-center gap-1.5 truncate">
+            <span>Dragopedia</span>
+            <span className="opacity-40">/</span>
+            <span className="text-primary font-semibold uppercase tracking-wider text-[10px]">
+              {isEditMode ? "Modo de Edición" : "Nuevo Artículo"}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="h-9 px-3.5 text-xs bg-secondary/70 hover:bg-secondary border border-border rounded-lg text-foreground font-medium transition-colors cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            disabled={isSaving}
+            onClick={() => handleSubmit()}
+            className="h-9 px-4 text-xs bg-primary text-primary-foreground hover:bg-primary/90 border border-primary rounded-lg flex items-center justify-center gap-1.5 font-heading font-bold uppercase tracking-wider transition-all shadow-md shadow-primary/15 cursor-pointer disabled:opacity-50"
+          >
+            {isSaving ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Guardando...</span>
+              </>
+            ) : (
+              <>
+                <Save className="h-3.5 w-3.5" />
+                <span>Publicar Cambios</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Title Header */}
-      <div className="bg-card border border-border rounded-xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm relative overflow-hidden">
-        <div className="space-y-1 relative z-10">
+      {/* Editorial Title & Secondary Tools Card (Zero Overflow) */}
+      <div className="bg-card/85 backdrop-blur-md border border-border/80 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="bg-primary/20 text-primary text-[10px] uppercase font-bold px-2 py-0.5 rounded border border-primary/20">
-              {isEditMode ? "Modo de Edición" : "Nueva Página"}
+            <span className="w-4 h-px bg-primary/60" />
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+              {isEditMode ? "Atelier Editorial" : "Nuevo Manuscrito"}
             </span>
-            <span className="text-muted-foreground text-[10px] uppercase font-bold">• Fandom Editor</span>
           </div>
-          <h1 className="font-heading text-xl lg:text-2.5xl font-extrabold text-foreground tracking-tight">
-            {isEditMode ? `Editando: ${originalArticle?.title}` : "Crear Nueva Entrada de Lore"}
+          <h1 className="font-heading text-xl sm:text-2xl font-extrabold text-foreground tracking-wide truncate">
+            {isEditMode ? (originalArticle?.title || title || "Editando Artículo") : "Crear Nueva Entrada de Lore"}
           </h1>
-          <p className="text-xs text-muted-foreground">
-            {isEditMode ? "Actualiza el contenido, la ficha técnica o la línea temporal de esta entrada." : "Agrega un nuevo tema a la enciclopedia interactiva de Caldo de Dragón."}
-          </p>
         </div>
-        
-        <div className="flex items-center gap-2 flex-wrap shrink-0 relative z-10 w-full md:w-auto">
-          {/* 1. Escriba Tarot AI (Importar) */}
+
+        {/* Clean wrapped editorial utilities row */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-border/50">
           <button
             type="button"
             onClick={() => setShowScribeModal(true)}
-            className="flex-1 md:flex-none h-10 px-3.5 text-xs bg-primary/20 hover:bg-primary/30 border border-primary/45 rounded-lg flex items-center justify-center gap-1.5 font-bold text-primary transition-all shadow-md shadow-primary/5 cursor-pointer"
-            title="Abrir Escriba de Tarot para importar selectivamente contenido para este artículo"
+            className="h-8 px-3 text-[11px] bg-secondary/60 hover:bg-primary/15 border border-border/70 hover:border-primary/40 rounded-lg flex items-center gap-1.5 font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+            title="Importar contenido selectivamente con Escriba de Tarot"
           >
-            <Sparkles className="h-4 w-4 animate-pulse text-primary" />
+            <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>Escriba Tarot AI</span>
           </button>
 
-          {/* 2. Editar con Tarot AI */}
           <button
             type="button"
             onClick={() => {
@@ -1320,88 +1354,59 @@ export function ArticleEditor() {
                 }
               }));
             }}
-            className="flex-1 md:flex-none h-10 px-3.5 text-xs bg-primary/20 hover:bg-primary/30 border border-primary/45 rounded-lg flex items-center justify-center gap-1.5 font-bold text-primary transition-all shadow-md shadow-primary/5 cursor-pointer"
-            title="Abrir asistente de chat de Tarot AI para redactar y afinar este artículo"
+            className="h-8 px-3 text-[11px] bg-secondary/60 hover:bg-primary/15 border border-border/70 hover:border-primary/40 rounded-lg flex items-center gap-1.5 font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+            title="Abrir asistente de chat de Tarot AI para redactar este artículo"
           >
-            <MessageSquare className="h-4 w-4 text-primary" />
+            <MessageSquare className="h-3.5 w-3.5 text-primary" />
             <span>Editar con Tarot AI</span>
           </button>
 
-          {/* 3. Autoformato con Tarot AI */}
           <button
             type="button"
             onClick={handleTarotFormat}
             disabled={isFormatting}
-            className="flex-1 md:flex-none h-10 px-3.5 text-xs bg-primary/20 hover:bg-primary/30 border border-primary/45 rounded-lg flex items-center justify-center gap-1.5 font-bold text-primary transition-all shadow-md shadow-primary/5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-3 text-[11px] bg-secondary/60 hover:bg-primary/15 border border-border/70 hover:border-primary/40 rounded-lg flex items-center gap-1.5 font-medium text-foreground hover:text-primary transition-colors cursor-pointer disabled:opacity-50"
             title="Estructurar y dar autoformato canónico con Tarot AI"
           >
             {isFormatting ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
                 <span>Formateando...</span>
               </>
             ) : (
               <>
-                <TarotLogo className="h-4 w-4 animate-pulse" />
+                <TarotLogo className="h-3.5 w-3.5 text-primary" />
                 <span>Autoformato</span>
               </>
             )}
           </button>
 
-          {/* Combinar con otro artículo (solo en modo edición de un artículo existente) */}
           {isEditMode && originalArticle && (
-            <button
-              type="button"
-              onClick={() => setShowMergeModal(true)}
-              disabled={isSaving}
-              className="flex-1 md:flex-none h-10 px-3.5 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg flex items-center justify-center gap-1.5 font-bold transition-all shadow-md shadow-amber-500/5 cursor-pointer disabled:opacity-50"
-              title="Combinar otro artículo en este: absorbe información no repetida y elimina el secundario"
-            >
-              <GitMerge className="h-4 w-4 text-amber-400" />
-              <span>Combinar</span>
-            </button>
+            <>
+              <div className="h-4 w-px bg-border/70 mx-1 hidden sm:block" />
+              <button
+                type="button"
+                onClick={() => setShowMergeModal(true)}
+                disabled={isSaving}
+                className="h-8 px-3 text-[11px] bg-secondary/60 hover:bg-amber-500/15 text-muted-foreground hover:text-amber-300 border border-border/70 hover:border-amber-500/40 rounded-lg flex items-center gap-1.5 font-medium transition-colors cursor-pointer disabled:opacity-50"
+                title="Combinar otro artículo en este"
+              >
+                <GitMerge className="h-3.5 w-3.5 text-amber-400" />
+                <span>Combinar</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDeleteArticle}
+                disabled={isSaving}
+                className="h-8 px-3 text-[11px] bg-secondary/60 hover:bg-destructive/15 text-muted-foreground hover:text-destructive border border-border/70 hover:border-destructive/40 rounded-lg flex items-center gap-1.5 font-medium transition-colors cursor-pointer disabled:opacity-50 ml-auto"
+                title="Borrar permanentemente este artículo"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>Borrar</span>
+              </button>
+            </>
           )}
-
-          {/* 4. Borrar (cuando estamos en modo edición de un artículo existente) */}
-          {isEditMode && originalArticle && (
-            <button
-              type="button"
-              onClick={handleDeleteArticle}
-              disabled={isSaving}
-              className="flex-1 md:flex-none h-10 px-3.5 text-xs bg-destructive/15 hover:bg-destructive/25 text-destructive border border-destructive/30 rounded-lg flex items-center justify-center gap-1.5 font-bold transition-all cursor-pointer disabled:opacity-50"
-              title="Borrar permanentemente este artículo"
-            >
-              <Trash2 className="h-4 w-4" />
-              <span>Borrar</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="flex-1 md:flex-none h-10 px-4 text-xs bg-secondary hover:bg-secondary/80 border border-border rounded-lg text-foreground font-semibold transition-all"
-          >
-            Cancelar
-          </button>
-
-          <button
-            type="button"
-            disabled={isSaving}
-            onClick={() => handleSubmit()}
-            className="flex-1 md:flex-none h-10 px-5 text-xs bg-primary text-primary-foreground hover:bg-primary/90 border border-primary rounded-lg flex items-center justify-center gap-1.5 font-bold transition-all shadow-md shadow-primary/20 cursor-pointer disabled:opacity-50"
-          >
-            {isSaving ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Guardando en GitHub...</span>
-              </>
-            ) : (
-              <>
-                <Save className="h-4 w-4" />
-                <span>Publicar Cambios</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 
@@ -1415,44 +1420,30 @@ export function ArticleEditor() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-sm text-emerald-200">
-                  ¡Fusión completada con éxito!
+                  Fusión completada
                 </span>
                 {mergeNotice.autoSaved && (
-                  <span className="text-[10px] uppercase font-extrabold bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded border border-emerald-500/35">
-                    Guardado en Servidor
+                  <span className="text-[10px] uppercase font-mono bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded border border-emerald-500/35">
+                    Guardado
                   </span>
                 )}
               </div>
               <p className="text-emerald-300/90 text-xs mt-0.5 leading-relaxed">
-                Toda la información de <strong>"{mergeNotice.deletedTitle}"</strong> ha sido integrada y combinada con IA en todo el cuerpo de este manuscrito (sin anexos al final) y el artículo secundario ha sido eliminado permanentemente de la enciclopedia.
-                {mergeNotice.autoSaved
-                  ? " Los cambios ya están persistidos en la base de datos y cargados en el editor."
-                  : " Los campos están actualizados en este editor; recuerda hacer clic en 'Publicar Cambios' para consolidar."}
+                Información de <strong>"{mergeNotice.deletedTitle}"</strong> integrada en este manuscrito.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setMergeNotice(null)}
-            className="p-1.5 hover:bg-emerald-500/20 rounded-lg text-emerald-400 transition-colors ml-2"
+            className="p-1.5 hover:bg-emerald-500/20 rounded-lg text-emerald-400 transition-colors ml-2 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
       )}
 
-      {/* Editor Tip Card */}
-      <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 flex gap-3 items-start">
-        <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <h4 className="font-heading font-bold text-xs text-foreground">Guía Rápida de Formato Amigable (Markdown)</h4>
-          <p className="text-[11px] text-muted-foreground leading-relaxed">
-            ¡Hemos simplificado el editor! Ahora puedes redactar usando texto plano amigable. Usa la barra de herramientas del editor o escribe formato simple: <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">## Título</code>, <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">### Subtítulo</code>, <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">- Elemento</code>, <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">**negrita**</code>, y <code className="text-primary font-mono font-bold bg-primary/10 px-1 rounded">[[Nombre|slug]]</code> para enlaces a otros artículos. Si eres un archivista avanzado, ¡siempre puedes alternar a la pestaña <span className="font-bold text-primary">Código HTML</span> para editar con etiquetas estructuradas!
-          </p>
-        </div>
-      </div>
-
-      <form id="wiki-edit-form" noValidate onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs text-foreground items-start">
+      <form id="wiki-edit-form" noValidate onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs text-foreground items-start">
         
         {/* Left Column: Core content details */}
         <div className="col-span-1 lg:col-span-2 space-y-6">
@@ -1522,38 +1513,22 @@ export function ArticleEditor() {
 
                   <button
                     type="button"
-                    onClick={handleTarotFormat}
-                    disabled={isFormatting}
-                    className="px-3 py-1 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/45 text-primary text-[10px] font-bold transition-all flex items-center justify-center gap-1 disabled:opacity-50"
-                    title="Estructurar y dar autoformato canónico con Tarot AI"
+                    onClick={() => setShowCopilotBar((prev) => !prev)}
+                    className={`px-2.5 py-1 rounded-lg border text-[10px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+                      showCopilotBar
+                        ? "bg-primary/20 border-primary/50 text-primary"
+                        : "bg-secondary/70 hover:bg-secondary border-border/70 text-muted-foreground hover:text-foreground"
+                    }`}
+                    title="Mostrar u ocultar herramientas de Copiloto IA"
                   >
-                    {isFormatting ? (
-                      <>
-                        <Loader2 className="h-3 w-3 animate-spin" />
-                        <span>Formateando...</span>
-                      </>
-                    ) : (
-                      <>
-                        <TarotLogo className="h-3 w-3 text-primary animate-pulse" />
-                        <span>Autoformato</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowScribeModal(true)}
-                    className="px-3 py-1 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/45 text-primary text-[10px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer"
-                    title="Abrir Escriba de Tarot para importar contenido selectivamente SOLO para este artículo"
-                  >
-                    <Sparkles className="h-3 w-3 text-primary animate-pulse" />
-                    <span>Escriba Tarot AI</span>
+                    <Wand2 className="h-3 w-3 text-primary" />
+                    <span>Copiloto IA</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setFullscreenEditor({ type: "body" })}
-                    className="px-3 py-1 rounded-lg bg-secondary hover:bg-primary/10 border border-border/60 hover:border-primary/45 text-foreground text-[10px] font-bold transition-all flex items-center justify-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-secondary/70 hover:bg-secondary border border-border/70 text-muted-foreground hover:text-foreground text-[10px] font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer"
                     title="Editar en Pantalla Completa"
                   >
                     <Maximize2 className="h-3 w-3 text-primary" />
@@ -1562,8 +1537,9 @@ export function ArticleEditor() {
                 </div>
               </div>
 
-              {/* Copiloto en Vivo Bar */}
-              <div className="p-2.5 bg-gradient-to-r from-amber-500/10 via-primary/10 to-purple-500/10 border border-primary/30 rounded-lg flex flex-wrap items-center justify-between gap-2 shadow-sm">
+              {/* Copiloto en Vivo Bar (collapsed by default for clean focus) */}
+              {showCopilotBar && (
+              <div className="p-2.5 bg-secondary/40 border border-border/80 rounded-lg flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-[10px] font-bold">
                     <Wand2 className="h-3 w-3 animate-pulse" />
@@ -1674,6 +1650,7 @@ export function ArticleEditor() {
                   </div>
                 )}
               </div>
+              )}
 
               {editorTab === "code" ? (
                 <div className="space-y-0">
@@ -2467,15 +2444,6 @@ export function ArticleEditor() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-[11px] font-bold text-muted-foreground uppercase">Ilustración Principal / Portada</label>
-                <button
-                  type="button"
-                  onClick={() => handleOpenArtGallery({ type: "cover", query: title || "Aboleth" })}
-                  className="px-2.5 py-1 bg-gradient-to-r from-primary/20 to-sky-500/20 hover:from-primary/30 hover:to-sky-500/30 border border-primary/40 rounded-lg text-primary font-heading font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
-                  title="Buscar en Pinterest, Sketchfab, ArtStation, DeviantArt y D&D Oficial"
-                >
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  <span>Buscar Obras con IA</span>
-                </button>
               </div>
 
               <input
@@ -2486,37 +2454,48 @@ export function ArticleEditor() {
                 className="hidden"
               />
 
-              <div className="flex gap-2">
+              <div className="space-y-2">
                 <input
                   type="url"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://ejemplo.com/recurso.png"
-                  className="flex-1 h-10 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs font-mono"
+                  className="w-full min-w-0 h-9 px-3 bg-secondary border border-border rounded-lg text-foreground focus:outline-none focus:border-primary/50 transition-all text-xs font-mono"
                 />
-                <button
-                  type="button"
-                  onClick={() => setIsDownloadsPickerOpen(true)}
-                  disabled={isUploadingCoverPC}
-                  className="px-3 h-10 bg-sky-950/60 hover:bg-sky-900/80 border border-sky-500/40 hover:border-sky-400 rounded-lg text-sky-200 font-bold text-xs flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-sm disabled:opacity-50"
-                  title="Buscar automáticamente en tu carpeta Descargas o subir desde tu PC"
-                >
-                  {isUploadingCoverPC ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
-                  ) : (
-                    <UploadCloud className="h-4 w-4 text-sky-400" />
-                  )}
-                  <span className="hidden sm:inline">Subir PC (Descargas)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleOpenArtGallery({ type: "cover", query: title || "Aboleth" })}
-                  className="px-3 h-10 bg-secondary hover:bg-secondary/80 border border-border hover:border-primary/50 rounded-lg text-primary font-bold text-xs flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-sm"
-                  title="Abrir Galería de Ilustraciones y Modelos 3D"
-                >
-                  <Image className="h-4 w-4 text-primary" />
-                  <span className="hidden sm:inline">Galería</span>
-                </button>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsDownloadsPickerOpen(true)}
+                    disabled={isUploadingCoverPC}
+                    className="h-8 px-2 bg-secondary/70 hover:bg-secondary border border-border hover:border-primary/40 rounded-lg text-foreground font-medium text-[10.5px] flex items-center justify-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                    title="Subir imagen desde tu PC o Descargas"
+                  >
+                    {isUploadingCoverPC ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
+                    ) : (
+                      <UploadCloud className="h-3.5 w-3.5 text-primary shrink-0" />
+                    )}
+                    <span className="truncate">Subir PC</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenArtGallery({ type: "cover", query: title || "Aboleth" })}
+                    className="h-8 px-2 bg-secondary/70 hover:bg-secondary border border-border hover:border-primary/40 rounded-lg text-foreground font-medium text-[10.5px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    title="Abrir Galería de Ilustraciones"
+                  >
+                    <Image className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span className="truncate">Galería</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenArtGallery({ type: "cover", query: title || "Aboleth" })}
+                    className="h-8 px-2 bg-primary/15 hover:bg-primary/25 border border-primary/35 rounded-lg text-primary font-semibold text-[10.5px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    title="Buscar obras con IA"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span className="truncate">Buscar IA</span>
+                  </button>
+                </div>
               </div>
 
               {coverUploadNotification && (
@@ -2528,107 +2507,101 @@ export function ArticleEditor() {
             </div>
 
             {imageUrl && imageUrl.trim().length > 0 && (
-              <div className="p-3.5 bg-secondary/25 rounded-lg border border-border/50 space-y-3 mt-1.5">
-                <div className="flex justify-between items-center border-b border-border/30 pb-1.5">
-                  <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Ajuste de Encuadre de Imagen</span>
-                  <span className="text-[10px] font-mono text-primary font-bold">{imagePositionX}% X, {imagePositionY}% Y</span>
+              <div className="p-3 bg-secondary/25 rounded-lg border border-border/50 space-y-3 mt-1.5">
+                <div className="flex justify-between items-center gap-2 border-b border-border/30 pb-1.5">
+                  <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Encuadre</span>
+                  <span className="text-[10px] font-mono text-primary font-bold whitespace-nowrap">{imagePositionX}% X · {imagePositionY}% Y</span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div className="space-y-3">
                   {/* Preview of cropped box */}
-                  <div className="space-y-1">
-                    <span className="text-[9px] font-bold text-muted-foreground uppercase block tracking-wide">Vista Previa</span>
-                    <div className="w-full h-28 overflow-hidden rounded border border-border relative bg-secondary/40">
-                      <img 
-                        src={getSafeImageUrl(imageUrl)} 
-                        alt="Preview" 
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-all duration-150"
-                        style={{ objectPosition: `${imagePositionX}% ${imagePositionY}%` }}
-                      />
-                      {/* Crosshair indicator overlay */}
-                      <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary shadow shadow-primary" />
-                      </div>
+                  <div className="w-full h-28 overflow-hidden rounded-lg border border-border relative bg-secondary/40">
+                    <img
+                      src={getSafeImageUrl(imageUrl)}
+                      alt="Preview"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-all duration-150"
+                      style={{ objectPosition: `${imagePositionX}% ${imagePositionY}%` }}
+                    />
+                    <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary shadow shadow-primary" />
                     </div>
                   </div>
 
-                  {/* Positioning Sliders & Quick Buttons */}
-                  <div className="space-y-2.5">
-                    {/* Horizontal position X */}
-                    <div className="space-y-1">
+                  {/* Positioning Sliders & Quick Buttons (non-overlapping) */}
+                  <div className="space-y-3">
+                    <div className="space-y-1.5">
                       <div className="flex justify-between text-[10px] text-muted-foreground">
                         <span>Horizontal (X)</span>
                         <span className="font-mono font-bold text-foreground">{imagePositionX}%</span>
                       </div>
-                      <input 
-                        type="range" 
-                        min="0" 
-                        max="100" 
-                        value={imagePositionX} 
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={imagePositionX}
                         onChange={(e) => setImagePositionX(Number(e.target.value))}
-                        className="w-full accent-primary h-1 bg-secondary rounded-lg appearance-none cursor-pointer"
+                        className="w-full accent-primary h-1.5 bg-secondary rounded-lg cursor-pointer block my-1"
                       />
-                      <div className="flex gap-1">
-                        <button 
-                          type="button" 
+                      <div className="grid grid-cols-3 gap-1 pt-0.5">
+                        <button
+                          type="button"
                           onClick={() => setImagePositionX(0)}
-                          className={`flex-1 text-[9px] py-1 border rounded transition-all font-semibold ${imagePositionX === 0 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
+                          className={`text-[9.5px] py-1 border rounded transition-all font-medium cursor-pointer ${imagePositionX === 0 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
                         >
-                          Inicio (0%)
+                          Izq.
                         </button>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={() => setImagePositionX(50)}
-                          className={`flex-1 text-[9px] py-1 border rounded transition-all font-semibold ${imagePositionX === 50 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
+                          className={`text-[9.5px] py-1 border rounded transition-all font-medium cursor-pointer ${imagePositionX === 50 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
                         >
                           Centro
                         </button>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={() => setImagePositionX(100)}
-                          className={`flex-1 text-[9px] py-1 border rounded transition-all font-semibold ${imagePositionX === 100 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
+                          className={`text-[9.5px] py-1 border rounded transition-all font-medium cursor-pointer ${imagePositionX === 100 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
                         >
-                          Fin (100%)
+                          Der.
                         </button>
                       </div>
                     </div>
 
-                    {/* Vertical position Y */}
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex justify-between text-[10px] text-muted-foreground">
                         <span>Vertical (Y)</span>
                         <span className="font-mono font-bold text-foreground">{imagePositionY}%</span>
                       </div>
-                      <input 
-                        type="range" 
-                        min="0" 
-                        max="100" 
-                        value={imagePositionY} 
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={imagePositionY}
                         onChange={(e) => setImagePositionY(Number(e.target.value))}
-                        className="w-full accent-primary h-1 bg-secondary rounded-lg appearance-none cursor-pointer"
+                        className="w-full accent-primary h-1.5 bg-secondary rounded-lg cursor-pointer block my-1"
                       />
-                      <div className="flex gap-1">
-                        <button 
-                          type="button" 
+                      <div className="grid grid-cols-3 gap-1 pt-0.5">
+                        <button
+                          type="button"
                           onClick={() => setImagePositionY(0)}
-                          className={`flex-1 text-[9px] py-1 border rounded transition-all font-semibold ${imagePositionY === 0 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
+                          className={`text-[9.5px] py-1 border rounded transition-all font-medium cursor-pointer ${imagePositionY === 0 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
                         >
-                          Inicio (Arriba)
+                          Arriba
                         </button>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={() => setImagePositionY(50)}
-                          className={`flex-1 text-[9px] py-1 border rounded transition-all font-semibold ${imagePositionY === 50 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
+                          className={`text-[9.5px] py-1 border rounded transition-all font-medium cursor-pointer ${imagePositionY === 50 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
                         >
                           Centro
                         </button>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={() => setImagePositionY(100)}
-                          className={`flex-1 text-[9px] py-1 border rounded transition-all font-semibold ${imagePositionY === 100 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
+                          className={`text-[9.5px] py-1 border rounded transition-all font-medium cursor-pointer ${imagePositionY === 100 ? "bg-primary text-primary-foreground border-primary" : "bg-card hover:bg-secondary/60 border-border"}`}
                         >
-                          Fin (Abajo)
+                          Abajo
                         </button>
                       </div>
                     </div>
@@ -2935,68 +2908,96 @@ export function ArticleEditor() {
             )}
           </section>
 
-          {/* Related pages */}
-          <section className="bg-card border border-border rounded-xl p-5 md:p-6 space-y-4 shadow-sm">
-            <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground flex items-center gap-1.5 border-b border-border/40 pb-3">
-              <Link2 className="h-4 w-4 text-primary" />
-              Páginas Relacionadas
-            </h3>
+          {/* Related pages (collapsible + searchable) */}
+          <section className="bg-card/85 border border-border/80 rounded-xl p-4 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setShowRelatedPanel((p) => !p)}
+              className="w-full flex items-center justify-between gap-2 text-left cursor-pointer group"
+            >
+              <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground group-hover:text-primary transition-colors flex items-center gap-1.5">
+                <Link2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>Páginas Relacionadas</span>
+              </h3>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border">
+                  {selectedRelatedIds.length}
+                </span>
+                <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${showRelatedPanel ? "rotate-180" : ""}`} />
+              </div>
+            </button>
 
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
-              Elige qué páginas de la enciclopedia se sugerirán al pie de este artículo.
-            </p>
-
-            <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto p-1.5 border border-border/65 bg-secondary/10 rounded-lg">
-              {allArticles
-                .filter((a) => !isEditMode || a.id !== originalArticle?.id)
-                .map((art) => {
-                  const isSelected = selectedRelatedIds.includes(art.id);
-                  return (
-                    <button
-                      key={art.id}
-                      type="button"
-                      onClick={() => toggleRelatedArticle(art.id)}
-                      className={`p-2 rounded border text-left flex items-center justify-between transition-all truncate text-[11px] ${
-                        isSelected 
-                          ? "bg-primary/20 text-primary border-primary/45 font-semibold" 
-                          : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-border"
-                      }`}
-                    >
-                      <span className="truncate">{art.title}</span>
-                      {isSelected && <Check className="h-3.5 w-3.5 shrink-0 ml-1 text-primary" />}
-                    </button>
-                  );
-                })}
-              {allArticles.length === 0 && (
-                <p className="text-[10px] text-muted-foreground/45 italic text-center py-2">No hay otras páginas disponibles.</p>
-              )}
-            </div>
+            {showRelatedPanel && (
+              <div className="mt-3 pt-3 border-t border-border/40 space-y-2.5">
+                <input
+                  type="text"
+                  value={relatedSearch}
+                  onChange={(e) => setRelatedSearch(e.target.value)}
+                  placeholder="Filtrar artículos..."
+                  className="w-full h-8 px-2.5 bg-secondary border border-border/70 rounded-lg text-foreground focus:outline-none focus:border-primary/50 text-[11px]"
+                />
+                <div className="grid grid-cols-1 gap-1.5 max-h-48 overflow-y-auto p-1.5 border border-border/65 bg-secondary/10 rounded-lg">
+                  {allArticles
+                    .filter((a) => !isEditMode || a.id !== originalArticle?.id)
+                    .filter((a) => !relatedSearch || (a.title || "").toLowerCase().includes(relatedSearch.toLowerCase()))
+                    .slice(0, 80)
+                    .map((art) => {
+                      const isSelected = selectedRelatedIds.includes(art.id);
+                      return (
+                        <button
+                          key={art.id}
+                          type="button"
+                          onClick={() => toggleRelatedArticle(art.id)}
+                          className={`p-2 rounded border text-left flex items-center justify-between transition-all truncate text-[11px] cursor-pointer ${
+                            isSelected
+                              ? "bg-primary/20 text-primary border-primary/45 font-semibold"
+                              : "bg-card border-border/60 text-muted-foreground hover:text-foreground hover:border-border"
+                          }`}
+                        >
+                          <span className="truncate">{art.title}</span>
+                          {isSelected && <Check className="h-3.5 w-3.5 shrink-0 ml-1 text-primary" />}
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            )}
           </section>
 
-          {/* Bestiary monsters */}
-          <section className="bg-card border border-border rounded-xl p-5 md:p-6 space-y-4 shadow-sm">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-border/40 pb-3">
-              <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-primary" />
-                Criaturas del Bestiario / Diario del Cazador
+          {/* Bestiary monsters (collapsible) */}
+          <section className="bg-card/85 border border-border/80 rounded-xl p-4 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setShowBestiaryPanel((p) => !p)}
+              className="w-full flex items-center justify-between gap-2 text-left cursor-pointer group"
+            >
+              <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground group-hover:text-primary transition-colors flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>Bestiario Asociado</span>
               </h3>
-              <button
-                type="button"
-                onClick={() => {
-                  setModalTargetMarkerId(null);
-                  setShowHunterModal(true);
-                }}
-                className="px-2.5 py-1 text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded uppercase tracking-wide hover:bg-amber-500/30 transition-all flex items-center gap-1"
-              >
-                <Sparkles className="h-3 w-3" />
-                Diario en Vivo
-              </button>
-            </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border">
+                  {selectedMonsterIndexes.length}
+                </span>
+                <ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${showBestiaryPanel ? "rotate-180" : ""}`} />
+              </div>
+            </button>
 
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
-              Incrusta criaturas del <strong>Diario del Cazador en Vivo</strong> en este artículo (como por ejemplo si es un hábitat o enemigo relevante). Las criaturas se sincronizan automáticamente con la web oficial.
-            </p>
-
+            {showBestiaryPanel && (
+            <div className="mt-3 pt-3 border-t border-border/40 space-y-3">
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalTargetMarkerId(null);
+                    setShowHunterModal(true);
+                  }}
+                  className="px-2.5 py-1 text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 rounded-md hover:bg-amber-500/25 transition-all flex items-center gap-1 cursor-pointer"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  Abrir Selector
+                </button>
+              </div>
             <div className="space-y-2">
               <input
                 type="text"
@@ -3102,31 +3103,44 @@ export function ArticleEditor() {
                 </div>
               )}
             </div>
+            </div>
+            )}
           </section>
 
-          {/* Spellbook Spells (Libro de Hechizos) Section */}
-          <section className="bg-card border border-purple-500/40 rounded-xl p-5 md:p-6 space-y-4 shadow-sm relative overflow-hidden">
-            <div className="flex items-center justify-between border-b border-border/40 pb-3">
-              <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                <Wand2 className="h-4 w-4 text-purple-400" />
-                Grimorio y Hechizos (Libro de Hechizos)
+          {/* Spellbook Spells (Libro de Hechizos) Section — collapsible */}
+          <section className="bg-card/85 border border-purple-500/35 rounded-xl p-4 shadow-sm relative overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowSpellsPanel((p) => !p)}
+              className="w-full flex items-center justify-between gap-2 text-left cursor-pointer group"
+            >
+              <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-foreground group-hover:text-purple-300 transition-colors flex items-center gap-1.5">
+                <Wand2 className="h-3.5 w-3.5 text-purple-400 shrink-0" />
+                <span>Grimorio y Hechizos</span>
               </h3>
-              <button
-                type="button"
-                onClick={() => {
-                  setModalTargetMarkerId(null);
-                  setShowSpellPickerModal(true);
-                }}
-                className="px-2.5 py-1 text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 rounded uppercase tracking-wide hover:bg-purple-500/30 transition-all flex items-center gap-1 cursor-pointer"
-              >
-                <Wand2 className="h-3 w-3" />
-                Libro de Hechizos en Vivo
-              </button>
-            </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
+                  {selectedSpellIds.length}
+                </span>
+                <ChevronDown className={`h-3.5 w-3.5 text-purple-300/80 transition-transform ${showSpellsPanel ? "rotate-180" : ""}`} />
+              </div>
+            </button>
 
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
-              Incrusta y vincula conjuros del <strong>Libro de Hechizos (Spellbook)</strong> en este artículo con iconos cuadrados rúnicos. Se sincronizan en vivo con <span className="text-purple-400">spellbook-cdd.ai.studio</span>.
-            </p>
+            {showSpellsPanel && (
+            <div className="mt-3 pt-3 border-t border-border/40 space-y-3">
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalTargetMarkerId(null);
+                    setShowSpellPickerModal(true);
+                  }}
+                  className="px-2.5 py-1 text-[10px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/35 rounded-md hover:bg-purple-500/25 transition-all flex items-center gap-1 cursor-pointer"
+                >
+                  <Wand2 className="h-3 w-3" />
+                  Abrir Selector de Hechizos
+                </button>
+              </div>
 
             <div className="space-y-2">
               <input
@@ -3266,6 +3280,8 @@ export function ArticleEditor() {
                 </div>
               )}
             </div>
+            </div>
+            )}
           </section>
 
           {/* Backup History */}

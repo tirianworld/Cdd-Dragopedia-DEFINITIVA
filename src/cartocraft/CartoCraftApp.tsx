@@ -580,17 +580,19 @@ export default function CartoCraftApp({
   const searchParams = new URLSearchParams(window.location.search);
   const explicitRoot = hashParams.get("root") || hashParams.get("shared_root") || hashParams.get("sharedRoot") || searchParams.get("root");
 
-  // Keep track of the shared root map (only if explicit query param like ?root=xxx is passed)
+  // Keep track of the shared root map (explicit ?root=xxx OR embedded zone root so zoom-out never leaves the zone!)
   const [sharedRootMapId, setSharedRootMapId] = useState<string | null>(() => {
     if (explicitRoot) return explicitRoot;
+    if (embedded && initialMapId) return initialMapId;
     return null;
   });
 
   useEffect(() => {
-    if (explicitRoot && explicitRoot !== sharedRootMapId) {
-      setSharedRootMapId(explicitRoot);
+    const nextRoot = explicitRoot || (embedded && initialMapId ? initialMapId : null);
+    if (nextRoot && nextRoot !== sharedRootMapId) {
+      setSharedRootMapId(nextRoot);
     }
-  }, [explicitRoot, sharedRootMapId]);
+  }, [explicitRoot, embedded, initialMapId, sharedRootMapId]);
 
   // If we are currently at the shared root map of a shared/embedded session
   const isSharedRoot = Boolean(sharedRootMapId && activeMapId === sharedRootMapId);

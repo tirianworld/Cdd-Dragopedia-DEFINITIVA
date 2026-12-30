@@ -28,6 +28,7 @@ import { WebBuilderCanvas } from "./webbuilder/WebBuilderCanvas";
 import { SpellbookSpell } from "../types";
 import { getSpellIconUrl, SCHOOL_COLORS } from "./SpellbookSpellPickerModal";
 import CartoCraftApp from "../cartocraft/CartoCraftApp";
+import { DEFAULT_MAPS } from "../cartocraft/data";
 
 function splitIntoShortPhrases(text: string): string[] {
   const sentences = text.split(/(?<=[.!?¿¡;])\s+/);
@@ -90,6 +91,7 @@ export function ArticleView() {
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [formatting, setFormatting] = useState(false);
   const [mapZoomLevel, setMapZoomLevel] = useState<number>(1.28); // Default 1.28 (128%) zoom eliminates letterboxing and black borders completely
+  const [isSpellsExpanded, setIsSpellsExpanded] = useState<boolean>(false);
   const [isTimelineMinimized, setIsTimelineMinimized] = useState<boolean>(() => {
     try {
       const savedPref = localStorage.getItem("articleview_timeline_minimized_pref");
@@ -1889,21 +1891,71 @@ export function ArticleView() {
 
             {/* Core Infobox image / switched tab media */}
             {infoboxMediaTab === "map" && article.map_url ? (
-              <div className="p-5 bg-secondary/20 border-b border-border/70 flex flex-col items-center justify-center gap-3 text-center">
-                <div className="h-12 w-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center">
-                  <Compass className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Este tomo tiene una ubicación interactiva registrada en la cartografía.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => openFloatingMap(getCleanMapUrl(article.map_url!), article.title)}
-                  className="px-3.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/40 text-primary text-xs font-semibold transition-all cursor-pointer"
-                >
-                  Abrir Mapa Interactivo
-                </button>
-              </div>
+              (() => {
+                const cleanUrl = getCleanMapUrl(article.map_url);
+                const hashMatch = cleanUrl.match(/#\/map\/([^/?#]+)/);
+                const mapId = hashMatch?.[1] ? decodeURIComponent(hashMatch[1]) : null;
+                const matchedMap = mapId ? DEFAULT_MAPS.find((m) => m.id === mapId) : null;
+                const staticMapImg = matchedMap?.cover_image || "";
+
+                if (staticMapImg) {
+                  return (
+                    <div
+                      onClick={() =>
+                        setModalImage({
+                          url: staticMapImg,
+                          alt: matchedMap?.name || article.title,
+                          caption: `Mapa de ${matchedMap?.name || article.title}`,
+                        })
+                      }
+                      className="w-full h-64 border-b border-border/70 overflow-hidden relative cursor-pointer group bg-[#060912]"
+                      title="Haz clic para ampliar la imagen del mapa"
+                    >
+                      <img
+                        src={staticMapImg}
+                        alt={`Mapa de ${matchedMap?.name || article.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-heading font-semibold uppercase tracking-[0.12em] text-foreground/95 drop-shadow truncate">
+                          {matchedMap?.name || article.title}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openFloatingMap(cleanUrl, article.title);
+                          }}
+                          className="shrink-0 px-2 py-1 rounded-md bg-black/65 hover:bg-primary/25 border border-white/15 hover:border-primary/50 text-[10px] font-mono uppercase tracking-wider text-primary backdrop-blur-sm transition-colors cursor-pointer"
+                        >
+                          Interactivo
+                        </button>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="p-5 bg-secondary/20 border-b border-border/70 flex flex-col items-center justify-center gap-3 text-center">
+                    <div className="h-12 w-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center">
+                      <Compass className="h-6 w-6 text-primary" />
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Este tomo tiene una ubicación interactiva registrada en la cartografía.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openFloatingMap(cleanUrl, article.title)}
+                      className="px-3.5 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/40 text-primary text-xs font-semibold transition-all cursor-pointer"
+                    >
+                      Abrir Mapa Interactivo
+                    </button>
+                  </div>
+                );
+              })()
             ) : infoboxMediaTab.startsWith("gallery-") && safeGallery[Number(infoboxMediaTab.split("-")[1])] ? (
               (() => {
                 const gItem = safeGallery[Number(infoboxMediaTab.split("-")[1])];
@@ -2164,22 +2216,37 @@ export function ArticleView() {
             </div>
           )}
 
-          {/* Embedded Spellbook Spells with Square Icons */}
+          {/* Embedded Spellbook Spells with Square Icons (minimized by default) */}
           {article.spells && article.spells.length > 0 && (
-            <div className="bg-card/45 border border-purple-500/30 rounded-xl p-5 space-y-4 shadow-md relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                  <Wand2 className="h-4 w-4 text-purple-400" />
+            <div className="bg-card/45 border border-purple-500/30 rounded-xl p-4 shadow-md relative overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setIsSpellsExpanded((prev) => !prev)}
+                aria-expanded={isSpellsExpanded}
+                className="w-full flex items-center justify-between gap-2 text-left cursor-pointer group"
+              >
+                <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-foreground group-hover:text-purple-300 transition-colors flex items-center gap-1.5">
+                  <Wand2 className="h-4 w-4 text-purple-400 shrink-0" />
                   <span>Grimorio y Hechizos Asociados</span>
                 </h4>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
-                  {article.spells.length}
-                </span>
-              </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed">
-                Conjuros y saberes arcanos vinculados a este artículo desde el <strong>Libro de Hechizos</strong>. Haz clic en cualquiera de ellos para consultar su ficha técnica.
-              </p>
-              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
+                    {article.spells.length}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-purple-300/80 transition-transform duration-200 ${
+                      isSpellsExpanded ? "rotate-180" : ""
+                    }`}
+                  />
+                </div>
+              </button>
+
+              {isSpellsExpanded && (
+                <div className="mt-3.5 pt-3 border-t border-border/40 space-y-3.5">
+                  <p className="text-[10px] text-muted-foreground leading-relaxed">
+                    Conjuros y saberes arcanos vinculados a este artículo desde el <strong>Libro de Hechizos</strong>. Haz clic en cualquiera de ellos para consultar su ficha técnica.
+                  </p>
+                  <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
                 {article.spells.map((spellId, sIdx) => {
                   const spellInfo = allSpells.find((s) => s.id === spellId);
                   const customImg = article.spell_images?.[spellId];
@@ -2242,7 +2309,9 @@ export function ArticleView() {
                     </button>
                   );
                 })}
-              </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

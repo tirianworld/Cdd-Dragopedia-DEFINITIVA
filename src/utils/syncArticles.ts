@@ -241,6 +241,33 @@ function mergeBundledSeedArticles(cached: WikiArticle[]): { merged: WikiArticle[
       if (seedTs > existTs) {
         merged[existingIdx] = seed;
         changed = true;
+      } else {
+        let patched = existing;
+        let didPatch = false;
+        if (
+          seed.map_url &&
+          seed.map_url.startsWith("/mundo#/map/") &&
+          patched?.map_url !== seed.map_url
+        ) {
+          patched = { ...patched, map_url: seed.map_url };
+          didPatch = true;
+        }
+        if (seed.category && patched?.category !== seed.category) {
+          patched = { ...patched, category: seed.category };
+          didPatch = true;
+        }
+        if (
+          seed.image_url &&
+          seed.image_url.startsWith("/images/") &&
+          patched?.image_url !== seed.image_url
+        ) {
+          patched = { ...patched, image_url: seed.image_url };
+          didPatch = true;
+        }
+        if (didPatch) {
+          merged[existingIdx] = patched;
+          changed = true;
+        }
       }
     }
   }

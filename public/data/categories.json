@@ -95,11 +95,11 @@
     "name": "Gobernantes de planos",
     "slug": "gobernantes-de-planos",
     "description": "Criaturas o seres que gobiernan un plano o semiplano entero, no vale que gobiernen un reino dentro de uno",
-    "color": "#95ff82",
+    "color": "#3b82f6",
     "icon": "Crown",
     "id": "cat-1783501330906",
-    "parentId": "6a21b20b721db0dddbdc7dca",
-    "parentSlug": "planos"
+    "parentId": "cat-personajes",
+    "parentSlug": "personajes"
   },
   {
     "name": "Magias",
@@ -452,5 +452,245 @@
     "icon": "Sparkles",
     "parentId": "cat-dioses",
     "parentSlug": "dioses"
+  },
+  {
+    "id": "cat-sub-planos-interiores",
+    "name": "Planos Interiores",
+    "slug": "planos-interiores",
+    "description": "Planos y semiplanos elementales del cosmos",
+    "color": "#5da399",
+    "icon": "Globe",
+    "parentId": "6a21b20b721db0dddbdc7dca",
+    "parentSlug": "planos"
+  },
+  {
+    "id": "cat-sub-planos-exteriores",
+    "name": "Planos Exteriores",
+    "slug": "planos-exteriores",
+    "description": "Reinos celestiales, infernales y de alineamiento superior o abisal",
+    "color": "#8ba39b",
+    "icon": "Globe",
+    "parentId": "6a21b20b721db0dddbdc7dca",
+    "parentSlug": "planos"
+  },
+  {
+    "id": "cat-sub-planos-transitivos",
+    "name": "Planos Transitivos y Ecos",
+    "slug": "planos-transitivos-y-ecos",
+    "description": "Plano Material, ecos reflejados, planos oníricos y caminos astrales",
+    "color": "#667d8a",
+    "icon": "Globe",
+    "parentId": "6a21b20b721db0dddbdc7dca",
+    "parentSlug": "planos"
+  },
+  {
+    "id": "cat-sub-armas-armaduras",
+    "name": "Armas y Armaduras",
+    "slug": "armas-y-armaduras",
+    "description": "Espadas, lanzas, escudos, armaduras legendarias y armas de fuego",
+    "color": "#52b788",
+    "icon": "Sword",
+    "parentId": "cat-objetos",
+    "parentSlug": "objetos"
+  },
+  {
+    "id": "cat-sub-artefactos-reliquias",
+    "name": "Artefactos y Reliquias",
+    "slug": "artefactos-y-reliquias",
+    "description": "Objetos arcanos, grimorios, anillos, orbes y reliquias de poder",
+    "color": "#74c69d",
+    "icon": "Sparkles",
+    "parentId": "cat-objetos",
+    "parentSlug": "objetos"
+  },
+  {
+    "id": "cat-sub-materiales-metales",
+    "name": "Materiales y Metales",
+    "slug": "materiales-y-metales",
+    "description": "Aleaciones legendarias y metales de forja del multiverso",
+    "color": "#40916c",
+    "icon": "Gem",
+    "parentId": "cat-objetos",
+    "parentSlug": "objetos"
+  },
+  {
+    "id": "cat-sub-gastronomia",
+    "name": "Gastronomía y Consumibles",
+    "slug": "gastronomia-y-consumibles",
+    "description": "Manjares, platos célebres y consumibles tradicionales",
+    "color": "#95d5b2",
+    "icon": "Utensils",
+    "parentId": "cat-objetos",
+    "parentSlug": "objetos"
+  },
+  {
+    "id": "cat-sub-magias-primordiales",
+    "name": "Magias Primordiales",
+    "slug": "magias-primordiales",
+    "description": "Las seis magias puras y fuerzas fundamentales del cosmos",
+    "color": "#3b82f6",
+    "icon": "Sparkles",
+    "parentId": "cat-1783711542282",
+    "parentSlug": "magias"
+  },
+  {
+    "id": "cat-sub-magias-2gen",
+    "name": "Magias de 2ª Generación",
+    "slug": "magias-de-2-generacion",
+    "description": "Magias híbridas nacidas de la convergencia entre fuerzas primordiales",
+    "color": "#c084fc",
+    "icon": "Sparkles",
+    "parentId": "cat-1783711542282",
+    "parentSlug": "magias"
+  },
+  {
+    "id": "cat-sub-disciplinas-magicas",
+    "name": "Artes y Disciplinas Mágicas",
+    "slug": "artes-y-disciplinas-magicas",
+    "description": "Escuelas, técnicas, canalizaciones y artes derivadas de la magia",
+    "color": "#60a5fa",
+    "icon": "Wand2",
+    "parentId": "cat-1783711542282",
+    "parentSlug": "magias"
+  },
+  {
+    "id": "cat-sub-clases-marciales",
+    "name": "Marciales",
+    "slug": "marciales",
+    "description": "Guerreros, exploradores, pícaros y maestros de armas",
+    "color": "#9d8df1",
+    "icon": "Sword",
+    "parentId": "cat-1787672097323",
+    "parentSlug": "clases"
+  },
+  {
+    "id": "cat-sub-clases-lanzadores",
+    "name": "Lanzadores de Conjuros",
+    "slug": "lanzadores-de-conjuros",
+    "description": "Estudiosos y canalizadores de magia arcana, divina, natural o planar",
+    "color": "#6c63b5",
+    "icon": "BookOpen",
+    "parentId": "cat-1787672097323",
+    "parentSlug": "clases"
+  },
+  {
+    "id": "cat-sub-clases-hibridas",
+    "name": "Híbridas y Especiales",
+    "slug": "hibridas-y-especiales",
+    "description": "Clases que combinan combate marcial con juramentos, pactos o poderes ancestrales",
+    "color": "#a78bfa",
+    "icon": "Shield",
+    "parentId": "cat-1787672097323",
+    "parentSlug": "clases"
+  },
+  {
+    "id": "cat-sub-catastrofes-guerras",
+    "name": "Catástrofes y Guerras",
+    "slug": "catastrofes-y-guerras",
+    "description": "Conflictos bélicos, plagas y cataclismos que marcaron la historia",
+    "color": "#b94a4a",
+    "icon": "Flame",
+    "parentId": "cat-eventos",
+    "parentSlug": "eventos"
+  },
+  {
+    "id": "cat-sub-cronicas-campana",
+    "name": "Crónicas de Campaña",
+    "slug": "cronicas-de-campana",
+    "description": "Hazañas, emboscadas y capítulos vividos por los aventureros",
+    "color": "#d97b7b",
+    "icon": "ScrollText",
+    "parentId": "cat-eventos",
+    "parentSlug": "eventos"
+  },
+  {
+    "id": "cat-sub-eras-festividades",
+    "name": "Eras y Festividades",
+    "slug": "eras-y-festividades",
+    "description": "Épocas fundacionales, ferias y celebraciones anuales",
+    "color": "#e09172",
+    "icon": "Calendar",
+    "parentId": "cat-eventos",
+    "parentSlug": "eventos"
+  },
+  {
+    "id": "cat-sub-companias-ordenes",
+    "name": "Compañías y Órdenes",
+    "slug": "companias-y-ordenes",
+    "description": "Grupos de aventureros, hermandades y órdenes marciales",
+    "color": "#b084d9",
+    "icon": "Users",
+    "parentId": "cat-organizaciones",
+    "parentSlug": "organizaciones"
+  },
+  {
+    "id": "cat-sub-pueblos-razas",
+    "name": "Pueblos y Razas",
+    "slug": "pueblos-y-razas",
+    "description": "Comunidades, tribus y pueblos del multiverso",
+    "color": "#8b5cf6",
+    "icon": "Users",
+    "parentId": "cat-organizaciones",
+    "parentSlug": "organizaciones"
+  },
+  {
+    "id": "cat-sub-poderes-facciones",
+    "name": "Poderes y Facciones",
+    "slug": "poderes-y-facciones",
+    "description": "Instituciones de gobierno, consejos divinos y fuerzas cósmicas",
+    "color": "#7c3aed",
+    "icon": "Crown",
+    "parentId": "cat-organizaciones",
+    "parentSlug": "organizaciones"
+  },
+  {
+    "id": "cat-sub-linajes-aeros",
+    "name": "Linajes de Aeros",
+    "slug": "linajes-de-aeros",
+    "description": "Casas nobles, dinastías y familias históricas de Aeros y Kaliria",
+    "color": "#56b3ab",
+    "icon": "Users",
+    "parentId": "cat-familias",
+    "parentSlug": "familias"
+  },
+  {
+    "id": "cat-sub-gremios-sangre",
+    "name": "Gremios de Sangre",
+    "slug": "gremios-de-sangre",
+    "description": "Linajes secretos depositarios de oficios malditos o ancestrales",
+    "color": "#45968f",
+    "icon": "Flame",
+    "parentId": "cat-familias",
+    "parentSlug": "familias"
+  },
+  {
+    "id": "cat-sub-companeros-familiares",
+    "name": "Compañeros y Familiares",
+    "slug": "companeros-y-familiares",
+    "description": "Bestias leales, familiares mágicos y mascotas de los héroes",
+    "color": "#c27a27",
+    "icon": "PawPrint",
+    "parentId": "cat-1789848950098",
+    "parentSlug": "mascotas"
+  },
+  {
+    "id": "cat-sub-religiones-principales",
+    "name": "Principales",
+    "slug": "religiones-principales",
+    "description": "Grandes credos, órdenes y religiones principales del mundo",
+    "color": "#e5c98e",
+    "icon": "Sun",
+    "parentId": "cat-1790333018734",
+    "parentSlug": "religiones"
+  },
+  {
+    "id": "cat-sub-religiones-sectas",
+    "name": "Sectas",
+    "slug": "sectas",
+    "description": "Sectas, brazos heréticos y facciones religiosas extremas",
+    "color": "#b89352",
+    "icon": "Moon",
+    "parentId": "cat-1790333018734",
+    "parentSlug": "religiones"
   }
 ]

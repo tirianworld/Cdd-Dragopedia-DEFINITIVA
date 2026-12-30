@@ -991,41 +991,43 @@ export function FilterManager() {
   ];
 
   return (
-    <div className="p-6 lg:p-8 space-y-10 max-w-[1200px] mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border/60 pb-5">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
-            <TarotLogo className="h-5 w-5 text-primary" />
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1200px] mx-auto">
+      {/* AAA Editorial Header */}
+      <header className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.09] rounded-2xl p-5 sm:p-6 shadow-2xl overflow-hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="w-4 h-px bg-primary/60" />
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+              Taxonomía y Administración
+            </span>
           </div>
-          <div>
-            <h1 className="font-heading text-2xl font-bold tracking-wide text-foreground">
-              Gestión de Lore de la Enciclopedia
-            </h1>
-            <p className="text-xs text-muted-foreground">
-              Administra las categorías, subcategorías y taxonomía con guardado automático en GitHub.
-            </p>
-          </div>
+          <h1 className="font-heading text-xl sm:text-2xl font-extrabold tracking-wide text-foreground">
+            Gestión de Lore y Filtros
+          </h1>
+          <p className="text-xs text-muted-foreground">
+            Administra categorías, subcategorías, filtros y sincronización con GitHub.
+          </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setIsGitHubModalOpen(true)}
-            className={`px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all shadow-sm ${
+            className={`h-9 px-3.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer ${
               githubConfig?.configured
-                ? "bg-purple-500/10 border-purple-500/30 text-purple-300 hover:bg-purple-500/20"
-                : "bg-secondary/60 border-border text-foreground hover:bg-secondary"
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/15"
+                : "bg-secondary/70 border-border text-foreground hover:bg-secondary"
             }`}
             title="Configurar repositorio de GitHub y token de sincronización"
           >
-            <Github className="h-4 w-4 text-purple-400" />
-            <span>GitHub Sync: {githubConfig?.repo || "tirianworld/Cdd-Dragopedia-DEFINITIVA"}</span>
+            <Github className="h-3.5 w-3.5" />
+            <span className="truncate max-w-[220px]">{githubConfig?.repo || "tirianworld/Cdd-Dragopedia-DEFINITIVA"}</span>
             {githubConfig?.configured && (
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" title="Conectado" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" title="Conectado" />
             )}
           </button>
         </div>
-      </div>
+      </header>
 
       {message && (
         <div className="p-3 bg-primary/10 border border-primary/30 rounded-lg text-primary text-xs flex items-center gap-2 animate-pulse">

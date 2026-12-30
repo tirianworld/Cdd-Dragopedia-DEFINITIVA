@@ -1,51 +1,33 @@
 /**
- * Utility function to clean and map old CartoCraft map URLs (e.g. *.base44.app, old run.app)
- * to the active CartoCraft deployment URL (https://cartocraft.ai.studio).
+ * Utility function to normalize CartoCraft map URLs so articles always load
+ * the wiki's local integrated maps (/mundo#/map/<id>) instead of external domains.
  */
+const LEGACY_MAP_ID_REMAP: Record<string, string> = {
+  "map-ym1ypo8": "map-vlndkjx", // Laberinto de Cristal
+};
+
 export function getCleanMapUrl(url: string | null | undefined): string {
   if (!url) return "";
-  
+
   const trimmed = url.trim();
   if (!trimmed) return "";
 
-  // Target domain configured by user, or default CartoCraft domain
-  let targetDomain = "https://cartocraft-v2.ai.studio";
-  
-  // Safely attempt to read from localStorage
-  try {
-    const stored = localStorage.getItem("cartocraft_base_url");
-    if (stored && stored.trim()) {
-      targetDomain = stored.trim().replace(/\/+$/, ""); // Remove trailing slashes
-    }
-  } catch (err) {
-    // LocalStorage might be blocked or unavailable in some sandbox iframes
+  // Extract integrated map ID from either local (/mundo#/map/...) or legacy CartoCraft URLs
+  const hashMatch = trimmed.match(/#\/map\/([^/?#]+)/);
+  if (hashMatch?.[1]) {
+    const rawId = decodeURIComponent(hashMatch[1]);
+    const resolvedId = LEGACY_MAP_ID_REMAP[rawId] || rawId;
+    return `/mundo#/map/${encodeURIComponent(resolvedId)}`;
   }
 
-  try {
-    let workingUrl = trimmed;
-    if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
-      workingUrl = `https://${trimmed}`;
-    }
-
-    const parsed = new URL(workingUrl);
-    
-    // Check if it belongs to base44.app (the older system), old cartocraft.ai.studio, or cartocraft run.app
-    if (
-      parsed.hostname.includes("base44.app") || 
-      parsed.hostname.includes("carto-craft") || 
-      parsed.hostname.includes("cartocraft-679508173370") ||
-      parsed.hostname === "cartocraft.ai.studio"
-    ) {
-      return `${targetDomain}${parsed.pathname}${parsed.search}${parsed.hash}`;
-    }
-    
-    // If it's already using cartocraft-v2.ai.studio or another custom map URL, return as is
-    return workingUrl;
-  } catch (e) {
-    // Fallback if URL parsing fails
-    if (trimmed.includes("base44.app") || trimmed.includes("run.app") || trimmed.includes("cartocraft.ai.studio")) {
-      return trimmed.replace(/https?:\/\/[^\/]+/, targetDomain);
-    }
+  // Already a clean local path
+  if (trimmed.startsWith("/")) {
     return trimmed;
   }
+
+  if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
+    return `https://${trimmed}`;
+  }
+
+  return trimmed;
 }

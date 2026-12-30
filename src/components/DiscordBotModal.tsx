@@ -66,45 +66,43 @@ export function DiscordBotModal({ isOpen, onClose }: DiscordBotModalProps) {
   const defaultInvite = status?.inviteUrl || "https://discord.com/developers/applications";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-2xl bg-[#090d16] border border-cyan-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-2xl bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border/80 bg-[#0e1424] shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-              <Bot className="w-5 h-5" />
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] shrink-0">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <span className="text-[9.5px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+                Integración Discord
+              </span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] text-muted-foreground border border-white/[0.09]">
+                v2.0 Slash Commands
+              </span>
             </div>
-            <div>
-              <h2 className="font-heading font-bold text-lg text-white flex items-center gap-2">
-                <span>Bot de Discord de la Dragopedia</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-950/80 text-indigo-300 border border-indigo-500/40 font-normal">
-                  v2.0 Slash Commands
-                </span>
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                Visualiza grafos, consulta al Tarot AI y explora tomos de lore directamente en Discord
-              </p>
-            </div>
+            <h2 className="font-heading font-bold text-base text-foreground tracking-wide">
+              Bot de Discord de la Dragopedia
+            </h2>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={fetchStatus}
-              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary/60 transition-colors"
+              className="w-7 h-7 rounded-full bg-secondary/60 hover:bg-secondary border border-border/70 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               title="Actualizar estado"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-primary" : ""}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-primary" : ""}`} />
             </button>
             <button 
               type="button"
               onClick={onClose}
-              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary/60 transition-colors"
+              className="w-7 h-7 rounded-full bg-secondary/60 hover:bg-secondary border border-border/70 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

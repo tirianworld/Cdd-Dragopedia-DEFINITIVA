@@ -17,6 +17,7 @@ export interface Map {
   emissive_colors?: Array<{ color: string; similarity?: number }>;
   emissive_speed?: number;
   water_colors?: Array<{ color: string; similarity?: number; blend_mode?: string; wave_color?: string }>;
+  water_mask_image?: string;
   water_speed?: number;
   water_wave_color?: string;
   water_blend_mode?: string;

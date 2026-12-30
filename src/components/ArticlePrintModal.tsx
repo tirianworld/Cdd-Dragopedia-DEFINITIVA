@@ -491,29 +491,26 @@ export function ArticlePrintModal({ isOpen, onClose, article }: ArticlePrintModa
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-card border border-border w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[94vh] overflow-hidden">
+    <div className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+      <div className="relative bg-gradient-to-b from-[#0b101c] to-[#070a12] border border-white/[0.1] w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[94vh] overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         {/* Modal Header */}
-        <div className="p-4 sm:px-6 border-b border-border flex items-center justify-between gap-4 bg-secondary/30 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/40 text-primary shrink-0">
-              <Printer className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="font-heading font-bold text-base text-foreground flex items-center gap-2">
-                Ficha de Impresión & Exportación de Manuscrito
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                Imprime o guarda la ficha a la medida exacta de su información, o en formatos estándar de rol.
-              </p>
-            </div>
+        <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-4 shrink-0">
+          <div className="space-y-0.5">
+            <span className="block text-[9.5px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
+              Edición y Exportación
+            </span>
+            <h3 className="font-heading font-bold text-base text-foreground tracking-wide">
+              Ficha de Impresión y Manuscrito
+            </h3>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full bg-secondary/60 hover:bg-secondary border border-border/70 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
 

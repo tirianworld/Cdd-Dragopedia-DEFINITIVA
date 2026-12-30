@@ -821,7 +821,7 @@ Transporte seleccionado por el usuario: ${modeNames[selectedMode] || modeNames.a
 Lugares cercanos a la ruta: ${Array.isArray(nearbyLocations) && nearbyLocations.length > 0 ? nearbyLocations.slice(0, 6).join(", ") : "Ninguno marcado"}
 Genera el cálculo de viaje en español.`;
 
-      const rawText = await options.generateText(
+      const rawRes: any = await options.generateText(
         [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -830,7 +830,15 @@ Genera el cálculo de viaje en español.`;
         0.25
       );
 
-      const parsed = extractJSON(String(rawText || ""));
+      const rawText =
+        typeof rawRes === "string"
+          ? rawRes
+          : typeof rawRes?.text === "string"
+          ? rawRes.text
+          : typeof rawRes?.content === "string"
+          ? rawRes.content
+          : JSON.stringify(rawRes || "");
+      const parsed = extractJSON(rawText);
       return res.json({
         success: true,
         source: "ai",

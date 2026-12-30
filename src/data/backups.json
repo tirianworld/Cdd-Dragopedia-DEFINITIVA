@@ -1,5 +1,19 @@
 [
   {
+    "id": "bak-art-1790263144507-1798632765838",
+    "articleId": "art-1790263144507",
+    "title": "Astora",
+    "content": "<h2>Ciudad de fe</h2><p>Astora alberga templos dedicados a Faram y sirve como punto de suministro para las campañas militares de la orden.</p>",
+    "summary": "*Astora es una ciudad bastión de la fe solar, donde los Guerreros de la Luz Solar encuentran apoyo entre campesinos y soldados por igual.*",
+    "category": "Asentamientos",
+    "infobox": {
+      "Tipo": "Ciudad",
+      "Continente": "Kaliria"
+    },
+    "createdAt": 1798632765838,
+    "expiresAt": 1798754400000
+  },
+  {
     "id": "bak-castillo-de-drangleic-1798630627197",
     "articleId": "castillo-de-drangleic",
     "title": "Castillo de Drangleic",

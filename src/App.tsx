@@ -24,6 +24,8 @@ const TarotChatbot = lazy(() => import("./components/TarotChatbot").then((m) => 
 const FilterManager = lazy(() => import("./components/FilterManager").then((m) => ({ default: m.FilterManager })));
 const DiarioCazador = lazy(() => import("./components/DiarioCazador").then((m) => ({ default: m.DiarioCazador })));
 const SpellbookView = lazy(() => import("./components/SpellbookView").then((m) => ({ default: m.SpellbookView })));
+const CaldoDragonApp = lazy(() => import("./components/CaldoDragonApp").then((m) => ({ default: m.CaldoDragonApp })));
+const ForjaMapasApp = lazy(() => import("./components/ForjaMapasApp").then((m) => ({ default: m.ForjaMapasApp })));
 const DMSanctum = lazy(() => import("./components/DMSanctum").then((m) => ({ default: m.DMSanctum })));
 
 export default function App() {
@@ -69,6 +71,8 @@ export default function App() {
                                 <Route path="/filtros" element={<FilterManager />} />
                                 <Route path="/tarot-ai" element={<TarotAnalyzer />} />
                                 <Route path="/diario" element={<DiarioCazador />} />
+                                <Route path="/caldo-app" element={<CaldoDragonApp />} />
+                                <Route path="/forja-mapas" element={<ForjaMapasApp />} />
                                 <Route path="/dm-sanctum" element={<DMSanctum />} />
                                 <Route path="/dm" element={<DMSanctum />} />
                               </Routes>

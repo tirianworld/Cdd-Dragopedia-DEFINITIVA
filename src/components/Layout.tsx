@@ -205,6 +205,10 @@ export function Layout({ children }: LayoutProps) {
       document.title = "Escriba de Tarot AI | Dragopedia";
     } else if (p === "/diario") {
       document.title = "Diario del Cazador | Dragopedia";
+    } else if (p === "/forja-mapas") {
+      document.title = "Forja de Mapas | Dragopedia";
+    } else if (p === "/caldo-app") {
+      document.title = "Caldo de Dragón App | Dragopedia";
     } else if (p === "/dm-sanctum" || p === "/dm") {
       document.title = "DM Sanctum | Dragopedia";
     }
@@ -885,22 +889,6 @@ export function Layout({ children }: LayoutProps) {
                           textKey="nav.menu.spellbook"
                           defaultValue={t("Libro de Hechizos")}
                           label="Menú Libro de Hechizos"
-                        />
-                      </Link>
-
-                      <Link
-                        to="/diario"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-medium uppercase tracking-[0.1em] rounded-lg transition-all ${
-                          location.pathname === "/diario" 
-                            ? "bg-primary/20 text-primary border border-primary/30" 
-                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
-                        }`}
-                      >
-                        <EditableText
-                          textKey="nav.menu.diario"
-                          defaultValue={t("Diario del Cazador")}
-                          label="Menú Diario Cazador"
                         />
                       </Link>
 

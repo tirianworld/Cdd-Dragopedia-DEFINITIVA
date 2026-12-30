@@ -204,6 +204,50 @@ function isCorruptedTruncatedList(articles: any[]): boolean {
   return false;
 }
 
+// Merge newly bundled seed articles (and newer updates) into any existing browser cache
+// so returning visitors on static deployments (caldodedragon.es) immediately see new articles!
+function mergeBundledSeedArticles(cached: WikiArticle[]): { merged: WikiArticle[]; changed: boolean } {
+  if (!Array.isArray(HARDCODED_ARTICLES) || HARDCODED_ARTICLES.length === 0) {
+    return { merged: cached, changed: false };
+  }
+  const bySlug = new Map<string, number>();
+  const byId = new Map<string, number>();
+  const merged = [...cached];
+  let changed = false;
+
+  merged.forEach((a, idx) => {
+    if (a?.slug) bySlug.set(a.slug.toLowerCase(), idx);
+    if (a?.id) byId.set(a.id.toLowerCase(), idx);
+  });
+
+  for (const seed of HARDCODED_ARTICLES) {
+    if (!seed) continue;
+    const slugKey = (seed.slug || "").toLowerCase();
+    const idKey = (seed.id || "").toLowerCase();
+    const existingIdx =
+      (slugKey && bySlug.has(slugKey) ? bySlug.get(slugKey) : undefined) ??
+      (idKey && byId.has(idKey) ? byId.get(idKey) : undefined);
+
+    if (existingIdx === undefined) {
+      merged.push(seed);
+      const newIdx = merged.length - 1;
+      if (slugKey) bySlug.set(slugKey, newIdx);
+      if (idKey) byId.set(idKey, newIdx);
+      changed = true;
+    } else {
+      const existing = merged[existingIdx];
+      const seedTs = Date.parse(seed.updated_date || seed.created_date || "") || 0;
+      const existTs = Date.parse(existing?.updated_date || existing?.created_date || "") || 0;
+      if (seedTs > existTs) {
+        merged[existingIdx] = seed;
+        changed = true;
+      }
+    }
+  }
+
+  return { merged, changed };
+}
+
 // Helper to get cached articles instantly with 100% full content
 export function getCachedArticles(): WikiArticle[] {
   const key = getCacheKey();
@@ -224,8 +268,12 @@ export function getCachedArticles(): WikiArticle[] {
             console.warn(`[syncArticles] Detectada caché antigua truncada (${parsed.length} artículos <= 500 caracteres). Purgando caché obsoleta para recargar contenido 100% completo.`);
             localStorage.removeItem(key);
           } else {
-            const normalized = applyDefaultArticleSubcategories(parsed);
+            const { merged, changed } = mergeBundledSeedArticles(parsed);
+            const normalized = applyDefaultArticleSubcategories(merged);
             memoryArticlesCache[key] = normalized;
+            if (changed) {
+              setCachedArticles(normalized);
+            }
             return normalized;
           }
         }

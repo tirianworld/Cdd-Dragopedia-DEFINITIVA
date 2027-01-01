@@ -61,7 +61,7 @@ function buildExcerpt(article, maxLen = 165) {
 
 function resolveOgImage(article) {
   const img = (article?.image_url || "").trim();
-  if (!img) return `${SITE_URL}/images/og/grafo-hub.png`;
+  if (!img) return `${SITE_URL}/images/og/preview-home.jpg`;
   if (img.startsWith("http://") || img.startsWith("https://")) return img;
   if (img.startsWith("/")) return `${SITE_URL}${img}`;
   return `${SITE_URL}/${img}`;
@@ -364,7 +364,7 @@ ${urls
     title: "Caldo de Dragón | Dracopedia",
     description: `Enciclopedia oficial del universo Caldo de Dragón (Dracopedia) con ${articles.length} artículos de lore, personajes, reinos, dragones, planos, hechizos y mapas interactivos.`,
     canonicalUrl: `${SITE_URL}/`,
-    ogImage: `${SITE_URL}/images/og/grafo-hub.png`,
+    ogImage: `${SITE_URL}/images/og/preview-home.jpg`,
     ogType: "website",
     jsonLd: {
       "@context": "https://schema.org",
@@ -470,11 +470,14 @@ ${urls
   </ul>
 </main>`;
 
+    const firstWithImg = catArts.find((a) => (a.image_url || "").trim());
+    const catOgImage = firstWithImg ? resolveOgImage(firstWithImg) : `${SITE_URL}/images/og/preview-home.jpg`;
+
     const catHtml = injectPageIntoTemplate(baseTemplate, {
       title: `${cat} | Caldo de Dragón`,
       description: `Explora los ${catArts.length} artículos de ${cat} en la Dracopedia de Caldo de Dragón.`,
       canonicalUrl: canonical,
-      ogImage: `${SITE_URL}/images/og/grafo-hub.png`,
+      ogImage: catOgImage,
       ogType: "website",
       jsonLd: {
         "@context": "https://schema.org",
@@ -497,6 +500,7 @@ ${urls
     {
       route: "mundo",
       title: "Explorar Mundo | Caldo de Dragón",
+      ogImage: `${SITE_URL}/images/og/preview-mundo.jpg`,
       description: `Atlas interactivo de Caldo de Dragón con ${maps.length} mapas explorables: Mundo Conocido, Kaliria, Aeros, Avalon, Svartalnheim, Drangleic y Planos Interiores.`,
       body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
   <h1>Explorar Mundo — Atlas de Caldo de Dragón</h1>
@@ -507,6 +511,7 @@ ${urls
     {
       route: "grafo",
       title: "Compendio de Grafos | Caldo de Dragón",
+      ogImage: `${SITE_URL}/images/og/preview-grafo.jpg`,
       description: "Atlas interactivos de cosmología de Caldo de Dragón: Magias Primordiales, Bóveda Celeste del Cosmos y Planos Interiores.",
       body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
   <h1>Compendio de Grafos — Caldo de Dragón</h1>
@@ -516,6 +521,17 @@ ${urls
     {
       route: "libro-de-hechizos",
       title: "Libro de Hechizos | Caldo de Dragón",
+      ogImage: `${SITE_URL}/images/og/preview-hechizos.jpg`,
+      description: "Grimorio arcano de Caldo de Dragón con conjuros filtrables por magia primordial, nivel y escuela.",
+      body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
+  <h1>Libro de Hechizos — Grimorio Arcano</h1>
+  <p>Catálogo interactivo de conjuros y hechizos de Caldo de Dragón.</p>
+</main>`,
+    },
+    {
+      route: "spellbook",
+      title: "Libro de Hechizos | Caldo de Dragón",
+      ogImage: `${SITE_URL}/images/og/preview-hechizos.jpg`,
       description: "Grimorio arcano de Caldo de Dragón con conjuros filtrables por magia primordial, nivel y escuela.",
       body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
   <h1>Libro de Hechizos — Grimorio Arcano</h1>
@@ -530,7 +546,7 @@ ${urls
       title: hub.title,
       description: hub.description,
       canonicalUrl: canonical,
-      ogImage: `${SITE_URL}/images/og/grafo-hub.png`,
+      ogImage: hub.ogImage || `${SITE_URL}/images/og/preview-home.jpg`,
       ogType: "website",
       jsonLd: {
         "@context": "https://schema.org",

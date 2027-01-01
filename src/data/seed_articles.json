@@ -1,5 +1,49 @@
 [
   {
+    "id": "art-cohryn-expedicion-moonhaven",
+    "title": "Cohryn",
+    "slug": "cohryn",
+    "category": "Expedición de Moonhaven",
+    "summary": "Clérigo misionero originario del pueblo de Dalmary y antiguo acólito de la Vicar Amelia en la Iglesia de la Sanación. Enviado al cumplir los 18 años para asistir a la Expedición de Moonhaven, robó el Orbe misterioso y quedó vinculado permanentemente a él.",
+    "content": "<h2>Origen y formación en Dalmary</h2>\n<p><strong>Cohryn</strong> es un joven <a href=\"/articulo/clerigos\">clérigo</a> misionero originario del pueblo de <strong>Dalmary</strong>. En su comunidad natal, el pueblo entero estudiaba en la <strong>Iglesia de la Sanación</strong> con el propósito común de encontrar una manera de sanar todo tipo de heridas y enfermedades.</p>\n<p>Siguiendo la tradición de Dalmary, Cohryn ingresó en la Iglesia de la Sanación a una temprana edad como acólito bajo la guía de su líder, la <strong>Vicar Amelia</strong>. A pesar de que algunos de los mayores del pueblo parecían profundamente obsesionados con la iglesia —hablando con fervor de rituales y encantamientos—, Cohryn mantuvo su dedicación y continuó estudiando hasta completar su preparación.</p>\n\n<h2>Primera misión y la Expedición de Moonhaven</h2>\n<p>Al cumplir su <strong>18.º cumpleaños</strong>, la <strong>Vicar Amelia</strong> le encomendó su primera misión fuera de Dalmary: acudir en ayuda de un grupo de aventureros, la <strong>Expedición de Moonhaven</strong>, para asistirlos en su cometido gracias a sus conocimientos curativos y su fe.</p>\n\n<h2>Vínculo con el Orbe misterioso</h2>\n<p>Durante las andanzas de la expedición, Cohryn fue quien robó el <strong><a href=\"/articulo/orbe-misterioso\">Orbe misterioso</a></strong>, un artefacto hallado en el <a href=\"/articulo/laberinto-de-cristales\">Laberinto de Cristales</a>. El acto de sustraerlo desencadenó una resonancia mágica que dejó al orbe <strong>vinculado permanentemente a él</strong>.</p>",
+    "image_url": "",
+    "infobox": {
+      "Clase": "Clérigo misionero",
+      "Origen": "Pueblo de Dalmary",
+      "Afiliación": "Expedición de Moonhaven · Iglesia de la Sanación",
+      "Mentora": "Vicar Amelia",
+      "Artefacto vinculado": "Orbe misterioso",
+      "Edad de partida": "18 años"
+    },
+    "tags": [
+      "Cohryn",
+      "Expedición de Moonhaven",
+      "Iglesia de la Sanación",
+      "Dalmary",
+      "Vicar Amelia",
+      "Clérigo",
+      "Orbe misterioso",
+      "Jugadores"
+    ],
+    "filters": {
+      "campaña": [
+        "En el Fin del Mundo"
+      ],
+      "continente": [
+        "Avalon"
+      ],
+      "plano": [
+        "Material"
+      ],
+      "criatura": [
+        "Humano"
+      ]
+    },
+    "is_featured": false,
+    "created_date": "2027-01-01T11:53:44.799466Z",
+    "updated_date": "2027-01-01T11:53:44.799466Z"
+  },
+  {
     "id": "rey-vendrick-el-humano",
     "slug": "rey-vendrick-el-humano",
     "title": "Rey Vendrick, el Humano",
@@ -1410,13 +1454,13 @@
     "slug": "orbe-misterioso",
     "title": "Orbe misterioso",
     "category": "Artefactos y Reliquias",
-    "summary": "Orbe de cristal del Laberinto de Cristales, sustraído por Corin de la expedición de Moonhaven y ahora ligado a su portador.",
-    "content": "<h2>Descripción</h2>\n<p>El <strong>Orbe misterioso</strong> es un artefacto de adamantita hallado en el interior del <a href=\"/laberinto-de-cristales\">Laberinto de Cristales</a>. Su superficie refleja la luz de forma hipnótica y parece contener una energía latente de <em>adamantita</em> que resuena con la magia de reflexión del propio laberinto.</p>\n<h2>Vínculo con Corin</h2>\n<p>El aventurero <strong>Corin</strong> logró apoderarse del orbe. El acto de robarlo provocó una resonancia mágica que vinculó permanentemente el artefacto a su portador, otorgándole una conexión sensorial con algo que desconoce- texto</p>",
+    "summary": "Orbe de cristal del Laberinto de Cristales, sustraído por Cohryn de la expedición de Moonhaven y ahora ligado a su portador.",
+    "content": "<h2>Descripción</h2>\n<p>El <strong>Orbe misterioso</strong> es un artefacto de adamantita hallado en el interior del <a href=\"/articulo/laberinto-de-cristales\">Laberinto de Cristales</a>. Su superficie refleja la luz de forma hipnótica y parece contener una energía latente de <em>adamantita</em> que resuena con la magia de reflexión del propio laberinto.</p>\n<h2>Vínculo con Cohryn</h2>\n<p>El aventurero <strong><a href=\"/articulo/cohryn\">Cohryn</a></strong> logró apoderarse del orbe. El acto de robarlo provocó una resonancia mágica que vinculó permanentemente el artefacto a su portador, otorgándole una conexión sensorial con algo que desconoce.</p>",
     "infobox": {},
     "timeline_markers": [],
     "timeline_order": [],
     "created_date": "2026-09-20T19:31:22.056Z",
-    "updated_date": "2026-12-30T12:10:18.167241+00:00",
+    "updated_date": "2027-01-01T11:53:44.799466Z",
     "image_url": "/images/uploads/orbe_de_adamantita-1790071058117_vg08v.png",
     "image_position_x": 50,
     "image_position_y": 50,
@@ -24552,7 +24596,7 @@
   },
   {
     "summary": "Ciudad humana y despensa agrícola y minera de Kaliria, gobernada por el rey Vendrick hasta que el complot del espejo y la Marca del Silencio la sumieron en el encierro perpetuo.",
-    "image_url": "https://static.wikia.nocookie.net/dark-souls/images/5/51/Drangleic.jpg/revision/latest?cb=20160716023031&path-prefix=es",
+    "image_url": "https://static.wikia.nocookie.net/caldo-de-dragon/images/1/1a/Drangleic.png/revision/latest?cb=20250712080642&path-prefix=es",
     "map_url": "/mundo#/map/6a341f5b734bd6279387d003",
     "infobox": {
       "Nombre": "Drangleic",
@@ -24597,7 +24641,7 @@
     "is_featured": false,
     "id": "6a1f3b22a75acb5079869efe",
     "created_date": "2026-06-02T20:20:50.484000",
-    "updated_date": "2026-12-31T16:16:45.689Z",
+    "updated_date": "2027-01-01T11:48:20.517Z",
     "created_by_id": "anonymous",
     "is_sample": false,
     "animation_frames": "{\"elements\":[{\"type\":\"ambient_particles\",\"color\":\"rgba(200, 200, 255, 0.2)\",\"base_x\":50,\"base_y\":30,\"width\":100,\"height\":50,\"frames\":[{\"offset_x\":-2,\"offset_y\":0,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":0},{\"offset_x\":-1.5,\"offset_y\":-0.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":3.33},{\"offset_x\":-1,\"offset_y\":-1,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":-0.5,\"offset_y\":-1.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":-2,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":13.33},{\"offset_x\":0.5,\"offset_y\":-2.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":16.67},{\"offset_x\":1,\"offset_y\":-3,\"opacity\":0.2,\"scale\":0.8,\"rotate\":0,\"custom_value\":20},{\"offset_x\":1.5,\"offset_y\":-3.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":23.33},{\"offset_x\":2,\"offset_y\":-4,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":26.67},{\"offset_x\":1.5,\"offset_y\":-4.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":30},{\"offset_x\":1,\"offset_y\":-5,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":0.5,\"offset_y\":-5.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":36.67},{\"offset_x\":0,\"offset_y\":-6,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":40},{\"offset_x\":-0.5,\"offset_y\":-6.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":43.33},{\"offset_x\":-1,\"offset_y\":-7,\"opacity\":0.2,\"scale\":0.8,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":-1.5,\"offset_y\":-7.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":50},{\"offset_x\":-2,\"offset_y\":-8,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":53.33},{\"offset_x\":-1.5,\"offset_y\":-8.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":56.67},{\"offset_x\":-1,\"offset_y\":-9,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":60},{\"offset_x\":-0.5,\"offset_y\":-9.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":63.33},{\"offset_x\":0,\"offset_y\":-10,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":66.67},{\"offset_x\":0.5,\"offset_y\":-10.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":70},{\"offset_x\":1,\"offset_y\":-11,\"opacity\":0.2,\"scale\":0.8,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":1.5,\"offset_y\":-11.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":76.67},{\"offset_x\":2,\"offset_y\":-12,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":80},{\"offset_x\":1.5,\"offset_y\":-12.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":83.33},{\"offset_x\":1,\"offset_y\":-13,\"opacity\":0.8,\"scale\":1.2,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":0.5,\"offset_y\":-13.5,\"opacity\":0.65,\"scale\":1.1,\"rotate\":0,\"custom_value\":90},{\"offset_x\":0,\"offset_y\":-14,\"opacity\":0.5,\"scale\":1,\"rotate\":0,\"custom_value\":93.33},{\"offset_x\":-0.5,\"offset_y\":-14.5,\"opacity\":0.35,\"scale\":0.9,\"rotate\":0,\"custom_value\":96.67}]},{\"type\":\"glow_pulse\",\"color\":\"rgba(255, 180, 80, 0.5)\",\"base_x\":70,\"base_y\":60,\"width\":5,\"height\":5,\"frames\":[{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":0},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":3.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":10},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":13.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":16.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":20},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":23.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":26.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":30},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":36.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":40},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":43.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":50},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":53.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":56.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":60},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":63.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":66.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":70},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":76.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.6,\"scale\":0.9,\"rotate\":0,\"custom_value\":80},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.7,\"scale\":0.95,\"rotate\":0,\"custom_value\":83.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":90},{\"offset_x\":0,\"offset_y\":0,\"opacity\":1,\"scale\":1.1,\"rotate\":0,\"custom_value\":93.33},{\"offset_x\":0,\"offset_y\":0,\"opacity\":0.9,\"scale\":1.05,\"rotate\":0,\"custom_value\":96.67}]},{\"type\":\"flying_animal\",\"color\":\"rgba(30, 30, 30, 0.8)\",\"base_x\":20,\"base_y\":40,\"width\":20,\"height\":10,\"frames\":[{\"offset_x\":0,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":0},{\"offset_x\":2,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":3.33},{\"offset_x\":4,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":6.67},{\"offset_x\":6,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":10},{\"offset_x\":8,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":13.33},{\"offset_x\":10,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":16.67},{\"offset_x\":12,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":20},{\"offset_x\":14,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":23.33},{\"offset_x\":16,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":26.67},{\"offset_x\":18,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":30},{\"offset_x\":20,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":33.33},{\"offset_x\":22,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":36.67},{\"offset_x\":24,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":40},{\"offset_x\":26,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":43.33},{\"offset_x\":28,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":46.67},{\"offset_x\":30,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":50},{\"offset_x\":32,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":53.33},{\"offset_x\":34,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":56.67},{\"offset_x\":36,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":60},{\"offset_x\":38,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":63.33},{\"offset_x\":40,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":66.67},{\"offset_x\":42,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":70},{\"offset_x\":44,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":73.33},{\"offset_x\":46,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":76.67},{\"offset_x\":48,\"offset_y\":-0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":-5,\"custom_value\":80},{\"offset_x\":50,\"offset_y\":-0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":-3,\"custom_value\":83.33},{\"offset_x\":52,\"offset_y\":0,\"opacity\":0.8,\"scale\":1,\"rotate\":0,\"custom_value\":86.67},{\"offset_x\":54,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":90},{\"offset_x\":56,\"offset_y\":0.5,\"opacity\":0.8,\"scale\":1,\"rotate\":5,\"custom_value\":93.33},{\"offset_x\":58,\"offset_y\":0.3,\"opacity\":0.8,\"scale\":1,\"rotate\":3,\"custom_value\":96.67}]}]}",

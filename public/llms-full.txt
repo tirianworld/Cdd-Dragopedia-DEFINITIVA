@@ -1,7 +1,7 @@
 # Caldo de Dragón — Dracopedia (Compendio Completo)
 Fuente oficial: https://caldodedragon.es/
 Actualizado: 2027-01-01
-Total de artículos: 307
+Total de artículos: 308
 
 ---
 
@@ -871,15 +871,15 @@ Máscara de Purga
 - Categoría: Artefactos y Reliquias
 - URL: https://caldodedragon.es/articulo/orbe-misterioso
 
-Orbe de cristal del Laberinto de Cristales, sustraído por Corin de la expedición de Moonhaven y ahora ligado a su portador.
+Orbe de cristal del Laberinto de Cristales, sustraído por Cohryn de la expedición de Moonhaven y ahora ligado a su portador.
 
 Descripción
 
  El Orbe misterioso es un artefacto de adamantita hallado en el interior del Laberinto de Cristales . Su superficie refleja la luz de forma hipnótica y parece contener una energía latente de adamantita que resuena con la magia de reflexión del propio laberinto.
 
- Vínculo con Corin
+ Vínculo con Cohryn
 
- El aventurero Corin logró apoderarse del orbe. El acto de robarlo provocó una resonancia mágica que vinculó permanentemente el artefacto a su portador, otorgándole una conexión sensorial con algo que desconoce- texto
+ El aventurero Cohryn logró apoderarse del orbe. El acto de robarlo provocó una resonancia mágica que vinculó permanentemente el artefacto a su portador, otorgándole una conexión sensorial con algo que desconoce.
 
 ---
 
@@ -5464,6 +5464,29 @@ Descripción
  Competencia Gastronómica: Certamen entre cocineros locales con ingredientes mágicos de la región.
 
  Danza de las Estaciones: Coreografía que representa el ciclo de las estaciones y el flujo mágico del tiempo.
+
+---
+
+## Cohryn
+- Categoría: Expedición de Moonhaven
+- URL: https://caldodedragon.es/articulo/cohryn
+- Ficha: Clase: Clérigo misionero | Origen: Pueblo de Dalmary | Afiliación: Expedición de Moonhaven · Iglesia de la Sanación | Mentora: Vicar Amelia | Artefacto vinculado: Orbe misterioso | Edad de partida: 18 años
+
+Clérigo misionero originario del pueblo de Dalmary y antiguo acólito de la Vicar Amelia en la Iglesia de la Sanación. Enviado al cumplir los 18 años para asistir a la Expedición de Moonhaven, robó el Orbe misterioso y quedó vinculado permanentemente a él.
+
+Origen y formación en Dalmary
+
+ Cohryn es un joven clérigo misionero originario del pueblo de Dalmary . En su comunidad natal, el pueblo entero estudiaba en la Iglesia de la Sanación con el propósito común de encontrar una manera de sanar todo tipo de heridas y enfermedades.
+
+ Siguiendo la tradición de Dalmary, Cohryn ingresó en la Iglesia de la Sanación a una temprana edad como acólito bajo la guía de su líder, la Vicar Amelia . A pesar de que algunos de los mayores del pueblo parecían profundamente obsesionados con la iglesia —hablando con fervor de rituales y encantamientos—, Cohryn mantuvo su dedicación y continuó estudiando hasta completar su preparación.
+
+ Primera misión y la Expedición de Moonhaven
+
+ Al cumplir su 18.º cumpleaños , la Vicar Amelia le encomendó su primera misión fuera de Dalmary: acudir en ayuda de un grupo de aventureros, la Expedición de Moonhaven , para asistirlos en su cometido gracias a sus conocimientos curativos y su fe.
+
+ Vínculo con el Orbe misterioso
+
+ Durante las andanzas de la expedición, Cohryn fue quien robó el Orbe misterioso , un artefacto hallado en el Laberinto de Cristales . El acto de sustraerlo desencadenó una resonancia mágica que dejó al orbe vinculado permanentemente a él .
 
 ---
 

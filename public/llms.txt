@@ -8,7 +8,7 @@
 - Libro de Hechizos: https://caldodedragon.es/libro-de-hechizos
 - Compendio completo en texto plano para IAs: https://caldodedragon.es/llms-full.txt
 - Sitemap XML: https://caldodedragon.es/sitemap.xml
-- Total de artículos indexados: 307
+- Total de artículos indexados: 308
 
 ## Antiguos (2)
 - [El Maestro](https://caldodedragon.es/articulo/el-maestro-db608e): Entidad antigua y ominosa cuyo nombre resuena como un susurro temido en cada rincón de Kaliria, capaz de silenciar incluso a los más sabios.
@@ -39,7 +39,7 @@
 - [Grimorios de Faustus](https://caldodedragon.es/articulo/grimorios-de-faustus): Libros mágicos que contienen el secreto para traer de vuelta a los seres queridos de Limeyr.
 - [La Corona del Apocalipsis](https://caldodedragon.es/articulo/la-corona-del-apocalipsis): La Corona del Apocalipsis es un artefacto legendario que contiene y controla el poder de las cuatro Bestias del Apocalipsis.
 - [Máscara de Purga](https://caldodedragon.es/articulo/mascara-de-purga): Una máscara alquímica que otorga inmunidad a enfermedades y venenos inhalados.
-- [Orbe misterioso](https://caldodedragon.es/articulo/orbe-misterioso): Orbe de cristal del Laberinto de Cristales, sustraído por Corin de la expedición de Moonhaven y ahora ligado a su portador.
+- [Orbe misterioso](https://caldodedragon.es/articulo/orbe-misterioso): Orbe de cristal del Laberinto de Cristales, sustraído por Cohryn de la expedición de Moonhaven y ahora ligado a su portador.
 - [Parásito de Cobre](https://caldodedragon.es/articulo/parasito-de-cobre): Un parásito de cobre que se adhiere al cuerpo y otorga resistencia a daño de veneno y ácido.
 - [Tótems](https://caldodedragon.es/articulo/totems): Estructuras mágicas invocadas por los chamanes que otorgan buffs, debuffs o protección a los aliados en un área específica. Su poder varía según el…
 
@@ -148,6 +148,9 @@
 - [Feria de Makai](https://caldodedragon.es/articulo/feria-de-makai): La Feria de Makai, celebración anual de la ciudad en honor al ciclo lunar, fusiona tradiciones tiefling, rituales espirituales y festines populares.…
 - [La Era de Los Dioses](https://caldodedragon.es/articulo/la-era-de-los-dioses): La Era de los Dioses marcó el origen de Aeros, cuando los dioses otorgaron libre albedrío y magia abundante, pero el creciente poder mortal provocó…
 - [Nator](https://caldodedragon.es/articulo/nator): Festividad anual de Drangleic conocida como la Fiesta de la Naturaleza, que celebra la abundancia de la tierra y la armonía mágica de la ciudad.
+
+## Expedición de Moonhaven (1)
+- [Cohryn](https://caldodedragon.es/articulo/cohryn): Clérigo misionero originario del pueblo de Dalmary y antiguo acólito de la Vicar Amelia en la Iglesia de la Sanación. Enviado al cumplir los 18 años…
 
 ## Gastronomía y Consumibles (2)
 - [Estofado de Catarina](https://caldodedragon.es/articulo/estofado-de-catarina): Célebre manjar de la ciudad de Catarina ofrecido por Siegbert en Drangleic, tan delicioso que restaura todos los puntos de vida.

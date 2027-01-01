@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate, Link, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { WikiArticle, WikiCategory, TimelineMarker, GalleryItem } from "../types";
 import { mergeCategories, getAllArticleCategories } from "../utils/categoryHelper";
 import { useCategories } from "../context/CategoryContext";
@@ -1280,7 +1281,7 @@ export function ArticleEditor() {
             <span>Volver</span>
           </button>
           <div className="text-[11px] font-mono text-muted-foreground hidden sm:flex items-center gap-1.5 truncate">
-            <span>Dragopedia</span>
+            <span>Dracopedia</span>
             <span className="opacity-40">/</span>
             <span className="text-primary font-semibold uppercase tracking-wider text-[10px]">
               {isEditMode ? "Modo de Edición" : "Nuevo Artículo"}
@@ -1538,7 +1539,15 @@ export function ArticleEditor() {
               </div>
 
               {/* Copiloto en Vivo Bar (collapsed by default for clean focus) */}
+              <AnimatePresence initial={false}>
               {showCopilotBar && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
               <div className="p-2.5 bg-secondary/40 border border-border/80 rounded-lg flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-[10px] font-bold">
@@ -1613,7 +1622,7 @@ export function ArticleEditor() {
                     onClick={handleAutoCrossLinkLore}
                     disabled={copilotLoading}
                     className="px-2.5 py-1 bg-primary/20 hover:bg-primary/30 border border-primary/50 text-primary text-[10px] font-bold rounded-md transition-all flex items-center gap-1 shadow-sm disabled:opacity-50"
-                    title="Auto-enlazar menciones de artículos de Dragopedia"
+                    title="Auto-enlazar menciones de artículos de Dracopedia"
                   >
                     <Link2 className="h-3 w-3" />
                     <span>Auto-enlazar Lore</span>
@@ -1650,7 +1659,9 @@ export function ArticleEditor() {
                   </div>
                 )}
               </div>
+              </motion.div>
               )}
+              </AnimatePresence>
 
               {editorTab === "code" ? (
                 <div className="space-y-0">
@@ -2927,7 +2938,15 @@ export function ArticleEditor() {
               </div>
             </button>
 
+            <AnimatePresence initial={false}>
             {showRelatedPanel && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
               <div className="mt-3 pt-3 border-t border-border/40 space-y-2.5">
                 <input
                   type="text"
@@ -2961,7 +2980,9 @@ export function ArticleEditor() {
                     })}
                 </div>
               </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </section>
 
           {/* Bestiary monsters (collapsible) */}
@@ -2983,7 +3004,15 @@ export function ArticleEditor() {
               </div>
             </button>
 
+            <AnimatePresence initial={false}>
             {showBestiaryPanel && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
             <div className="mt-3 pt-3 border-t border-border/40 space-y-3">
               <div className="flex justify-end">
                 <button
@@ -3104,7 +3133,9 @@ export function ArticleEditor() {
               )}
             </div>
             </div>
+            </motion.div>
             )}
+            </AnimatePresence>
           </section>
 
           {/* Spellbook Spells (Libro de Hechizos) Section — collapsible */}
@@ -3126,7 +3157,15 @@ export function ArticleEditor() {
               </div>
             </button>
 
+            <AnimatePresence initial={false}>
             {showSpellsPanel && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
             <div className="mt-3 pt-3 border-t border-border/40 space-y-3">
               <div className="flex justify-end">
                 <button
@@ -3281,7 +3320,9 @@ export function ArticleEditor() {
               )}
             </div>
             </div>
+            </motion.div>
             )}
+            </AnimatePresence>
           </section>
 
           {/* Backup History */}
@@ -4125,7 +4166,7 @@ export function ArticleEditor() {
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-foreground">Auditoría de Coherencia de Lore (Tarot AI)</h3>
-                  <p className="text-[11px] text-muted-foreground">Verificación contra todos los tomos y cronologías de Dragopedia</p>
+                  <p className="text-[11px] text-muted-foreground">Verificación contra todos los tomos y cronologías de Dracopedia</p>
                 </div>
               </div>
               <button
@@ -4208,7 +4249,7 @@ export function ArticleEditor() {
 
             <div className="p-3.5 border-t border-border bg-secondary/20 flex items-center justify-between">
               <span className="text-[11px] text-muted-foreground">
-                Dragopedia Guardián de Lore v2.5
+                Dracopedia Guardián de Lore v2.5
               </span>
               <button
                 type="button"

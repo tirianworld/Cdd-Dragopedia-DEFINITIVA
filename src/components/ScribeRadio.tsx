@@ -1134,388 +1134,302 @@ export function ScribeRadio() {
 
   const currentFranchiseColor = currentTrack.color;
 
+  const activeFranchise = FRANCHISES.find((f) => f.id === selectedFranchiseId);
+
   return (
     <div className="fixed bottom-5 left-4 lg:left-[260px] z-40 font-sans select-none pointer-events-auto">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 15, scale: 0.95 }}
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 15, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="mb-3 w-[420px] max-w-[calc(100vw-2rem)] lg:max-w-[calc(100vw-18rem)] bg-card/95 border border-border/80 rounded-2xl shadow-2xl shadow-black/80 overflow-hidden backdrop-blur-xl flex flex-col max-h-[85vh]"
+            exit={{ opacity: 0, y: 14, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className="mb-3 w-[360px] max-w-[calc(100vw-2rem)] lg:max-w-[calc(100vw-18rem)] relative bg-gradient-to-b from-[#0b101c]/96 to-[#070a12]/98 border border-white/[0.09] rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.78)] overflow-hidden backdrop-blur-2xl flex flex-col max-h-[78vh]"
           >
-            {/* Header */}
-            <div className="p-3 bg-secondary/40 border-b border-border/60 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-primary/10 border border-primary/20 text-primary">
-                  <Radio className="h-4 w-4 animate-pulse" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <h4 className="text-[12px] font-bold text-foreground tracking-wider uppercase">
-                      Sintonizador Épico
-                    </h4>
-                    <span className="text-[9px] px-1.5 py-0.2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded font-mono font-medium">
-                      70 OST Oficiales
+            {/* Subtle top hairline colored by active franchise */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[1px] transition-all duration-500"
+              style={{
+                background: `linear-gradient(90deg, transparent, ${currentFranchiseColor}aa, transparent)`,
+              }}
+            />
+
+            {/* Minimalist Header */}
+            <div className="px-4 py-3 border-b border-white/[0.07] flex items-center justify-between shrink-0">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-primary/90 font-semibold">
+                    Audio · 70 OST
+                  </span>
+                  {isPlaying && !isConnecting && (
+                    <span className="inline-flex items-end gap-[2px] h-2.5" aria-hidden="true">
+                      <span className="w-[2px] rounded-full" style={{ backgroundColor: currentFranchiseColor, animation: "pulseMusic 0.65s ease-in-out infinite" }} />
+                      <span className="w-[2px] rounded-full" style={{ backgroundColor: currentFranchiseColor, animation: "pulseMusic 0.45s ease-in-out infinite 0.15s" }} />
+                      <span className="w-[2px] rounded-full" style={{ backgroundColor: currentFranchiseColor, animation: "pulseMusic 0.75s ease-in-out infinite 0.3s" }} />
                     </span>
-                    {isFranchiseShuffle && (
-                      <span className="text-[9px] px-1.5 py-0.2 bg-primary/10 text-primary border border-primary/20 rounded font-sans font-medium flex items-center gap-1">
-                        <Shuffle className="h-2.5 w-2.5" /> Aleatorio activo
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[10px] text-muted-foreground">
-                    7 universos legendarios con alternancia inteligente de franquicia
-                  </p>
+                  )}
                 </div>
+                <h4 className="font-heading text-sm font-bold text-foreground tracking-[0.08em] uppercase mt-0.5">
+                  Sintonizador Épico
+                </h4>
               </div>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+                className="w-7 h-7 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 title="Minimizar sintonizador"
               >
-                <ChevronDown className="h-4 w-4" />
+                <ChevronDown className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            {/* Franchise Selection Tabs */}
-            <div className="p-2 border-b border-border/40 bg-background/50 flex gap-1 overflow-x-auto no-scrollbar shrink-0">
+            {/* Now Playing + Integrated Transport Controls */}
+            <div className="px-4 py-3.5 border-b border-white/[0.06] bg-white/[0.015] space-y-3 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`h-10 w-10 rounded-full border border-white/[0.12] flex items-center justify-center bg-[#05080f] shrink-0 ${
+                    isPlaying && !isConnecting ? "animate-spin" : ""
+                  }`}
+                  style={{ animationDuration: "6s" }}
+                >
+                  <Disc className="h-5 w-5" style={{ color: currentFranchiseColor }} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h5 className="text-xs font-semibold text-foreground truncate leading-snug">
+                    {currentTrack.title}
+                  </h5>
+                  <p className="text-[10.5px] text-muted-foreground truncate mt-0.5">
+                    <span style={{ color: currentFranchiseColor }} className="font-medium">
+                      {currentTrack.franchise}
+                    </span>
+                    <span className="mx-1.5 opacity-40">·</span>
+                    <span>{currentTrack.composer}</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Transport & Volume Row */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={handlePrevTrack}
+                    className="w-7 h-7 rounded-lg hover:bg-white/[0.07] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    title="Pista anterior"
+                  >
+                    <SkipBack className="h-3.5 w-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    className="h-8 w-8 rounded-full flex items-center justify-center transition-all bg-primary hover:bg-primary/90 text-primary-foreground shrink-0 shadow-md shadow-primary/20 active:scale-95 cursor-pointer"
+                    title={isPlaying ? "Pausar" : "Reproducir"}
+                  >
+                    {isConnecting ? (
+                      <div className="h-3.5 w-3.5 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
+                    ) : isPlaying ? (
+                      <Pause className="h-3.5 w-3.5 fill-primary-foreground" />
+                    ) : (
+                      <Play className="h-3.5 w-3.5 fill-primary-foreground translate-x-[1px]" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleNextTrack}
+                    className="w-7 h-7 rounded-lg hover:bg-white/[0.07] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    title="Siguiente pista"
+                  >
+                    <SkipForward className="h-3.5 w-3.5" />
+                  </button>
+
+                  <div className="h-3.5 w-px bg-white/[0.08] mx-1" />
+
+                  <button
+                    type="button"
+                    onClick={() => setIsFranchiseShuffle(!isFranchiseShuffle)}
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                      isFranchiseShuffle
+                        ? "bg-primary/15 text-primary border border-primary/35"
+                        : "hover:bg-white/[0.07] text-muted-foreground hover:text-foreground border border-transparent"
+                    }`}
+                    title={isFranchiseShuffle ? "Aleatorio activo" : "Modo secuencial"}
+                  >
+                    <Shuffle className="h-3 w-3" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsLoopingSingle(!isLoopingSingle)}
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                      isLoopingSingle
+                        ? "bg-primary/15 text-primary border border-primary/35"
+                        : "hover:bg-white/[0.07] text-muted-foreground hover:text-foreground border border-transparent"
+                    }`}
+                    title={isLoopingSingle ? "Repetir pista activo" : "Continuar lista"}
+                  >
+                    <Repeat className="h-3 w-3" />
+                  </button>
+                </div>
+
+                {/* Volume Control */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsMuted(!isMuted)}
+                    className="w-6 h-6 rounded-md hover:bg-white/[0.07] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    title={isMuted ? "Quitar silencio" : "Silenciar"}
+                  >
+                    {isMuted || volume === 0 ? (
+                      <VolumeX className="h-3.5 w-3.5 text-rose-400" />
+                    ) : volume < 0.3 ? (
+                      <Volume1 className="h-3.5 w-3.5" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" />
+                    )}
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value={isMuted ? 0 : volume}
+                    onChange={(e) => {
+                      setVolume(parseFloat(e.target.value));
+                      setIsMuted(false);
+                    }}
+                    className="w-16 h-1 bg-white/[0.12] rounded-full appearance-none cursor-pointer accent-primary focus:outline-none"
+                  />
+                  <span className="text-[10px] font-mono text-muted-foreground w-7 text-right tabular-nums">
+                    {Math.round((isMuted ? 0 : volume) * 100)}%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Franchise Tabs (clean horizontal strip with layoutId) */}
+            <div className="px-2.5 py-2 border-b border-white/[0.06] flex gap-1 overflow-x-auto no-scrollbar shrink-0">
               {FRANCHISES.map((franchise) => {
                 const isSelected = selectedFranchiseId === franchise.id;
-                const Icon = franchise.icon;
                 const isCurrentPlayingFranchise = currentTrack.franchiseId === franchise.id;
                 return (
                   <button
                     key={franchise.id}
+                    type="button"
                     onClick={() => setSelectedFranchiseId(franchise.id)}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all flex items-center gap-1.5 shrink-0 relative ${
+                    className={`relative px-2.5 py-1 rounded-lg text-[10.5px] font-medium transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer ${
                       isSelected
-                        ? "bg-secondary text-foreground shadow-sm border border-border"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/40 border border-transparent"
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <Icon 
-                      className="h-3.5 w-3.5" 
-                      style={{ color: isSelected || isCurrentPlayingFranchise ? franchise.color : "currentColor" }} 
-                    />
-                    <span>{franchise.shortName}</span>
-                    {isCurrentPlayingFranchise && isPlaying && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+                    {isSelected && (
+                      <motion.span
+                        layoutId="radio-franchise-tab"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-lg bg-white/[0.07] border border-white/[0.12] pointer-events-none"
+                      />
                     )}
+                    <span
+                      className="relative z-10 w-1.5 h-1.5 rounded-full shrink-0"
+                      style={{
+                        backgroundColor: franchise.color,
+                        opacity: isSelected || isCurrentPlayingFranchise ? 1 : 0.45,
+                      }}
+                    />
+                    <span className="relative z-10">{franchise.shortName}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Scrollable Body */}
-            <div className="p-3.5 space-y-3.5 overflow-y-auto flex-1">
-              {/* Now Playing Widget */}
-              <div className="relative p-3 rounded-xl bg-secondary/30 border border-border/50 overflow-hidden flex items-center gap-3">
-                {/* Colored background glow */}
-                <div 
-                  className="absolute inset-0 opacity-10 blur-xl transition-all duration-500 pointer-events-none" 
-                  style={{ backgroundColor: currentFranchiseColor }}
-                />
-
-                {/* Spinning vinyl disk */}
-                <div className="relative shrink-0">
-                  <div 
-                    className={`h-12 w-12 rounded-full border border-border/70 flex items-center justify-center bg-zinc-950 transition-all duration-1000 ${
-                      isPlaying && !isConnecting ? "animate-spin" : ""
-                    }`}
-                    style={{ animationDuration: "5s" }}
-                  >
-                    <Disc className="h-6 w-6 text-muted-foreground/70" />
-                    <div className="absolute h-2.5 w-2.5 rounded-full bg-zinc-800 border border-zinc-600" />
-                  </div>
-                  {isPlaying && !isConnecting && (
-                    <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: currentFranchiseColor }}></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3" style={{ backgroundColor: currentFranchiseColor }}></span>
-                    </span>
-                  )}
-                </div>
-
-                {/* Track Details */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <span 
-                      className="inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded transition-all duration-500"
-                      style={{ backgroundColor: `${currentFranchiseColor}20`, color: currentFranchiseColor }}
-                    >
-                      {currentTrack.franchise}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground/70 truncate">
-                      {currentTrack.composer}
-                    </span>
-                  </div>
-                  <h5 className="text-[12px] font-semibold text-foreground truncate">
-                    {currentTrack.title}
-                  </h5>
-                  <p className="text-[10px] text-muted-foreground truncate">
-                    {currentTrack.style}
-                  </p>
-                </div>
+            {/* Clean Tracklist */}
+            <div className="p-2.5 overflow-y-auto flex-1 space-y-1.5">
+              <div className="flex items-center justify-between px-1.5 pb-1">
+                <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+                  {activeFranchise?.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleShuffleFranchise(selectedFranchiseId)}
+                  className="text-[10px] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"
+                  title="Barajar esta franquicia"
+                >
+                  <Shuffle className="h-2.5 w-2.5" />
+                  <span>Barajar ({franchiseTracks.length})</span>
+                </button>
               </div>
 
-              {/* Franchise Playlist (Tracks for the active franchise tab) */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between px-0.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 flex items-center gap-1.5">
-                    <Music className="h-3 w-3" style={{ color: FRANCHISES.find(f => f.id === selectedFranchiseId)?.color }} />
-                    Canciones de {FRANCHISES.find(f => f.id === selectedFranchiseId)?.name}
-                  </span>
-                  
-                  {/* Quick Shuffle Franchise Button */}
-                  <button
-                    onClick={() => handleShuffleFranchise(selectedFranchiseId)}
-                    className="text-[10px] px-2 py-0.5 rounded-md border border-border/60 hover:bg-secondary/70 text-muted-foreground hover:text-foreground transition-all flex items-center gap-1"
-                    title={`Reproducir aleatoriamente canciones de ${FRANCHISES.find(f => f.id === selectedFranchiseId)?.name}`}
-                  >
-                    <Shuffle className="h-2.5 w-2.5" />
-                    <span>Barajar ({franchiseTracks.length})</span>
-                  </button>
-                </div>
-
-                <div className="space-y-1 max-h-56 overflow-y-auto pr-0.5">
-                  {franchiseTracks.map((track, i) => {
-                    const isSelected = currentTrack.id === track.id;
-                    return (
-                      <button
-                        key={track.id}
-                        onClick={() => handleSelectTrack(track.id)}
-                        className={`w-full p-2 rounded-xl text-left border transition-all flex items-center justify-between gap-2.5 relative overflow-hidden ${
-                          isSelected 
-                            ? "border-primary/50 bg-primary/10 text-foreground shadow-sm" 
-                            : "border-border/40 hover:border-border/80 hover:bg-secondary/40 text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          {/* Track Number / Playing indicator */}
-                          <div 
-                            className={`h-6 w-6 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 transition-colors ${
-                              isSelected 
-                                ? "bg-primary text-primary-foreground" 
-                                : "bg-secondary/80 text-muted-foreground"
-                            }`}
-                          >
-                            {isSelected && isPlaying ? (
-                              <Music className="h-3 w-3 animate-bounce" />
-                            ) : (
-                              <span>{i + 1}</span>
-                            )}
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <h6 className="text-[11px] font-semibold truncate leading-snug">
-                              {track.title}
-                            </h6>
-                            <p className="text-[9px] opacity-75 truncate">
-                              {track.style}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Status Icon */}
-                        {isSelected && (
-                          <div 
-                            className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shrink-0"
-                            style={{ backgroundColor: `${track.color}25`, color: track.color }}
-                          >
-                            {isPlaying ? "En Vivo" : "Pausado"}
-                          </div>
-                        )}
-
-                        {/* Active bar */}
-                        {isSelected && (
-                          <div 
-                            className="absolute bottom-0 left-0 right-0 h-0.5" 
-                            style={{ backgroundColor: track.color }}
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Audio Controls */}
-              <div className="pt-2 border-t border-border/40 space-y-2.5">
-                {/* Primary Player Buttons */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    {/* Previous Track */}
+              <div className="space-y-0.5 max-h-52 overflow-y-auto pr-0.5">
+                {franchiseTracks.map((track, i) => {
+                  const isSelected = currentTrack.id === track.id;
+                  return (
                     <button
-                      onClick={handlePrevTrack}
-                      className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                      title="Pista anterior (historial)"
-                    >
-                      <SkipBack className="h-4 w-4" />
-                    </button>
-
-                    {/* Play / Pause */}
-                    <button
-                      onClick={togglePlay}
-                      className="h-9 w-9 rounded-xl flex items-center justify-center transition-all bg-primary hover:bg-primary/90 text-primary-foreground shrink-0 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95"
-                      title={isPlaying ? "Pausar música" : "Reproducir música"}
-                    >
-                      {isConnecting ? (
-                        <div className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
-                      ) : isPlaying ? (
-                        <Pause className="h-4 w-4 fill-primary-foreground" />
-                      ) : (
-                        <Play className="h-4 w-4 fill-primary-foreground translate-x-0.5" />
-                      )}
-                    </button>
-
-                    {/* Next Track */}
-                    <button
-                      onClick={handleNextTrack}
-                      className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                      title={isFranchiseShuffle ? "Siguiente pista aleatoria de la franquicia" : "Siguiente pista"}
-                    >
-                      <SkipForward className="h-4 w-4" />
-                    </button>
-
-                    {/* Random Franchise Toggle (Requested Feature) */}
-                    <button
-                      onClick={() => setIsFranchiseShuffle(!isFranchiseShuffle)}
-                      className={`p-1.5 rounded-lg transition-colors flex items-center gap-1 ${
-                        isFranchiseShuffle 
-                          ? "bg-primary/20 text-primary border border-primary/30" 
-                          : "hover:bg-secondary text-muted-foreground hover:text-foreground border border-transparent"
+                      key={track.id}
+                      type="button"
+                      onClick={() => handleSelectTrack(track.id)}
+                      className={`w-full px-2.5 py-1.5 rounded-lg text-left transition-colors flex items-center justify-between gap-2.5 cursor-pointer ${
+                        isSelected
+                          ? "bg-white/[0.07] text-foreground"
+                          : "hover:bg-white/[0.035] text-muted-foreground hover:text-foreground"
                       }`}
-                      title={isFranchiseShuffle ? "Modo aleatorio en franquicia: ACTIVO (alterna al azar entre canciones del mismo universo)" : "Modo aleatorio: DESACTIVADO (modo secuencial)"}
                     >
-                      <Shuffle className="h-3.5 w-3.5" />
-                    </button>
-
-                    {/* Loop Single Track Toggle */}
-                    <button
-                      onClick={() => setIsLoopingSingle(!isLoopingSingle)}
-                      className={`p-1.5 rounded-lg transition-colors ${
-                        isLoopingSingle 
-                          ? "bg-primary/20 text-primary border border-primary/30" 
-                          : "hover:bg-secondary text-muted-foreground hover:text-foreground border border-transparent"
-                      }`}
-                      title={isLoopingSingle ? "Repetir canción actual (Bucle activo)" : "Continuar reproducción"}
-                    >
-                      <Repeat className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-
-                  {/* Volume Slider Section */}
-                  <div className="flex items-center gap-2 max-w-[140px] flex-1 justify-end">
-                    <button
-                      onClick={() => setIsMuted(!isMuted)}
-                      className="p-1 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                      title={isMuted ? "Quitar silencio" : "Silenciar"}
-                    >
-                      {isMuted || volume === 0 ? (
-                        <VolumeX className="h-4 w-4 text-red-400" />
-                      ) : volume < 0.3 ? (
-                        <Volume1 className="h-4 w-4" />
-                      ) : (
-                        <Volume2 className="h-4 w-4" />
-                      )}
-                    </button>
-                    <input
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.05"
-                      value={isMuted ? 0 : volume}
-                      onChange={(e) => {
-                        setVolume(parseFloat(e.target.value));
-                        setIsMuted(false);
-                      }}
-                      className="w-16 h-1 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary focus:outline-none"
-                    />
-                    <span className="text-[10px] font-mono text-muted-foreground w-6 text-right">
-                      {Math.round((isMuted ? 0 : volume) * 100)}%
-                    </span>
-                  </div>
-                </div>
-
-                {/* Animated Equalizer Visualizer & Description */}
-                <div className="p-2 bg-secondary/20 rounded-xl border border-border/30">
-                  {isPlaying && !isConnecting ? (
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex items-center justify-between text-[9px] font-semibold uppercase tracking-wider">
-                        <span style={{ color: currentFranchiseColor }}>
-                          Reproduciendo: {currentTrack.title}
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <span
+                          className="font-mono text-[10px] w-4 text-right shrink-0 tabular-nums"
+                          style={{ color: isSelected ? track.color : undefined }}
+                        >
+                          {String(i + 1).padStart(2, "0")}
                         </span>
-                        <div className="flex items-center gap-1.5">
-                          {isFranchiseShuffle && (
-                            <span className="text-[8px] px-1 py-0.2 bg-primary/20 rounded text-primary font-mono lowercase">
-                              modo aleatorio
-                            </span>
-                          )}
-                          <Sparkles className="h-2.5 w-2.5 animate-pulse" style={{ color: currentFranchiseColor }} />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[11.5px] font-medium truncate leading-snug">
+                            {track.title}
+                          </div>
+                          <div className="text-[9.5px] text-muted-foreground/70 truncate">
+                            {track.style}
+                          </div>
                         </div>
                       </div>
-                      <div className="flex items-end gap-1 h-3.5 px-0.5">
-                        {Array.from({ length: 32 }).map((_, idx) => {
-                          const animationDuration = `${0.35 + ((idx % 7) * 0.12)}s`;
-                          return (
-                            <div
-                              key={idx}
-                              className="flex-1 rounded-t-sm transition-all"
-                              style={{
-                                animationName: "pulseMusic",
-                                animationDuration,
-                                animationIterationCount: "infinite",
-                                animationTimingFunction: "ease-in-out",
-                                backgroundColor: currentFranchiseColor
-                              }}
-                            />
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : (
-                    <p className="text-[9.5px] text-muted-foreground leading-relaxed">
-                      {currentTrack.description}
-                    </p>
-                  )}
-                </div>
+                      {isSelected && (
+                        <span
+                          className="w-1.5 h-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: track.color }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating Trigger Button */}
+      {/* Clean Floating Trigger Orb */}
       <motion.button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className={`h-12 w-12 rounded-full flex items-center justify-center shadow-xl border backdrop-blur-md transition-all ${
+        className={`h-11 w-11 rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.6)] border backdrop-blur-xl transition-all cursor-pointer ${
           isOpen
             ? "bg-primary text-primary-foreground border-primary"
             : isPlaying && !isConnecting
-            ? "bg-secondary/95 border-primary/50 text-primary shadow-primary/20"
-            : "bg-secondary/90 hover:bg-secondary border-border text-muted-foreground hover:text-foreground"
+            ? "bg-[#0b101c]/95 border-primary/50 text-primary"
+            : "bg-[#0b101c]/90 hover:bg-[#111827] border-white/[0.12] text-muted-foreground hover:text-foreground"
         }`}
-        title="Radio Épica de Fantasía (70 OST Oficiales - 7 Universos)"
+        title="Sintonizador Épico"
       >
-        <div className="relative">
-          {isPlaying && !isConnecting ? (
-            <Disc 
-              className="h-5 w-5 animate-spin" 
-              style={{ animationDuration: "3.5s", color: isOpen ? "currentColor" : currentFranchiseColor }} 
-            />
-          ) : (
-            <Radio className="h-5 w-5" />
-          )}
-          {isPlaying && !isConnecting && !isOpen && (
-            <span 
-              className="absolute -top-2 -right-2 h-2.5 w-2.5 rounded-full animate-ping"
-              style={{ backgroundColor: currentFranchiseColor }}
-            />
-          )}
-        </div>
+        {isPlaying && !isConnecting ? (
+          <Disc
+            className="h-4.5 w-4.5 animate-spin"
+            style={{ animationDuration: "4s", color: isOpen ? "currentColor" : currentFranchiseColor }}
+          />
+        ) : (
+          <Radio className="h-4.5 w-4.5" />
+        )}
       </motion.button>
 
       {/* CSS for Equalizer Bars */}

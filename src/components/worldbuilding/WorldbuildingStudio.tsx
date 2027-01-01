@@ -86,7 +86,7 @@ interface StudioTab {
 
 const MODULE_META: ModuleMeta[] = [
   { id: "dashboard", label: "Panel del Mundo", shortDesc: "Vista general, creación rápida y campaña", icon: LayoutDashboard },
-  { id: "tarot-ai", label: "Tarot AI · Wiki", shortDesc: "Edita artículos, propaga lore y audita el canon de Dragopedia", icon: TarotLogo },
+  { id: "tarot-ai", label: "Tarot AI · Wiki", shortDesc: "Edita artículos, propaga lore y audita el canon de Dracopedia", icon: TarotLogo },
   { id: "cards", label: "Codex y Tarjetas", shortDesc: "12 plantillas, campos, secretos GM y referencias", icon: Layers },
   { id: "canvas", label: "Lienzo Infinito", shortDesc: "Pizarra visual y redes de relación", icon: Network },
   { id: "maps", label: "Atlas y Mapas", shortDesc: "Cartografía, pines, regiones y niebla GM", icon: MapIcon },
@@ -99,7 +99,7 @@ const MODULE_META: ModuleMeta[] = [
   { id: "tables", label: "Tablas y Hojas", shortDesc: "Economía, censos y datos estructurados", icon: Table2 },
   { id: "pages", label: "Páginas", shortDesc: "Documentos en bloques enriquecidos", icon: FileText },
   { id: "prompts", label: "Prompts y Retos", shortDesc: "Desafíos creativos y lista de tareas", icon: Lightbulb },
-  { id: "publish", label: "Publicar Wiki", shortDesc: "Sincronización con Dragopedia y respaldo JSON", icon: Globe },
+  { id: "publish", label: "Publicar Wiki", shortDesc: "Sincronización con Dracopedia y respaldo JSON", icon: Globe },
 ];
 
 function slugify(value: string): string {
@@ -346,7 +346,7 @@ export function WorldbuildingStudio() {
     [openModuleTab]
   );
 
-  // Sync live Dragopedia wiki articles, categories & studio card links after Tarot AI mutations
+  // Sync live Dracopedia wiki articles, categories & studio card links after Tarot AI mutations
   const handleSyncWikiState = useCallback(
     (payload: {
       articles?: WikiArticle[];
@@ -614,7 +614,7 @@ export function WorldbuildingStudio() {
           id: `c-${c.id}`,
           kind: "Codex",
           title: c.title,
-          subtitle: c.subtitle || (c.source === "wiki" ? "Dragopedia" : "Estudio"),
+          subtitle: c.subtitle || (c.source === "wiki" ? "Dracopedia" : "Estudio"),
           action: () => {
             handleOpenCard(c.id);
             setCommandOpen(false);
@@ -825,7 +825,7 @@ export function WorldbuildingStudio() {
         >
           <span className="flex items-center gap-2">
             <BookOpen className="w-3.5 h-3.5 text-[#d4a853]" />
-            <span>Dragopedia Pública</span>
+            <span>Dracopedia Pública</span>
           </span>
           <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
         </Link>
@@ -1032,7 +1032,7 @@ export function WorldbuildingStudio() {
                     : undefined
                 )
               }
-              title="Abrir Tarot AI para modificar artículos y categorías de Dragopedia desde el Estudio"
+              title="Abrir Tarot AI para modificar artículos y categorías de Dracopedia desde el Estudio"
               className={`h-8 px-2.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeModule === "tarot-ai"
                   ? "bg-[#d4a853]/18 border-[#d4a853]/50 text-[#f2cf7e]"

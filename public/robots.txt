@@ -1,4 +1,4 @@
-# Dragopedia — Caldo de Dragón (caldodedragon.es)
+# Caldo de Dragón — Dracopedia (caldodedragon.es)
 # Indexación abierta para buscadores e inteligencias artificiales
 
 User-agent: *

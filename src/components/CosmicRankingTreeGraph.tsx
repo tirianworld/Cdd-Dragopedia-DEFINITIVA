@@ -1,5 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { renderInlineMarkdown } from "../utils/inlineMarkdown";
 import { 
   Crown, 
   Globe, 
@@ -1604,7 +1605,7 @@ export function CosmicRankingTreeGraph({
                     Registro Canónico
                   </span>
                   <p className="text-xs text-foreground/90 leading-relaxed">
-                    {selectedArticle.summary || "Entidad vinculada al compendio ontológico de Caldo de Dragón."}
+                    {renderInlineMarkdown(selectedArticle.summary) || "Entidad vinculada al compendio ontológico de Caldo de Dragón."}
                   </p>
                 </div>
 

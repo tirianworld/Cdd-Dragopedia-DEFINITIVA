@@ -1149,7 +1149,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-secondary hover:bg-secondary/80 text-foreground border border-border/50 transition-colors flex items-center gap-1.5 mr-2"
               >
                 <ArrowLeft className="w-3 h-3" />
-                <span>Volver a la Dragopedia</span>
+                <span>Volver a la Dracopedia</span>
               </button>
             )}
 
@@ -1837,7 +1837,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             className="w-full py-2 px-3 rounded-lg hover:bg-white/[0.04] text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground flex items-center gap-2.5 transition-all cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
-            <span>Volver a Dragopedia</span>
+            <span>Volver a Dracopedia</span>
           </button>
         </div>
       </div>
@@ -1938,7 +1938,7 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 className="px-3 py-1.5 rounded-lg text-[10px] font-heading font-semibold uppercase tracking-[0.14em] bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06] text-muted-foreground hover:text-foreground transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-3 h-3" />
-                <span className="hidden sm:inline">Dragopedia</span>
+                <span className="hidden sm:inline">Dracopedia</span>
               </button>
             </div>
           </div>

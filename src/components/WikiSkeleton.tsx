@@ -1,18 +1,32 @@
 import React from "react";
+import { motion } from "motion/react";
 
 function ShimmerBlock({ className = "" }: { className?: string }) {
   return (
     <div
       className={`relative overflow-hidden rounded-lg bg-secondary/50 border border-border/40 ${className}`}
     >
-      <div className="absolute inset-0 -translate-x-full animate-[aaaShimmer_1.6s_infinite] bg-gradient-to-r from-transparent via-primary/[0.08] to-transparent" />
+      <div className="absolute inset-0 -translate-x-full animate-[aaaShimmer_1.6s_infinite] bg-gradient-to-r from-transparent via-primary/[0.1] to-transparent" />
     </div>
   );
 }
 
 export function PageSkeleton() {
   return (
-    <div className="p-6 lg:p-8 max-w-[1100px] mx-auto space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      className="p-6 lg:p-8 max-w-[1100px] mx-auto space-y-6"
+    >
+      <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.05]">
+        <motion.div
+          initial={{ x: "-100%" }}
+          animate={{ x: "100%" }}
+          transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+          className="h-full w-1/2 bg-gradient-to-r from-transparent via-primary to-transparent"
+        />
+      </div>
       <div className="flex items-center justify-between gap-4">
         <ShimmerBlock className="h-8 w-56 rounded-xl" />
         <ShimmerBlock className="h-8 w-28 rounded-xl" />
@@ -23,7 +37,7 @@ export function PageSkeleton() {
         <ShimmerBlock className="h-52 rounded-xl" />
         <ShimmerBlock className="h-52 rounded-xl" />
       </div>
-    </div>
+    </motion.div>
   );
 }
 

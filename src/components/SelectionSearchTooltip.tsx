@@ -110,13 +110,13 @@ export function SelectionSearchTooltip() {
           <button
             onClick={handleSearch}
             className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a101d] text-primary border border-primary/50 shadow-xl shadow-black/80 hover:bg-[#101b33] hover:border-primary transition-all text-xs font-semibold cursor-pointer group backdrop-blur-md"
-            title={`Buscar "${position.selectedText}" en la Dragopedia`}
+            title={`Buscar "${position.selectedText}" en la Dracopedia`}
           >
             <div className="h-4.5 w-4.5 rounded-full bg-primary/20 flex items-center justify-center border border-primary/40 group-hover:scale-110 transition-transform">
               <Search className="h-2.5 w-2.5 text-primary" />
             </div>
             <span className="text-foreground text-[11px] group-hover:text-primary transition-colors flex items-center gap-1">
-              Buscar en la Dragopedia
+              Buscar en la Dracopedia
             </span>
           </button>
         </motion.div>

@@ -4,6 +4,8 @@ import { WikiArticle } from "../types";
 import { getCategoryIcon, getCategoryColor } from "./Layout";
 import { Clock, Eye } from "lucide-react";
 import { getSafeImageUrl, getProxiedFallbackUrl } from "../utils/imageUrl";
+import { renderInlineMarkdown } from "../utils/inlineMarkdown";
+import { getArticleExcerpt } from "../utils/articleExcerpt";
 import { getRootCategoryForArticle } from "../utils/categoryHelper";
 import { useCategories } from "../context/CategoryContext";
 
@@ -83,7 +85,7 @@ export function ArticleCard({ article, compact = false, useRootCategory = false,
             {article.title}
           </h4>
           <p className="text-xs text-muted-foreground truncate line-clamp-1">
-            {article.summary || "Ver más detalles de este artículo rúnico."}
+            {renderInlineMarkdown(getArticleExcerpt(article))}
           </p>
         </div>
       </Link>
@@ -143,7 +145,7 @@ export function ArticleCard({ article, compact = false, useRootCategory = false,
             {article.title}
           </h3>
           <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-            {article.summary || "Explora las leyendas, el origen y los misterios asociados a este elemento del universo."}
+            {renderInlineMarkdown(getArticleExcerpt(article))}
           </p>
         </div>
 

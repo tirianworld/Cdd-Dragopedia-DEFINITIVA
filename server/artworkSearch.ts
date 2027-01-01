@@ -242,7 +242,7 @@ async function searchDndWiki(subdomain: string, query: string, limit = 15, isSpa
 
     const res = await fetch(url, {
       headers: {
-        "User-Agent": "Dragopedia/1.0 (D&D Lore Browser)",
+        "User-Agent": "Dracopedia/1.0 (D&D Lore Browser)",
       },
     });
 
@@ -455,7 +455,7 @@ async function searchSketchfab(query: string, englishQuery: string, limit = 15):
         )}&sort_by=-likeCount&per_page=${limit}`,
         {
           headers: {
-            "User-Agent": "Dragopedia/1.0",
+            "User-Agent": "Dracopedia/1.0",
           },
         }
       );
@@ -605,7 +605,7 @@ async function searchWebArtworks(query: string, limit = 25): Promise<ArtworkItem
   // A. Openverse Creative Commons Search
   try {
     const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=${limit}`;
-    const ovRes = await fetch(ovUrl, { headers: { "User-Agent": "Dragopedia/1.0 (Artwork Search)" } });
+    const ovRes = await fetch(ovUrl, { headers: { "User-Agent": "Dracopedia/1.0 (Artwork Search)" } });
     if (ovRes.ok) {
       const ovData = await ovRes.json();
       for (const r of ovData.results || []) {
@@ -630,7 +630,7 @@ async function searchWebArtworks(query: string, limit = 25): Promise<ArtworkItem
     const wmUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
       query
     )}&gsrnamespace=6&gsrlimit=${Math.min(limit, 15)}&prop=imageinfo&iiprop=url|size&iiurlwidth=800&format=json&origin=*`;
-    const wmRes = await fetch(wmUrl, { headers: { "User-Agent": "Dragopedia/1.0 (Artwork Search)" } });
+    const wmRes = await fetch(wmUrl, { headers: { "User-Agent": "Dracopedia/1.0 (Artwork Search)" } });
     if (wmRes.ok) {
       const wmData = await wmRes.json();
       const pages = Object.values(wmData.query?.pages || {}) as any[];
@@ -656,7 +656,7 @@ async function searchWebArtworks(query: string, limit = 25): Promise<ArtworkItem
   // C. Flickr Public Feed
   try {
     const fkUrl = `https://api.flickr.com/services/feeds/photos_public.gne?tags=${encodeURIComponent(query)}&format=json&nojsoncallback=1`;
-    const fkRes = await fetch(fkUrl, { headers: { "User-Agent": "Dragopedia/1.0" } });
+    const fkRes = await fetch(fkUrl, { headers: { "User-Agent": "Dracopedia/1.0" } });
     if (fkRes.ok) {
       const fkData = await fkRes.json();
       for (const item of (fkData.items || []).slice(0, 15)) {

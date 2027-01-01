@@ -11,7 +11,7 @@ const bg3Icons: Record<string, Bg3IconInfo> = bg3IconsData as Record<string, Bg3
 
 // Manual high-priority aliases for Baldur's Gate 3 spells
 const SPELL_TO_BG3_KEY: Record<string, string> = {
-  // Special / Homebrew & Dragopedia Sacred Spells
+  // Special / Homebrew & Dracopedia Sacred Spells
   'bendiciondeastraea': ASTRAEA_EMBLEM_BG3_DATA_URL,
   'bendicionastraea': ASTRAEA_EMBLEM_BG3_DATA_URL,
   'astraeasblessing': ASTRAEA_EMBLEM_BG3_DATA_URL,

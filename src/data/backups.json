@@ -1,153 +1,163 @@
 [
   {
-    "id": "bak-art-1790263144507-1798632765838",
-    "articleId": "art-1790263144507",
-    "title": "Astora",
-    "content": "<h2>Ciudad de fe</h2><p>Astora alberga templos dedicados a Faram y sirve como punto de suministro para las campañas militares de la orden.</p>",
-    "summary": "*Astora es una ciudad bastión de la fe solar, donde los Guerreros de la Luz Solar encuentran apoyo entre campesinos y soldados por igual.*",
-    "category": "Asentamientos",
-    "infobox": {
-      "Tipo": "Ciudad",
-      "Continente": "Kaliria"
-    },
-    "createdAt": 1798632765838,
-    "expiresAt": 1798754400000
-  },
-  {
-    "id": "bak-castillo-de-drangleic-1798630627197",
-    "articleId": "castillo-de-drangleic",
-    "title": "Castillo de Drangleic",
-    "content": "<h2>Dependencias del Castillo</h2>\n<p>El <strong>Castillo de Drangleic</strong> es la sede de la corona humana y el refugio donde el rey Vendrick se recluyó tras el cierre de la ciudad.</p>\n<ul>\n<li><strong>El Recibidor y Sala de Reuniones:</strong> Custodiada por guardias de Drangleic; sobre su mesa reposaba la carta de advertencia de <strong>Laurence, vicario de la reina</strong>.</li>\n<li><strong>Biblioteca del Castillo:</strong> Alberga libros de historia de Kaliria y Drangleic, custodiados por eruditos del silencio.</li>\n<li><strong>Pozo de residuos:</strong> Conducto maloliente donde yacía el <strong>Anillo del Incrustado</strong>.</li>\n<li><strong>Sala del tesoro:</strong> Cámara sellada cuya llave se guardaba en la Academia de los Espejos.</li>\n<li><strong>Sala de la guardia y Despensa de pólvora:</strong> Almacenes llenos de armaduras oxidadas —donde se encontraba la espada ceremonial <strong>Joyosa</strong>— y barriles de pólvora habitados por una serpiente de fuego.</li>\n<li><strong>Sala del Trono:</strong> Aposento real cuyo techo reflejaba las imágenes manipuladas por el espejo; sus dos entradas quedaron selladas por grandes espejos hasta la derrota del Caballero del Espejo.</li>\n</ul>",
-    "summary": "Fortaleza real donde el rey Vendrick se encerró tras cerrar las puertas de la ciudad, con su sala del trono sellada por grandes espejos.",
+    "id": "bak-art-1783680242263-1798803771880",
+    "articleId": "art-1783680242263",
+    "title": "La Capital",
+    "content": "<h2>La Capital</h2><p>La capital es un lugar de gran importancia, con una torre del reloj <a href=\"/articulo/el-cierre-del-reloj-astral-36732c\">Astral</a> que juega un papel central en la historia.</p><h3>Conductos de la Capital</h3><p>Los conductos de la capital ofrecen diferentes accesos a otras zonas de la ciudad, incluyendo la salida al exterior y la entrada a la tienda de <a href=\"/articulo/borroko-65d44d\">Borroko</a> el artificiero.</p>",
+    "summary": "_La capital de Kaliria, con lugares emblemáticos como la torre del reloj Astral._",
     "category": "Lugares",
     "tags": [
-      "Castillo de Drangleic",
-      "Drangleic",
-      "Vendrick",
-      "Laurence"
+      "Lugares",
+      "La Capital"
+    ],
+    "image_url": "/images/covers/la-capital.webp",
+    "infobox": {
+      "Estatus": "Activa",
+      "Ubicación": "Continente de Aeros"
+    },
+    "timeline_markers": [
+      {
+        "id": "llegada-al-poder",
+        "label": "Llegada a la Capital",
+        "content": "El momento en que los personajes llegan a la capital y comienzan a explorar sus secretos.",
+        "image_url": ""
+      }
+    ],
+    "createdAt": 1798803771880,
+    "expiresAt": 1798927200000
+  },
+  {
+    "id": "bak-art-1783383523286-1798802792327",
+    "articleId": "art-1783383523286",
+    "title": "Arthorius",
+    "content": "<p>Soy la línea entre el orden y el caos</p>\n<p><strong><a href=\"/articulo/arthorius\">Arthorius</a></strong> es un archimago inmortal y guardián del mundo en la obra <em><a href=\"/articulo/caldo-de-dragon-mrbzokez\">Caldo de Dragón</a></em>. Se le conoce por ser el protector de <a href=\"/articulo/aeros\">Aeros</a> y el primer mago de <a href=\"/articulo/magia-salvaje\" class=\"text-primary hover:underline font-semibold\">magia salvaje</a>.</p>\n<h2>Apariencia</h2>\n<p><a href=\"/articulo/arthorius\">Arthorius</a> es un hombre de porte noble, con cabello largo y castaño, barba cuidada y túnicas doradas ornamentadas con gemas arcanas. Su presencia transmite poder y sabiduría, y su figura se ha mantenido joven durante siglos gracias a su pacto con <a href=\"/articulo/mimir\">Mimir</a>.</p>\n<h2>Personalidad</h2>\n<p>Intelecto afilado, calculador y estratégico. Bajo su serenidad arde un fuego silencioso que lo impulsa a proteger lo suyo con ferocidad. No confía fácilmente, pero su lealtad es eterna cuando alguien la gana. La traición despierta en él una furia incomparable.</p>\n<h2>Historia</h2>\n<p><a href=\"/articulo/arthorius\">Arthorius</a> nació en la oscuridad. No en una simple noche sin luna, sino en un rincón olvidado de un mundo que se consumía en guerra, magia y traiciones tan antiguas que incluso los dioses preferían ignorarlas. Su llegada no estuvo acompañada por celebraciones ni profecías; no fue recibido por sabios, ni por reyes, ni por protectores. No era el hijo de una noble casa ni el heredero de un reino destinado a la gloria. <a href=\"/articulo/arthorius\">Arthorius</a> fue, simplemente, un niño que abrió los ojos en medio del caos, rodeado de ruinas, de sangre seca y de un murmullo constante de fuerzas que escapaban a la comprensión humana.</p>\n<p>Desde su primer aliento, el caos se le presentó como una sombra. Una presencia que lo acechaba, una voz tenue, surgida del <a href=\"/articulo/el-abismo\">abismo</a>, que lo instaba a avanzar, a aprender, a desafiar los límites de lo posible. Aquella sombra no lo destruyó, sino que lo moldeó. Alimentó en él una sed insaciable de poder, de conocimiento, y sobre todo, de propósito. Mientras otros niños jugaban con madera y barro, <a href=\"/articulo/arthorius\">Arthorius</a> jugaba con conceptos prohibidos, con nombres que no debían pronunciarse y con ideas que podían destrozar la cordura de un adulto. Él no lo sabía aún, pero ya caminaba hacia un destino que transformaría al mundo entero.</p>\n<p>Su infancia estuvo marcada por la soledad, pero nunca por el abandono. Parecía, más bien, que el universo entero lo observaba. Los <a href=\"/articulo/espiritus\" class=\"text-primary hover:underline font-semibold\">espíritus</a> del viento lo seguían en silencio. Las bestias más salvajes se apartaban de su camino. Y las ruinas antiguas —aquellas que incluso los historiadores temían explorar— parecían invitarlo a entrar. Fue en una de esas ruinas donde su vida cambió para siempre.</p>\n<p>En lo profundo de un antiguo templo consagrado a dioses olvidados, encontró un grimorio sellado con símbolos que no pertenecían a este mundo. Símbolos vivos, que palpitaban como corazones atrapados en un lenguaje imposible. Aquellas páginas hablaban del equilibrio entre las fuerzas del orden y las del caos, del flujo eterno que gobernaba los <a href=\"/articulo/planos\" class=\"text-primary hover:underline font-semibold\">planos</a>. Un equilibrio tan delicado que una sola chispa podía romperlo. Algo dentro de <a href=\"/articulo/arthorius\">Arthorius</a> resonó con esa verdad. Comprendió que nunca sería un héroe común, ni un soldado, ni un mago más entre tantos. Su camino era otro: ser el guardián de la balanza, el vigilante del límite entre lo que debía y lo que jamás debía ser.</p>\n<p>Su juventud, marcada por el conocimiento del grimorio, se convirtió en un entrenamiento constante. Aprendió a manipular la <a href=\"/articulo/magia-salvaje\" class=\"text-primary hover:underline font-semibold\">magia salvaje</a>, a caminar entre <a href=\"/articulo/planos\" class=\"text-primary hover:underline font-semibold\">planos</a>, a sostener conversaciones con entidades que existían solo en intervalos entre la realidad y el sueño. Cada hechizo que aprendía, cada ritual que dominaba, lo empujaba más cerca de su destino. Las batallas que enfrentó no fueron solo físicas, sino también espirituales; luchó contra espectros de duda, contra sombras que le ofrecían poder sin consecuencias, contra tentaciones disfrazadas de verdad. Pero <a href=\"/articulo/arthorius\">Arthorius</a> no cedió. Su propósito era demasiado grande.</p>\n<h3>Y entonces llegó la <a href=\"/articulo/la-guerra-del-averno\">Guerra del Averno</a>.</h3>\n<p>Fue allí donde comprendió el verdadero rostro del mal. No eran monstruos con cuernos y garras, ni demonios que rugían fuego. El mal adoptaba formas hermosas, sonrisas cálidas, palabras dulces que susurraban promesas imposibles. El mal era lo que se escondía detrás del deseo y la ambición, lo que ofrecía caminos fáciles a cambio de pequeñas partes del alma. En medio de ese infierno, una mujer llamada <a href=\"/articulo/cirilla\">Cirilla</a> lo encontró. Una líder, una estratega, una vidente. Era una mujer que entendía que el destino de todos descansaba sobre los hombros de unos pocos elegidos, y <a href=\"/articulo/arthorius\">Arthorius</a> era uno de ellos.</p>\n<p>Junto a <a href=\"/articulo/cirilla\">Cirilla</a> y un grupo de héroes legendarios, emprendió la misión más peligrosa de todas: sellar a <a href=\"/articulo/takhisis\">Takhisis</a> en el <a href=\"/articulo/averno\" class=\"text-primary hover:underline font-semibold\">Averno</a> y cerrar la brecha entre mundos. Durante años, lucharon contra ejércitos infernales, negociaron con dioses que no querían involucrarse, y se adentraron en regiones donde la realidad se descomponía. Finalmente, <a href=\"/articulo/arthorius\">Arthorius</a> usó el <em>Eidolon Arcanex</em> —un artefacto de poder inconcebible— para cerrar la grieta que amenazaba con devorar el mundo entero. La victoria fue amarga. <a href=\"/articulo/cirilla\">Cirilla</a>, su guía, su amiga, su llama en la oscuridad, pagó con su vida. Y mientras los dioses callaban, <a href=\"/articulo/arthorius\">Arthorius</a> asumió el peso del vacío que quedaba.</p>\n<p>El tiempo dejó de tener sentido para él. Su cuerpo nunca envejeció, nunca sintió el paso de los años. Porque <a href=\"/articulo/arthorius\">Arthorius</a> había pagado un precio por su conocimiento. Hizo un pacto con <a href=\"/articulo/mimir\">Mimir</a>, el djinn de los secretos antiguos, quien le otorgó el poder para crear el <em>Eidolon Arcanex</em> a cambio de su mortalidad. Desde entonces, en su pecho ardía una chispa de la magia más salvaje, la que contenía la corrupción del cosmos, la que podía destruir mundos o salvarlos.</p>\n<p>Se convirtió en el Guardián del Mundo. El protector de aquello que ningún mortal debería controlar. Resguardó el <em>Eidolon Arcanex</em> en las profundidades de la <a href=\"/articulo/mansion-loux\">Mansión Loux</a>, una fortaleza construida con metales enanos y sellada con hechizos prohibidos. Durante siglos, <a href=\"/articulo/arthorius\">Arthorius</a> mantuvo el equilibrio. Derrotó a tiranos, cerró portales, destruyó a criaturas que nunca debieron existir. Vivió envuelto en silencio, solo con su propósito.</p>\n<p>Pero la paz nunca es eterna.</p>\n<p>El retorno de <a href=\"/articulo/fafnir\">Fafnir</a> —el antiguo dragón sabio, amigo y hermano en armas— fue el comienzo de su caída. Enloquecido por la <a href=\"/articulo/magia-oscura\" class=\"text-primary hover:underline font-semibold\">magia oscura</a> de <a href=\"/articulo/takhisis\">Takhisis</a>, <a href=\"/articulo/fafnir\">Fafnir</a> se convirtió en una deidad corrupta, un monstruo divino cuyo poder deformaba la realidad. <a href=\"/articulo/arthorius\">Arthorius</a>, obligado a elegir entre el equilibrio del mundo o la vida de su hermano, no tuvo más opción.</p>\n<p>La batalla entre ellos fue un eco del nacimiento del cosmos. Un choque de energías <a href=\"/articulo/primordiales\" class=\"text-primary hover:underline font-semibold\">primordiales</a>, una danza de destrucción y melancolía. <a href=\"/articulo/arthorius\">Arthorius</a> no deseaba matarlo, pero tampoco podía permitir que el caos consumiera todo. Y cuando por fin logró purificar la corrupción que lo devoraba… <a href=\"/articulo/fafnir\">Fafnir</a> cayó. No hubo gloria. No hubo victoria. Solo un silencio helado que se clavó en su alma. <a href=\"/articulo/arthorius\">Arthorius</a> lloró por primera vez desde su niñez, y algo dentro de él murió con <a href=\"/articulo/fafnir\">Fafnir</a>.</p>\n<p>En su momento de mayor vulnerabilidad, <a href=\"/articulo/nuitari\">Nuitari</a> —la diosa de la <a href=\"/articulo/magia-negra\" class=\"text-primary hover:underline font-semibold\">magia negra</a>— se presentó.</p>\n<p>Con un poder más antiguo que cualquier hechizo, despojó a <a href=\"/articulo/arthorius\">Arthorius</a> de su voluntad. Lo hizo arrodillarse. Y lo apuñaló con una daga maldita.</p>\n<p>Pero incluso así, <a href=\"/articulo/arthorius\">Arthorius</a> no murió del todo.</p>\n<p>Antes de sucumbir, dejó un legado: artefactos imbuidos con la esencia de la <a href=\"/articulo/magia-salvaje\" class=\"text-primary hover:underline font-semibold\">magia salvaje</a>, fragmentos de su alma destinados a aquellos que vendrían después. Una promesa silenciosa de que la batalla entre orden y caos aún no había terminado.</p>\n<p>Y así, <a href=\"/articulo/arthorius\">Arthorius</a> dejó de ser un hombre. Se convirtió en un mito. En un eco que atraviesa eras. Un susurro que vive en las sombras, aguardando… aguardando el momento en que el mundo vuelva a necesitar al Guardián que sacrificó todo por mantener el equilibrio.</p>\n<p>Un día, su legado despertará.</p>\n<p>Y cuando lo haga, el mundo volverá a escuchar su nombre.</p>\n<h2>Habilidades y poderes</h2>\n<ul>\n<li><strong>Dominio de la <a href=\"/articulo/magia-salvaje\" class=\"text-primary hover:underline font-semibold\">Magia Salvaje</a></strong>: capaz de alterar la realidad misma.</li>\n<li><strong>Inmortalidad</strong>: no envejece ni muere por medios comunes.</li>\n<li><strong>Conocimiento de <a href=\"/articulo/mimir\">Mimir</a></strong>: secretos cósmicos y arcanos.</li>\n<li><strong>Resistencia psíquica</strong>: mente impenetrable frente a corrupción y control mental.</li>\n</ul>\n<h2>Curiosidades</h2>\n<ul>\n<li>Fundó la academia de <a href=\"/articulo/spellforge\">SpellForge</a>.</li>\n<li>Fue Rey Mago de <a href=\"/articulo/moonhaven\">Moonhaven</a>.</li>\n<li>Custodió el artefacto <em>Eidolon Arcanex</em>.</li>\n</ul>\n<h2>Apariciones</h2>\n<ul>\n<li><em><a href=\"/articulo/caldo-de-dragon-mrbzokez\">Caldo de Dragón</a></em> (primera aparición)</li>\n<li><em>La hora más oscura</em> (última aparición)</li>\n</ul>\n<h2>Referencias</h2>\n<h2>Relaciones</h2>\n<ul>\n<li><strong><a href=\"/articulo/cirilla\">Cirilla</a></strong> Su vínculo fue humano y espiritual <a href=\"/articulo/arthorius\">Arthorius</a> halló en ella un reflejo de su propósito. Su muerte lo dejó marcado para siempre, convirtiéndose en una herida que nunca cicatrizó.</li>\n<li><strong><a href=\"/articulo/fafnir\">Fafnir</a></strong> Hermano en armas y amigo cercano. La corrupción de <a href=\"/articulo/fafnir\">Fafnir</a> lo obligó a enfrentarse a la decisión más cruel de su vida. Aunque logró purificarlo, su caída quebró a <a href=\"/articulo/arthorius\">Arthorius</a> emocionalmente.</li>\n<li><strong><a href=\"/articulo/mimir\">Mimir</a></strong> Su pacto le dio inmortalidad y acceso a verdades prohibidas, pero también lo condenó a una existencia sin fin. <strong><a href=\"/articulo/arthorius\">Arthorius</a></strong> lo respeta, aunque nunca olvida que cada secreto tiene un precio.</li>\n<li><strong>Serelith Moonlight</strong> (tatara-sobrina) Último lazo de sangre que lo conecta con la humanidad. <a href=\"/articulo/arthorius\">Arthorius</a> la protege desde las sombras, consciente de que su linaje aún guarda ecos de su propia esencia.</li>\n<li><strong><a href=\"/articulo/moonhaven\">Moonhaven</a></strong> Como antiguo Rey Mago, dejó una huella imborrable en la ciudad. Para él, <a href=\"/articulo/moonhaven\">Moonhaven</a> es un recordatorio de lo que significa liderar: un deber que nunca termina.</li>\n<li><strong><a href=\"/articulo/spellforge\">SpellForge</a></strong> Fundada como academia de magia, <a href=\"/articulo/spellforge\">SpellForge</a> fue su intento de dar forma al futuro. Allí enseñó que la magia no es solo poder.</li>\n<li><strong><a href=\"/articulo/nuitari\">Nuitari</a>, Diosa de la <a href=\"/articulo/magia-negra\" class=\"text-primary hover:underline font-semibold\">Magia Negra</a></strong> Su enemiga más peligrosa. <a href=\"/articulo/nuitari\">Nuitari</a> lo derrotó en su momento de mayor vulnerabilidad, arrebatándole propósito y voluntad. <a href=\"/articulo/arthorius\">Arthorius</a> la considera la encarnación del mal.</li>\n<li><strong><a href=\"/articulo/caldo-de-dragon-mrbzokez\"><em>Caldo de Dragón</em></a></strong> <a href=\"/articulo/arthorius\">Arthorius</a> fue su guardián en las sombras. Entre sus filas estaba <strong><a href=\"/articulo/magor\">Magor</a></strong>, disfrazado como <em><a href=\"/articulo/magordito\">Magordito</a></em>, quien engañó a todos. Tras la derrota de <a href=\"/articulo/nuitari\">Nuitari</a> y la aparición del <a href=\"/articulo/consejo-omega\">Consejo Omega</a>, Magor reveló su verdadera identidad y destruyó a <a href=\"/articulo/caldo-de-dragon-mrbzokez\"><em>Caldo de Dragón</em></a>. <strong><a href=\"/articulo/arthorius\">Arthorius</a></strong> cargó con la culpa de no haber intervenido antes.</li>\n<li><strong><a href=\"/articulo/auros\">Auros</a>, el Bravo</strong> El dragón dorado guardián de <a href=\"/articulo/spellforge\">SpellForge</a> y esposo de <a href=\"/articulo/arkadis\">Arkadis</a>. <a href=\"/articulo/arthorius\">Arthorius</a> lo respetaba como símbolo de honor y sabiduría. Su sacrificio contra el Consejo Omega inspiró a <a href=\"/articulo/arthorius\">Arthorius</a>, recordándole que incluso los más grandes caen, pero su legado permanece.</li>\n<li><strong><a href=\"/articulo/arkadis\">Arkadis</a>, la Asesina de <a href=\"/articulo/diablos\" class=\"text-primary hover:underline font-semibold\">Diablos</a></strong> Dragona dorada y esposa de <a href=\"/articulo/auros\">Auros</a>, hija de <a href=\"/articulo/gildemar\">Gildemar</a>. <a href=\"/articulo/arthorius\">Arthorius</a> la admiraba por su ferocidad y justicia. Su sacrificio para invocar a <a href=\"/articulo/arthorius\">Arthorius</a> en la lucha contra el Diablo de la Sima lo marcó profundamente.</li>\n<li><strong><a href=\"/articulo/gildemar\">Gildemar</a>, el Rey Mago</strong> Padre de <a href=\"/articulo/arkadis\">Arkadis</a> y antiguo aliado de <strong><a href=\"/articulo/arthorius\">Arthorius</a></strong>. Ambos compartían la maldición de la inmortalidad y una amistad forjada en siglos de lucha. <a href=\"/articulo/arthorius\">Arthorius</a> respetaba su sabiduría, pero temía las consecuencias de sus decisiones.</li>\n<li><strong><a href=\"/articulo/aeliana\">Aeliana</a>, la Reina Redimida</strong> Antigua <a href=\"/articulo/paladin\" class=\"text-primary hover:underline font-semibold\">paladín</a> corrompida por <a href=\"/articulo/chemos\">Chemos</a> y luego redimida, <a href=\"/articulo/aeliana\">Aeliana</a> se convirtió en Reina de <a href=\"/articulo/moonhaven\">Moonhaven</a> y líder de la resistencia contra Magor. <a href=\"/articulo/arthorius\">Arthorius</a> la vio como un símbolo de esperanza: alguien que, pese a la corrupción, logró recuperar su luz. Su historia le recordó que incluso en la oscuridad más profunda puede surgir redención. La relación entre ambos fue de respeto y vigilancia, pues <a href=\"/articulo/arthorius\">Arthorius</a> sabía que su fuerza provenía tanto de su fe como de sus cicatrices.</li>\n<li><strong>Herald I de <a href=\"/articulo/moonhaven\">Moonhaven</a>, el Iluminado</strong> Rey noble y justo, marcado por la fe y el sacrificio. <a href=\"/articulo/arthorius\">Arthorius</a> lo consideraba un soberano digno, alguien que encarnaba el deber y la esperanza de su pueblo. La muerte de Herald en combate contra Magor, sin descendencia, lo convirtió en mártir y abrió el camino para que <a href=\"/articulo/aeliana\">Aeliana</a> reclamara el trono. Para <a href=\"/articulo/arthorius\">Arthorius</a>, Herald fue la representación de lo que significa liderar con justicia, y su caída reforzó la necesidad de que él mismo siguiera siendo guardián del equilibrio.</li>\n</ul>",
+    "summary": "*Arthorius, el archimago inmortal y guardián del mundo, es el protector de Aeros y el primer mago de magia salvaje. Su existencia, forjada en el caos y el conocimiento prohibido, lo convierte en el eterno equilibrista entre orden y destrucción, marcado por sacrificios que lo elevaron a leyenda.*",
+    "category": "Ascendidos",
+    "tags": [
+      "archimago",
+      "inmortalidad",
+      "magia salvaje",
+      "guardian del equilibrio",
+      "pacto con Mimir"
+    ],
+    "image_url": "/images/covers/arthorius.png",
+    "infobox": {
+      "Tipo": "Personaje",
+      "Actor": "Zer0_NadA",
+      "Nombre": "Arthorius",
+      "Pronombres": "él",
+      "También conocido como": "El Archimago Inmortal Guardián del Mundo Vigilante del Balance",
+      "Tipo de criatura": "Humanoide",
+      "Raza": "Humano (antes), Inmortal",
+      "Clase": "Archimago (Magia Salvaje)",
+      "Edad": "300 (nacido en 1300 de Aeros)",
+      "Alineamiento": "Legal Neutral",
+      "Idiomas": "Común ; Arcano",
+      "Lugar": "Aeros",
+      "Familia": "Serelith Moonlight (tatara-sobrina)",
+      "Conexiones": "Moonhaven (antiguo Rey Mago), SpellForge (fundador), Caldo de Dragón (Aliado)",
+      "Profesión": "Guardián del Mundo",
+      "Estado": "Desconocido",
+      "Causa de muerte": "Daga maldita de Nuitari",
+      "Episodio de muerte": "La hora más oscura",
+      "Nivel": "Legendario",
+      "Primera aparición": "Caldo de Dragón",
+      "Última aparición": "La hora más oscura",
+      "Stream": "Saga Caldo de Dragón",
+      "Cómic": "Relatos del Balance",
+      "Otros trabajos": "Guía de Arthorius y Oki Para Aeros y Kaliria",
+      "Parientes": "Serelith Moonlight (tatara-sobrina)",
+      "Especie": "Humano (antes)",
+      "Género": "Masculino",
+      "Ojos": "Desconocidos",
+      "Cabello": "Largo y castaño",
+      "Altura": "Desconocida",
+      "Fecha de nacimiento": "1300 de Aeros",
+      "Interpretado por": "Desconocido",
+      "Afilación": "Moonhaven, SpellForge, Caldo de Dragón"
+    },
+    "timeline_markers": [
+      {
+        "id": "nacimiento_arcos",
+        "label": "Nacimiento en la oscuridad",
+        "content": "Arthorius vino al mundo en un rincón olvidado, rodeado de ruinas y sangre seca, donde el caos lo acechó desde su primer aliento. Un grimorio de dioses olvidados despertó en él la sed de conocimiento y propósito, moldeando su destino como guardián del equilibrio.",
+        "image_url": ""
+      },
+      {
+        "id": "guerra_del_averno",
+        "label": "Guerra del Averno",
+        "content": "En este conflicto, Arthorius se enfrentó al verdadero rostro del mal: tentaciones disfrazadas de verdad. Junto a Cirilla y héroes legendarios, selló a Tiamat en el Averno usando el Eidolon Arcanex, pero la victoria le costó la vida de su compañera y parte de su humanidad.",
+        "image_url": ""
+      },
+      {
+        "id": "caida_de_fafnir",
+        "label": "Purificación de Fafnir",
+        "content": "Obligado a elegir entre el equilibrio mundial y la vida de su hermano en armas, Arthorius purificó a Fafnir de la corrupción de Takhisis. La batalla fue un choque de energías primordiales, y aunque logró salvarlo, la caída de Fafnir marcó el inicio de su desgarro emocional.",
+        "image_url": ""
+      },
+      {
+        "id": "derrota_ante_nuitari",
+        "label": "Derrota por Nuitari",
+        "content": "En su momento de mayor vulnerabilidad, la diosa de la magia negra lo despojó de su voluntad y lo apuñaló con una daga maldita. Aunque no murió del todo, Arthorius quedó reducido a un eco de sí mismo, dejando artefactos y fragmentos de su alma como legado a futuras generaciones.",
+        "image_url": ""
+      }
+    ],
+    "createdAt": 1798802792327,
+    "expiresAt": 1798927200000
+  },
+  {
+    "id": "bak-art-1783383166992-1798797687425",
+    "articleId": "art-1783383166992",
+    "title": "Plano del Polvo",
+    "content": "<p>El <a href=\"/articulo/semiplano-de-la-ceniza-mrc08cqq\">Semiplano del Polvo</a> es un vasto océano de arena.</p><p>No hay ríos ni vegetación, solo dunas, pirámides erosionadas y ruinas que los dioses abandonaron.</p><p>Su horizonte es una línea borrosa entre el calor y la desesperanza, y aquellos que se aventuran en sus tierras sin preparación rara vez regresan.</p><p>La arena es tan fina que fluye como agua bajo los pies, desplazándose con cada ráfaga de viento. En algunas regiones, las dunas se extienden hasta donde alcanza la vista, mientras que en otras se acumulan en tormentas de polvo que rugen como bestias.</p><p>El sol arde sin piedad durante el día, y por la noche el frío es implacable. Bajo la superficie, los <a href=\"/articulo/bestias-del-apocalipsis-mrdhl7vn\">Deathworms</a> acechan, criaturas colosales que perciben la más mínima vibración y pueden engullir ejércitos enteros en un instante.</p><p>Los viajeros de las dunas, descendientes de exploradores que llegaron en busca de riquezas o conocimiento y nunca escaparon, han aprendido a moverse con sigilo, leyendo las señales del desierto como otros leen un mapa.</p><p>Pero el <a href=\"/articulo/semiplano-de-la-ceniza-mrc08cqq\">Semiplano del Polvo</a> no está vacío. Dioses antiguos dejaron su huella antes de desaparecer, y sus templos, pirámides y altares aún permanecen, ocultos bajo la arena.</p><p>Dentro de estas ruinas, tesoros incalculables aguardan a quienes osen reclamarlos, aunque las leyendas advierten que también albergan maldiciones que ningún mortal ha roto jamás.</p><p>Aquellos que han intentado saquearlos rara vez han vivido para contar su historia.</p><p>Los asentamientos de los viajeros de las dunas son refugios en los cañones y mesetas, donde la roca los protege de la arena devoradora. Algunos viven como nómadas, siguiendo rutas que solo ellos conocen, mientras que otros viven en la gran ciudad de <a href=\"/articulo/luxor\">Luxor</a>.</p><p>Las antiguas estructuras del <a href=\"/articulo/semiplano-de-la-ceniza-mrc08cqq\">Semiplano del Polvo</a> guardan misterios que desafían el tiempo. Se dice que ciertos altares aún conservan un eco del poder divino, y que si alguien lograra despertar su esencia, el <a href=\"/articulo/semiplano-de-la-ceniza-mrc08cqq\">Semiplano del Polvo</a> podría resurgir de su decadencia…</p>",
+    "summary": "_Un vasto océano de arena con dunas y ruinas abandonadas por los dioses, donde la supervivencia es un desafío constante._",
+    "category": "Planos Interiores",
+    "tags": [
+      "Semiplano del Polvo",
+      "Dunas",
+      "Ruinas",
+      "Desierto",
+      "Aventura"
     ],
     "image_url": "",
     "infobox": {
-      "Nombre": "Castillo de Drangleic",
-      "Ubicación": "Ciudad de Drangleic",
-      "Residente": "Rey Vendrick, el Humano",
-      "Objetos notables": "Joyosa, Anillo del Incrustado, Carta de Laurence"
+      "Tipo de Plano": "Semi Elemental",
+      "Habitantes Principales": "Leonins de Luxxor, Enanos de las Arenas, Orcos de las Arenas",
+      "Zona Aeros": "La Gran Cordillera",
+      "Lider 1": "Zaduk Loux"
     },
     "timeline_markers": [],
-    "createdAt": 1798630627197,
-    "expiresAt": 1798754400000
+    "createdAt": 1798797687425,
+    "expiresAt": 1798927200000
   },
   {
-    "id": "bak-moira-norna-y-laima-hermanas-de-la-batalla-1798630454271",
-    "articleId": "moira-norna-y-laima-hermanas-de-la-batalla",
-    "title": "Moira, Norna y Laima (Hermanas de la Batalla)",
-    "content": "<h2>Historia</h2>\n<p>Poco antes de la llegada al trono del rey Vendrick, arribaron a las tierras exteriores de Drangleic tres hermanas: <strong>Moira</strong> (la mayor), <strong>Norna</strong> (la mediana) y <strong>Laima</strong> (la más joven). Descendientes de los elfos, habían nacido con apariencia de mantis religiosa debido a una maldición o deformación, por lo que habían sido expulsadas de todos los lugares que visitaban.</p>\n<p>En las tribus de renegados alrededor de Drangleic encontraron al fin un hogar donde fueron aceptadas sin prejuicios. Cuando Drangleic cerró sus puertas y cesó la protección sobre la zona exterior, bandidos y saqueadores amenazaron las tribus. Las tres hermanas asumieron entonces la defensa de cada una de las tres tribus, gobernando de forma coordinada y exigiendo superar su prueba a cualquier guerrero que quisiera entrar en la ciudad cerrada, pues nadie de sus tribus había regresado jamás de su interior.</p>\n\n<h2>Fichas de Combate (D&amp;D)</h2>\n<p>Las tres comparten <strong>CA 12</strong>, <strong>PV 50</strong>, <strong>Velocidad 40 pies</strong>, <strong>Desafío 4 (1.100 XP)</strong>, guja (10 [1d6+4] cortante/perforante), <em>Trabajo en equipo</em> (pueden asumir una tirada de salvación o apartar del golpe a una hermana), <em>Dash punzante</em> y <em>Velocidad tribal</em> (ataque extra de guja tras una hermana sin gastar turno):</p>\n<ul>\n<li><strong>Moira (la mayor):</strong> FUE 12, DES 13, CON 10, INT 14, SAB 16, CAR 9 (Salvaciones FUE +5, DES +5, SAB +8). Técnica propia: <strong>Danza renegada</strong> (proyectil volador de ida y vuelta, 1d8 cortante).</li>\n<li><strong>Norna (la mediana):</strong> FUE 15, DES 13, CON 10, INT 14, SAB 14, CAR 9 (Salvaciones FUE +8, DES +5, SAB +5; Atletismo superior). Técnica propia: <strong>Zambullida renegada</strong> (ataque aéreo en picado, 12 [1d8+4] contundente).</li>\n<li><strong>Laima (la menor):</strong> FUE 12, DES 16, CON 10, INT 14, SAB 14, CAR 9 (Salvaciones FUE +5, DES +8, SAB +5; Sigilo). Técnica propia: <strong>Veneno renegado</strong> (sustancia sobre el suelo que daña a todos salvo a las tres hermanas).</li>\n</ul>",
-    "summary": "Tres hermanas de ascendencia élfica nacidas con apariencia de mantis religiosa que se convirtieron en líderes y protectoras de las tribus exteriores de Drangleic.",
-    "category": "Personajes",
+    "id": "bak-6a1f3b22a75acb5079869efe-1798733805814",
+    "articleId": "6a1f3b22a75acb5079869efe",
+    "title": "Drangleic",
+    "content": "<p>textoDrangleic siempre fue una ciudad distante, no solo en términos geográficos, sino también en su relación con el resto de <a href=\"/kaliria\">Kaliria</a>. Aislada en su propio orgullo, la ciudad se caracterizaba por un sentimiento de inferioridad crónica que sus habitantes canalizaban de una manera distorsionada. Todo aquel que viviera fuera de Drangleic era mirado con desprecio, una visión exacerbada por la constante comparación con el resto del continente.</p>\n<p>Este sentimiento de desdén llevó a los habitantes de la ciudad a desarrollar una forma de odio hacia aquellos que vivían en las periferias, no solo por su estatus social más bajo, sino también por ser de razas no humanas. Con el paso del tiempo, los líderes de Drangleic comenzaron a adoptar una postura cada vez más elitista, auto proclamándose \"reyes de los humanos\", excluyendo de manera ilegítima a todos los demás pueblos y especies.</p>\n<h2>La Amenaza Latente de <a href=\"/la-capital\">La Capital</a></h2>\n<p>La anexión de Drangleic por parte de <em><a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">La Capital</a></em> siempre fue una amenaza inminente. A pesar de la creciente tensión, los reyes de Drangleic lograron mantener su autonomía gracias a su control sobre una de las cosechas más importantes del continente, que alimentaba a más de la mitad de la población de <a href=\"/kaliria\">Kaliria</a>. Para evitar la intervención de <a href=\"/articulo/la-capital\" class=\"text-primary hover:underline font-semibold\">La Capital</a>, los reyes de Drangleic amenazaron con destruir dicha cosecha, creando una situación de constante temor y negociación. De este modo, la ciudad se mantuvo independiente, aunque en permanente confrontación con sus vecinos.</p>\n<h2>El Ascenso de <em>Vendrick</em></h2>\n<p>La situación social en Drangleic parecía mejorar cuando un joven rey, <em>Vendrick</em>, ascendió al trono. Educado en el Este, con una visión más abierta y progresista, parecía ser el gobernante que Drangleic necesitaba para cambiar la situación. Bajo su liderazgo, los no humanos comenzaron a moverse con más libertad por la ciudad, sin temor a ser atacados o marginados. Drangleic, en teoría, comenzaba a convertirse en un lugar donde la diversidad podría ser aceptada y respetada.</p>\n<p>Sin embargo, el sueño de una ciudad inclusiva y abierta se desmoronó cuando, un día, sin previo aviso ni explicación, el rey <em>Vendrick</em> cerró las puertas de Drangleic. Los muros de la ciudad se cerraron herméticamente, bloqueando el acceso no solo a los forasteros, sino también a aquellos que anteriormente habían sido aceptados. El fin del acceso al mundo exterior y la repentina reclusión de Drangleic marcaron el comienzo de una era de oscuridad y desesperanza para la ciudad, y su gente comenzó a vivir bajo un régimen de incertidumbre y desconfianza.</p>\n<h2>Religión Principal:</h2>\n<p>A pesar de las tensiones sociales, la religión jugaba un papel fundamental en la vida de los habitantes de Drangleic. Dos facciones religiosas dominaban el panorama espiritual de la ciudad:</p>\n<ul>\n<li><strong>Los Seguidores de la Luna</strong></li>\n</ul>\n<ul>\n<li><strong><a href=\"/articulo/guerreros-de-la-luz-solar\" class=\"text-primary hover:underline font-semibold\">Guerreros de la Luz Solar</a></strong></li>\n</ul>\n<h2>La Arboleda de <a href=\"/arbol-aureo-mrf9a5jc\">Aldriván</a></h2>\n<p>Drangleic domina la <em>Arboleda de Aldriván</em>, un vasto bosque que se extiende más allá de las fronteras de la ciudad.</p>\n<h2>El Gremio de Mercaderes</h2>\n<p>no esta completamente cerrada al mundo exterior. En la ciudad existe el <em>Gremio de Mercaderes</em>, un enclave comercial que operaba bajo estrictas regulaciones. Los mercaderes que formaban parte de este gremio tienen acceso a intercambiar bienes y conocimientos con el exterior.</p>\n<hr/>\n<h2>Crónica Oficial de Drangleic</h2>\n<h2>Historia de Drangleic</h2>\n<p><strong>Drangleic</strong> siempre fue la despensa de Kaliria gracias a su gran variedad natural. A diferencia de las demás ciudades multiétnicas de Kaliria, Drangleic fue fundada como una ciudad hecha por y para humanos. Ningún reino se opuso a ello, pues aunque no era la ciudad más rica ni la más poderosa, toda Kaliria dependía de una forma u otra de sus recursos.</p>\n<p>A los rechazados que debían vivir en la zona de Drangleic no se les permitía entrar en la ciudad, pero sí asentarse en sus alrededores. Así nació una cultura de pequeñas tribus y pueblos pacíficos en el exterior, algo que los antiguos reyes intentaron erradicar sin éxito al no encontrar excusas para expulsarlos.</p>\n<p>Cuando el <strong>rey Vendrick</strong> heredó el trono, su educación fuera de Drangleic —en las tierras de <strong>Ashina</strong>— le dio una visión mucho más abierta. Bajo su reinado se permitió a las tribus exteriores relacionarse con la ciudad, entrar durante el día y montar puestos en el mercado. Esto provocó el rechazo de los ciudadanos humanos, que sintieron amenazado su estatus.</p>\n<p>Los eruditos de Drangleic urdieron entonces un complot contra Vendrick y crearon al <strong>Caballero del Espejo</strong>, un ser portador de un espejo conectado al techo de la sala del trono. Lo que Vendrick desconocía era que el espejo alteraba la realidad para mostrar a todo ser no humano cometiendo actos criminales, con el objetivo de forzar al rey a expulsarlos.</p>\n<p>Desconcertado y sin fiarse de nadie en su corte, Vendrick viajó a <strong>La Capital</strong> en busca de consejo. Allí, <strong>Laurence</strong> le entregó una marca del Reloj Astral —la <strong>Marca del Silencio</strong>— y le aconsejó cerrar las puertas de Drangleic una noche y esperar hasta que solo se oyera el silencio para tomar su decisión final. Vendrick cerró las puertas, pero nunca llegó a tomar esa última decisión, y desde entonces el silencio reina en Drangleic.</p>\n\n<h2>Economía y Relaciones Exteriores</h2>\n<ul>\n<li><strong>Economía:</strong> Centrada en la exportación de materias primas a toda Kaliria (madera, metal y comida). Su proximidad al desierto de Mariehamn facilitó la extracción de metales. Con Vendrick, el mercado interno creció gracias a los puestos de artesanos de las tribus externas.</li>\n<li><strong>Relaciones exteriores:</strong> Mantuvo excelentes vínculos con La Capital como uno de sus mayores proveedores de materias primas, relaciones neutrales con otros reinos, buena sintonía personal de Vendrick con Ashina (limitada por la neutralidad del Este) y conflictos con los habitantes del desierto, que los consideraban intrusos.</li>\n</ul>\n\n<h2>Cultura: Festín Aldriván y Nator</h2>\n<p>La gastronomía tradicional destaca por el <strong>Festín Aldriván</strong> (carnes de caza variadas con salsa de hierbas silvestres, pan rústico y Gemas de la Huerta Encantada). Cada año la ciudad celebraba <strong>Nator</strong>, la Fiesta de la Naturaleza, con el Banquete de la Tierra, la Ceremonia de Gratitud, la Carrera de la Cosecha, la Competencia Gastronómica y la Danza de las Estaciones.</p>\n\n<h2>Lugares Principales de la Ciudad</h2>\n<ul>\n<li><strong>Puertas de Drangleic:</strong> Acceso principal rodeado de puestos de mercaderes y los mecanismos de cierre.</li>\n<li><strong>Plaza de las Dos Luces:</strong> Plaza central de la ciudad, en cuya fuente se hallaba un Bastón de los Espejos.</li>\n<li><strong>Academia de los Espejos:</strong> Centro de los eruditos y guarida del Caballero del Espejo.</li>\n<li><strong>Bastión de la Guardia:</strong> Cuartel militar custodiado por Sir Alonne.</li>\n<li><strong>Castillo de Drangleic:</strong> Fortaleza real donde se encerró el rey Vendrick.</li>\n<li><strong>Avenida de Thorol:</strong> Avenida de la ciudad donde se refugió el caballero Siegbert de Catarina.</li>\n</ul>\n\n<h2>Carta de Laurence a Vendrick</h2>\n<blockquote>\n<p><em>\"Vendrick: He recibido noticias de lo que ha hecho con Drangleic, tiene que saber que esto no es lo que le dije, ningún miembro del tribunal está de acuerdo con lo que está haciendo, y posiblemente tampoco lo esté ningún portador de marca. Está usted poniendo en riesgo toda la integridad de Kaliria, la gente comienza a tener hambre y la explotación de sus recursos ha quedado totalmente inutilizada. Madurar debéis, ahora ya no sois mortal como todos los humanos; vos sois inmortal ahora, e inmortal será su error si es que no toma una decisión RÁPIDO. — Laurence, vicario de la reina.\"</em></p>\n</blockquote>",
+    "summary": "Ciudad humana y despensa agrícola y minera de Kaliria, gobernada por el rey Vendrick hasta que el complot del espejo y la Marca del Silencio la sumieron en el encierro perpetuo.",
+    "category": "Reinos",
     "tags": [
-      "Moira",
-      "Norna",
-      "Laima",
-      "Hermanas de la Batalla",
       "Drangleic",
-      "Tribus"
-    ],
-    "image_url": "",
-    "infobox": {
-      "Nombre": "Moira, Norna y Laima",
-      "Título": "Hermanas de la Batalla",
-      "Linaje": "Descendientes de elfos (apariencia de mantis religiosa)",
-      "Afiliación": "Tribus exteriores de Drangleic",
-      "Alineamiento": "Legal bueno",
-      "Desafío (D&D)": "4 (1.100 XP) cada una · CA 12 · PV 50"
-    },
-    "timeline_markers": [],
-    "createdAt": 1798630454271,
-    "expiresAt": 1798754400000
-  },
-  {
-    "id": "bak-rey-vendrick-el-humano-1798630263365",
-    "articleId": "rey-vendrick-el-humano",
-    "title": "Rey Vendrick, el Humano",
-    "content": "<h2>Historia</h2>\n<p><strong>Vendrick</strong> heredó el trono de Drangleic tras haber recibido su educación fuera de la ciudad, en las tierras de <strong>Ashina</strong>, donde forjó una profunda amistad con su mentor de combate, <strong>Sir Alonne</strong>. Gracias a su formación más abierta, permitió que las tribus exteriores comerciaran y entraran durante el día en Drangleic.</p>\n<p>Engañado por el complot del espejo de los eruditos —que le mostraba a los no humanos cometiendo crímenes falsos en el techo de su sala del trono—, Vendrick perdió la confianza en su corte y acudió a <strong>La Capital</strong>. Allí, <strong>Laurence</strong> le otorgó la <strong>Marca del Silencio</strong> del Reloj Astral y le aconsejó cerrar las puertas de Drangleic hasta que reinara el silencio. Vendrick cerró la ciudad, pero el distanciamiento con Sir Alonne lo sumió en la tristeza y jamás llegó a tomar la decisión final, encerrándose en el Castillo de Drangleic.</p>",
-    "summary": "Rey de Drangleic educado en Ashina y portador de la Marca del Silencio entregada por Laurence, cuyo encierro sumió a la ciudad en un silencio eterno.",
-    "category": "Portadores de Marca",
-    "tags": [
+      "Kaliria",
       "Vendrick",
-      "Drangleic",
-      "Portadores de Marca",
-      "Ashina",
       "Sir Alonne",
-      "Laurence"
+      "Nator",
+      "Festín Aldriván"
     ],
-    "image_url": "https://i.imgur.com/Rnms5XB.png",
+    "image_url": "/images/uploads/drangleic_alternativo-1791546029617_j1r58.png",
     "infobox": {
-      "Nombre": "Rey Vendrick, el Humano",
-      "Título": "Rey de Drangleic",
-      "Educación": "Tierras de Ashina",
-      "Mentor": "Sir Alonne",
-      "Marca": "Marca del Silencio (Reloj Astral)",
-      "Arma": "Espadón del Soberano",
-      "Desafío (D&D)": "15 (13.000 XP) · CA 16 · PV 215"
+      "Nombre": "Drangleic",
+      "Tipo": "Ciudad-reino",
+      "Ubicación": "Interior de Kaliria, próxima al Desierto de Mariehamn",
+      "Gobernante": "Rey Vendrick, el Humano",
+      "Economía": "Materias primas (madera, metal, alimentos) y artesanía",
+      "Festividad": "Nator",
+      "Gastronomía": "Festín Aldriván",
+      "Estado": "Puertas cerradas; sumida en el silencio"
     },
     "timeline_markers": [],
-    "createdAt": 1798630263365,
-    "expiresAt": 1798754400000
-  },
-  {
-    "id": "bak-rey-vendrick-el-humano-1798630244457",
-    "articleId": "rey-vendrick-el-humano",
-    "title": "Rey Vendrick, el Humano",
-    "content": "<h2>Historia</h2>\n<p><strong>Vendrick</strong> heredó el trono de Drangleic tras haber recibido su educación fuera de la ciudad, en las tierras de <strong>Ashina</strong>, donde forjó una profunda amistad con su mentor de combate, <strong>Sir Alonne</strong>. Gracias a su formación más abierta, permitió que las tribus exteriores comerciaran y entraran durante el día en Drangleic.</p>\n<p>Engañado por el complot del espejo de los eruditos —que le mostraba a los no humanos cometiendo crímenes falsos en el techo de su sala del trono—, Vendrick perdió la confianza en su corte y acudió a <strong>La Capital</strong>. Allí, <strong>Laurence</strong> le otorgó la <strong>Marca del Silencio</strong> del Reloj Astral y le aconsejó cerrar las puertas de Drangleic hasta que reinara el silencio. Vendrick cerró la ciudad, pero el distanciamiento con Sir Alonne lo sumió en la tristeza y jamás llegó a tomar la decisión final, encerrándose en el Castillo de Drangleic.</p>\n\n<h2>Atributos y Combate (D&amp;D)</h2>\n<ul>\n<li><strong>Clase de Armadura:</strong> 16 · <strong>Puntos de Vida:</strong> 215 · <strong>Velocidad:</strong> 30 pies · <strong>Desafío:</strong> 15 (13.000 XP).</li>\n<li><strong>Características:</strong> FUE 20 (+5), DES 17 (+3), CON 19 (+4), INT 18 (+4), SAB 15 (+2), CAR 16 (+3).</li>\n<li><strong>Salvaciones:</strong> FUE +10, DES +9, CAR +10, SAB +11 · <strong>Habilidades:</strong> Atletismo, Acrobacias, Arcanos.</li>\n<li><strong>Resistencias e Inmunidades:</strong> Resistente a perforante y cortante de armas no mágicas y fuego. Inmune a encantado y locura.</li>\n<li><strong>Idiomas:</strong> Común, ashinian.</li>\n</ul>\n\n<h2>Rasgos y Acciones</h2>\n<ul>\n<li><strong>Meditación en batalla:</strong> Inmune a intimidado, encantado y asustado.</li>\n<li><strong>Dinastía humana:</strong> Puede ordenar a cualquier humano hacer algo y este responderá de inmediato.</li>\n<li><strong>Espadón del Soberano:</strong> Ataque cortante, contundente o perforante de 20 (8+2d6); quien es tocado pierde la capacidad del habla durante 1 turno. Multiataque de tres golpes.</li>\n<li><strong>Marca del Silencio:</strong> Marca del Reloj Astral que llena de tristeza al enemigo, impidiéndole pensar y guiando sus acciones al azar (activada bajo el 25% de vida).</li>\n<li><strong>Barrida total:</strong> Barrida con el Espadón del Soberano en cualquier dirección que aturde al objetivo.</li>\n<li><strong>Soledad concentrada:</strong> Proyectil que al impactar debilita en un 50% al objetivo.</li>\n<li><strong>Acciones legendarias:</strong> <em>Marca astral</em>, <em>Poder de la corona</em> (3 usos, aplica Dinastía humana) y <em>Resistencia legendaria</em> (3 usos).</li>\n</ul>",
-    "summary": "Rey de Drangleic educado en Ashina y portador de la Marca del Silencio entregada por Laurence, cuyo encierro sumió a la ciudad en un silencio eterno.",
-    "category": "Portadores de Marca",
-    "tags": [
-      "Vendrick",
-      "Drangleic",
-      "Portadores de Marca",
-      "Ashina",
-      "Sir Alonne",
-      "Laurence"
-    ],
-    "image_url": "",
-    "infobox": {
-      "Nombre": "Rey Vendrick, el Humano",
-      "Título": "Rey de Drangleic",
-      "Educación": "Tierras de Ashina",
-      "Mentor": "Sir Alonne",
-      "Marca": "Marca del Silencio (Reloj Astral)",
-      "Arma": "Espadón del Soberano",
-      "Desafío (D&D)": "15 (13.000 XP) · CA 16 · PV 215"
-    },
-    "timeline_markers": [],
-    "createdAt": 1798630244457,
-    "expiresAt": 1798754400000
-  },
-  {
-    "id": "bak-sir-alonne-1798630171284",
-    "articleId": "sir-alonne",
-    "title": "Sir Alonne",
-    "content": "<h2>Lore</h2>\n<p><strong>Sir Alonne</strong> fue el mentor en combate del rey Vendrick. Ambos forjaron una gran amistad y compenetración, hasta el punto de que Alonne abandonó <strong>Ashina</strong> para acompañarlo, algo que inicialmente no fue bien visto por su gente aunque acabaron aceptándolo. Nunca fue visto en Drangleic sin su armadura, lo que despertó sospechas sobre si realmente era humano.</p>\n<p>Alonne enseñó a Vendrick el arte de la meditación en batalla. Cuando el rey dudó ante la crisis de Drangleic y, en lugar de meditar, acudió a Laurence, Alonne sufrió una profunda decepción e hizo un <strong>voto de silencio</strong>: si sus enseñanzas no eran escuchadas, no valía la pena hablar. Aunque siguió cumpliendo su pacto de lealtad como un soldado más, dejó de tratar a Vendrick como a un amigo, lo que entristeció profundamente al monarca. Desde entonces, Sir Alonne permanece sentado meditando en el Bastión de la Guardia, mirando por el balcón hacia el este en memoria de la tierra en la que debió quedarse.</p>\n\n<h2>Atributos y Combate (D&amp;D)</h2>\n<ul>\n<li><strong>Constitución:</strong> Mediano, neutral bueno · <strong>CA:</strong> 13 · <strong>PV:</strong> 170 · <strong>Velocidad:</strong> 45 pies · <strong>Desafío:</strong> 11 (7.200 XP).</li>\n<li><strong>Características:</strong> FUE 15 (+2), DES 17 (+3), CON 15 (+2), INT 16 (+3), SAB 15 (+2), CAR 13 (+1).</li>\n<li><strong>Salvaciones:</strong> FUE +5, DES +7, INT +6 · <strong>Habilidades:</strong> Atletismo, Acrobacias, Percepción, Intimidación.</li>\n<li><strong>Resistencias:</strong> Veneno, daño cortante y perforante de armas no mágicas · <strong>Idiomas:</strong> Común, ashinian.</li>\n</ul>\n\n<h2>Habilidades Especiales</h2>\n<ul>\n<li><strong>Tradición guerrera:</strong> Tras superar una tirada de salvación, puede contraatacar instantáneamente anulando el daño dirigido hacia él.</li>\n<li><strong>Mentor de la espada:</strong> Domina estilos orientales y occidentales, eligiendo si su katana inflige daño cortante, perforante o contundente.</li>\n<li><strong>Pasos del Este:</strong> Sus pasos son completamente imperceptibles al oído, veloces y precisos.</li>\n<li><strong>Meditación en batalla:</strong> Inmune a intimidado, encantado y asustado.</li>\n<li><strong>Multiataque y Katana:</strong> Dos ataques (+7, alcance 5 pies, 15 [1d8+7]) seguidos de un gran salto hacia atrás.</li>\n<li><strong>Posición de la Luna creciente:</strong> Postura defensiva con los ojos cerrados que desvía cualquier ataque físico empujando al atacante, reduce a la mitad el daño mágico y otorga inmunidad mental.</li>\n</ul>",
-    "summary": "Maestro espadachín originario de Ashina, mentor en combate del rey Vendrick y capitán silencioso que medita en el Bastión de la Guardia de Drangleic mirando hacia el este.",
-    "category": "Personajes",
-    "tags": [
-      "Sir Alonne",
-      "Drangleic",
-      "Ashina",
-      "Vendrick",
-      "Bastión de la Guardia"
-    ],
-    "image_url": "",
-    "infobox": {
-      "Nombre": "Sir Alonne",
-      "Origen": "Ashina",
-      "Afiliación": "Guardia de Drangleic / Rey Vendrick",
-      "Arma": "Katana del Silencio",
-      "Alineamiento": "Neutral bueno",
-      "Desafío (D&D)": "11 (7.200 XP) · CA 13 · PV 170"
-    },
-    "timeline_markers": [],
-    "createdAt": 1798630171284,
-    "expiresAt": 1798754400000
+    "createdAt": 1798733805814,
+    "expiresAt": 1798840800000
   }
 ]

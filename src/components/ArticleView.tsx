@@ -29,6 +29,7 @@ import { SpellbookSpell } from "../types";
 import { getSpellIconUrl, SCHOOL_COLORS } from "./SpellbookSpellPickerModal";
 import CartoCraftApp from "../cartocraft/CartoCraftApp";
 import { DEFAULT_MAPS } from "../cartocraft/data";
+import { renderInlineMarkdown } from "../utils/inlineMarkdown";
 
 function splitIntoShortPhrases(text: string): string[] {
   const sentences = text.split(/(?<=[.!?¿¡;])\s+/);
@@ -177,6 +178,7 @@ export function ArticleView() {
     article: WikiArticle;
     x: number;
     y: number;
+    placement: "above" | "below";
   } | null>(null);
   const hoverTimeoutRef = useRef<any>(null);
 
@@ -241,6 +243,12 @@ export function ArticleView() {
     }
   };
 
+  useEffect(() => {
+    if (article?.title) {
+      document.title = `${article.title} | Caldo de Dragón`;
+    }
+  }, [article?.title]);
+
   // Listen to clicks on images inside wiki content for modal zoom
   useEffect(() => {
     const container = wikiContentRef.current;
@@ -288,15 +296,22 @@ export function ArticleView() {
       if (targetArticle) {
         if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
         const rect = anchor.getBoundingClientRect();
-
-        const x = Math.min(Math.max(16, rect.left), window.innerWidth - 300);
-        const y = rect.bottom + 8 + window.scrollY;
+        const popupWidth = 320;
+        const anchorCenterX = rect.left + rect.width / 2;
+        const x = Math.min(
+          Math.max(16, anchorCenterX - popupWidth / 2),
+          window.innerWidth - popupWidth - 16
+        );
+        // Position right ABOVE the hovered link; flip below only if too close to the top navbar
+        const showAbove = rect.top > 195;
+        const y = showAbove ? window.innerHeight - rect.top + 10 : rect.bottom + 10;
 
         hoverTimeoutRef.current = setTimeout(() => {
           setHoverPreview({
             article: targetArticle,
             x,
-            y
+            y,
+            placement: showAbove ? "above" : "below"
           });
         }, 150);
       }
@@ -322,18 +337,47 @@ export function ArticleView() {
           e.preventDefault();
           e.stopPropagation();
           handleViewSpellDetails(spellId);
+          return;
+        }
+      }
+
+      // Intercept internal wiki article links for instant SPA navigation (unless opening in new tab)
+      const anchor = target.closest("a");
+      if (anchor && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+        const href = (anchor.getAttribute("href") || "").trim();
+        if (!href || href.startsWith("#") || href.startsWith("http://") || href.startsWith("https://")) return;
+
+        const artMatch = href.match(/^\/articulo\/([^/?#]+)/);
+        if (artMatch) {
+          e.preventDefault();
+          setHoverPreview(null);
+          if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+          navigate(`/articulo/${artMatch[1]}`);
+          return;
+        }
+
+        // Handle legacy root-relative article links (e.g. "/kaliria", "/la-capital")
+        const cleanPath = href.replace(/^\//, "").split(/[?#]/)[0];
+        if (cleanPath && !cleanPath.includes("/")) {
+          const matched = allArticles.find((a) => a.slug === cleanPath || a.id === cleanPath);
+          if (matched) {
+            e.preventDefault();
+            setHoverPreview(null);
+            if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+            navigate(`/articulo/${matched.slug}`);
+          }
         }
       }
     };
 
     container.addEventListener("mouseover", handleMouseOver);
     container.addEventListener("mouseout", handleMouseOut);
-    container.addEventListener("click", handleContainerClick);
+    container.addEventListener("click", handleContainerClick, true);
 
     return () => {
       container.removeEventListener("mouseover", handleMouseOver);
       container.removeEventListener("mouseout", handleMouseOut);
-      container.removeEventListener("click", handleContainerClick);
+      container.removeEventListener("click", handleContainerClick, true);
       if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     };
   }, [allArticles, article, allSpells]);
@@ -1470,7 +1514,7 @@ export function ArticleView() {
             </div>
           ) : article.summary ? (
             <p className="text-sm sm:text-[15px] text-foreground/80 italic leading-relaxed border-l-[3px] pl-4 pr-4 py-3 bg-gradient-to-r from-secondary/35 via-secondary/15 to-transparent rounded-r-xl shadow-xs" style={{ borderLeftColor: themeColor }}>
-              {article.summary}
+              {renderInlineMarkdown(article.summary)}
             </p>
           ) : null}
 
@@ -1889,7 +1933,15 @@ export function ArticleView() {
               </div>
             )}
 
-            {/* Core Infobox image / switched tab media */}
+            {/* Core Infobox image / switched tab media (animated tab transition) */}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`infobox-tab-${infoboxMediaTab}`}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              >
             {infoboxMediaTab === "map" && article.map_url ? (
               (() => {
                 const cleanUrl = getCleanMapUrl(article.map_url);
@@ -2007,6 +2059,8 @@ export function ArticleView() {
                 <span className="text-[10px] uppercase font-bold text-muted-foreground">Registro de Ilustración Vacío</span>
               </div>
             )}
+              </motion.div>
+            </AnimatePresence>
 
             {/* Infobox fields table list */}
             {isVisualEditMode ? (
@@ -2241,7 +2295,15 @@ export function ArticleView() {
                 </div>
               </button>
 
+              <AnimatePresence initial={false}>
               {isSpellsExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
                 <div className="mt-3.5 pt-3 border-t border-border/40 space-y-3.5">
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
                     Conjuros y saberes arcanos vinculados a este artículo desde el <strong>Libro de Hechizos</strong>. Haz clic en cualquiera de ellos para consultar su ficha técnica.
@@ -2311,7 +2373,9 @@ export function ArticleView() {
                 })}
                   </div>
                 </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
           )}
 
@@ -2360,7 +2424,7 @@ export function ArticleView() {
                       {rel.title}
                     </h3>
                     <p className="text-[11px] text-muted-foreground mt-1.5 line-clamp-2 leading-relaxed">
-                      {rel.summary || rel.content?.replace(/<[^>]*>/g, '').slice(0, 100) || "Artículo místico de la enciclopedia de Caldo de Dragón."}
+                      {renderInlineMarkdown(rel.summary) || rel.content?.replace(/<[^>]*>/g, '').slice(0, 100) || "Artículo místico de la enciclopedia de Caldo de Dragón."}
                     </p>
                   </div>
                   <div className="mt-4 pt-2.5 border-t border-border/30 flex items-center justify-between text-[10px] text-muted-foreground">
@@ -3122,13 +3186,15 @@ export function ArticleView() {
       <AnimatePresence>
         {hoverPreview && (
           <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.95 }}
+            initial={{ opacity: 0, y: hoverPreview.placement === "above" ? 6 : -6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.95 }}
+            exit={{ opacity: 0, y: hoverPreview.placement === "above" ? 6 : -6, scale: 0.96 }}
             transition={{ duration: 0.15 }}
             style={{
-              position: "absolute",
-              top: hoverPreview.y,
+              position: "fixed",
+              ...(hoverPreview.placement === "above"
+                ? { bottom: hoverPreview.y }
+                : { top: hoverPreview.y }),
               left: hoverPreview.x,
               zIndex: 100
             }}
@@ -3138,7 +3204,12 @@ export function ArticleView() {
             onMouseLeave={() => {
               setHoverPreview(null);
             }}
-            className="w-80 bg-[#0a101d]/95 backdrop-blur-md border border-primary/40 rounded-2xl p-4 shadow-2xl space-y-3 pointer-events-auto text-foreground shadow-black/80"
+            onClick={() => {
+              const slug = hoverPreview.article.slug;
+              setHoverPreview(null);
+              navigate(`/articulo/${slug}`);
+            }}
+            className="w-80 bg-[#0a101d]/95 backdrop-blur-md border border-primary/40 hover:border-primary/70 rounded-2xl p-4 shadow-2xl space-y-3 pointer-events-auto text-foreground shadow-black/80 cursor-pointer transition-colors"
           >
             <div className="flex items-start gap-3">
               {hoverPreview.article.image_url ? (
@@ -3169,7 +3240,7 @@ export function ArticleView() {
                   {hoverPreview.article.title}
                 </h4>
                 <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed mt-1">
-                  {hoverPreview.article.summary || hoverPreview.article.content?.replace(/<[^>]*>/g, '').slice(0, 95) || "Previsualización del tomo..."}
+                  {renderInlineMarkdown(hoverPreview.article.summary) || hoverPreview.article.content?.replace(/<[^>]*>/g, '').slice(0, 95) || "Previsualización del tomo..."}
                 </p>
               </div>
             </div>
@@ -3177,7 +3248,7 @@ export function ArticleView() {
             <div className="pt-2 border-t border-border/60 flex items-center justify-between">
               <span className="text-[9px] text-muted-foreground font-mono flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                Tomo de la Dragopedia
+                Tomo de la Dracopedia
               </span>
               <Link
                 to={`/articulo/${hoverPreview.article.slug}`}

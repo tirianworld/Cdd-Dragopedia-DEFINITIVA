@@ -318,7 +318,7 @@ export function ArticlePrintModal({ isOpen, onClose, article }: ArticlePrintModa
           <div>
             <span class="category-badge">${article.category || "General"}</span>
             <h1 class="title">${article.title}</h1>
-            <div class="meta-info">Documento Oficial de la Dragopedia • Caldo de Dragón</div>
+            <div class="meta-info">Documento Oficial de la Dracopedia • Caldo de Dragón</div>
           </div>
           <div style="text-align: right; font-size: 7.5pt; color: #888; white-space: nowrap;">
             Ficha para Rol<br/>
@@ -334,7 +334,7 @@ export function ArticlePrintModal({ isOpen, onClose, article }: ArticlePrintModa
 
         <div class="footer-canon">
           <span>Registro Canónico: ${article.slug || article.title}</span>
-          <span>Ficha Dragopedia • Formato ${isFit ? 'Ajustado a contenido' : sizeFormat.toUpperCase()}</span>
+          <span>Ficha Dracopedia • Formato ${isFit ? 'Ajustado a contenido' : sizeFormat.toUpperCase()}</span>
         </div>
       </div>
     </div>
@@ -752,7 +752,7 @@ export function ArticlePrintModal({ isOpen, onClose, article }: ArticlePrintModa
                       {article.title}
                     </h2>
                     <div className={`text-[10px] ${sheetTheme === "parchment" ? "text-[#7c6a59]" : "text-zinc-500"}`}>
-                      Documento Oficial de la Dragopedia • Caldo de Dragón
+                      Documento Oficial de la Dracopedia • Caldo de Dragón
                     </div>
                   </div>
 
@@ -791,7 +791,7 @@ export function ArticlePrintModal({ isOpen, onClose, article }: ArticlePrintModa
                   sheetTheme === "parchment" ? "border-[#c9b794] text-[#8c7b6b]" : "border-zinc-300 text-zinc-400"
                 }`}>
                   <span>Registro Canónico: {article.slug || article.title}</span>
-                  <span>Dragopedia Compendium • {sizeFormat === "fit" ? "Ficha a medida" : sizeFormat.toUpperCase()}</span>
+                  <span>Dracopedia Compendium • {sizeFormat === "fit" ? "Ficha a medida" : sizeFormat.toUpperCase()}</span>
                 </div>
               </div>
             </div>

@@ -95,7 +95,7 @@ export function DashboardModule({
     {
       id: "tarot-ai",
       title: "Tarot AI · Puente Wiki",
-      desc: "Crea y actualiza artículos, propaga lore y audita el canon de Dragopedia",
+      desc: "Crea y actualiza artículos, propaga lore y audita el canon de Dracopedia",
       metric: `${cards.length} tarjetas vinculables`,
       icon: TarotLogo,
       accent: "#d4a853",

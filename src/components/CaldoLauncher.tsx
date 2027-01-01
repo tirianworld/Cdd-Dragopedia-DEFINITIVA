@@ -22,11 +22,11 @@ import shatteredCombatImg from "../assets/images/shattered_timelines_combat_1794
 import shatteredMirrorsImg from "../assets/images/shattered_timelines_mirrors_1794997233932.jpg";
 import dragopediaCaptureImg from "../assets/images/dragopedia_real_capture.png";
 
-type ProjectKey = "dragopedia" | "shattered";
+type ProjectKey = "dracopedia" | "shattered";
 
 interface GalleryItem {
   id: string;
-  project: "shattered" | "dragopedia";
+  project: "shattered" | "dracopedia";
   projectLabel: string;
   title: string;
   caption: string;
@@ -64,17 +64,17 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "dp-scriptorium",
-    project: "dragopedia",
-    projectLabel: "Dragopedia",
-    title: "Inicio de Dragopedia",
+    project: "dracopedia",
+    projectLabel: "Dracopedia",
+    title: "Inicio de Dracopedia",
     caption: "Captura real de la enciclopedia viva de Caldo de Dragón con mapa interactivo, categorías y buscador.",
     src: dragopediaCaptureImg,
     fallbackGradient: "from-slate-900 via-amber-950/50 to-slate-950",
   },
   {
     id: "dp-avalon",
-    project: "dragopedia",
-    projectLabel: "Dragopedia",
+    project: "dracopedia",
+    projectLabel: "Dracopedia",
     title: "Cartografía Oficial de Ávalon",
     caption: "Captura del mapa interactivo de las Tierras Imperecederas con regiones y rutas explorables.",
     src: "/images/maps/avalon.jpg",
@@ -82,8 +82,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "dp-magias",
-    project: "dragopedia",
-    projectLabel: "Dragopedia",
+    project: "dracopedia",
+    projectLabel: "Dracopedia",
     title: "Mandala de Magias Primordiales",
     caption: "Captura del grafo interactivo con los 6 Polos del Maná, la Magia Áurea y hechizos de 5e.",
     src: "/images/og/grafo-magias.png",
@@ -91,8 +91,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "dp-cosmos",
-    project: "dragopedia",
-    projectLabel: "Dragopedia",
+    project: "dracopedia",
+    projectLabel: "Dracopedia",
     title: "Atlas Celeste y Compendio de Grafos",
     caption: "Vista de constelaciones y relaciones canónicas entre personajes, deidades y reinos.",
     src: "/images/og/grafo-hub.png",
@@ -100,8 +100,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "dp-kaliria",
-    project: "dragopedia",
-    projectLabel: "Dragopedia",
+    project: "dracopedia",
+    projectLabel: "Dracopedia",
     title: "Mapa de Kaliria",
     caption: "Relieve oficial de Kaliria integrado en el visor cartográfico con marcadores de campaña.",
     src: "/images/maps/kaliria.jpg",
@@ -109,8 +109,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "dp-camelot",
-    project: "dragopedia",
-    projectLabel: "Dragopedia",
+    project: "dracopedia",
+    projectLabel: "Dracopedia",
     title: "Ciudadela de Camelot",
     caption: "Ilustración oficial de localización perteneciente al archivo histórico de Ávalon.",
     src: "/images/uploads/Camelot-1791706272767_su17p.jpg",
@@ -247,12 +247,12 @@ export function CaldoLauncher() {
         }
       : {
           kicker: "Disponible ahora · Archivo Oficial",
-          title: "Dragopedia",
+          title: "Dracopedia",
           statusText: "Disponible",
           description:
             "La enciclopedia viva y atlas interactivo de Caldo de Dragón. Explora cientos de crónicas canónicas, el Mandala de los 6 Polos del Maná, mapas cartográficos de Ávalon y Kaliria, y el compendio completo de hechizos.",
           image: dragopediaCaptureImg,
-          imageAlt: "Captura real de la pantalla principal de Dragopedia",
+          imageAlt: "Captura real de la pantalla principal de Dracopedia",
           meta: [
             articleCount > 0 ? `${articleCount} crónicas registradas` : "Enciclopedia completa",
             "Atlas de Grafos & Mapas",
@@ -321,7 +321,7 @@ export function CaldoLauncher() {
               to="/dragopedia"
               className="px-4 py-2 text-xs sm:text-sm font-semibold bg-[#d4a853] hover:bg-[#e3ba68] text-[#07090f] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a853] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07090f]"
             >
-              Abrir Dragopedia
+              Abrir Dracopedia
             </Link>
           </div>
         </div>
@@ -350,14 +350,14 @@ export function CaldoLauncher() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveProject("dragopedia")}
+                  onClick={() => setActiveProject("dracopedia")}
                   className={`px-4 py-2.5 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a853] ${
-                    activeProject === "dragopedia"
+                    activeProject === "dracopedia"
                       ? "bg-[#172133] text-white"
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
-                  <span>Dragopedia</span>
+                  <span>Dracopedia</span>
                   <span className="text-[11px] font-mono text-[#d4a853] font-medium">
                     Disponible
                   </span>
@@ -441,7 +441,7 @@ export function CaldoLauncher() {
                           to="/dragopedia"
                           className="text-[#d4a853] hover:underline underline-offset-4 font-medium"
                         >
-                          Entrar en Dragopedia
+                          Entrar en Dracopedia
                         </Link>
                       </p>
                     </>
@@ -453,7 +453,7 @@ export function CaldoLauncher() {
                           className="px-5 py-3 min-h-[44px] bg-[#d4a853] hover:bg-[#e3ba68] text-[#07090f] font-semibold text-sm rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a853]"
                         >
                           <BookOpen className="w-4 h-4" />
-                          <span>Entrar a Dragopedia</span>
+                          <span>Entrar a Dracopedia</span>
                         </Link>
                         <Link
                           to="/grafos"
@@ -499,7 +499,7 @@ export function CaldoLauncher() {
                     <p className="text-xs font-mono text-slate-300 mb-1">
                       {activeProject === "shattered"
                         ? "CdD: Shattered Timelines · Arte Oficial"
-                        : "Dragopedia · Archivo Canónico"}
+                        : "Dracopedia · Archivo Canónico"}
                     </p>
                     <p className="text-sm sm:text-base font-medium text-white max-w-lg">
                       {activeProject === "shattered"
@@ -528,7 +528,7 @@ export function CaldoLauncher() {
           </div>
         </section>
 
-        {/* Section 2: Official Projects Showcase (Dragopedia & CdD: Shattered Timelines) */}
+        {/* Section 2: Official Projects Showcase (Dracopedia & CdD: Shattered Timelines) */}
         <section id="proyectos" className="border-b border-white/10">
           <div className="max-w-[1320px] mx-auto px-6 py-16">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -624,12 +624,12 @@ export function CaldoLauncher() {
                 </div>
               </article>
 
-              {/* Active Card: Dragopedia */}
+              {/* Active Card: Dracopedia */}
               <article className="lg:col-span-5 bg-[#0b0f18] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
                 <div className="relative aspect-video overflow-hidden bg-[#0e1422]">
                   <ImageWithFallback
                     src={dragopediaCaptureImg}
-                    alt="Captura real de la pantalla principal de Dragopedia"
+                    alt="Captura real de la pantalla principal de Dracopedia"
                     className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f18] via-black/25 to-transparent pointer-events-none" />
@@ -651,7 +651,7 @@ export function CaldoLauncher() {
                       </span>
                     </div>
                     <h3 className="font-heading text-2xl font-bold text-slate-50">
-                      Dragopedia
+                      Dracopedia
                     </h3>
                     <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
                       Todo el conocimiento canónico de Caldo de Dragón reunido en un solo lugar: personajes, deidades, dragones, el grafo de las 6 magias primordiales y los mapas interactivos del mundo.
@@ -708,7 +708,7 @@ export function CaldoLauncher() {
                       className="w-full py-3 px-4 min-h-[44px] bg-[#d4a853] hover:bg-[#e3ba68] text-[#07090f] font-semibold text-sm rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                     >
                       <BookOpen className="w-4 h-4" />
-                      <span>Iniciar Dragopedia</span>
+                      <span>Iniciar Dracopedia</span>
                     </Link>
                   </div>
                 </div>
@@ -727,7 +727,7 @@ export function CaldoLauncher() {
                   {articleCount > 0 ? articleCount : "120+"}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-400">
-                  Crónicas y entradas de lore registradas en Dragopedia
+                  Crónicas y entradas de lore registradas en Dracopedia
                 </p>
               </div>
               <div className="space-y-1">
@@ -786,7 +786,7 @@ export function CaldoLauncher() {
                       <span>Aviso registrado correctamente</span>
                     </div>
                     <p className="text-xs text-slate-300">
-                      Guardado para <span className="font-mono text-white">{savedEmail}</span>. Puedes explorar Dragopedia mientras tanto.
+                      Guardado para <span className="font-mono text-white">{savedEmail}</span>. Puedes explorar Dracopedia mientras tanto.
                     </p>
                     <button
                       type="button"
@@ -860,7 +860,7 @@ export function CaldoLauncher() {
 
           <div className="flex flex-wrap items-center gap-5 text-xs text-slate-400">
             <Link to="/dragopedia" className="hover:text-white transition-colors">
-              Dragopedia
+              Dracopedia
             </Link>
             <Link to="/worldbuilding" className="hover:text-white transition-colors">
               Modo Worldbuilding

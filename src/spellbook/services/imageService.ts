@@ -1,5 +1,5 @@
 /**
- * Image Service for Dragopedia
+ * Image Service for Dracopedia
  * Handles caching, resolving, and authenticated loading of GitHub and remote spell icons.
  */
 import { githubService } from './githubService';

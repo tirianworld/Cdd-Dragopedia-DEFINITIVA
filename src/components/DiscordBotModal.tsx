@@ -84,7 +84,7 @@ export function DiscordBotModal({ isOpen, onClose }: DiscordBotModalProps) {
               </span>
             </div>
             <h2 className="font-heading font-bold text-base text-foreground tracking-wide">
-              Bot de Discord de la Dragopedia
+              Bot de Discord de la Dracopedia
             </h2>
           </div>
 
@@ -175,7 +175,7 @@ export function DiscordBotModal({ isOpen, onClose }: DiscordBotModalProps) {
                 <span>Tarot AI en Discord</span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Usa <code className="text-purple-300 font-mono">/tarot &lt;pregunta&gt;</code>. El gran bibliotecario consulta el canon de la Dragopedia y adjunta botones directos al mapa estelar.
+                Usa <code className="text-purple-300 font-mono">/tarot &lt;pregunta&gt;</code>. El gran bibliotecario consulta el canon de la Dracopedia y adjunta botones directos al mapa estelar.
               </p>
             </div>
           </div>
@@ -207,7 +207,7 @@ export function DiscordBotModal({ isOpen, onClose }: DiscordBotModalProps) {
                 },
                 {
                   cmd: "/actividad",
-                  desc: "Instrucciones para abrir Dragopedia dentro de Discord como Activity."
+                  desc: "Instrucciones para abrir Dracopedia dentro de Discord como Activity."
                 }
               ].map((item) => (
                 <div 
@@ -249,7 +249,7 @@ export function DiscordBotModal({ isOpen, onClose }: DiscordBotModalProps) {
                 >
                   discord.com/developers/applications
                 </a>{" "}
-                y pulsa <strong>«New Application»</strong> (nómbrala <em>Dragopedia</em>).
+                y pulsa <strong>«New Application»</strong> (nómbrala <em>Dracopedia</em>).
               </li>
               <li className="pl-1">
                 <span className="text-foreground font-medium">Obtener credenciales:</span>

@@ -1416,7 +1416,7 @@ export function TarotAnalyzer() {
                       {matchedExisting ? "Revisión & Comparativa de Entrada" : "Previsualización del Escribano"}
                     </h3>
                     <p className="text-[10px] text-muted-foreground">
-                      {matchedExisting ? "Coincide con un artículo existente en Dragopedia" : "Nueva entidad de lore extraída por Tarot"}
+                      {matchedExisting ? "Coincide con un artículo existente en Dracopedia" : "Nueva entidad de lore extraída por Tarot"}
                     </p>
                   </div>
                 </div>
@@ -1658,7 +1658,7 @@ export function TarotAnalyzer() {
                       className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-sm"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
-                      <span>Fusionar e Incorporar a Dragopedia</span>
+                      <span>Fusionar e Incorporar a Dracopedia</span>
                     </button>
                   ) : (
                     <button

@@ -272,7 +272,7 @@ export function buildArticleMetadata(
     req.get("x-title-prefix") ||
     "";
 
-  const defaultSuffix = " - Dragopedia | El Libro de Tarot";
+  const defaultSuffix = " | Caldo de Dragón";
   const titleSuffix =
     req.query.suffix !== undefined
       ? (req.query.suffix as string)
@@ -301,7 +301,7 @@ export function buildArticleMetadata(
     if (description.length >= 200) description += "...";
   }
   if (!description) {
-    description = `Artículo enciclopédico sobre ${article.title} en Dragopedia, el Libro de Tarot de Caldo de Dragón.`;
+    description = `Artículo enciclopédico sobre ${article.title} en Dracopedia, el Libro de Tarot de Caldo de Dragón.`;
   }
 
   // Canonical URL
@@ -332,7 +332,7 @@ export function buildArticleMetadata(
     },
     publisher: {
       "@type": "Organization",
-      name: "Dragopedia",
+      name: "Caldo de Dragón",
       url: origin,
       logo: {
         "@type": "ImageObject",
@@ -450,7 +450,7 @@ export function renderArticleSsrBody(
       ${meta.contentSuffix ? `<div class="dragopedia-content-suffix" style="margin-top: 2rem; padding: 0.75rem 1rem; background: #f8fafc; border-left: 4px solid #8b5cf6; border-radius: 0.25rem; font-size: 0.9375rem; color: #334155;">${escapeXml(meta.contentSuffix)}</div>` : ""}
 
       <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; font-size: 0.8125rem; color: #94a3b8; text-align: center;">
-        <p>Dragopedia &mdash; El Libro de Tarot de Caldo de Dragón. Todos los derechos reservados.</p>
+        <p>Dracopedia &mdash; El Libro de Tarot de Caldo de Dragón. Todos los derechos reservados.</p>
         <p><a href="${meta.proxyPrefix}/sitemap.xml" style="color: #6366f1; text-decoration: underline;">Mapa del sitio</a> &bull; <a href="${meta.proxyPrefix}/llms.txt" style="color: #6366f1; text-decoration: underline;">Versión para LLMs (llms.txt)</a></p>
       </footer>
     </article>
@@ -499,7 +499,7 @@ export function injectArticleHtml(
   replaceOrInsertMeta("name", "theme-color", meta.themeColor);
 
   // OpenGraph (Facebook, Discord, WhatsApp, Telegram, Slack)
-  replaceOrInsertMeta("property", "og:site_name", "Dragopedia");
+  replaceOrInsertMeta("property", "og:site_name", "Caldo de Dragón");
   replaceOrInsertMeta("property", "og:title", meta.title);
   replaceOrInsertMeta("property", "og:description", meta.description);
   replaceOrInsertMeta("property", "og:image", meta.imageUrl);
@@ -536,7 +536,7 @@ export function injectArticleHtml(
  */
 export function generateRobotsTxt(origin: string, prefix: string = ""): string {
   return [
-    "# robots.txt para Dragopedia - El Libro de Tarot de Caldo de Dragón",
+    "# robots.txt para Caldo de Dragón — Dracopedia",
     "# Acceso universal y bienvenida expresa para navegadores de IA y motores de búsqueda",
     "",
     "User-agent: *",
@@ -641,7 +641,7 @@ export function generateLlmsTxt(
   prefix: string = ""
 ): string {
   const lines = [
-    "# Dragopedia — El Libro de Tarot de Caldo de Dragón",
+    "# Caldo de Dragón — Dracopedia (El Libro de Tarot)",
     "",
     "> Enciclopedia mística, canónica y viva del universo narrativo y de rol de Caldo de Dragón.",
     "> Contiene crónicas de personajes legendarios, deidades primordiales, cartografía cósmica,",
@@ -687,7 +687,7 @@ export function generateLlmsFullTxt(
   prefix: string = ""
 ): string {
   const blocks = [
-    "# Dragopedia — Compendio Integral de Caldo de Dragón (Texto Completo)",
+    "# Caldo de Dragón — Dracopedia (Compendio Integral)",
     `Generado para análisis profundo y navegación contextual de LLMs. Total de artículos: ${articles.length}`,
     "=".repeat(80),
   ];

@@ -142,7 +142,7 @@ export function CardsModule({
         ),
       }));
     } else {
-      // Save non-destructive studio overlay for Dragopedia wiki articles
+      // Save non-destructive studio overlay for Dracopedia wiki articles
       onUpdateWorkspace((prev) => {
         const currentOv = prev.wikiOverrides[selectedCard.id] || {};
         return {
@@ -395,7 +395,7 @@ export function CardsModule({
                         <div className="flex items-center gap-2 text-xs text-slate-400">
                           <span style={{ color: tpl?.color || "#d4a853" }}>{tpl?.name || card.typeId}</span>
                           <span aria-hidden="true">·</span>
-                          <span>{card.source === "wiki" ? "Dragopedia" : "Estudio"}</span>
+                          <span>{card.source === "wiki" ? "Dracopedia" : "Estudio"}</span>
                           {card.isPublicWiki && (
                             <>
                               <span aria-hidden="true">·</span>
@@ -451,7 +451,7 @@ export function CardsModule({
                           {tpl?.name || card.typeId}
                         </td>
                         <td className="py-2.5 px-4 text-xs text-slate-400">
-                          {card.source === "wiki" ? "Dragopedia" : "Estudio"}
+                          {card.source === "wiki" ? "Dracopedia" : "Estudio"}
                         </td>
                         <td className="py-2.5 px-4 text-xs text-slate-300">
                           {card.isPublicWiki ? "Pública" : "Privada"}
@@ -478,7 +478,7 @@ export function CardsModule({
                 {selectedTemplate?.name || selectedCard.typeId}
               </span>
               <span aria-hidden="true">·</span>
-              <span className="truncate">{selectedCard.source === "wiki" ? "Vinculada a Dragopedia" : "Tarjeta del Estudio"}</span>
+              <span className="truncate">{selectedCard.source === "wiki" ? "Vinculada a Dracopedia" : "Tarjeta del Estudio"}</span>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -635,7 +635,7 @@ export function CardsModule({
                       onChange={(e) => updateSelectedCard({ isPublicWiki: e.target.checked })}
                       className="rounded border-white/20 bg-[#090c12]"
                     />
-                    <span>Publicar en Dragopedia</span>
+                    <span>Publicar en Dracopedia</span>
                   </label>
                 </div>
               </div>

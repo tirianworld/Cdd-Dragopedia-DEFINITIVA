@@ -303,7 +303,7 @@ const STOPWORDS = new Set([
   "para", "como", "sobre", "entre", "desde", "hasta", "donde", "quien", "quienes",
   "cual", "cuales", "cuando", "porque", "tiene", "tienen", "puede", "pueden",
   "esta", "este", "estos", "estas", "todo", "toda", "todos", "todas", "unas",
-  "unos", "pero", "sino", "mas", "menos", "wiki", "dragopedia", "caldo", "dragon",
+  "unos", "pero", "sino", "mas", "menos", "wiki", "dracopedia", "caldo", "dragon",
   "dime", "cuentame", "explica", "hablame", "personaje", "personajes", "articulo",
 ]);
 
@@ -389,7 +389,7 @@ export function retrieveWikiContext(
     const c = a.category || "Otros";
     catCounts[c] = (catCounts[c] || 0) + 1;
   }
-  const catalogSummary = `Total de artículos en la Dragopedia: ${articles.length}. Categorías: ${Object.entries(
+  const catalogSummary = `Total de artículos en la Dracopedia: ${articles.length}. Categorías: ${Object.entries(
     catCounts
   )
     .map(([k, v]) => `${k} (${v})`)
@@ -435,9 +435,9 @@ export function buildTarotSystemPrompt(
       ? "Ofrece un análisis profundo, estructurado en secciones con subtítulos <h3> y listas."
       : "Responde con claridad, tono erudito de archivo y bien estructurado.";
 
-  return `Eres Tarot AI, el bibliotecario e investigador del canon oficial de la Dragopedia (universo de Caldo de Dragón).
+  return `Eres Tarot AI, el bibliotecario e investigador del canon oficial de la Dracopedia (universo de Caldo de Dragón).
 REGLAS ESTRICTAS DE FIDELIDAD AL CANON:
-1. Tu ÚNICA fuente de hechos canónicos son los artículos de la Dragopedia proporcionados abajo.
+1. Tu ÚNICA fuente de hechos canónicos son los artículos de la Dracopedia proporcionados abajo.
 2. NUNCA inventes personajes, fechas, linajes, lugares ni hechos que no figuren en los artículos. Si algo no aparece en el archivo, indícalo claramente.
 3. Si el usuario hace una pregunta analítica, comparativa o hipotética sobre personajes/entidades reales de la wiki (por ejemplo, qué personajes de la wiki merecerían un dominio del terror o comparativas entre ellos), SÍ puedes razonar y responder apoyándote EXCLUSIVAMENTE en los hechos reales de esos personajes presentes en los artículos.
 4. Responde SIEMPRE en español usando HTML limpio y sencillo (<p>, <strong>, <em>, <ul>, <li>, <h3>). No uses bloques markdown \`\`\`html.
@@ -446,6 +446,6 @@ REGLAS ESTRICTAS DE FIDELIDAD AL CANON:
 RESUMEN DEL ARCHIVO:
 ${catalogSummary}
 
-ARTÍCULOS RELEVANTES DE LA DRAGOPEDIA:
+ARTÍCULOS RELEVANTES DE LA DRACOPEDIA:
 ${contextText || "(No se encontraron artículos específicos para esta consulta.)"}`;
 }

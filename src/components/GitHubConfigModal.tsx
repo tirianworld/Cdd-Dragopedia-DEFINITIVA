@@ -217,7 +217,7 @@ export function GitHubConfigModal({ isOpen, onClose, onSuccess }: GitHubConfigMo
                     GitHub Personal Access Token (PAT)
                   </label>
                   <a
-                    href="https://github.com/settings/tokens/new?scopes=repo&description=Dragopedia%20Cdd-Dragopedia-DEFINITIVA%20Sync"
+                    href="https://github.com/settings/tokens/new?scopes=repo&description=Dracopedia%20Cdd-Dragopedia-DEFINITIVA%20Sync"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[10px] text-primary hover:underline flex items-center gap-1"

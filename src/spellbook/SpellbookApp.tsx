@@ -313,7 +313,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
     saveSpellsToIDB(customAndEdited);
   }, [spells]);
 
-  // Sincronizar automáticamente con el repositorio GitHub de la Dragopedia si está disponible
+  // Sincronizar automáticamente con el repositorio GitHub de la Dracopedia si está disponible
   useEffect(() => {
     githubService
       .getRemoteSpellsFile()
@@ -1015,7 +1015,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
         </div>
       )}
 
-      {/* Dragopedia Left Sidebar */}
+      {/* Dracopedia Left Sidebar */}
       <DragopediaSidebar
         currentTab={currentTab}
         onSelectTab={setCurrentTab}
@@ -1120,7 +1120,7 @@ export function SpellbookApp({ initialSearch }: SpellbookAppProps = {}) {
                 </div>
               )}
 
-              {/* Section 2: Dragopedia Spell Filter Bar */}
+              {/* Section 2: Dracopedia Spell Filter Bar */}
               <SpellFilterBar
                 filter={filterState}
                 onFilterChange={setFilterState}

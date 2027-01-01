@@ -137,7 +137,7 @@ export function HeroForgeEmbedModal({
                 </span>
               </h3>
               <p className="text-xs text-muted-foreground">
-                Vincula y muestra miniaturas 3D interactivas de tus personajes en los artículos de Dragopedia
+                Vincula y muestra miniaturas 3D interactivas de tus personajes en los artículos de Dracopedia
               </p>
             </div>
           </div>
@@ -281,7 +281,7 @@ export function HeroForgeEmbedModal({
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-xs text-foreground focus:outline-none focus:border-amber-500 font-mono"
                 />
                 <p className="text-[11px] text-muted-foreground">
-                  <em>Consejo:</em> En Hero Forge puedes abrir el menú <strong>Capture &gt; Portrait / Token</strong> para descargar una imagen de alta resolución de tu miniatura y subirla a Dragopedia, o pegar un enlace de imagen directa.
+                  <em>Consejo:</em> En Hero Forge puedes abrir el menú <strong>Capture &gt; Portrait / Token</strong> para descargar una imagen de alta resolución de tu miniatura y subirla a Dracopedia, o pegar un enlace de imagen directa.
                 </p>
               </div>
 
@@ -299,7 +299,7 @@ export function HeroForgeEmbedModal({
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-xs text-foreground focus:outline-none focus:border-amber-500 font-mono"
                 />
                 <p className="text-[11px] text-muted-foreground">
-                  Si dispones de un archivo 3D (.glb, .stl), Dragopedia renderizará el modelo 3D con iluminación y peana giratoria en WebGL. Si lo dejas en blanco, creará el standee interactivo 3D con la imagen.
+                  Si dispones de un archivo 3D (.glb, .stl), Dracopedia renderizará el modelo 3D con iluminación y peana giratoria en WebGL. Si lo dejas en blanco, creará el standee interactivo 3D con la imagen.
                 </p>
               </div>
 

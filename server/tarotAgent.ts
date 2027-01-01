@@ -272,7 +272,7 @@ function buildLocalWikiSynthesis(params: {
       .join(", ");
 
     return [
-      `<h3>Auditoría Completa de la Wiki Dragopedia</h3>`,
+      `<h3>Auditoría Completa de la Wiki Dracopedia</h3>`,
       `<p>El agente ha analizado los <strong>${auditData.total} tomos</strong> archivados actualmente en la wiki:</p>`,
       `<ul>`,
       `<li><strong>Tomos sin resumen:</strong> ${auditData.missingSummary.length}${sampleNoSummary ? ` (${sampleNoSummary})` : ""}</li>`,
@@ -300,7 +300,7 @@ function buildLocalWikiSynthesis(params: {
       ].join("\n");
     });
     return [
-      `<p>Comparativa basada exclusivamente en los tomos oficiales de Dragopedia:</p>`,
+      `<p>Comparativa basada exclusivamente en los tomos oficiales de Dracopedia:</p>`,
       ...blocks,
     ].join("\n");
   }
@@ -380,7 +380,7 @@ function buildLocalWikiSynthesis(params: {
   }
 
   if (parts.length === 0) {
-    return `<p>No consta información coincidente en los archivos actuales de la wiki Dragopedia para esta consulta. Prueba a mencionar el nombre de un personaje, facción, dragón, plano o categoría existente.</p>`;
+    return `<p>No consta información coincidente en los archivos actuales de la wiki Dracopedia para esta consulta. Prueba a mencionar el nombre de un personaje, facción, dragón, plano o categoría existente.</p>`;
   }
 
   return parts.join("\n");
@@ -568,7 +568,7 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin markdown ni texto extra):
           sources: [],
           engineUsed: "local_wiki_agent",
           intentType,
-          followUps: ["Audita el estado general de la wiki", "¿Qué categorías existen en Dragopedia?"],
+          followUps: ["Audita el estado general de la wiki", "¿Qué categorías existen en Dracopedia?"],
           totalWikiArticles: articles.length,
           responseMode,
           categoryFilter,
@@ -719,7 +719,7 @@ ${message}`;
   const stopWords = new Set([
     "que", "quien", "quienes", "como", "donde", "cuando", "cual", "cuales", "sobre", "para", "como",
     "este", "esta", "estos", "estas", "los", "las", "del", "una", "uno", "unos", "unas", "con",
-    "por", "son", "fue", "eran", "hay", "tiene", "tienen", "wiki", "dragopedia", "tarot", "dime",
+    "por", "son", "fue", "eran", "hay", "tiene", "tienen", "wiki", "dracopedia", "tarot", "dime",
     "dame", "explica", "haz", "hazme", "resumen", "compara", "antes", "despues", "entre", "todo",
   ]);
   const queryTokens = Array.from(
@@ -1043,7 +1043,7 @@ ${message}`;
 
   const isAnalyticalMode = intentType === "wiki_analysis";
   const systemPrompt = isAnalyticalMode
-    ? `Eres Tarot AI, analista experto de la wiki "Caldo de Dragón" (Dragopedia).
+    ? `Eres Tarot AI, analista experto de la wiki "Caldo de Dragón" (Dracopedia).
 
 === MODO ANÁLISIS BASADO EN EL CANON (SIN INVENTAR LORE) ===
 1. El usuario te pide una OPINIÓN, SELECCIÓN o ANÁLISIS razonado basado en personajes/entidades reales de la wiki. SÍ puedes razonar, argumentar y proponer qué personajes encajan mejor y por qué.
@@ -1055,11 +1055,11 @@ Modo: ${responseMode.toUpperCase()} | Proceso: ${intentLabels[intentType]}.
 Devuelve HTML limpio (<p>, <h3>, <ul><li>, <strong>, <a href="/articulo/slug">Nombre</a>). Sin markdown ni bloques de código. En español.
 
 ${wikiEvidence}`
-    : `Eres Tarot AI, un extractor literal de la wiki "Caldo de Dragón" (Dragopedia).
+    : `Eres Tarot AI, un extractor literal de la wiki "Caldo de Dragón" (Dracopedia).
 
 === REGLAS INQUEBRANTABLES (CERO INVENCIÓN) ===
 1. SOLO puedes copiar o parafrasear hechos que aparezcan LITERALMENTE en la sección de EVIDENCIA DE LA WIKI de abajo.
-2. Si un personaje, lugar, habilidad, fecha o relación NO tiene texto explícito en la evidencia, NO escribas ninguna descripción, adjetivo ni frase de relleno sobre él. Escribe solo el nombre y "(sin detalles en la evidencia recuperada)" o di directamente "No consta en los archivos actuales de Dragopedia".
+2. Si un personaje, lugar, habilidad, fecha o relación NO tiene texto explícito en la evidencia, NO escribas ninguna descripción, adjetivo ni frase de relleno sobre él. Escribe solo el nombre y "(sin detalles en la evidencia recuperada)" o di directamente "No consta en los archivos actuales de Dracopedia".
 3. PROHIBIDO usar conocimiento externo, lógica imaginativa o completar frases con información típica de fantasía/D&D.
 4. Si la pregunta es sobre algo que no está en la evidencia, responde exactamente: "No consta información sobre esto en los archivos actuales de Dragopedia."
 5. Si dos fuentes se contradicen, cita ambas textualmente sin inventar una explicación intermedia.
@@ -1089,7 +1089,7 @@ ${wikiEvidence}`;
     let auditedHtml = draftHtml.trim();
     try {
       const auditorPrompt = isAnalyticalMode
-        ? `Eres un auditor de fidelidad para la wiki Dragopedia en MODO ANÁLISIS.
+        ? `Eres un auditor de fidelidad para la wiki Dracopedia en MODO ANÁLISIS.
 Recibirás: (1) EVIDENCIA LITERAL DE LA WIKI y (2) UN ANÁLISIS PROPUESTO.
 - CONSERVA las opiniones, valoraciones y argumentos del análisis (ej. "encajaría en un Dominio del Terror porque...").
 - ELIMINA únicamente hechos, nombres, poderes, relaciones o sucesos inventados que NO aparezcan en la evidencia literal de la wiki.
@@ -1216,7 +1216,7 @@ Tu ÚNICA tarea es ELIMINAR cualquier frase, dato, descripción, poder, origen, 
       : [
           "Audita el estado general de la wiki",
           "¿Quiénes son los miembros de Caldo de Dragón C1?",
-          "Resume las categorías principales de Dragopedia",
+          "Resume las categorías principales de Dracopedia",
         ];
 
   return {

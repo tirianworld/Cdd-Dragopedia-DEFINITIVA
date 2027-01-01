@@ -9,6 +9,7 @@ import { useCategories } from "../context/CategoryContext";
 export function SearchView() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
+  const initialCampana = searchParams.get("campana") || searchParams.get("campaña") || "";
   const { mergedCategories } = useCategories();
   
   const filterByQuery = (allArticles: WikiArticle[], q: string) => {
@@ -32,7 +33,7 @@ export function SearchView() {
 
   // Selectable filters state
   const [selCategoria, setSelCategoria] = useState("");
-  const [selCampana, setSelCampana] = useState("");
+  const [selCampana, setSelCampana] = useState(initialCampana);
   const [selContinente, setSelContinente] = useState("");
   const [selPlano, setSelPlano] = useState("");
   const [selCriatura, setSelCriatura] = useState("");
@@ -46,7 +47,7 @@ export function SearchView() {
 
   useEffect(() => {
     setSelCategoria("");
-    setSelCampana("");
+    setSelCampana(initialCampana);
     setSelContinente("");
     setSelPlano("");
     setSelCriatura("");
@@ -76,7 +77,7 @@ export function SearchView() {
     };
     window.addEventListener("wiki-articles-updated", handleUpdate);
     return () => window.removeEventListener("wiki-articles-updated", handleUpdate);
-  }, [query]);
+  }, [query, initialCampana]);
 
   // Live client-side filter
   const filteredArticles = (Array.isArray(articles) ? articles : []).filter((a) => {
@@ -159,7 +160,7 @@ export function SearchView() {
             <div className="flex items-center gap-2">
               <span className="w-4 h-px bg-primary/60" />
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-primary font-semibold">
-                Archivo de la Dragopedia
+                Archivo de la Dracopedia
               </span>
             </div>
             <h1 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-wide text-foreground">

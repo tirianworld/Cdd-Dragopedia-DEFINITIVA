@@ -48,13 +48,14 @@ export function CategoryView() {
 
   useEffect(() => {
     if (currentCategory?.name) {
-      document.title = `${currentCategory.name} | Dragopedia`;
+      document.title = `${currentCategory.name} | Caldo de Dragón`;
     }
   }, [currentCategory?.name]);
   const bannerKey = (currentCategory?.slug || slug || "categoria").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
   const savedBannerUrl = getText(`banner.image.${bannerKey}`, "").trim();
   const hasSavedCustomBanner = Boolean(savedBannerUrl) && !savedBannerUrl.includes("banner_personajes_cristales");
-  const hasCustomBanner = hasSavedCustomBanner;
+  const isSubcategoryView = Boolean(currentCategory?.parentId || currentCategory?.parentSlug);
+  const hasCustomBanner = hasSavedCustomBanner && !isSubcategoryView;
 
   // Detección de Subcategorías directas (solo 1 nivel debajo de la categoría actual)
   const subcategories = useMemo(() => {
@@ -1370,7 +1371,7 @@ export function CategoryView() {
                   className="text-[10px] font-heading font-bold uppercase tracking-[0.26em] block"
                   style={{ color: themeColor }}
                 >
-                  Archivo de Lore · Dragopedia
+                  Archivo de Lore · Dracopedia
                 </span>
                 <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-foreground tracking-[0.08em] uppercase">
                   {currentCategory.name}

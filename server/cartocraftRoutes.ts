@@ -582,7 +582,7 @@ Estructura requerida del JSON:
   // GitHub API integration for persisting map data (reads secret strictly from server environment)
   const getGitHubToken = () => (process.env.GITHUB_API_KEY || process.env.GITHUB_TOKEN || "").trim();
   const GITHUB_OWNER = "theworldoftirian";
-  const GITHUB_REPO = "dragopedia";
+  const GITHUB_REPO = "dracopedia";
 
   async function pushFileToGitHub(filePath: string, contentStr: string, commitMsg: string, maxRetries = 3) {
     const token = getGitHubToken();

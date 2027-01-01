@@ -3,8 +3,16 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   Flame, Users, MapPin, Calendar, Sparkles, Shield, Heart, Gem, PawPrint,
   Menu, X, Search, FilePlus, Network, Compass, HelpCircle, BookOpen, SlidersHorizontal, Database, MessageSquare, Book, Route, Info,
-  ChevronDown, Wand2, Layers, Home, GripVertical
+  ChevronDown, Wand2, Layers, Home, GripVertical, Volume2, VolumeX
 } from "lucide-react";
+import {
+  isUiSoundsEnabled,
+  setUiSoundsEnabled,
+  unlockUiAudio,
+  playUiHover,
+  playUiClick,
+  playUiTab,
+} from "../utils/uiSounds";
 import { motion, AnimatePresence } from "motion/react";
 import { TarotLogo } from "./TarotLogo";
 import { TarotChatbot } from "./TarotChatbot";
@@ -62,6 +70,8 @@ export function Layout({ children }: LayoutProps) {
   const [travelPlannerOpen, setTravelPlannerOpen] = useState(false);
   const [travelPlannerHasRoute, setTravelPlannerHasRoute] = useState(false);
   const [mapInfoCardsOpen, setMapInfoCardsOpen] = useState(false);
+  const [planarShiftOpen, setPlanarShiftOpen] = useState(false);
+  const [activeParallelPlane, setActiveParallelPlane] = useState<string>("material");
 
   useEffect(() => {
     const handleTravelState = (e: Event) => {
@@ -73,11 +83,18 @@ export function Layout({ children }: LayoutProps) {
       const detail = (e as CustomEvent<{ isOpen?: boolean }>).detail;
       if (typeof detail?.isOpen === "boolean") setMapInfoCardsOpen(detail.isOpen);
     };
+    const handlePlanarState = (e: Event) => {
+      const detail = (e as CustomEvent<{ isOpen?: boolean; activePlane?: string }>).detail;
+      if (typeof detail?.isOpen === "boolean") setPlanarShiftOpen(detail.isOpen);
+      if (typeof detail?.activePlane === "string") setActiveParallelPlane(detail.activePlane);
+    };
     window.addEventListener("dracopedia:travel-planner-state", handleTravelState);
     window.addEventListener("dracopedia:map-info-cards-state", handleMapInfoState);
+    window.addEventListener("dracopedia:planar-shift-state", handlePlanarState);
     return () => {
       window.removeEventListener("dracopedia:travel-planner-state", handleTravelState);
       window.removeEventListener("dracopedia:map-info-cards-state", handleMapInfoState);
+      window.removeEventListener("dracopedia:planar-shift-state", handlePlanarState);
     };
   }, []);
   const location = useLocation();
@@ -87,6 +104,64 @@ export function Layout({ children }: LayoutProps) {
   const { isVisualEditMode, showToast } = useVisualEditor();
   const { getText } = useUIContent();
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [uiSoundsOn, setUiSoundsOn] = useState<boolean>(() => isUiSoundsEnabled());
+
+  // Global subtle AAA UI sound effects (hover, click, tab switch) + autoplay unlock
+  useEffect(() => {
+    let lastHoveredTarget: Element | null = null;
+
+    const handleUnlock = () => unlockUiAudio();
+
+    const handlePointerOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const target = (e.target as Element | null)?.closest?.(
+        "a, button, [role='tab'], [role='button']"
+      );
+      if (!target) {
+        lastHoveredTarget = null;
+        return;
+      }
+      if (target === lastHoveredTarget) return;
+      if ((target as HTMLButtonElement).disabled) return;
+      lastHoveredTarget = target;
+      playUiHover();
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      unlockUiAudio();
+      const target = (e.target as Element | null)?.closest?.(
+        "a, button, [role='tab'], [role='button']"
+      );
+      if (!target || (target as HTMLButtonElement).disabled) return;
+      if (target.getAttribute("role") === "tab") {
+        playUiTab();
+      } else {
+        playUiClick();
+      }
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true, capture: true });
+    window.addEventListener("pointerover", handlePointerOver, { passive: true });
+    window.addEventListener("keydown", handleUnlock, { passive: true });
+    window.addEventListener("wheel", handleUnlock, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown, { capture: true } as any);
+      window.removeEventListener("pointerover", handlePointerOver);
+      window.removeEventListener("keydown", handleUnlock);
+      window.removeEventListener("wheel", handleUnlock);
+    };
+  }, []);
+
+  const toggleUiSounds = () => {
+    const next = !uiSoundsOn;
+    setUiSoundsOn(next);
+    setUiSoundsEnabled(next);
+    if (next) {
+      unlockUiAudio();
+      playUiTab();
+    }
+  };
   const [editingCategory, setEditingCategory] = useState<any | null>(null);
   const [draggedSidebarItem, setDraggedSidebarItem] = useState<{
     id: string;
@@ -190,27 +265,27 @@ export function Layout({ children }: LayoutProps) {
     }
 
     if (p === "/" || p === "/dragopedia" || p === "/dracopedia") {
-      document.title = "Dragopedia | El Libro de Tarot";
+      document.title = "Caldo de Dragón | Dracopedia";
     } else if (p === "/grafo" || p === "/grafos") {
-      document.title = "Atlas de Grafos | Dragopedia";
+      document.title = "Atlas de Grafos | Caldo de Dragón";
     } else if (p === "/mundo") {
-      document.title = "Explorar Mundo | Dragopedia";
+      document.title = "Explorar Mundo | Caldo de Dragón";
     } else if (p === "/spellbook" || p === "/hechizos" || p === "/libro-de-hechizos") {
-      document.title = "Libro de Hechizos | Dragopedia";
+      document.title = "Libro de Hechizos | Caldo de Dragón";
     } else if (p === "/buscar") {
-      document.title = "Buscar | Dragopedia";
+      document.title = "Buscar | Caldo de Dragón";
     } else if (p === "/nuevo") {
-      document.title = "Nuevo Artículo | Dragopedia";
+      document.title = "Nuevo Artículo | Caldo de Dragón";
     } else if (p === "/tarot-ai") {
-      document.title = "Escriba de Tarot AI | Dragopedia";
+      document.title = "Escriba de Tarot AI | Caldo de Dragón";
     } else if (p === "/diario") {
-      document.title = "Diario del Cazador | Dragopedia";
+      document.title = "Diario del Cazador | Caldo de Dragón";
     } else if (p === "/forja-mapas") {
-      document.title = "Forja de Mapas | Dragopedia";
+      document.title = "Forja de Mapas | Caldo de Dragón";
     } else if (p === "/caldo-app") {
-      document.title = "Caldo de Dragón App | Dragopedia";
+      document.title = "Caldo de Dragón App | Dracopedia";
     } else if (p === "/dm-sanctum" || p === "/dm") {
-      document.title = "DM Sanctum | Dragopedia";
+      document.title = "DM Sanctum | Caldo de Dragón";
     }
   }, [location.pathname]);
 
@@ -478,6 +553,15 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Top sticky header */}
       <header className="sticky top-0 z-50 border-b border-border/70 bg-card/80 backdrop-blur-xl shadow-lg shadow-black/20 w-full relative">
+        {/* Luminous Route Loading Progress Bar on tab/page change */}
+        <motion.div
+          key={`route-bar-${location.pathname}`}
+          initial={{ scaleX: 0, opacity: 0.95 }}
+          animate={{ scaleX: [0, 0.72, 1], opacity: [0.95, 0.95, 0] }}
+          transition={{ duration: 0.48, times: [0, 0.65, 1], ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: "left center" }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] z-[60] bg-gradient-to-r from-primary/30 via-primary to-amber-300/90 shadow-[0_0_12px_rgba(112,184,200,0.65)]"
+        />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
         <div className="flex items-center h-14 px-4 sm:px-6 justify-between gap-4 w-full">
           
@@ -493,7 +577,7 @@ export function Layout({ children }: LayoutProps) {
             <Link to="/" className="group flex items-center gap-2.5 hover:opacity-95 transition-all">
               <EditableText
                 textKey="nav.brand"
-                defaultValue="DRAGOPEDIA"
+                defaultValue="DRACOPEDIA"
                 label="Nombre / Marca del Sitio"
                 className="font-heading font-bold text-base tracking-[0.22em] text-foreground group-hover:text-primary transition-colors"
               />
@@ -517,6 +601,25 @@ export function Layout({ children }: LayoutProps) {
 
             {location.pathname === "/mundo" && (
               <>
+                <button
+                  type="button"
+                  id="planar-shift-toggle-btn"
+                  onClick={() => window.dispatchEvent(new CustomEvent("dracopedia:toggle-planar-shift"))}
+                  title={planarShiftOpen ? "Cerrar planos paralelos" : "Cambiar de plano paralelo (Shadowfell, Feywild, Onírico)"}
+                  aria-label="Cambiar de plano paralelo"
+                  aria-pressed={planarShiftOpen}
+                  className={`relative w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer shrink-0 focus:outline-none focus:ring-1 focus:ring-primary/45 ${
+                    planarShiftOpen || activeParallelPlane !== "material"
+                      ? "bg-primary/15 border-primary/50 text-primary"
+                      : "bg-secondary/50 border-border/80 text-muted-foreground hover:text-foreground hover:border-primary/40 hover:bg-secondary/80"
+                  }`}
+                >
+                  <Layers className="h-3.5 w-3.5" strokeWidth={1.9} />
+                  {activeParallelPlane !== "material" && (
+                    <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-primary" />
+                  )}
+                </button>
+
                 <button
                   type="button"
                   id="map-info-cards-toggle-btn"
@@ -553,6 +656,25 @@ export function Layout({ children }: LayoutProps) {
                 </button>
               </>
             )}
+
+            {/* Subtle UI SFX Mute/Unmute Toggle */}
+            <button
+              type="button"
+              onClick={toggleUiSounds}
+              title={uiSoundsOn ? "Silenciar sonidos de interfaz" : "Activar sonidos de interfaz"}
+              aria-label={uiSoundsOn ? "Silenciar sonidos de interfaz" : "Activar sonidos de interfaz"}
+              className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer shrink-0 focus:outline-none focus:ring-1 focus:ring-primary/45 ${
+                uiSoundsOn
+                  ? "bg-secondary/50 border-border/80 text-primary/90 hover:text-primary hover:border-primary/40 hover:bg-secondary/80"
+                  : "bg-secondary/35 border-border/60 text-muted-foreground/60 hover:text-foreground hover:border-border"
+              }`}
+            >
+              {uiSoundsOn ? (
+                <Volume2 className="h-3.5 w-3.5" strokeWidth={1.9} />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" strokeWidth={1.9} />
+              )}
+            </button>
 
             <div className="relative">
               {(() => {
@@ -1210,9 +1332,9 @@ export function Layout({ children }: LayoutProps) {
         <main className="flex-1 min-w-0 bg-transparent relative z-10 w-full">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            initial={isFullWidthPage ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={isFullWidthPage ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="w-full"
           >
             {children}

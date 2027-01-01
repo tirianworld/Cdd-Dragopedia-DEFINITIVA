@@ -2,199 +2,295 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://caldodedragon.es/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/mundo</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/grafo</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/libro-de-hechizos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/llms.txt</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/antiguos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/arena</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/armas-y-armaduras</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/artefactos-y-reliquias</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/artes-y-disciplinas-magicas</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/ascendidos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/asentamientos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/bestias</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/clases</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/catastrofes-y-guerras</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/companeros-y-familiares</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/companias-y-ordenes</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/cromaticos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/cronicas-de-campana</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/dioses</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/dominio</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/dragones</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/eventos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/eras-y-festividades</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/familias</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/gastronomia-y-consumibles</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/gematicos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/gobernantes-de-planos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/gremios-de-sangre</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/hibridas-y-especiales</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/lanzadores-de-conjuros</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/linajes-de-aeros</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/lugares</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/magias</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/magias-de-2-generacion</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/mascotas</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/magias-primordiales</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/marciales</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/materiales-y-metales</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/mazmorras</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/metalicos</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/categoria/objetos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/organizaciones</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/otros</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/personajes</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/planos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/planos-exteriores</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/planos-interiores</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/planos-transitivos-y-ecos</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/poderes-y-facciones</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/portadores-de-marca</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/primordiales</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/principales</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/categoria/pueblos-y-razas</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/categoria/reinos</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://caldodedragon.es/categoria/religiones</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://caldodedragon.es/categoria/sectas</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -260,7 +356,7 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/joyosa</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -308,55 +404,55 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-qliphatica</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/primordial-reflejo</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-aurea</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mongraal</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/caldo-de-dragon</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/culto-a-los-dragones</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/culto-a-la-piedad</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/astora</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/lordran</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -368,187 +464,187 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/faram-senor-del-sol</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/alejandria</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/guerreros-de-la-luz-solar</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/seguidores-de-la-luna-oscura</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-luna-oscura</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/orbe-misterioso</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/cid</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/morgana</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/firulais</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/biden</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/teri</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/laberinto-de-cristales</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/zaratras</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/inigo</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gravatax-el-dragon-de-amatista</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/semiplano-del-hielo</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/semiplano-del-vapor</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-de-la-tierra</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-del-aire</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-del-agua</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/heaven</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/monte-olimp</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/eliseo</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/paraiso</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-etereo</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/energia-oscura-shadowfell</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/shadowfell</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/refugiados-del-feywild</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/corte-feerica</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/seis-magias-primordiales</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/adamantita</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -560,217 +656,205 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/diablos</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/averno</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/acero-infernal</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mithril</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-casa-loux</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/acero-negro</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-sagrada</loc>
-    <lastmod>2026-10-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/planos</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/hierro</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/elementos</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/guerreros-totemicos</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/totems</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/espiritus</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/chaman</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/minos-el-chaman-minotauro</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-negra</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/exploradores-maestros-del-terreno</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/reloj-astral</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/clerigos</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/metamagia</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-nexo</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/smurph-draco</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/hechicero</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/maldiciones-de-sangre</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/segadores</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/aulladores</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ludwig</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/bloodhunters</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/blanca-via</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/paladin</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/picaro</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/chemos-el-dios-oscuro</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/fafnir-el-dios-dragon</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ki-energia-vital</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/onan-vindland</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/santuario-de-la-mano-abierta</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -782,163 +866,163 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/nigromancia</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magos</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/guerrero</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/wild-shape</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/druida</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/hexblade</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/brujo</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/barbaro</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/goliats</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-clase-de-bardo</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/los-vulpins</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/los-latentes</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-plano-material</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/nigromantes</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-salvaje</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-arcana</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-oscura</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-extraplanar</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-natural</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-divina</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/universo-caldo-de-dragon</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/primordiales</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/poder-cosmico</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plaga-de-las-bestias</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/logario</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-blanca-inquisicion</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -950,115 +1034,115 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/devotos-de-la-reina</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/blackguard</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/los-nueve-infiernos</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-astral</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-del-fuego</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/stygia</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/planeshifter</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/conocimiento-arcano</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/pistolero</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/armas-de-fuego</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/armero</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-gran-biblioteca-de-kaliria-mt7cxkz1</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/coliseo-de-catarina-mt7cpt8n</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/carpa-de-la-compania-mt7c8mh8</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/drangleic-alternativo-msq7fs0t</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-santa-maria</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/faustus</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/fara</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/limeyr</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1070,7 +1154,7 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magia-de-los-espejos-mrfe8ahx</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1082,49 +1166,49 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/glacio-mrfd5pzs</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mehetia-mrfciyvp</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/torre-de-latria-mrfccvm3</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arbol-aureo-mrf9a5jc</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/palacio-de-los-elfos-de-siramar-mreuygo8</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/avalon</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/camelot</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-capital</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1142,43 +1226,43 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/svartal-mre7hjm6</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/siramar-mre5xebn</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/stariax-mre4wqiy</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gran-reino-enano-de-thorin-mrdtvqcc</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/eyegore-mrdrh1ob</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/thrag-mrdrc85l</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/las-islas-de-kaanil-mrdowgts</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1190,181 +1274,181 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/coliseo-onirico-mrdbt1cy</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/reino-de-los-suenos-mrdbnam8</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/reino-de-las-pesadillas-mrc2mkc6</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-compania-mrc0in6q</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/semiplano-de-la-ceniza-mrc08cqq</loc>
-    <lastmod>2026-09-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-gran-nada-mrbzhsjf</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mercado-negro-de-icespear</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mansion-de-zaltar</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mansion-loux</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mansion-ferton</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/manantial-del-feywild</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magordito</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/magor</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/luna-diaz</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/llamas-en-la-noche</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/leonard-loux</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/laila-diaz</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-profecia-viviente</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-tienda-23</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-guerra-del-averno</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-familia-elegida</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-era-de-los-dioses</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/koryu-no-kame</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/kurogame</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/kaliria</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/kairon</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/kaelgor-loux</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/kaanil-nah</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/herald-i-de-moonhaven</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/havrik-deez</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1382,193 +1466,193 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gromock</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/greta-diaz</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/greg-diaz</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gran-torre-arcana-de-cryostar</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gorm</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gobernante-de-moonhaven</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/gildemar-el-rey-mago</loc>
-    <lastmod>2026-08-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/freya</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/fit-fitson</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/feywild</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ferton</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/feria-de-makai</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/familia-diaz</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/familia-deez</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/fafnir</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/emboscada</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-baron</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-senor-de-la-ceniza-bestia-del-apocalipsis</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-reino-de-los-suenos</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-oni-del-cerezo</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-loa-tigre</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-ciervo-celeste</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/edacorn</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/durnik</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/druunia-deez</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/drakaris</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/cryovain</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/cryostar</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/consejo-omega</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/chispo-deez</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/chemos</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/bestias-del-apocalipsis</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1580,253 +1664,253 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/belcebu</loc>
-    <lastmod>2026-09-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/barled</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/auros-diaz</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/asmodeo</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arthorius</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/armagedon</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arlem-diaz</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arkalon-diaz</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arkadis</loc>
-    <lastmod>2026-08-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arashi</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/aeros</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/aeliana</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/exodus-umbral</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/zaltar</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/varianthel</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/una-carta-inesperada</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/una-leyenda-se-forja</loc>
-    <lastmod>2026-07-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/umberlee</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/tumba-de-chemos</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/thravir-el-loxodon</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/thorin-loux</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/thorfin-loux</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/templo-de-makai</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/taverna-de-caldo-de-dragon</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/tauron</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/takhisis</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/syndragosa</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/stitch</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/spellforge</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/roxanne</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/rey-redcap</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/rexyrian</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/raxxar</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ragnavaldr</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ragnarok</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/pythor</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/prometeo</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-del-polvo</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/plano-onirico</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/pico-de-icespear</loc>
-    <lastmod>2026-07-10</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/pepe-loux</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/nuitari</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1838,133 +1922,133 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/nemuina</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mushusu</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/morgion</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/moonhaven</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/minas-de-icespear</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mimir</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/midas-diosa-del-comercio</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/marduk</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/mamon</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-corona-del-apocalipsis</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/auros</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/arlon-diaz</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/glimmerstone-aa54d9</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/makai-d7e6b8</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ravenholm-075d82</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/icespear-9a1e7c</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/la-antigua-capital-72cd6a</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-abismo-96325e</loc>
-    <lastmod>2026-06-06</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-cierre-del-reloj-astral-36732c</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/el-maestro-db608e</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/tarot-el-gran-bibliotecario-8300f5</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/borroko-65d44d</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1976,67 +2060,67 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/rey-allant-fb4cad</loc>
-    <lastmod>2026-08-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/ostrava-c9fdb2</loc>
-    <lastmod>2026-08-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/zamos-vinland-9d7ed1</loc>
-    <lastmod>2026-06-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/garl-vinland-y-la-dama-astraea-ffd99b</loc>
-    <lastmod>2026-08-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/padre-gabriel-cd1d8e</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/el-santuario-d45cdc</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/gran-arana-acorazada-ea7987</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/lothric-a1d86b</loc>
-    <lastmod>2026-09-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/el-caballero-de-la-torre-30a91b</loc>
-    <lastmod>2026-08-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://caldodedragon.es/articulo/drangleic-869efe</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://caldodedragon.es/articulo/ostrava-c9fdb2</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/zamos-vinland-9d7ed1</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/garl-vinland-y-la-dama-astraea-ffd99b</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/padre-gabriel-cd1d8e</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/el-santuario-d45cdc</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/gran-arana-acorazada-ea7987</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/lothric-a1d86b</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/el-caballero-de-la-torre-30a91b</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caldodedragon.es/articulo/drangleic-869efe</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://caldodedragon.es/articulo/boletaria-7e36fa</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2048,7 +2132,7 @@
   </url>
   <url>
     <loc>https://caldodedragon.es/articulo/ivan-del-valle-boreal-326760</loc>
-    <lastmod>2026-08-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

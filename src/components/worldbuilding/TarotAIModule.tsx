@@ -281,7 +281,7 @@ export function TarotAIModule({
         });
 
         setExecutionNotice({
-          text: `${appliedCount} cambio(s) aplicados en la wiki Dragopedia con respaldo automático.`,
+          text: `${appliedCount} cambio(s) aplicados en la wiki Dracopedia con respaldo automático.`,
           firstSlug: firstArt?.articleSlug,
           firstTitle: firstArt?.articleTitle,
         });
@@ -538,7 +538,7 @@ export function TarotAIModule({
         });
         setToolOutput({
           title: `Autoformato aplicado a "${art.title}"`,
-          body: "El HTML del artículo fue estructurado y guardado en Dragopedia con respaldo previo.",
+          body: "El HTML del artículo fue estructurado y guardado en Dracopedia con respaldo previo.",
           slug: art.slug,
         });
       } else if (tool === "consistency") {
@@ -655,7 +655,7 @@ export function TarotAIModule({
                   Tarot AI · Puente Wiki
                 </h1>
                 <p className="text-[11px] text-slate-400 truncate">
-                  Afecta artículos y categorías reales de Dragopedia
+                  Afecta artículos y categorías reales de Dracopedia
                 </p>
               </div>
             </div>
@@ -799,7 +799,7 @@ export function TarotAIModule({
               <>
                 <Send className="w-3.5 h-3.5" />
                 <span>
-                  {autoApplySafe ? "Ejecutar en Dragopedia con Tarot AI" : "Planificar cambios con Tarot AI"}
+                  {autoApplySafe ? "Ejecutar en Dracopedia con Tarot AI" : "Planificar cambios con Tarot AI"}
                 </span>
               </>
             )}
@@ -837,7 +837,7 @@ export function TarotAIModule({
             {
               mode: "enrich_stubs" as const,
               title: "Enriquecer artículos breves",
-              desc: "Expande artículos cortos de Dragopedia manteniendo fidelidad al canon.",
+              desc: "Expande artículos cortos de Dracopedia manteniendo fidelidad al canon.",
               icon: Sparkles,
               color: "text-amber-400",
             },
@@ -987,10 +987,10 @@ export function TarotAIModule({
                 <div className="text-center space-y-2">
                   <TarotLogo className="w-11 h-11 text-[#d4a853] mx-auto" />
                   <h2 className="font-heading text-xl font-bold text-slate-100">
-                    Edita la Wiki Dragopedia directamente desde el Estudio
+                    Edita la Wiki Dracopedia directamente desde el Estudio
                   </h2>
                   <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
-                    Tarot AI lee tu universo en tiempo real y crea o actualiza artículos, añade secciones y organiza categorías en Dragopedia con respaldo automático y botón de deshacer.
+                    Tarot AI lee tu universo en tiempo real y crea o actualiza artículos, añade secciones y organiza categorías en Dracopedia con respaldo automático y botón de deshacer.
                   </p>
                 </div>
 
@@ -1010,7 +1010,7 @@ export function TarotAIModule({
                   <div className="p-4 rounded-xl bg-[#101218] border border-white/[0.08] space-y-1">
                     <p className="font-semibold text-slate-100">3. Respaldo y Deshacer</p>
                     <p className="text-slate-400 leading-relaxed">
-                      Cada cambio sobre Dragopedia guarda copia de seguridad reversible al instante.
+                      Cada cambio sobre Dracopedia guarda copia de seguridad reversible al instante.
                     </p>
                   </div>
                 </div>
@@ -1026,7 +1026,7 @@ export function TarotAIModule({
                       </h2>
                     </div>
                     <span className="text-[11px] font-mono tabular-nums text-slate-400">
-                      {plan.analyzedArticlesCount} artículos revisados · {plan.totalWikiArticles} en Dragopedia
+                      {plan.analyzedArticlesCount} artículos revisados · {plan.totalWikiArticles} en Dracopedia
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">{plan.summary}</p>
@@ -1180,7 +1180,7 @@ export function TarotAIModule({
                                 {act.currentSnapshot && (
                                   <Link
                                     to={`/articulo/${act.currentSnapshot.slug}`}
-                                    title="Abrir artículo actual en Dragopedia"
+                                    title="Abrir artículo actual en Dracopedia"
                                     className="p-1.5 rounded-lg text-slate-400 hover:text-[#6ee7e0] hover:bg-white/5"
                                   >
                                     <ArrowUpRight className="w-4 h-4" />
@@ -1218,7 +1218,7 @@ export function TarotAIModule({
                                   <div className="p-3 rounded-lg bg-[#090a0e] border border-white/[0.07] space-y-1 text-xs">
                                     <div className="flex items-center justify-between text-[11px] text-slate-400">
                                       <span className="font-semibold text-slate-300">
-                                        Estado actual en Dragopedia
+                                        Estado actual en Dracopedia
                                       </span>
                                       <span className="font-mono tabular-nums">
                                         {act.currentSnapshot.contentLength} caracteres · {act.currentSnapshot.category}
@@ -1284,7 +1284,7 @@ export function TarotAIModule({
                                       <span className="text-[11px] font-semibold text-slate-300">
                                         {act.type === "append_section"
                                           ? "Nueva sección a añadir al artículo"
-                                          : "Contenido propuesto para Dragopedia"}
+                                          : "Contenido propuesto para Dracopedia"}
                                       </span>
                                       <button
                                         type="button"
@@ -1473,7 +1473,7 @@ export function TarotAIModule({
                     Historial de cambios aplicados por Tarot AI
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Cada modificación sobre Dragopedia genera un respaldo automático para revertirla cuando quieras.
+                    Cada modificación sobre Dracopedia genera un respaldo automático para revertirla cuando quieras.
                   </p>
                 </div>
                 {history.length > 0 && (
@@ -1575,7 +1575,7 @@ export function TarotAIModule({
             <div className="max-w-4xl mx-auto space-y-6">
               <div>
                 <h2 className="font-heading text-base font-bold text-slate-100">
-                  Herramientas de Tarot AI sobre artículos de Dragopedia
+                  Herramientas de Tarot AI sobre artículos de Dracopedia
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Ejecuta utilidades editoriales directas de Tarot AI sobre cualquier artículo real de la wiki sin salir del Estudio.
@@ -1621,7 +1621,7 @@ export function TarotAIModule({
                       to={`/articulo/${selectedToolArticle.slug}`}
                       className="text-[#6ee7e0] hover:underline inline-flex items-center gap-1 shrink-0"
                     >
-                      <span>Ver en Dragopedia</span>
+                      <span>Ver en Dracopedia</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -1640,7 +1640,7 @@ export function TarotAIModule({
                     {
                       id: "consistency",
                       title: "Comprobar coherencia",
-                      desc: "Cruza el artículo contra el canon de Dragopedia en busca de contradicciones.",
+                      desc: "Cruza el artículo contra el canon de Dracopedia en busca de contradicciones.",
                       icon: ShieldCheck,
                     },
                     {

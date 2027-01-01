@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Sparkles, Map as MapIcon, ChevronRight, HelpCircle, FolderOpen, Globe, Moon, Music, Volume2, VolumeX, Play, Pause, ExternalLink, GitBranch } from "lucide-react";
 import { Folder, Map, Layer, Marker, Light, Wall, WindZone } from "./types";
@@ -25,6 +25,13 @@ import EffectClipboardModal from "./components/EffectClipboardModal";
 import TravelPlannerPanel from "./components/TravelPlannerPanel";
 import TravelRouteOverlay from "./components/TravelRouteOverlay";
 import MapInfoCards from "./components/MapInfoCards";
+import {
+  ParallelPlaneId,
+  PARALLEL_PLANES,
+  PlanarShiftPanel,
+  PlanarAtmosphereOverlay,
+  getPlanarMapOverride,
+} from "./components/PlanarShiftPanel";
 import {
   RoutePoint,
   RouteTerrainSpan,
@@ -214,7 +221,32 @@ export default function CartoCraftApp({
   const [travelEstimate, setTravelEstimate] = useState<TravelEstimate | null>(null);
   const [isCalculatingTravelAi, setIsCalculatingTravelAi] = useState(false);
   const [isMapInfoCardsOpen, setIsMapInfoCardsOpen] = useState(false);
+  const [isPlanarShiftOpen, setIsPlanarShiftOpen] = useState(false);
+  const [activeParallelPlane, setActiveParallelPlane] = useState<ParallelPlaneId>("material");
+  const [isPlanarTransitioning, setIsPlanarTransitioning] = useState(false);
   const travelReqIdRef = useRef(0);
+
+  const handleSelectParallelPlane = (nextPlane: ParallelPlaneId) => {
+    if (nextPlane === activeParallelPlane) return;
+    setActiveParallelPlane(nextPlane);
+    setIsPlanarTransitioning(true);
+    window.setTimeout(() => setIsPlanarTransitioning(false), 580);
+  };
+
+  // Sync planar shift toggle button inside the top navigation bar (Layout.tsx)
+  useEffect(() => {
+    const onToggle = () => setIsPlanarShiftOpen((prev) => !prev);
+    window.addEventListener("dracopedia:toggle-planar-shift", onToggle);
+    return () => window.removeEventListener("dracopedia:toggle-planar-shift", onToggle);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("dracopedia:planar-shift-state", {
+        detail: { isOpen: isPlanarShiftOpen, activePlane: activeParallelPlane },
+      })
+    );
+  }, [isPlanarShiftOpen, activeParallelPlane]);
 
   // Sync map info cards toggle button inside the top navigation bar (Layout.tsx)
   useEffect(() => {
@@ -573,6 +605,19 @@ export default function CartoCraftApp({
     ? currentHash.replace("#/map/", "").replace("/no-ui", "").split(/[?&]/)[0]
     : null;
   const activeMap = maps.find((m) => m.id === activeMapId);
+  const activePlanarOverride = getPlanarMapOverride(activeMap?.id, activeParallelPlane);
+  const renderedActiveMap = useMemo(() => {
+    if (!activeMap) return undefined;
+    if (!activePlanarOverride) return activeMap;
+    return {
+      ...activeMap,
+      name: activePlanarOverride.name,
+      description: activePlanarOverride.description || activeMap.description,
+      cover_image: activePlanarOverride.cover_image,
+      water_colors: [],
+      water_mask_image: undefined,
+    };
+  }, [activeMap, activePlanarOverride]);
 
   // Parse query parameters from hash or search
   const hashQueryString = currentHash.includes("?") ? currentHash.split("?")[1] : "";
@@ -1362,10 +1407,17 @@ export default function CartoCraftApp({
                 />
               )}
 
-              {/* Main Interactive Map Stage */}
-              <div className="flex-1 relative overflow-hidden flex">
+              {/* Main Interactive Map Stage (with live parallel-plane visual lens or dedicated planar map) */}
+              <div
+                className="flex-1 relative overflow-hidden flex transition-[filter] duration-700"
+                style={{
+                  filter: activePlanarOverride
+                    ? "none"
+                    : PARALLEL_PLANES[activeParallelPlane]?.mapFilter || "none",
+                }}
+              >
                 <MapContainer
-                  map={activeMap}
+                  map={renderedActiveMap || activeMap}
                   markers={activeMapMarkers}
                   lights={showLights ? activeMapLights : []}
                   showMarkers={showMarkers}
@@ -1741,6 +1793,29 @@ export default function CartoCraftApp({
                   />
                 )}
               </div>
+
+              {/* Parallel plane atmosphere overlay, rift transition & active indicator */}
+              {!isNoUi && activeMap && (
+                <PlanarAtmosphereOverlay
+                  activePlane={activeParallelPlane}
+                  activeMapName={activeMap.name}
+                  hasCustomPlanarMap={Boolean(activePlanarOverride)}
+                  isTransitioning={isPlanarTransitioning}
+                  onReturnToMaterial={() => handleSelectParallelPlane("material")}
+                />
+              )}
+
+              {/* Parallel plane selector panel (top bar Layers button) */}
+              {!isNoUi && activeMap && (
+                <PlanarShiftPanel
+                  isOpen={isPlanarShiftOpen}
+                  activePlane={activeParallelPlane}
+                  activeMapId={activeMap.id}
+                  activeMapName={activeMap.name}
+                  onSelectPlane={handleSelectParallelPlane}
+                  onClose={() => setIsPlanarShiftOpen(false)}
+                />
+              )}
 
               {/* Animated dismissible map info cards (top bar Info button) */}
               {!isNoUi && (

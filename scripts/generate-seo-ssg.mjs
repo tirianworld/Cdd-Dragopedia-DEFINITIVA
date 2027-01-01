@@ -52,7 +52,7 @@ function slugifyCategory(cat = "") {
 function buildExcerpt(article, maxLen = 165) {
   const sum = stripHtml(article.summary || "").replace(/[*_#`]+/g, "").trim();
   const body = stripHtml(article.content || "").replace(/\s+/g, " ").trim();
-  const base = sum.length >= 35 ? sum : body || `${article.title} en la Dragopedia de Caldo de Dragón.`;
+  const base = sum.length >= 35 ? sum : body || `${article.title} en la Dracopedia de Caldo de Dragón.`;
   if (base.length <= maxLen) return base;
   const cut = base.slice(0, maxLen);
   const lastSpace = cut.lastIndexOf(" ");
@@ -156,7 +156,7 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
 
   // 1. robots.txt (explicitly welcomes Google + ChatGPT / Claude / Perplexity / AI bots)
-  const robotsTxt = `# Dragopedia — Caldo de Dragón (caldodedragon.es)
+  const robotsTxt = `# Caldo de Dragón — Dracopedia (caldodedragon.es)
 # Indexación abierta para buscadores e inteligencias artificiales
 
 User-agent: *
@@ -250,7 +250,7 @@ ${urls
 
   // 3. llms.txt (compact AI index) & llms-full.txt (full plain-text wiki compendium for ChatGPT/Claude/Perplexity)
   const llmsLines = [
-    "# Dragopedia — Enciclopedia Oficial de Caldo de Dragón",
+    "# Caldo de Dragón — Dracopedia (Enciclopedia Oficial)",
     "",
     "> Enciclopedia viva del universo de fantasía oscura y rol Caldo de Dragón (Kaliria, Aeros, Avalon, Svartalnheim y los Planos Interiores). Contiene artículos canónicos de personajes, reinos, dragones, dioses, magias, objetos, eventos y mapas interactivos.",
     "",
@@ -265,7 +265,7 @@ ${urls
   ];
 
   const fullLines = [
-    "# Dragopedia — Compendio Completo de Caldo de Dragón",
+    "# Caldo de Dragón — Dracopedia (Compendio Completo)",
     `Fuente oficial: ${SITE_URL}/`,
     `Actualizado: ${today}`,
     `Total de artículos: ${articles.length}`,
@@ -326,7 +326,7 @@ ${urls
   // 4a. Pre-render Home (dist/index.html)
   const homeBody = `<main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
   <header>
-    <h1>Dragopedia — Enciclopedia Oficial de Caldo de Dragón</h1>
+    <h1>Caldo de Dragón — Dracopedia</h1>
     <p>Explora ${articles.length} artículos canónicos de lore, personajes, reinos, dragones, dioses, magias, planos y mapas interactivos de Kaliria, Aeros, Avalon y Svartalnheim.</p>
     <nav aria-label="Secciones principales">
       <a href="/mundo">Explorar Mundo (Mapas)</a> ·
@@ -336,7 +336,7 @@ ${urls
     </nav>
   </header>
   <section>
-    <h2>Categorías de la Dragopedia</h2>
+    <h2>Categorías de la Dracopedia</h2>
     <ul>
       ${sortedCategories
         .map(
@@ -361,18 +361,19 @@ ${urls
 </main>`;
 
   const homeHtml = injectPageIntoTemplate(baseTemplate, {
-    title: "Dragopedia | Enciclopedia Oficial de Caldo de Dragón",
-    description: `Enciclopedia oficial del universo Caldo de Dragón con ${articles.length} artículos de lore, personajes, reinos, dragones, planos, hechizos y mapas interactivos.`,
+    title: "Caldo de Dragón | Dracopedia",
+    description: `Enciclopedia oficial del universo Caldo de Dragón (Dracopedia) con ${articles.length} artículos de lore, personajes, reinos, dragones, planos, hechizos y mapas interactivos.`,
     canonicalUrl: `${SITE_URL}/`,
     ogImage: `${SITE_URL}/images/og/grafo-hub.png`,
     ogType: "website",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "Dragopedia — Caldo de Dragón",
+      name: "Caldo de Dragón",
+      alternateName: ["Dracopedia", "El Libro de Tarot"],
       url: `${SITE_URL}/`,
       inLanguage: "es",
-      description: "Enciclopedia oficial del universo de fantasía Caldo de Dragón.",
+      description: "Enciclopedia oficial del universo de fantasía Caldo de Dragón (Dracopedia).",
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_URL}/buscar?q={search_term_string}`,
@@ -407,7 +408,7 @@ ${urls
       .join("\n    ");
 
     const artBody = `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
-  <nav><a href="/">Dragopedia</a> / <a href="/categoria/${encodeURIComponent(slugifyCategory(art.category || "Otros"))}">${escapeHtml(art.category || "Otros")}</a></nav>
+  <nav><a href="/">Dracopedia</a> / <a href="/categoria/${encodeURIComponent(slugifyCategory(art.category || "Otros"))}">${escapeHtml(art.category || "Otros")}</a></nav>
   <article>
     <h1>${escapeHtml(art.title)}</h1>
     ${art.summary ? `<p><strong>${escapeHtml(stripHtml(art.summary).replace(/[*_#`]+/g, ""))}</strong></p>` : ""}
@@ -419,7 +420,7 @@ ${urls
 </main>`;
 
     const artHtml = injectPageIntoTemplate(baseTemplate, {
-      title: `${art.title} | Dragopedia`,
+      title: `${art.title} | Caldo de Dragón`,
       description: excerpt,
       canonicalUrl: canonical,
       ogImage: ogImg,
@@ -436,7 +437,7 @@ ${urls
         mainEntityOfPage: canonical,
         publisher: {
           "@type": "Organization",
-          name: "Dragopedia — Caldo de Dragón",
+          name: "Caldo de Dragón",
           url: `${SITE_URL}/`,
         },
       },
@@ -456,9 +457,9 @@ ${urls
     const catArts = byCategory.get(cat);
     const canonical = `${SITE_URL}/categoria/${encodeURIComponent(catSlug)}`;
     const catBody = `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
-  <nav><a href="/">Dragopedia</a></nav>
+  <nav><a href="/">Dracopedia</a></nav>
   <h1>${escapeHtml(cat)}</h1>
-  <p>Artículos de la categoría ${escapeHtml(cat)} en la Dragopedia de Caldo de Dragón (${catArts.length} entradas).</p>
+  <p>Artículos de la categoría ${escapeHtml(cat)} en la Dracopedia de Caldo de Dragón (${catArts.length} entradas).</p>
   <ul>
     ${catArts
       .map(
@@ -470,15 +471,15 @@ ${urls
 </main>`;
 
     const catHtml = injectPageIntoTemplate(baseTemplate, {
-      title: `${cat} | Dragopedia`,
-      description: `Explora los ${catArts.length} artículos de ${cat} en la Dragopedia de Caldo de Dragón.`,
+      title: `${cat} | Caldo de Dragón`,
+      description: `Explora los ${catArts.length} artículos de ${cat} en la Dracopedia de Caldo de Dragón.`,
       canonicalUrl: canonical,
       ogImage: `${SITE_URL}/images/og/grafo-hub.png`,
       ogType: "website",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        name: `${cat} — Dragopedia`,
+        name: `${cat} — Caldo de Dragón`,
         url: canonical,
         inLanguage: "es",
       },
@@ -495,7 +496,7 @@ ${urls
   const staticHubs = [
     {
       route: "mundo",
-      title: "Explorar Mundo | Dragopedia",
+      title: "Explorar Mundo | Caldo de Dragón",
       description: `Atlas interactivo de Caldo de Dragón con ${maps.length} mapas explorables: Mundo Conocido, Kaliria, Aeros, Avalon, Svartalnheim, Drangleic y Planos Interiores.`,
       body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
   <h1>Explorar Mundo — Atlas de Caldo de Dragón</h1>
@@ -505,16 +506,16 @@ ${urls
     },
     {
       route: "grafo",
-      title: "Compendio de Grafos | Dragopedia",
+      title: "Compendio de Grafos | Caldo de Dragón",
       description: "Atlas interactivos de cosmología de Caldo de Dragón: Magias Primordiales, Bóveda Celeste del Cosmos y Planos Interiores.",
       body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
-  <h1>Compendio de Grafos — Dragopedia</h1>
+  <h1>Compendio de Grafos — Caldo de Dragón</h1>
   <p>Explora las Magias Primordiales (Divina, Arcana, Natural, Profana, Salvaje, Extraplanar, Áurea y Qliphática), la Bóveda Celeste del Cosmos y los 24 Planos Interiores.</p>
 </main>`,
     },
     {
       route: "libro-de-hechizos",
-      title: "Libro de Hechizos | Dragopedia",
+      title: "Libro de Hechizos | Caldo de Dragón",
       description: "Grimorio arcano de Caldo de Dragón con conjuros filtrables por magia primordial, nivel y escuela.",
       body: `<main style="max-width:860px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e2e8f0;background:#05080f">
   <h1>Libro de Hechizos — Grimorio Arcano</h1>

@@ -464,7 +464,7 @@ export function LatestEventsPanel({ articles = [] }: LatestEventsPanelProps) {
               {selectedEventForDetail.related_article_slug && (
                 <div className="p-3 bg-primary/10 border border-primary/30 rounded-xl flex items-center justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-bold text-primary uppercase">Artículo Relacionado en Dragopedia</span>
+                    <span className="text-[10px] font-bold text-primary uppercase">Artículo Relacionado en Dracopedia</span>
                     <p className="text-xs font-bold text-foreground">{selectedEventForDetail.related_article_title || selectedEventForDetail.related_article_slug}</p>
                   </div>
                   <Link
@@ -650,7 +650,7 @@ export function LatestEventsPanel({ articles = [] }: LatestEventsPanelProps) {
 
               {/* Related Wiki Article Picker */}
               <div className="space-y-1.5">
-                <label className="font-bold text-foreground block">Vincular con un Artículo de Dragopedia (Opcional)</label>
+                <label className="font-bold text-foreground block">Vincular con un Artículo de Dracopedia (Opcional)</label>
                 <select
                   value={editingEvent.related_article_slug || ""}
                   onChange={(e) => {

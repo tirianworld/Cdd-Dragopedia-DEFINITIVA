@@ -72,7 +72,7 @@ export const onRequestPost = async (context: CfPagesContext): Promise<Response> 
       agentSteps: [
         {
           id: "search",
-          label: `Consultados ${articles.length} archivos de la Dragopedia (${sources.length} fuentes relevantes)`,
+          label: `Consultados ${articles.length} archivos de la Dracopedia (${sources.length} fuentes relevantes)`,
           status: "done",
         },
         {

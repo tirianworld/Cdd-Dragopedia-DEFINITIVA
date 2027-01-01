@@ -381,7 +381,7 @@ export const SpellFilterBar: React.FC<SpellFilterBarProps> = ({
       {!isMinimized && (
         <>
 
-      {/* Spell Levels Filter Chips (Dragopedia style pills) */}
+      {/* Spell Levels Filter Chips (Dracopedia style pills) */}
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-widest text-[#8a9ba8] font-heading">

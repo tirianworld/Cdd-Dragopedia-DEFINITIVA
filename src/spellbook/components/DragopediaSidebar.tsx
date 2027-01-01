@@ -787,7 +787,7 @@ export const DragopediaSidebar: React.FC<DragopediaSidebarProps> = ({
           </div>
         </div>
 
-        {/* Bottom Lore Note (Matching Dragopedia bottom box) */}
+        {/* Bottom Lore Note (Matching Dracopedia bottom box) */}
         <div className="p-3 border-t border-[#172127] bg-[#090d10]">
           <div className="p-2.5 rounded-xl bg-[#10171d] border border-[#1a2832]">
             <div className="text-[10px] font-bold text-[#bafafd] uppercase tracking-widest font-heading">

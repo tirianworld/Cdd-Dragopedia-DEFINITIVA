@@ -4,7 +4,7 @@ import { getGitHubAuthHeaders } from "./CategoryContext";
 // Default standard site texts
 export const DEFAULT_SITE_UI: Record<string, string> = {
   // Brand & Header
-  "nav.brand": "DRAGOPEDIA",
+  "nav.brand": "DRACOPEDIA",
   "nav.searchPlaceholder": "Buscar...",
   
   // Navigation Sidebar

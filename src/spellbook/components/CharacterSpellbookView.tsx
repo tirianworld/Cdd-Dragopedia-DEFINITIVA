@@ -77,7 +77,7 @@ export const CharacterSpellbookView: React.FC<CharacterSpellbookViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Banner with Character Selection & New Character button (Dragopedia Style) */}
+      {/* Top Banner with Character Selection & New Character button (Dracopedia Style) */}
       <div className="bg-[#10181e] rounded-2xl border border-[#1b2a33] p-5 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-[#14282c] border border-[#bafafd]/40 flex items-center justify-center text-[#bafafd] shadow-sm">

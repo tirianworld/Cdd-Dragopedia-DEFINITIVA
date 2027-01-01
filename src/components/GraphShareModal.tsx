@@ -65,8 +65,8 @@ export function GraphShareModal({
       const url = `${origin}${path}`;
       
       const title = hasSpecificStar
-        ? `Astro: ${selectedStarTitle} — Grafo del Cosmos | Dragopedia`
-        : "Grafo del Cosmos: Red de Constelaciones y Astrografía | Dragopedia";
+        ? `Astro: ${selectedStarTitle} — Grafo del Cosmos | Dracopedia`
+        : "Grafo del Cosmos: Red de Constelaciones y Astrografía | Dracopedia";
       
       const description = hasSpecificStar
         ? `Explora la ubicación estelar, constelación y conexiones lore de ${selectedStarTitle} en el Grafo del Cosmos de Dragopedia.`
@@ -93,8 +93,8 @@ export function GraphShareModal({
       const url = `${origin}${path}`;
 
       const title = hasSpecificPillar
-        ? `Polo de Magia ${selectedPillarName || selectedPillarId} — Magias Primordiales | Dragopedia`
-        : "Magias Primordiales: Los 6 Polos del Maná | Dragopedia";
+        ? `Polo de Magia ${selectedPillarName || selectedPillarId} — Magias Primordiales | Dracopedia`
+        : "Magias Primordiales: Los 6 Polos del Maná | Dracopedia";
 
       const description = hasSpecificPillar
         ? `Explora el polo de magia ${selectedPillarName || selectedPillarId}, sus submagias vinculadas, esquemas independientes y conjuros adaptados a la 5ª Edición.`
@@ -116,7 +116,7 @@ export function GraphShareModal({
 
     // Hub
     const url = `${origin}/grafos`;
-    const title = "Compendio de Grafos del Mundo | Dragopedia";
+    const title = "Compendio de Grafos del Mundo | Dracopedia";
     const description = "Cartografía astral y relacional: explora el Grafo del Cosmos y el Mandala de Magias Primordiales del universo de Caldo de Dragón.";
     return {
       graph: "hub",
@@ -310,7 +310,7 @@ export function GraphShareModal({
                 CDD
               </div>
               <div className="flex items-center gap-1.5 leading-tight">
-                <span className="font-semibold text-white">Dragopedia Bot</span>
+                <span className="font-semibold text-white">Dracopedia Bot</span>
                 <span className="bg-[#5865F2] text-white text-[9px] font-bold px-1.5 py-0.2 rounded font-sans uppercase">
                   BOT
                 </span>
@@ -330,7 +330,7 @@ export function GraphShareModal({
             >
               {/* Embed Provider */}
               <div className="text-[10.5px] font-semibold text-[#949ba4] flex items-center gap-1">
-                <span>Dragopedia</span>
+                <span>Dracopedia</span>
                 <span>•</span>
                 <span>Caldo de Dragón</span>
               </div>

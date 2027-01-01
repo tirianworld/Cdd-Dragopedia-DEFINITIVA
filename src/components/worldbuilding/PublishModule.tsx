@@ -70,7 +70,7 @@ export function PublishModule({
         <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-white/10">
           <div>
             <h2 className="font-heading text-2xl font-bold text-slate-100">
-              Publicación en Dragopedia y Respaldos
+              Publicación en Dracopedia y Respaldos
             </h2>
             <p className="text-sm text-slate-400 mt-1">
               Convierte tus tarjetas privadas del estudio en artículos públicos de la wiki sin duplicar tu trabajo.
@@ -153,7 +153,7 @@ export function PublishModule({
           </div>
         )}
 
-        {/* Studio Cards Queue to Publish to Dragopedia */}
+        {/* Studio Cards Queue to Publish to Dracopedia */}
         <div className="space-y-3">
           <h3 className="text-sm font-semibold text-slate-200">
             Tarjetas creadas en Modo Worldbuilding
@@ -190,7 +190,7 @@ export function PublishModule({
                         {card.linkedArticleSlug ? (
                           <span className="inline-flex items-center gap-1 text-emerald-400">
                             <Check className="w-3.5 h-3.5" />
-                            <span>Publicado en Dragopedia</span>
+                            <span>Publicado en Dracopedia</span>
                           </span>
                         ) : (
                           <span className="text-slate-400">Privado en Estudio</span>

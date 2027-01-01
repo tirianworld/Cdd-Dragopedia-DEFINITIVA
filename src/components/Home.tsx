@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { WikiArticle, WikiCategory } from "../types";
@@ -12,10 +12,13 @@ import { useUIContent } from "../context/UIContentContext";
 import { syncFetch, getCachedArticles } from "../utils/syncArticles";
 import { LatestEventsPanel } from "./LatestEventsPanel";
 import { WorldMapsBanner } from "./WorldMapsBanner";
+import { CampaignChroniclesSection } from "./CampaignChroniclesSection";
+import { HomeLoopShelf, LoopShelfSpec } from "./HomeLoopShelf";
 import { EditableText } from "./webbuilder/EditableText";
 import { CategoryQuickEditModal } from "./webbuilder/CategoryQuickEditModal";
 import { CategoryReorderModal } from "./CategoryReorderModal";
 import { AstralClockLogo } from "./AstralClockWatermark";
+import { playUiStep } from "../utils/uiSounds";
 
 export function Home() {
   const { isVisualEditMode, showToast } = useVisualEditor();
@@ -215,6 +218,7 @@ export function Home() {
         e.preventDefault();
         if (now - lastWheelTimeRef.current > 260) {
           lastWheelTimeRef.current = now;
+          playUiStep(1);
           setCurrentRow((r) => {
             const next = Math.min(r + 1, maxRowRef.current);
             currentRowRef.current = next;
@@ -228,6 +232,7 @@ export function Home() {
         e.preventDefault();
         if (now - lastWheelTimeRef.current > 260) {
           lastWheelTimeRef.current = now;
+          playUiStep(-1);
           setCurrentRow((r) => {
             const next = Math.max(r - 1, 0);
             currentRowRef.current = next;
@@ -321,6 +326,426 @@ export function Home() {
   const containerHeight = cardHeight * visibleRows + gap * Math.max(0, visibleRows - 1);
   const rowStep = cardHeight + gap;
 
+  const latestArticleIds = useMemo(
+    () => new Set(latestArticles.map((a) => a.id)),
+    [latestArticles]
+  );
+
+  // Synced campaign tab across both loop cycles so heights stay 100% pixel-identical
+  const [activeCampaignId, setActiveCampaignId] = useState<string>("consejo-omega");
+
+  // Generation counter: Cycle A shows `loopGeneration`, Cycle B shows `loopGeneration + 1` (fresh articles every loop!)
+  const [loopGeneration, setLoopGeneration] = useState<number>(0);
+  const pendingScrollShiftRef = useRef<number>(0);
+
+  // Full ranked pool for Featured rotation across loops (featured first, then illustrated standout entries)
+  const featuredPool = useMemo(() => {
+    if (allArticlesList.length === 0) return featuredArticles;
+    const featured = allArticlesList.filter((a) => a.is_featured);
+    const featuredIds = new Set(featured.map((a) => a.id));
+    const others = allArticlesList
+      .filter((a) => !featuredIds.has(a.id) && a.image_url && a.image_url.trim())
+      .sort((a, b) => (b.content?.length || 0) - (a.content?.length || 0));
+    const pool = [...featured, ...others];
+    return pool.length > 0 ? pool : allArticlesList;
+  }, [allArticlesList, featuredArticles]);
+
+  // Varied Netflix-style editorial loop recipes:
+  // Every loop rotates both the lore theme AND the visual layout distribution!
+  const LOOP_RECIPES: LoopShelfSpec[][] = useMemo(
+    () => [
+      // Loop 0 (Portada clásica): 3 verticales → Bento (izq) → 6 compactas
+      [
+        {
+          variant: "cards3",
+          mode: "featured",
+          editableKey: "home.featured.title",
+          editableDefault: "Artículos Destacados",
+          editableLabel: "Título Destacados",
+          accentBarClass: "bg-amber-400",
+          accentGradientClass: "from-amber-400/35",
+        },
+        {
+          variant: "bentoLeft",
+          mode: "recentUpdated",
+        },
+        {
+          variant: "compact6",
+          mode: "latest",
+          editableKey: "home.latest.title",
+          editableDefault: "Últimos Artículos Añadidos",
+          editableLabel: "Título Últimos Artículos",
+        },
+      ],
+      // Loop 1 (Clases y Reinos): 4 Posters Netflix → 2 Banners Cinemáticos → Bento Invertido (der)
+      [
+        {
+          variant: "poster4",
+          title: "Clases Lanzadoras de Conjuros",
+          categories: ["Lanzadores de Conjuros"],
+        },
+        {
+          variant: "cinematic2",
+          title: "Reinos y Asentamientos",
+          categories: ["Reinos", "Asentamientos"],
+          accentBarClass: "bg-amber-400",
+          accentGradientClass: "from-amber-400/35",
+        },
+        {
+          variant: "bentoRight",
+          title: "Clases Marciales y Híbridas",
+          categories: ["Marciales", "Híbridas y Especiales"],
+        },
+      ],
+      // Loop 2 (Magia y Enclaves): Bento (izq) → 4 Posters Netflix → 6 Compactas
+      [
+        {
+          variant: "bentoLeft",
+          title: "Magias Primordiales",
+          categories: ["Magias Primordiales"],
+        },
+        {
+          variant: "poster4",
+          title: "Artes y Disciplinas Mágicas",
+          categories: ["Artes y Disciplinas Mágicas"],
+          accentBarClass: "bg-amber-400",
+          accentGradientClass: "from-amber-400/35",
+        },
+        {
+          variant: "compact6",
+          title: "Mazmorras y Enclaves Peligrosos",
+          categories: ["Mazmorras", "Lugares"],
+        },
+      ],
+      // Loop 3 (Cosmología y Planos): 2 Banners Cinemáticos → Bento Invertido (der) → 3 Verticales
+      [
+        {
+          variant: "cinematic2",
+          title: "Planos Exteriores",
+          categories: ["Planos Exteriores"],
+        },
+        {
+          variant: "bentoRight",
+          title: "Planos Interiores",
+          categories: ["Planos Interiores"],
+        },
+        {
+          variant: "cards3",
+          title: "Planos Transitivos y Ecos",
+          categories: ["Planos Transitivos y Ecos"],
+          accentBarClass: "bg-amber-400",
+          accentGradientClass: "from-amber-400/35",
+        },
+      ],
+      // Loop 4 (Divinidad, Reliquias y Metales): 4 Posters → 6 Compactas → 2 Banners Cinemáticos
+      [
+        {
+          variant: "poster4",
+          title: "Ascendidos y Deidades",
+          categories: ["Ascendidos", "Dioses"],
+          accentBarClass: "bg-amber-400",
+          accentGradientClass: "from-amber-400/35",
+        },
+        {
+          variant: "compact6",
+          title: "Reliquias, Armas y Artefactos",
+          categories: ["Artefactos y Reliquias", "Armas y Armaduras"],
+        },
+        {
+          variant: "cinematic2",
+          title: "Materiales y Metales Legendarios",
+          categories: ["Materiales y Metales"],
+        },
+      ],
+      // Loop 5 (Revisiones, Híbridas y Personajes): Bento Invertido (der) → 3 Verticales → 4 Posters
+      [
+        {
+          variant: "bentoRight",
+          mode: "recentUpdated",
+        },
+        {
+          variant: "cards3",
+          title: "Clases Híbridas y Especiales",
+          categories: ["Híbridas y Especiales"],
+          accentBarClass: "bg-amber-400",
+          accentGradientClass: "from-amber-400/35",
+        },
+        {
+          variant: "poster4",
+          title: "Figuras y Personajes del Mundo",
+          categories: ["Personajes"],
+        },
+      ],
+    ],
+    []
+  );
+
+  const recipeA = LOOP_RECIPES[loopGeneration % LOOP_RECIPES.length];
+  const recipeB = LOOP_RECIPES[(loopGeneration + 1) % LOOP_RECIPES.length];
+  const subPageA = Math.floor(loopGeneration / LOOP_RECIPES.length);
+  const subPageB = Math.floor((loopGeneration + 1) / LOOP_RECIPES.length);
+
+  // 2-cycle pixel-seamless infinite loop below Hero & Maps:
+  // - Each loop promotes `loopGeneration` so Cycle B always has fresh, different articles.
+  // - Scrolling up ALWAYS takes at most 1 cycle to return to Hero & Maps.
+  const cycleARef = useRef<HTMLDivElement | null>(null);
+  const cycleBRef = useRef<HTMLDivElement | null>(null);
+  const lastScrollYRef = useRef<number>(0);
+
+  useLayoutEffect(() => {
+    const shift = pendingScrollShiftRef.current;
+    if (shift > 0) {
+      pendingScrollShiftRef.current = 0;
+      const targetY = Math.max(0, window.scrollY - shift);
+      document.documentElement.scrollTop = targetY;
+      document.body.scrollTop = targetY;
+      lastScrollYRef.current = targetY;
+    }
+  }, [loopGeneration]);
+
+  useEffect(() => {
+    if (isVisualEditMode) return;
+
+    const handleSeamlessLoop = () => {
+      const currentY = window.scrollY;
+      const scrollingDown = currentY > lastScrollYRef.current;
+      lastScrollYRef.current = currentY;
+
+      if (!scrollingDown || pendingScrollShiftRef.current > 0) return;
+
+      const cycleA = cycleARef.current;
+      const cycleB = cycleBRef.current;
+      if (!cycleA || !cycleB) return;
+
+      const cycleHeight = cycleB.offsetTop - cycleA.offsetTop;
+      // Once smoothly inside Cycle B, promote Cycle B -> Cycle A & shift scrollTop before paint (0-frame flash)
+      if (cycleHeight > 500 && currentY >= cycleB.offsetTop + 120) {
+        pendingScrollShiftRef.current = cycleHeight;
+        setLoopGeneration((g) => g + 1);
+      }
+    };
+
+    window.addEventListener("scroll", handleSeamlessLoop, { passive: true });
+    return () => window.removeEventListener("scroll", handleSeamlessLoop);
+  }, [isVisualEditMode]);
+
+  const renderHeroBanner = (isLoopClone = false) => (
+    <motion.section
+      initial={isLoopClone ? false : { opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card via-[#0c1820] to-secondary/40 p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/40 ring-1 ring-inset ring-white/[0.06]"
+    >
+      {/* Top specular highlight */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/60 to-transparent z-20" />
+
+      {/* Ambient arcane radial aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-primary/10 blur-3xl aaa-aura-pulse"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-12 w-72 h-72 rounded-full bg-amber-500/[0.06] blur-3xl aaa-aura-pulse"
+      />
+
+      {/* Subtle floating arcane embers */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[1]">
+        <span className="aaa-ember absolute bottom-6 left-[14%] w-1.5 h-1.5 rounded-full bg-primary/50 blur-[0.5px]" style={{ ["--ember-duration" as any]: "6.5s", ["--ember-delay" as any]: "0s" }} />
+        <span className="aaa-ember absolute bottom-10 left-[38%] w-1 h-1 rounded-full bg-amber-300/50" style={{ ["--ember-duration" as any]: "8s", ["--ember-delay" as any]: "1.4s" }} />
+        <span className="aaa-ember absolute bottom-4 left-[62%] w-1.5 h-1.5 rounded-full bg-primary/40 blur-[0.5px]" style={{ ["--ember-duration" as any]: "7.2s", ["--ember-delay" as any]: "2.6s" }} />
+        <span className="aaa-ember absolute bottom-12 left-[80%] w-1 h-1 rounded-full bg-cyan-200/50" style={{ ["--ember-duration" as any]: "5.8s", ["--ember-delay" as any]: "0.9s" }} />
+      </div>
+
+      {/* Custom uploaded Hero Banner Background Image (if set) */}
+      {heroBannerImg && (
+        <div className="absolute inset-0 pointer-events-none select-none z-0">
+          <img
+            src={heroBannerImg}
+            alt="Fondo del Banner de Bienvenida"
+            referrerPolicy="no-referrer"
+            className={`w-full h-full object-cover object-center ${
+              isHeroBannerTransparent ? "opacity-90" : "opacity-40"
+            }`}
+          />
+          {!isHeroBannerTransparent && (
+            <div className="absolute inset-0 bg-gradient-to-r from-card/95 via-card/80 to-card/50" />
+          )}
+        </div>
+      )}
+
+      {/* Edit Mode PC Upload Controls for Hero Banner */}
+      {!isLoopClone && isVisualEditMode && (
+        <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5 flex-wrap justify-end">
+          <input
+            ref={heroBannerInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleHeroBannerUpload}
+            className="hidden"
+          />
+          <button
+            type="button"
+            disabled={isUploadingHeroBanner}
+            onClick={() => heroBannerInputRef.current?.click()}
+            className="px-3 py-1.5 rounded-xl bg-card/95 hover:bg-primary text-foreground hover:text-primary-foreground border border-primary/50 shadow-lg backdrop-blur-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-60"
+            title="Subir imagen desde tu PC para el fondo del banner de bienvenida"
+          >
+            {isUploadingHeroBanner ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
+                <span>Guardando...</span>
+              </>
+            ) : (
+              <>
+                <Upload className="h-3.5 w-3.5 text-primary" />
+                <span>Reemplazar banner desde PC</span>
+              </>
+            )}
+          </button>
+          {heroBannerImg && (
+            <>
+              <button
+                type="button"
+                onClick={handleToggleHeroTransparent}
+                className={`px-2.5 py-1.5 rounded-xl border shadow-lg backdrop-blur-md text-xs font-medium flex items-center gap-1 transition-all cursor-pointer ${
+                  isHeroBannerTransparent
+                    ? "bg-teal-500/20 text-teal-300 border-teal-500/50"
+                    : "bg-card/95 text-muted-foreground hover:text-foreground border-border/80"
+                }`}
+                title="Alternar fondo transparente"
+              >
+                <span>{isHeroBannerTransparent ? "Fondo: Transparente" : "Fondo: Degradado"}</span>
+              </button>
+              <button
+                type="button"
+                disabled={isUploadingHeroBanner}
+                onClick={handleResetHeroBanner}
+                className="px-2.5 py-1.5 rounded-xl bg-card/95 hover:bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-lg backdrop-blur-md text-xs font-medium flex items-center gap-1 transition-all cursor-pointer"
+                title="Quitar imagen personalizada y restaurar fondo original"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Original</span>
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Decorative background watermark with slowly rotating Astral Clock */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 180, repeat: Infinity, ease: "linear" }}
+        className="absolute -right-24 -bottom-24 sm:-right-32 sm:-bottom-32 md:-right-40 md:-bottom-40 pointer-events-none select-none text-muted-foreground/15 dark:text-primary/[0.12]"
+        aria-hidden="true"
+      >
+        <AstralClockLogo
+          className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px]"
+        />
+      </motion.div>
+
+      <div className="relative z-10 max-w-3xl space-y-5">
+        <motion.div
+          initial={isLoopClone ? false : { opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="inline-flex items-center gap-3 text-primary/90 text-[11px] font-semibold tracking-[0.24em] uppercase font-heading"
+        >
+          <span className="w-6 h-[1px] bg-primary/70" />
+          <span>Enciclopedia Oficial de Caldo de Dragón</span>
+        </motion.div>
+
+        <motion.div
+          initial={isLoopClone ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.16 }}
+        >
+          <EditableText
+            textKey="home.hero.title"
+            defaultValue="Bienvenidos a la Dracopedia"
+            as={isLoopClone ? "div" : "h1"}
+            label="Título de Bienvenida"
+            className="font-heading text-3xl sm:text-4xl md:text-[2.9rem] font-extrabold text-foreground tracking-[0.06em] leading-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]"
+          />
+        </motion.div>
+
+        <motion.div
+          initial={isLoopClone ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.24 }}
+        >
+          <EditableText
+            textKey="home.hero.subtitle"
+            defaultValue="La enciclopedia definitiva del universo de Caldo de Dragón. Explora deidades primordiales, héroes de leyenda, dragones mitológicos, órdenes sagradas y reliquias arcanas del Mundo."
+            as="p"
+            label="Subtítulo de Bienvenida"
+            className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed font-light max-w-2xl"
+          />
+        </motion.div>
+
+        {/* Clean AAA Typographic Metrics & Actions */}
+        <motion.div
+          initial={isLoopClone ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.32 }}
+          className="pt-2 space-y-4"
+        >
+          <div className="flex flex-wrap items-center gap-5 text-xs border-y border-border/50 py-2.5 w-fit">
+            <div className="flex items-baseline gap-2">
+              <span className="font-mono text-base font-bold text-foreground tracking-tight">{allArticlesList.length}</span>
+              <EditableText
+                textKey="home.hero.articlesSuffix"
+                defaultValue="artículos"
+                label="Texto Artículos"
+                className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground"
+              />
+            </div>
+            <span className="h-3.5 w-[1px] bg-border/70" />
+            <div className="flex items-baseline gap-2">
+              <span className="font-mono text-base font-bold text-foreground tracking-tight">{rootCategories.length}</span>
+              <EditableText
+                textKey="home.hero.categoriesSuffix"
+                defaultValue="categorías"
+                label="Texto Categorías"
+                className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/nuevo"
+              className="aaa-shimmer-btn inline-flex items-center px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-[11px] font-heading font-bold uppercase tracking-[0.14em] shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
+              <span>Nuevo artículo</span>
+            </Link>
+
+            <Link
+              to="/mundo"
+              className="inline-flex items-center px-4 py-2.5 rounded-lg bg-secondary/75 hover:bg-secondary border border-border/80 hover:border-primary/45 text-foreground text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-sm"
+            >
+              <span>Explorar Mundo 3D</span>
+            </Link>
+
+            <Link
+              to="/grafo"
+              className="inline-flex items-center px-4 py-2.5 rounded-lg bg-secondary/50 hover:bg-secondary/80 border border-border/70 hover:border-primary/40 text-foreground/90 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-sm"
+            >
+              <span>Atlas de Grafos</span>
+            </Link>
+
+            <Link
+              to="/spellbook"
+              className="inline-flex items-center px-4 py-2.5 rounded-lg bg-secondary/50 hover:bg-secondary/80 border border-border/70 hover:border-primary/40 text-foreground/90 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-sm"
+            >
+              <span>Grimorio</span>
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </motion.section>
+  );
+
   return (
     <div className="p-6 lg:p-8 space-y-12">
       {/* Category Quick Edit Modal in Visual Mode */}
@@ -337,223 +762,10 @@ export function Home() {
         onClose={() => setShowReorderModal(false)}
       />
 
-      {/* 1. Banner de Bienvenidos a la Dragopedia (AAA Remastered) */}
-      <motion.section
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card via-[#0c1820] to-secondary/40 p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/40 ring-1 ring-inset ring-white/[0.06]"
-      >
-        {/* Top specular highlight */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/60 to-transparent z-20" />
+      {/* 1. Banner de Bienvenidos a la Dracopedia (Siempre arriba, no loopea) */}
+      {renderHeroBanner(false)}
 
-        {/* Ambient arcane radial aura */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-primary/10 blur-3xl aaa-aura-pulse"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-12 w-72 h-72 rounded-full bg-amber-500/[0.06] blur-3xl aaa-aura-pulse"
-        />
-
-        {/* Subtle floating arcane embers */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[1]">
-          <span className="aaa-ember absolute bottom-6 left-[14%] w-1.5 h-1.5 rounded-full bg-primary/50 blur-[0.5px]" style={{ ["--ember-duration" as any]: "6.5s", ["--ember-delay" as any]: "0s" }} />
-          <span className="aaa-ember absolute bottom-10 left-[38%] w-1 h-1 rounded-full bg-amber-300/50" style={{ ["--ember-duration" as any]: "8s", ["--ember-delay" as any]: "1.4s" }} />
-          <span className="aaa-ember absolute bottom-4 left-[62%] w-1.5 h-1.5 rounded-full bg-primary/40 blur-[0.5px]" style={{ ["--ember-duration" as any]: "7.2s", ["--ember-delay" as any]: "2.6s" }} />
-          <span className="aaa-ember absolute bottom-12 left-[80%] w-1 h-1 rounded-full bg-cyan-200/50" style={{ ["--ember-duration" as any]: "5.8s", ["--ember-delay" as any]: "0.9s" }} />
-        </div>
-
-        {/* Custom uploaded Hero Banner Background Image (if set) */}
-        {heroBannerImg && (
-          <div className="absolute inset-0 pointer-events-none select-none z-0">
-            <img
-              src={heroBannerImg}
-              alt="Fondo del Banner de Bienvenida"
-              referrerPolicy="no-referrer"
-              className={`w-full h-full object-cover object-center ${
-                isHeroBannerTransparent ? "opacity-90" : "opacity-40"
-              }`}
-            />
-            {!isHeroBannerTransparent && (
-              <div className="absolute inset-0 bg-gradient-to-r from-card/95 via-card/80 to-card/50" />
-            )}
-          </div>
-        )}
-
-        {/* Edit Mode PC Upload Controls for Hero Banner */}
-        {isVisualEditMode && (
-          <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5 flex-wrap justify-end">
-            <input
-              ref={heroBannerInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleHeroBannerUpload}
-              className="hidden"
-            />
-            <button
-              type="button"
-              disabled={isUploadingHeroBanner}
-              onClick={() => heroBannerInputRef.current?.click()}
-              className="px-3 py-1.5 rounded-xl bg-card/95 hover:bg-primary text-foreground hover:text-primary-foreground border border-primary/50 shadow-lg backdrop-blur-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-60"
-              title="Subir imagen desde tu PC para el fondo del banner de bienvenida"
-            >
-              {isUploadingHeroBanner ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
-                  <span>Guardando...</span>
-                </>
-              ) : (
-                <>
-                  <Upload className="h-3.5 w-3.5 text-primary" />
-                  <span>Reemplazar banner desde PC</span>
-                </>
-              )}
-            </button>
-            {heroBannerImg && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleToggleHeroTransparent}
-                  className={`px-2.5 py-1.5 rounded-xl border shadow-lg backdrop-blur-md text-xs font-medium flex items-center gap-1 transition-all cursor-pointer ${
-                    isHeroBannerTransparent
-                      ? "bg-teal-500/20 text-teal-300 border-teal-500/50"
-                      : "bg-card/95 text-muted-foreground hover:text-foreground border-border/80"
-                  }`}
-                  title="Alternar fondo transparente"
-                >
-                  <span>{isHeroBannerTransparent ? "Fondo: Transparente" : "Fondo: Degradado"}</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={isUploadingHeroBanner}
-                  onClick={handleResetHeroBanner}
-                  className="px-2.5 py-1.5 rounded-xl bg-card/95 hover:bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-lg backdrop-blur-md text-xs font-medium flex items-center gap-1 transition-all cursor-pointer"
-                  title="Quitar imagen personalizada y restaurar fondo original"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Original</span>
-                </button>
-              </>
-            )}
-          </div>
-        )}
-
-        {/* Decorative background watermark with slowly rotating Astral Clock */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 180, repeat: Infinity, ease: "linear" }}
-          className="absolute -right-24 -bottom-24 sm:-right-32 sm:-bottom-32 md:-right-40 md:-bottom-40 pointer-events-none select-none text-muted-foreground/15 dark:text-primary/[0.12]"
-          aria-hidden="true"
-        >
-          <AstralClockLogo
-            className="w-72 h-72 sm:w-96 sm:h-96 md:w-[480px] md:h-[480px]"
-          />
-        </motion.div>
-
-        <div className="relative z-10 max-w-3xl space-y-5">
-          <motion.div
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="inline-flex items-center gap-3 text-primary/90 text-[11px] font-semibold tracking-[0.24em] uppercase font-heading"
-          >
-            <span className="w-6 h-[1px] bg-primary/70" />
-            <span>Enciclopedia Oficial de Caldo de Dragón</span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-          >
-            <EditableText
-              textKey="home.hero.title"
-              defaultValue="Bienvenidos a la Dragopedia"
-              as="h1"
-              label="Título de Bienvenida"
-              className="font-heading text-3xl sm:text-4xl md:text-[2.9rem] font-extrabold text-foreground tracking-[0.06em] leading-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24 }}
-          >
-            <EditableText
-              textKey="home.hero.subtitle"
-              defaultValue="La enciclopedia definitiva del universo de Caldo de Dragón. Explora deidades primordiales, héroes de leyenda, dragones mitológicos, órdenes sagradas y reliquias arcanas del Mundo."
-              as="p"
-              label="Subtítulo de Bienvenida"
-              className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed font-light max-w-2xl"
-            />
-          </motion.div>
-
-          {/* Clean AAA Typographic Metrics & Actions */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.32 }}
-            className="pt-2 space-y-4"
-          >
-            <div className="flex flex-wrap items-center gap-5 text-xs border-y border-border/50 py-2.5 w-fit">
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-base font-bold text-foreground tracking-tight">{allArticlesList.length}</span>
-                <EditableText
-                  textKey="home.hero.articlesSuffix"
-                  defaultValue="artículos"
-                  label="Texto Artículos"
-                  className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground"
-                />
-              </div>
-              <span className="h-3.5 w-[1px] bg-border/70" />
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-base font-bold text-foreground tracking-tight">{rootCategories.length}</span>
-                <EditableText
-                  textKey="home.hero.categoriesSuffix"
-                  defaultValue="categorías"
-                  label="Texto Categorías"
-                  className="text-[10px] font-heading uppercase tracking-[0.18em] text-muted-foreground"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                to="/nuevo"
-                className="aaa-shimmer-btn inline-flex items-center px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-[11px] font-heading font-bold uppercase tracking-[0.14em] shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-              >
-                <span>Nuevo artículo</span>
-              </Link>
-
-              <Link
-                to="/mundo"
-                className="inline-flex items-center px-4 py-2.5 rounded-lg bg-secondary/75 hover:bg-secondary border border-border/80 hover:border-primary/45 text-foreground text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-sm"
-              >
-                <span>Explorar Mundo 3D</span>
-              </Link>
-
-              <Link
-                to="/grafo"
-                className="inline-flex items-center px-4 py-2.5 rounded-lg bg-secondary/50 hover:bg-secondary/80 border border-border/70 hover:border-primary/40 text-foreground/90 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-sm"
-              >
-                <span>Atlas de Grafos</span>
-              </Link>
-
-              <Link
-                to="/spellbook"
-                className="inline-flex items-center px-4 py-2.5 rounded-lg bg-secondary/50 hover:bg-secondary/80 border border-border/70 hover:border-primary/40 text-foreground/90 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-sm"
-              >
-                <span>Grimorio</span>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* 2. Banner de los Mapas */}
+      {/* 2. Banner de los Mapas (Siempre arriba, no loopea) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -563,7 +775,7 @@ export function Home() {
         <WorldMapsBanner />
       </motion.div>
 
-      {/* 3. Panel de Últimos Acontecimientos / Novedades de Campañas */}
+      {/* 3. Panel de Últimos Acontecimientos / Novedades de Campañas (Siempre arriba, no loopea) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -599,7 +811,10 @@ export function Home() {
                 <button
                   type="button"
                   disabled={currentRow <= 0}
-                  onClick={() => setCurrentRow((r) => Math.max(0, r - 1))}
+                  onClick={() => {
+                    playUiStep(-1);
+                    setCurrentRow((r) => Math.max(0, r - 1));
+                  }}
                   className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/80 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                   title="Fila anterior"
                   aria-label="Fila anterior de categorías"
@@ -612,7 +827,10 @@ export function Home() {
                 <button
                   type="button"
                   disabled={currentRow >= maxCategoryRow}
-                  onClick={() => setCurrentRow((r) => Math.min(maxCategoryRow, r + 1))}
+                  onClick={() => {
+                    playUiStep(1);
+                    setCurrentRow((r) => Math.min(maxCategoryRow, r + 1));
+                  }}
                   className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/80 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                   title="Siguiente fila"
                   aria-label="Siguiente fila de categorías"
@@ -693,8 +911,8 @@ export function Home() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               ref={categoryContainerRef}
-              className="relative overflow-hidden w-full select-none"
-              style={{ height: `${containerHeight}px` }}
+              className="relative overflow-hidden w-full select-none pt-2 -mt-2 pb-2"
+              style={{ height: `${containerHeight + 16}px` }}
             >
               <div
                 ref={categoryGridRef}
@@ -762,59 +980,52 @@ export function Home() {
         </AnimatePresence>
       </motion.section>
 
-      {/* Featured Articles */}
-      {featuredArticles.length > 0 && (
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-5"
-        >
-          <div className="flex items-center gap-3">
-            <span className="w-[3px] h-5 rounded-full bg-amber-400 shrink-0" />
-            <EditableText
-              textKey="home.featured.title"
-              defaultValue="Artículos Destacados"
-              as="h2"
-              label="Título Destacados"
-              className="font-heading font-semibold text-base sm:text-lg text-foreground tracking-[0.16em] uppercase shrink-0"
-            />
-            <div className="hidden sm:block flex-1 h-[1px] bg-gradient-to-r from-amber-400/35 via-border/60 to-transparent" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredArticles.map((article) => (
-              <ArticleCard key={article.id} article={article} useRootCategory />
-            ))}
-          </div>
-        </motion.section>
-      )}
+      {/* 5. Crónicas por Campaña (Siempre arriba, no loopea) */}
+      <CampaignChroniclesSection
+        articles={allArticlesList}
+        instanceId="home-static"
+        activeCampaignId={activeCampaignId}
+        onCampaignChange={setActiveCampaignId}
+      />
 
-      {/* Latest Articles */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="space-y-5"
-      >
-        <div className="flex items-center gap-3">
-          <span className="w-[3px] h-5 rounded-full bg-primary shrink-0" />
-          <EditableText
-            textKey="home.latest.title"
-            defaultValue="Últimos Artículos Añadidos"
-            as="h2"
-            label="Título Últimos Artículos"
-            className="font-heading font-semibold text-base sm:text-lg text-foreground tracking-[0.16em] uppercase shrink-0"
+      {/* Primary Loopable Article Feed (Cycle A — varied layouts & themes per loop) */}
+      <div ref={cycleARef} className="space-y-12">
+        {recipeA.map((spec, idx) => (
+          <HomeLoopShelf
+            key={`cycle-a-shelf-${idx}`}
+            spec={spec}
+            allArticles={allArticlesList}
+            featuredArticles={featuredArticles}
+            featuredPool={featuredPool}
+            latestArticles={latestArticles}
+            excludeIds={latestArticleIds}
+            generation={loopGeneration}
+            subPage={subPageA}
+            cyclePrefix="a"
           />
-          <div className="hidden sm:block flex-1 h-[1px] bg-gradient-to-r from-primary/35 via-border/60 to-transparent" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {latestArticles.map((article) => (
-            <ArticleCard key={article.id} article={article} compact useRootCategory />
+        ))}
+      </div>
+
+      {/* Seamless Loop Cycle B (next varied layout & theme; recycles silently on downward scroll) */}
+      {!isVisualEditMode && (
+        <div ref={cycleBRef} className="space-y-12">
+          {recipeB.map((spec, idx) => (
+            <HomeLoopShelf
+              key={`cycle-b-shelf-${idx}`}
+              spec={spec}
+              allArticles={allArticlesList}
+              featuredArticles={featuredArticles}
+              featuredPool={featuredPool}
+              latestArticles={latestArticles}
+              excludeIds={latestArticleIds}
+              generation={loopGeneration + 1}
+              subPage={subPageB}
+              cyclePrefix="b"
+              disableEntranceAnimation
+            />
           ))}
         </div>
-      </motion.section>
+      )}
     </div>
   );
 }

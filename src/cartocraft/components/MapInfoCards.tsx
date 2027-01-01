@@ -310,7 +310,7 @@ export default function MapInfoCards({
       wikiExcerpt ||
       activeMap.description?.trim() ||
       (parentMap
-        ? `Zona perteneciente a ${parentMap.name}. No hay un artículo exacto con este nombre en la Dragopedia todavía.`
+        ? `Zona perteneciente a ${parentMap.name}. No hay un artículo exacto con este nombre en la Dracopedia todavía.`
         : "Atlas del mundo de Caldo de Dragón.");
 
     const primarySlug = primaryArticle?.slug || primaryArticle?.id;
@@ -364,7 +364,7 @@ export default function MapInfoCards({
     if (infoboxPairs.length > 0) {
       list.push({
         id: "facts",
-        eyebrow: "Ficha de la Dragopedia",
+        eyebrow: "Ficha de la Dracopedia",
         title: primaryArticle?.title || activeMap.name,
         accent: "text-amber-300",
         icon: <ScrollText className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.9} />,

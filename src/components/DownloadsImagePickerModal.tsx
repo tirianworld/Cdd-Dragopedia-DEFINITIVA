@@ -333,7 +333,7 @@ export function DownloadsImagePickerModal({
                   Conecta tu carpeta Descargas
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Permite que Dragopedia busque automáticamente en tu carpeta de Descargas todas las imágenes guardadas para &quot;{searchTerm}&quot;. Solo necesitas autorizarlo una vez.
+                  Permite que Dracopedia busque automáticamente en tu carpeta de Descargas todas las imágenes guardadas para &quot;{searchTerm}&quot;. Solo necesitas autorizarlo una vez.
                 </p>
               </div>
 

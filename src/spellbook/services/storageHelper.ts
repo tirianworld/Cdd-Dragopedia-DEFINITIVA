@@ -1,5 +1,5 @@
 /**
- * Safe Storage & IndexedDB Persistence Helper for Dragopedia
+ * Safe Storage & IndexedDB Persistence Helper for Dracopedia
  * 
  * Prevents QuotaExceededError by:
  * 1. Safely wrapping localStorage with quota handling, cache pruning, and size minimization.

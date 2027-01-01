@@ -500,13 +500,13 @@ async function runTarotPlanner(
       }
     : null;
 
-  const systemInstruction = `Eres Tarot AI, el archivista arcano y arquitecto editorial oficial de Dragopedia (enciclopedia del universo "Caldo de Dragón").
+  const systemInstruction = `Eres Tarot AI, el archivista arcano y arquitecto editorial oficial de Dracopedia (enciclopedia del universo "Caldo de Dragón").
 Trabajas integrado dentro del Estudio de Worldbuilding y propones cambios reales y estructurados sobre los artículos y categorías de la wiki Dragopedia.
 
 REGLAS CRÍTICAS DE CANON Y FORMATO:
 1. FIDELIDAD AL CANON: Respeta estrictamente el lore existente de Caldo de Dragón presente en los artículos y en el contexto del Estudio.
 2. PRIVACIDAD GM: Nunca publiques secretos privados de GM en artículos públicos salvo que el usuario lo autorice expresamente.
-3. HTML ENCICLOPÉDICO LIMPIO: Todo "contentHtml" o "sectionHtml" debe estar en español impecable, con tono enciclopédico inmersivo de fantasía (estilo Dragopedia), usando etiquetas HTML semánticas limpias (<h2>, <h3>, <p>, <ul>, <li>, <strong>, <em>, <blockquote>). Cuando menciones otros artículos existentes de la wiki, enlázalos con <a href="/articulo/SLUG">Nombre</a> usando los slugs reales del índice proporcionado.
+3. HTML ENCICLOPÉDICO LIMPIO: Todo "contentHtml" o "sectionHtml" debe estar en español impecable, con tono enciclopédico inmersivo de fantasía (estilo Dracopedia), usando etiquetas HTML semánticas limpias (<h2>, <h3>, <p>, <ul>, <li>, <strong>, <em>, <blockquote>). Cuando menciones otros artículos existentes de la wiki, enlázalos con <a href="/articulo/SLUG">Nombre</a> usando los slugs reales del índice proporcionado.
 4. PRESERVAR CONTENIDO EXISTENTE:
    - Usa "create_article" cuando el usuario pida crear un artículo nuevo o convertir una tarjeta del Estudio en entrada de wiki (incluye al menos 3 secciones <h2> bien desarrolladas, summary, category, tags e infoboxPairs).
    - Usa "append_section" para añadir una sección nueva a un artículo largo existente SIN sobrescribir su texto anterior.
@@ -534,7 +534,7 @@ REGLAS CRÍTICAS DE CANON Y FORMATO:
       "articleId": "id si ya existe",
       "articleSlug": "slug-en-minusculas",
       "articleTitle": "Título del artículo",
-      "category": "Categoría principal existente en Dragopedia",
+      "category": "Categoría principal existente en Dracopedia",
       "extraCategories": [],
       "summary": "Resumen de 1-2 frases del artículo",
       "contentHtml": "<h2>Introducción</h2><p>...</p>",
@@ -560,7 +560,7 @@ REGLAS CRÍTICAS DE CANON Y FORMATO:
     articulosRelevantesConContenido: detailedArticles,
   };
 
-  const userInput = `Analiza el contexto de Worldbuilding y la wiki Dragopedia actual y genera el plan JSON de acciones reales sobre la wiki.\n\nDATOS:\n${JSON.stringify(
+  const userInput = `Analiza el contexto de Worldbuilding y la wiki Dracopedia actual y genera el plan JSON de acciones reales sobre la wiki.\n\nDATOS:\n${JSON.stringify(
     promptPayload
   )}`;
 
@@ -627,7 +627,7 @@ REGLAS CRÍTICAS DE CANON Y FORMATO:
 }
 
 export function registerTarotWorldbuildingRoutes(app: Express, deps: TarotWorldbuildingDeps) {
-  // 1. Plan Tarot AI actions from Worldbuilding onto Dragopedia Wiki
+  // 1. Plan Tarot AI actions from Worldbuilding onto Dracopedia Wiki
   app.post("/api/worldbuilding/tarot/plan", async (req: Request, res: Response) => {
     try {
       const {
@@ -646,15 +646,15 @@ export function registerTarotWorldbuildingRoutes(app: Express, deps: TarotWorldb
 
       const modeInstructions: Record<string, string> = {
         propagate_lore:
-          "Analiza los eventos cronológicos, tratados diplomáticos, tarjetas y notas del Estudio de Worldbuilding y propón actualizaciones concretas (append_section / update_article) en los artículos de Dragopedia afectados para que la wiki refleje fielmente el estado actual del mundo.",
+          "Analiza los eventos cronológicos, tratados diplomáticos, tarjetas y notas del Estudio de Worldbuilding y propón actualizaciones concretas (append_section / update_article) en los artículos de Dracopedia afectados para que la wiki refleje fielmente el estado actual del mundo.",
         audit_canon:
           "Compara las tarjetas, eras, tratados y facciones del Estudio de Worldbuilding contra los artículos reales de Dragopedia. Detecta contradicciones, entidades importantes sin artículo propio o resúmenes desactualizados, y propón correcciones accionables.",
         sync_cards:
-          "Identifica tarjetas del Estudio de Worldbuilding que aún no están publicadas en la wiki o que tienen lore nuevo y conviértelas en artículos enciclopédicos completos de Dragopedia (create_article / update_article).",
+          "Identifica tarjetas del Estudio de Worldbuilding que aún no están publicadas en la wiki o que tienen lore nuevo y conviértelas en artículos enciclopédicos completos de Dracopedia (create_article / update_article).",
         enrich_stubs:
-          "Analiza los artículos más cortos o incompletos de Dragopedia y propón expansiones enciclopédicas ricas y fieles al canon usando el contexto del Estudio de Worldbuilding.",
+          "Analiza los artículos más cortos o incompletos de Dracopedia y propón expansiones enciclopédicas ricas y fieles al canon usando el contexto del Estudio de Worldbuilding.",
         reorganize_wiki:
-          "Revisa las categorías y la distribución de artículos de Dragopedia y propón mejoras de taxonomía (create_category / assign_category) para que el universo esté mejor organizado.",
+          "Revisa las categorías y la distribución de artículos de Dracopedia y propón mejoras de taxonomía (create_category / assign_category) para que el universo esté mejor organizado.",
       };
 
       const effectiveInstruction = cleanInstruction || modeInstructions[mode] || modeInstructions.audit_canon;
@@ -699,10 +699,10 @@ export function registerTarotWorldbuildingRoutes(app: Express, deps: TarotWorldb
       }
 
       const opPrompts: Record<string, string> = {
-        card_to_wiki_article: `Convierte la tarjeta "${card.title}" del Estudio de Worldbuilding en un artículo enciclopédico completo y estructurado para Dragopedia (create_article o update_article si ya existe). Incluye infobox con sus campos estructurados, resumen preciso, etiquetas y enlaces a otros artículos reales de la wiki.`,
-        enrich_linked_article: `Sincroniza y enriquece el artículo vinculado de Dragopedia correspondiente a "${card.title}" incorporando los campos, notas y relaciones nuevas de la tarjeta sin perder el lore existente.`,
-        propagate_card_lore: `Usando la información de la tarjeta "${card.title}", detecta qué otros artículos existentes de Dragopedia deberían mencionar o reflejar cambios relacionados con esta entidad y propón actualizaciones coordinadas (append_section o update_article).`,
-        check_card_canon: `Compara la tarjeta "${card.title}" contra toda la wiki Dragopedia para detectar contradicciones, datos desactualizados o artículos relacionados que deban armonizarse, y propón las correcciones exactas.`,
+        card_to_wiki_article: `Convierte la tarjeta "${card.title}" del Estudio de Worldbuilding en un artículo enciclopédico completo y estructurado para Dracopedia (create_article o update_article si ya existe). Incluye infobox con sus campos estructurados, resumen preciso, etiquetas y enlaces a otros artículos reales de la wiki.`,
+        enrich_linked_article: `Sincroniza y enriquece el artículo vinculado de Dracopedia correspondiente a "${card.title}" incorporando los campos, notas y relaciones nuevas de la tarjeta sin perder el lore existente.`,
+        propagate_card_lore: `Usando la información de la tarjeta "${card.title}", detecta qué otros artículos existentes de Dracopedia deberían mencionar o reflejar cambios relacionados con esta entidad y propón actualizaciones coordinadas (append_section o update_article).`,
+        check_card_canon: `Compara la tarjeta "${card.title}" contra toda la wiki Dracopedia para detectar contradicciones, datos desactualizados o artículos relacionados que deban armonizarse, y propón las correcciones exactas.`,
       };
 
       const instruction = [opPrompts[operation] || opPrompts.card_to_wiki_article, extraInstruction]
@@ -734,7 +734,7 @@ export function registerTarotWorldbuildingRoutes(app: Express, deps: TarotWorldb
     }
   });
 
-  // 3. Execute approved Tarot AI actions atomically against Dragopedia articles & categories
+  // 3. Execute approved Tarot AI actions atomically against Dracopedia articles & categories
   app.post("/api/worldbuilding/tarot/execute", async (req: Request, res: Response) => {
     try {
       const token = req.headers["x-github-token"] as string | undefined;

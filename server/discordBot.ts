@@ -150,7 +150,7 @@ export async function startDiscordBot(appUrl: string, options: DiscordBotOptions
     const commands = [
       new SlashCommandBuilder()
         .setName("grafo")
-        .setDescription("Visualiza los grafos interactivos de Dragopedia (Cosmos, Magias Primordiales o Hub)")
+        .setDescription("Visualiza los grafos interactivos de Dracopedia (Cosmos, Magias Primordiales o Hub)")
         .addStringOption(option =>
           option
             .setName("tipo")
@@ -181,7 +181,7 @@ export async function startDiscordBot(appUrl: string, options: DiscordBotOptions
 
       new SlashCommandBuilder()
         .setName("lore")
-        .setDescription("Busca tomos y artículos canónicos en la Dragopedia")
+        .setDescription("Busca tomos y artículos canónicos en la Dracopedia")
         .addStringOption(option =>
           option
             .setName("termino")
@@ -191,11 +191,11 @@ export async function startDiscordBot(appUrl: string, options: DiscordBotOptions
 
       new SlashCommandBuilder()
         .setName("actividad")
-        .setDescription("Información y enlace para ejecutar Dragopedia directamente como Discord Activity"),
+        .setDescription("Información y enlace para ejecutar Dracopedia directamente como Discord Activity"),
 
       new SlashCommandBuilder()
         .setName("ayuda")
-        .setDescription("Muestra la lista de comandos disponibles del bot de Dragopedia")
+        .setDescription("Muestra la lista de comandos disponibles del bot de Dracopedia")
     ];
 
     if (clientId) {
@@ -289,7 +289,7 @@ async function handleChatInputCommand(interaction: ChatInputCommandInteraction, 
           { name: "🌌 Características en Vivo", value: "• Física gravitatoria en tiempo real\n• Zoom y panorámica estelar fluida\n• Fichas de lore con un clic", inline: true },
           { name: "💫 Modos de Vista", value: "• Vista completa del Cosmos\n• Filtro por constelaciones\n• Inspección de dragones astrales", inline: true }
         )
-        .setFooter({ text: "Dragopedia • Cartografía Celeste de Caldo de Dragón", iconURL: `${baseUrl}/favicon.ico` });
+        .setFooter({ text: "Dracopedia • Cartografía Celeste de Caldo de Dragón", iconURL: `${baseUrl}/favicon.ico` });
 
       const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
         new ButtonBuilder()
@@ -331,7 +331,7 @@ async function handleChatInputCommand(interaction: ChatInputCommandInteraction, 
           { name: "🔮 Los 6 Polos Sagrados", value: "• **Arcana**: Leyes y Éter\n• **Divina**: Fe y Sentencia\n• **Natural**: Biomasa y Clima", inline: true },
           { name: "⚡ Polos Opuestos", value: "• **Profana**: Vacío y Nigromancia\n• **Salvaje**: Caos y Mutación\n• **Psiónica**: Mente Extraplanar", inline: true }
         )
-        .setFooter({ text: "Dragopedia • Sistema de Magias Primordiales", iconURL: `${baseUrl}/favicon.ico` });
+        .setFooter({ text: "Dracopedia • Sistema de Magias Primordiales", iconURL: `${baseUrl}/favicon.ico` });
 
       const buttonRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
         new ButtonBuilder()
@@ -364,7 +364,7 @@ async function handleChatInputCommand(interaction: ChatInputCommandInteraction, 
 
     // Default: Hub general
     const embed = new EmbedBuilder()
-      .setTitle("🌌 Compendio de Grafos del Mundo | Dragopedia")
+      .setTitle("🌌 Compendio de Grafos del Mundo | Dracopedia")
       .setDescription("Cartografía astral y mágica del universo de Caldo de Dragón. Elige qué mapa o grafo deseas explorar en tiempo real:")
       .setColor(0x8b5cf6)
       .setImage(`${baseUrl}/images/og/grafo-hub.png`)
@@ -380,7 +380,7 @@ async function handleChatInputCommand(interaction: ChatInputCommandInteraction, 
           inline: false 
         }
       )
-      .setFooter({ text: "Dragopedia • Biblioteca de Kaliria", iconURL: `${baseUrl}/favicon.ico` });
+      .setFooter({ text: "Dracopedia • Biblioteca de Kaliria", iconURL: `${baseUrl}/favicon.ico` });
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder()
@@ -503,7 +503,7 @@ Instrucciones:
         .setDescription(`**Pregunta del caminante:**\n> *«${pregunta}»*\n\n**Respuesta de Tarot:**\n${aiResponseText}`)
         .setColor(0x8b5cf6)
         .setThumbnail(`${baseUrl}/images/og/grafo-hub.png`)
-        .setFooter({ text: "Dragopedia • Tarot AI Oracle", iconURL: `${baseUrl}/favicon.ico` });
+        .setFooter({ text: "Dracopedia • Tarot AI Oracle", iconURL: `${baseUrl}/favicon.ico` });
 
       const buttons: ButtonBuilder[] = [];
 
@@ -565,7 +565,7 @@ Instrucciones:
     if (matches.length === 0) {
       const notFoundEmbed = new EmbedBuilder()
         .setTitle(`📜 Manuscrito no encontrado: "${termino}"`)
-        .setDescription(`Ningún tomo en la Gran Biblioteca de Kaliria coincide exactamente con tu búsqueda. Puedes crear este tomo en la Dragopedia o consultar al Tarot AI.`)
+        .setDescription(`Ningún tomo en la Gran Biblioteca de Kaliria coincide exactamente con tu búsqueda. Puedes crear este tomo en la Dracopedia o consultar al Tarot AI.`)
         .setColor(0xeab308);
 
       const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -597,7 +597,7 @@ Instrucciones:
         { name: "🏷️ Categoría", value: top.category || "General", inline: true },
         { name: "🔗 Astro en el Cosmos", value: `[Ver ${top.title} en el Grafo](${baseUrl}/grafos?tab=cosmos&star=${encodeURIComponent(top.title)})`, inline: true }
       )
-      .setFooter({ text: "Dragopedia • Tomos Canónicos", iconURL: `${baseUrl}/favicon.ico` });
+      .setFooter({ text: "Dracopedia • Tomos Canónicos", iconURL: `${baseUrl}/favicon.ico` });
 
     if (top.coverImage) {
       const fullCover = top.coverImage.startsWith("http") ? top.coverImage : `${baseUrl}${top.coverImage}`;
@@ -625,17 +625,17 @@ Instrucciones:
 
   if (commandName === "actividad") {
     const embed = new EmbedBuilder()
-      .setTitle("🚀 Dragopedia como Actividad en Discord")
+      .setTitle("🚀 Dracopedia como Actividad en Discord")
       .setDescription(
         "¡Puedes explorar el **Grafo del Cosmos**, **Magias Primordiales** y conversar con **Tarot AI** directamente dentro de la ventana de Discord!\n\n" +
         "**Para ejecutar la actividad:**\n" +
         "1. Conéctate a un canal de voz o usa la barra de actividades de Discord.\n" +
         "2. Pulsa el icono del cohete **«Comenzar una actividad»**.\n" +
-        "3. Selecciona **Dragopedia** o abre el enlace interactivo adjunto."
+        "3. Selecciona **Dracopedia** o abre el enlace interactivo adjunto."
       )
       .setColor(0x8b5cf6)
       .setImage(`${baseUrl}/images/og/grafo-hub.png`)
-      .setFooter({ text: "Dragopedia • Discord Embedded App Activity", iconURL: `${baseUrl}/favicon.ico` });
+      .setFooter({ text: "Dracopedia • Discord Embedded App Activity", iconURL: `${baseUrl}/favicon.ico` });
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder()
@@ -658,16 +658,16 @@ Instrucciones:
 
   if (commandName === "ayuda") {
     const embed = new EmbedBuilder()
-      .setTitle("🐉 Comandos del Bot de la Dragopedia")
+      .setTitle("🐉 Comandos del Bot de la Dracopedia")
       .setDescription("Bienvenido a la conexión arcana entre Discord y el universo de Caldo de Dragón:")
       .setColor(0x8b5cf6)
       .addFields(
         { name: "🪐 `/grafo [tipo] [buscar]`", value: "Abre y visualiza el **Grafo del Cosmos** o **Magias Primordiales**, con opción de enfocar un astro o polo específico." },
         { name: "🔮 `/tarot <pregunta>`", value: "Consulta al gran bibliotecario Tarot AI. Analizará tomos canónicos y adjuntará enlaces interactivos a los astros relevantes." },
         { name: "📜 `/lore <termino>`", value: "Busca un dragón, lugar o concepto y muestra su tomo canónico y enlace estelar." },
-        { name: "🚀 `/actividad`", value: "Instrucciones para abrir la Dragopedia en vivo como una Discord Activity." }
+        { name: "🚀 `/actividad`", value: "Instrucciones para abrir la Dracopedia en vivo como una Discord Activity." }
       )
-      .setFooter({ text: "Dragopedia • Enciclopedia de Caldo de Dragón", iconURL: `${baseUrl}/favicon.ico` });
+      .setFooter({ text: "Dracopedia • Enciclopedia de Caldo de Dragón", iconURL: `${baseUrl}/favicon.ico` });
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder()
@@ -709,7 +709,7 @@ async function handleSelectMenuInteraction(interaction: StringSelectMenuInteract
         { name: "🌀 Submagias Concéntricas", value: pillar.submagias.map(s => `• ${s}`).join("\n"), inline: true },
         { name: "📜 Hechizos Ilustrativos 5e", value: pillar.spells.map(s => `• ${s}`).join("\n"), inline: true }
       )
-      .setFooter({ text: `Dragopedia • Magias Primordiales (${pillar.name})`, iconURL: `${baseUrl}/favicon.ico` });
+      .setFooter({ text: `Dracopedia • Magias Primordiales (${pillar.name})`, iconURL: `${baseUrl}/favicon.ico` });
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
       new ButtonBuilder()

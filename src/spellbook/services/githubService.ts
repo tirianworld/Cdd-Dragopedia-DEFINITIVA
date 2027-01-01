@@ -1,10 +1,10 @@
-// GitHub API Integration for Dragopedia Spells & Media Sync
+// GitHub API Integration for Dracopedia Spells & Media Sync
 import { Spell } from '../types';
 
 export const GITHUB_CONFIG = {
   DEFAULT_TOKEN: '',
   OWNER: 'theworldoftirian',
-  REPO: 'dragopedia',
+  REPO: 'dracopedia',
   BRANCH: 'main',
   SPELLS_PATH: 'src/data/spells.json',
   UPLOADS_PATH: 'public/images/uploads',

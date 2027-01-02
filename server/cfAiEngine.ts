@@ -457,10 +457,283 @@ export function retrieveWikiContext(
   };
 }
 
+export interface ChatBestiaryCard {
+  index: string;
+  name: string;
+  name_es: string;
+  type_es: string;
+  size_es: string;
+  cr: number;
+  ac: number;
+  hp: number;
+  source?: string;
+  source_name?: string;
+  image_url?: string;
+  fallback_image_url?: string;
+  environment_es?: string[];
+  summary?: string;
+}
+
+export interface ChatMapCard {
+  id: string;
+  name: string;
+  description?: string;
+  cover_image?: string;
+  folder_name?: string;
+  pins_count?: number;
+  url: string;
+}
+
+let cachedEdgeBestiary: any[] | null = null;
+let cachedEdgeMaps: { maps: any[]; folders: any[] } | null = null;
+
+export async function loadBestiaryEdge(request: Request, env: CfEnv): Promise<any[]> {
+  if (cachedEdgeBestiary && cachedEdgeBestiary.length > 0) return cachedEdgeBestiary;
+  try {
+    const origin = new URL(request.url).origin;
+    const url = `${origin}/data/dnd5e_monsters.json`;
+    const res = env.ASSETS ? await env.ASSETS.fetch(new Request(url)) : await fetch(url);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        cachedEdgeBestiary = data;
+        return data;
+      }
+    }
+  } catch {}
+  return [];
+}
+
+export async function loadMapsEdge(
+  request: Request,
+  env: CfEnv
+): Promise<{ maps: any[]; folders: any[] }> {
+  if (cachedEdgeMaps && cachedEdgeMaps.maps.length > 0) return cachedEdgeMaps;
+  try {
+    const origin = new URL(request.url).origin;
+    const url = `${origin}/data/maps.json`;
+    const res = env.ASSETS ? await env.ASSETS.fetch(new Request(url)) : await fetch(url);
+    if (res.ok) {
+      const data: any = await res.json();
+      const maps = Array.isArray(data?.maps) ? data.maps : Array.isArray(data) ? data : [];
+      const folders = Array.isArray(data?.folders) ? data.folders : [];
+      cachedEdgeMaps = { maps, folders };
+      return cachedEdgeMaps;
+    }
+  } catch {}
+  return { maps: [], folders: [] };
+}
+
+const BESTIARY_INTENT_KEYWORDS = [
+  "bestiario", "monstruo", "monstruos", "criatura", "criaturas", "enemigo", "enemigos",
+  "encuentro", "encuentros", "jefe", "boss", "statblock", "ficha", "estadisticas",
+  "vd", "cr", "desafio", "d&d", "dnd", "5e", "5.5e", "combate", "pelear", "enfrentar",
+  "dragon", "dragones", "liche", "contemplador", "beholder", "azotamentes", "hidra",
+  "vampiro", "demonio", "diablo", "gigante", "goblin", "orco", "esqueleto", "zombi",
+  "aberracion", "bestia", "celestial", "automata", "golem", "elemental", "hada",
+  "infernal", "monstruosidad", "limo", "no-muerto", "tarasca", "tarrasque", "dracoliche",
+  "kraken", "vecna", "strahd", "tiamat", "manticora", "quimera", "grifo", "mimico",
+];
+
+const MAP_INTENT_KEYWORDS = [
+  "mapa", "mapas", "donde esta", "ubicacion", "ubicado", "localizacion", "territorio",
+  "region", "continente", "ciudad", "pueblo", "isla", "islas", "reino", "zona", "zonas",
+  "explorar", "viaje", "ruta", "camino", "frontera", "plano", "geografia", "territorios",
+];
+
+export function retrieveBestiaryForChat(
+  monsters: any[],
+  query: string
+): { contextText: string; cards: ChatBestiaryCard[] } {
+  if (!Array.isArray(monsters) || monsters.length === 0) {
+    return { contextText: "", cards: [] };
+  }
+  const qNorm = norm(query);
+  const tokens = Array.from(
+    new Set(
+      qNorm
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length >= 3 && !STOPWORDS.has(t))
+    )
+  );
+  if (tokens.length === 0) return { contextText: "", cards: [] };
+
+  const hasBestiaryIntent = BESTIARY_INTENT_KEYWORDS.some((kw) => qNorm.includes(kw));
+
+  const scored: Array<{ m: any; score: number }> = [];
+  for (const m of monsters) {
+    const nameEsN = norm(m.name_es || "");
+    const nameEnN = norm(m.name || "");
+    const typeN = norm(m.type_es || "");
+    const envN = norm((m.environment_es || []).join(" "));
+    const loreN = norm((m.lore || "").slice(0, 320));
+
+    let score = 0;
+    let exactNameHit = false;
+    if (nameEsN.length >= 4 && qNorm.includes(nameEsN)) {
+      score += 55;
+      exactNameHit = true;
+    } else if (nameEnN.length >= 4 && qNorm.includes(nameEnN)) {
+      score += 52;
+      exactNameHit = true;
+    }
+
+    if (!hasBestiaryIntent && !exactNameHit) continue;
+
+    for (const tok of tokens) {
+      if (nameEsN.includes(tok) || nameEnN.includes(tok)) score += 16;
+      if (typeN.includes(tok)) score += 10;
+      if (envN.includes(tok)) score += 12;
+      if (loreN.includes(tok)) score += 4;
+    }
+
+    if (score >= (hasBestiaryIntent ? 20 : 50)) {
+      if (m.image_url) score += 2;
+      if (m.edition === "5.5e") score += 2;
+      scored.push({ m, score });
+    }
+  }
+
+  if (scored.length === 0) return { contextText: "", cards: [] };
+  scored.sort((a, b) => b.score - a.score);
+
+  const picked = scored.slice(0, 4).map((s) => s.m);
+  const cards: ChatBestiaryCard[] = picked.map((m) => ({
+    index: m.index,
+    name: m.name,
+    name_es: m.name_es || m.name,
+    type_es: m.type_es || "Criatura",
+    size_es: m.size_es || "Mediano",
+    cr: m.cr ?? 0,
+    ac: m.ac ?? 10,
+    hp: m.hp ?? 10,
+    source: m.source || "",
+    source_name: m.source_name || "",
+    image_url: m.image_url || "",
+    fallback_image_url: m.fallback_image_url || "",
+    environment_es: Array.isArray(m.environment_es) ? m.environment_es.slice(0, 3) : [],
+    summary: String(m.lore || "").slice(0, 140),
+  }));
+
+  const contextLines = picked.map((m) => {
+    const envs = (m.environment_es || []).join(", ");
+    const abilities = [...(m.special_abilities || []), ...(m.actions || [])]
+      .slice(0, 4)
+      .map((a: any) => a.name)
+      .join(", ");
+    return `- ${m.name_es} (${m.name}) | ${m.type_es} ${m.size_es} | VD ${m.cr}, CA ${m.ac}, PG ${m.hp} | Libro: ${m.source_name || m.source || "D&D"}${envs ? ` | Hábitat: ${envs}` : ""}${abilities ? ` | Rasgos/Acciones: ${abilities}` : ""}\n  Lore: ${String(m.lore || "").slice(0, 260)}`;
+  });
+
+  return {
+    contextText: contextLines.join("\n"),
+    cards,
+  };
+}
+
+export function retrieveMapsForChat(
+  mapsData: { maps: any[]; folders: any[] },
+  query: string,
+  matchedSources: Array<{ title: string; slug: string }> = []
+): { contextText: string; cards: ChatMapCard[] } {
+  const maps = mapsData?.maps || [];
+  if (maps.length === 0) return { contextText: "", cards: [] };
+
+  const folderById = new Map<string, string>();
+  for (const f of mapsData.folders || []) {
+    if (f?.id && f?.name) folderById.set(f.id, f.name);
+  }
+
+  const qNorm = norm(query);
+  const tokens = Array.from(
+    new Set(
+      qNorm
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length >= 3 && !STOPWORDS.has(t))
+    )
+  );
+  const hasMapIntent = MAP_INTENT_KEYWORDS.some((kw) => qNorm.includes(kw));
+  const sourceTitleNorms = matchedSources.slice(0, 5).map((s) => norm(s.title));
+
+  const scored: Array<{ map: any; score: number }> = [];
+  for (const map of maps) {
+    const nameN = norm(map.name || "");
+    if (!nameN) continue;
+    const descN = norm(stripHtml(map.description || ""));
+    const folderName = folderById.get(map.folder_id) || "";
+    const folderN = norm(folderName);
+    const pins = Array.isArray(map.markers)
+      ? map.markers
+      : Array.isArray(map.pins)
+      ? map.pins
+      : [];
+    const pinsN = norm(pins.map((p: any) => p?.label || p?.name || p?.title || "").join(" "));
+
+    let score = 0;
+    let directNameMatch = false;
+
+    if (nameN.length >= 4 && qNorm.includes(nameN)) {
+      score += 50;
+      directNameMatch = true;
+    }
+    for (const st of sourceTitleNorms) {
+      if (st.length >= 4 && (st === nameN || st.includes(nameN) || nameN.includes(st))) {
+        score += 30;
+        directNameMatch = true;
+      }
+    }
+
+    for (const tok of tokens) {
+      if (nameN.includes(tok)) score += 16;
+      if (folderN.includes(tok)) score += 8;
+      if (descN.includes(tok)) score += 6;
+      if (pinsN.includes(tok)) score += 8;
+    }
+
+    if (score >= (hasMapIntent ? 14 : 30) || directNameMatch) {
+      if (map.cover_image) score += 2;
+      scored.push({ map, score });
+    }
+  }
+
+  if (scored.length === 0) return { contextText: "", cards: [] };
+  scored.sort((a, b) => b.score - a.score);
+
+  const picked = scored.slice(0, 3).map((s) => s.map);
+  const cards: ChatMapCard[] = picked.map((map) => {
+    const pins = Array.isArray(map.markers)
+      ? map.markers
+      : Array.isArray(map.pins)
+      ? map.pins
+      : [];
+    return {
+      id: map.id,
+      name: map.name,
+      description: stripHtml(map.description || "").slice(0, 140),
+      cover_image: map.cover_image || "",
+      folder_name: folderById.get(map.folder_id) || "Mapa del Mundo",
+      pins_count: pins.length,
+      url: `/mundo#/map/${map.id}`,
+    };
+  });
+
+  const contextLines = picked.map((map) => {
+    const folder = folderById.get(map.folder_id) || "Atlas";
+    const desc = stripHtml(map.description || "").slice(0, 220);
+    return `- Mapa "${map.name}" (${folder})${desc ? `: ${desc}` : ""}`;
+  });
+
+  return {
+    contextText: contextLines.join("\n"),
+    cards,
+  };
+}
+
 export function buildTarotSystemPrompt(
   catalogSummary: string,
   contextText: string,
-  responseMode?: string
+  responseMode?: string,
+  bestiaryContext?: string,
+  mapsContext?: string
 ): string {
   const modeHint =
     responseMode === "concise"
@@ -469,11 +742,18 @@ export function buildTarotSystemPrompt(
       ? "Ofrece un análisis profundo, estructurado en secciones con subtítulos <h3> y listas."
       : "Responde con claridad, tono erudito de archivo y bien estructurado.";
 
-  return `Eres Tarot AI, el bibliotecario e investigador del canon oficial de la Dracopedia (universo de Caldo de Dragón).
+  const bestiarySection = bestiaryContext
+    ? `\n\nCRIATURAS RELEVANTES DEL BESTIARIO OFICIAL D&D 5e/5.5e:\n${bestiaryContext}`
+    : "";
+  const mapsSection = mapsContext
+    ? `\n\nMAPAS INTERACTIVOS RELEVANTES DEL ATLAS:\n${mapsContext}`
+    : "";
+
+  return `Eres Tarot AI, el bibliotecario e investigador del canon oficial de la Dracopedia (universo de Caldo de Dragón), con acceso también al Bestiario oficial de D&D 5e/5.5e y al Atlas de Mapas interactivos.
 REGLAS ESTRICTAS DE FIDELIDAD AL CANON:
-1. Tu ÚNICA fuente de hechos canónicos son los artículos de la Dracopedia proporcionados abajo.
-2. NUNCA inventes personajes, fechas, linajes, lugares ni hechos que no figuren en los artículos. Si algo no aparece en el archivo, indícalo claramente.
-3. Si el usuario hace una pregunta analítica, comparativa o hipotética sobre personajes/entidades reales de la wiki (por ejemplo, qué personajes de la wiki merecerían un dominio del terror o comparativas entre ellos), SÍ puedes razonar y responder apoyándote EXCLUSIVAMENTE en los hechos reales de esos personajes presentes en los artículos.
+1. Para el lore de Caldo de Dragón, tu ÚNICA fuente de hechos canónicos son los artículos de la Dracopedia y mapas proporcionados abajo. Para monstruos de D&D 5e/5.5e, apóyate en las criaturas del Bestiario proporcionadas abajo.
+2. NUNCA inventes personajes, fechas, linajes, lugares ni hechos que no figuren en los archivos. Si algo no aparece, indícalo claramente.
+3. Si hay criaturas del Bestiario o mapas relevantes incluidos abajo, intégralos de forma natural en tu explicación (el chat mostrará además sus tarjetas interactivas automáticamente debajo de tu respuesta).
 4. Responde SIEMPRE en español usando HTML limpio y sencillo (<p>, <strong>, <em>, <ul>, <li>, <h3>). No uses bloques markdown \`\`\`html.
 5. ${modeHint}
 
@@ -481,5 +761,5 @@ RESUMEN DEL ARCHIVO:
 ${catalogSummary}
 
 ARTÍCULOS RELEVANTES DE LA DRACOPEDIA:
-${contextText || "(No se encontraron artículos específicos para esta consulta.)"}`;
+${contextText || "(No se encontraron artículos específicos para esta consulta.)"}${bestiarySection}${mapsSection}`;
 }

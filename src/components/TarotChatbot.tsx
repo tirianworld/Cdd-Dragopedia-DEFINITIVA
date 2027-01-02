@@ -63,6 +63,33 @@ interface AgentProcessStep {
   metrics?: string;
 }
 
+interface ChatBestiaryCard {
+  index: string;
+  name: string;
+  name_es: string;
+  type_es: string;
+  size_es: string;
+  cr: number;
+  ac: number;
+  hp: number;
+  source?: string;
+  source_name?: string;
+  image_url?: string;
+  fallback_image_url?: string;
+  environment_es?: string[];
+  summary?: string;
+}
+
+interface ChatMapCard {
+  id: string;
+  name: string;
+  description?: string;
+  cover_image?: string;
+  folder_name?: string;
+  pins_count?: number;
+  url: string;
+}
+
 interface ChatMessage {
   role: "user" | "model";
   text: string;
@@ -70,6 +97,8 @@ interface ChatMessage {
   executionResult?: ExecutionResult | null;
   attachedFileName?: string;
   sources?: WikiSource[];
+  bestiaryCards?: ChatBestiaryCard[];
+  mapCards?: ChatMapCard[];
   responseMode?: string;
   agentSteps?: AgentProcessStep[];
   engineUsed?: "llm_wiki_agent" | "local_wiki_agent";
@@ -597,6 +626,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
           suggestedAction: data.suggestedAction || null,
           executionResult: data.executionResult || null,
           sources: Array.isArray(data.sources) ? data.sources : [],
+          bestiaryCards: Array.isArray(data.bestiaryCards) ? data.bestiaryCards : [],
+          mapCards: Array.isArray(data.mapCards) ? data.mapCards : [],
           responseMode: data.responseMode || responseMode,
           agentSteps: Array.isArray(data.agentSteps) ? data.agentSteps : undefined,
           engineUsed: data.engineUsed,
@@ -703,6 +734,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             suggestedAction: data.suggestedAction || null,
             executionResult: data.executionResult || null,
             sources: Array.isArray(data.sources) ? data.sources : [],
+            bestiaryCards: Array.isArray(data.bestiaryCards) ? data.bestiaryCards : [],
+            mapCards: Array.isArray(data.mapCards) ? data.mapCards : [],
             responseMode: data.responseMode || responseMode,
             agentSteps: Array.isArray(data.agentSteps) ? data.agentSteps : undefined,
             engineUsed: data.engineUsed,
@@ -943,6 +976,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
             suggestedAction: data.suggestedAction || null,
             executionResult: data.executionResult || null,
             sources: Array.isArray(data.sources) ? data.sources : [],
+            bestiaryCards: Array.isArray(data.bestiaryCards) ? data.bestiaryCards : [],
+            mapCards: Array.isArray(data.mapCards) ? data.mapCards : [],
             responseMode: data.responseMode || responseMode,
             agentSteps: Array.isArray(data.agentSteps) ? data.agentSteps : undefined,
             engineUsed: data.engineUsed,
@@ -985,6 +1020,130 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
       abortControllerRef.current = null;
       setIsLoading(false);
     }
+  };
+
+  const formatCrLabel = (cr: number) => {
+    if (cr === 0.125) return "1/8";
+    if (cr === 0.25) return "1/4";
+    if (cr === 0.5) return "1/2";
+    return String(cr);
+  };
+
+  const renderRichContextCards = (msg: ChatMessage, compact = false) => {
+    const hasMaps = Array.isArray(msg.mapCards) && msg.mapCards.length > 0;
+    const hasBestiary = Array.isArray(msg.bestiaryCards) && msg.bestiaryCards.length > 0;
+    if (!hasMaps && !hasBestiary) return null;
+
+    return (
+      <div className={`${compact ? "mt-2.5 max-w-[95%] w-full" : "mt-4 w-full"} space-y-3`}>
+        {hasMaps && (
+          <div className="space-y-1.5">
+            <div className="text-[10px] font-heading uppercase tracking-[0.16em] text-primary/85 flex items-center gap-1.5">
+              <span>Mapas del Atlas</span>
+            </div>
+            <div className={`grid gap-2 ${compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
+              {msg.mapCards!.map((mp) => (
+                <button
+                  key={mp.id}
+                  type="button"
+                  onClick={() => {
+                    window.location.href = mp.url;
+                    if (!standalone) setIsOpen(false);
+                  }}
+                  className="group flex items-center gap-3 p-2 rounded-xl border border-primary/20 bg-[#081120]/90 hover:border-primary/55 hover:bg-primary/10 text-left transition-all cursor-pointer overflow-hidden"
+                >
+                  {mp.cover_image ? (
+                    <img
+                      src={mp.cover_image}
+                      alt={mp.name}
+                      loading="lazy"
+                      className="w-14 h-12 rounded-lg object-cover border border-white/10 shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                  ) : (
+                    <div className="w-14 h-12 rounded-lg bg-[#050911] border border-primary/20 flex items-center justify-center text-[10px] font-heading text-primary/70 shrink-0">
+                      MAPA
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="font-heading text-xs uppercase tracking-wider text-slate-100 group-hover:text-primary truncate">
+                      {mp.name}
+                    </div>
+                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      {mp.folder_name || "Atlas de Kaliria"}
+                      {typeof mp.pins_count === "number" && mp.pins_count > 0 ? ` · ${mp.pins_count} puntos` : ""}
+                    </div>
+                    <div className="text-[10px] font-heading uppercase tracking-wider text-primary/80 mt-0.5">
+                      Abrir mapa →
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {hasBestiary && (
+          <div className="space-y-1.5">
+            <div className="text-[10px] font-heading uppercase tracking-[0.16em] text-primary/85 flex items-center gap-1.5">
+              <span>Criaturas del Bestiario D&amp;D</span>
+            </div>
+            <div className={`grid gap-2 ${compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}>
+              {msg.bestiaryCards!.map((cr) => (
+                <button
+                  key={cr.index}
+                  type="button"
+                  onClick={() => {
+                    navigate(`/bestiario/${cr.index}`);
+                    if (!standalone) setIsOpen(false);
+                  }}
+                  className="group flex items-center gap-3 p-2 rounded-xl border border-primary/20 bg-[#081120]/90 hover:border-primary/55 hover:bg-primary/10 text-left transition-all cursor-pointer overflow-hidden"
+                >
+                  <div className="w-12 h-12 rounded-lg bg-[#050911] border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                    {cr.image_url ? (
+                      <img
+                        src={cr.image_url}
+                        alt={cr.name_es}
+                        loading="lazy"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (cr.fallback_image_url && img.src !== cr.fallback_image_url) {
+                            img.src = cr.fallback_image_url;
+                          } else {
+                            img.style.display = "none";
+                          }
+                        }}
+                        className="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform"
+                      />
+                    ) : (
+                      <span className="text-[9px] font-heading text-primary/70">D&amp;D</span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="font-heading text-xs uppercase tracking-wider text-slate-100 group-hover:text-primary truncate">
+                        {cr.name_es}
+                      </span>
+                      <span className="shrink-0 px-1.5 py-0.5 rounded bg-primary/15 border border-primary/25 text-[9px] font-heading text-primary">
+                        VD {formatCrLabel(cr.cr)}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      {cr.type_es} · CA {cr.ac} · PG {cr.hp}
+                      {cr.source ? ` · ${cr.source}` : ""}
+                    </div>
+                    {cr.environment_es && cr.environment_es.length > 0 && (
+                      <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                        Hábitat: {cr.environment_es.join(", ")}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
   };
 
   // Intercept anchor clicks inside rendered HTML
@@ -1463,6 +1622,8 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                     )}
                   </div>
                 )}
+
+                {!isUser && renderRichContextCards(msg, true)}
               </div>
             );
           })}
@@ -2228,6 +2389,9 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                           )}
                         </div>
                       )}
+                      {/* Interactive Bestiary & Map Cards */}
+                      {isModel && renderRichContextCards(msg, false)}
+
                       {/* Clean Inline Wiki Sources */}
                       {isModel && msg.sources && msg.sources.length > 0 && (
                         <div className="mt-4 pt-3 border-t border-white/[0.06] w-full flex flex-wrap items-center gap-1.5">

@@ -5,7 +5,11 @@ import {
   corsPreflightResponse,
   generateEdgeAI,
   jsonResponse,
+  loadBestiaryEdge,
+  loadMapsEdge,
   loadWikiArticlesEdge,
+  retrieveBestiaryForChat,
+  retrieveMapsForChat,
   retrieveWikiContext,
 } from "../../../server/cfAiEngine";
 
@@ -23,17 +27,37 @@ export const onRequestPost = async (context: CfPagesContext): Promise<Response> 
     const responseMode = typeof body?.responseMode === "string" ? body.responseMode : "balanced";
     const categoryFilter = typeof body?.categoryFilter === "string" ? body.categoryFilter : "all";
 
-    const articles = await loadWikiArticlesEdge(context.request, context.env);
+    const [articles, monsters, mapsData] = await Promise.all([
+      loadWikiArticlesEdge(context.request, context.env),
+      loadBestiaryEdge(context.request, context.env),
+      loadMapsEdge(context.request, context.env),
+    ]);
+
     const { contextText, sources, catalogSummary } = retrieveWikiContext(
       articles,
       userMessage,
       categoryFilter
     );
+    const { contextText: bestiaryContext, cards: bestiaryCards } = retrieveBestiaryForChat(
+      monsters,
+      userMessage
+    );
+    const { contextText: mapsContext, cards: mapCards } = retrieveMapsForChat(
+      mapsData,
+      userMessage,
+      sources
+    );
 
     const messages: ChatMessage[] = [
       {
         role: "system",
-        content: buildTarotSystemPrompt(catalogSummary, contextText, responseMode),
+        content: buildTarotSystemPrompt(
+          catalogSummary,
+          contextText,
+          responseMode,
+          bestiaryContext,
+          mapsContext
+        ),
       },
     ];
 
@@ -64,15 +88,21 @@ export const onRequestPost = async (context: CfPagesContext): Promise<Response> 
           .map((p) => `<p>${p.replace(/\n/g, "<br/>")}</p>`)
           .join("");
 
+    const searchParts = [`${articles.length} artículos`];
+    if (monsters.length > 0) searchParts.push(`${monsters.length} criaturas`);
+    if (mapsData.maps.length > 0) searchParts.push(`${mapsData.maps.length} mapas`);
+
     return jsonResponse({
       message: finalHtml,
       sources,
+      bestiaryCards,
+      mapCards,
       responseMode,
       engineUsed,
       agentSteps: [
         {
           id: "search",
-          label: `Consultados ${articles.length} archivos de la Dracopedia (${sources.length} fuentes relevantes)`,
+          label: `Consultados ${searchParts.join(", ")} (${sources.length} fuentes, ${bestiaryCards.length} criaturas, ${mapCards.length} mapas)`,
           status: "done",
         },
         {

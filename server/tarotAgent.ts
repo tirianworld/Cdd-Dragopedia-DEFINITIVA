@@ -1,4 +1,43 @@
+import fs from "fs";
+import path from "path";
 import { buildGraphsAndFullWikiContext, GraphsQueryContext } from "./wikiGraphsIndex.ts";
+import {
+  ChatBestiaryCard,
+  ChatMapCard,
+  retrieveBestiaryForChat,
+  retrieveMapsForChat,
+} from "./cfAiEngine.ts";
+
+let cachedLocalBestiary: any[] | null = null;
+let cachedLocalMaps: { maps: any[]; folders: any[] } | null = null;
+
+function loadLocalBestiary(): any[] {
+  if (cachedLocalBestiary) return cachedLocalBestiary;
+  try {
+    const p = path.join(process.cwd(), "public", "data", "dnd5e_monsters.json");
+    if (fs.existsSync(p)) {
+      cachedLocalBestiary = JSON.parse(fs.readFileSync(p, "utf-8"));
+      return cachedLocalBestiary || [];
+    }
+  } catch {}
+  return [];
+}
+
+function loadLocalMaps(): { maps: any[]; folders: any[] } {
+  if (cachedLocalMaps) return cachedLocalMaps;
+  try {
+    const p = path.join(process.cwd(), "public", "data", "maps.json");
+    if (fs.existsSync(p)) {
+      const data = JSON.parse(fs.readFileSync(p, "utf-8"));
+      cachedLocalMaps = {
+        maps: Array.isArray(data?.maps) ? data.maps : Array.isArray(data) ? data : [],
+        folders: Array.isArray(data?.folders) ? data.folders : [],
+      };
+      return cachedLocalMaps;
+    }
+  } catch {}
+  return { maps: [], folders: [] };
+}
 
 export interface AgentProcessStep {
   id: string;
@@ -35,6 +74,8 @@ export interface AgentExecutionPayload {
   response: string;
   agentSteps: AgentProcessStep[];
   sources: AgentWikiSource[];
+  bestiaryCards?: ChatBestiaryCard[];
+  mapCards?: ChatMapCard[];
   engineUsed: "llm_wiki_agent" | "local_wiki_agent";
   intentType: "lore_research" | "wiki_analysis" | "compare" | "relations" | "wiki_audit" | "taxonomy" | "create_article" | "edit_article" | "delete_article";
   followUps: string[];
@@ -1008,9 +1049,41 @@ ${message}`;
   }
   const contextDigest = contextBlocks.join("\n\n");
 
-  const auditDigest = auditData
+  // Retrieve relevant Bestiary creatures & Interactive Maps
+  const localBestiary = loadLocalBestiary();
+  const localMaps = loadLocalMaps();
+  const { contextText: bestiaryContextText, cards: bestiaryCards } = retrieveBestiaryForChat(
+    localBestiary,
+    combinedQuery
+  );
+  const { contextText: mapsContextText, cards: mapCards } = retrieveMapsForChat(
+    localMaps,
+    combinedQuery,
+    matchedArticles.slice(0, 5).map(({ article }) => ({ title: article.title, slug: article.slug }))
+  );
+
+  if (bestiaryCards.length > 0 || mapCards.length > 0) {
+    steps.push({
+      id: "step-bestiary-maps",
+      title: "Consulta del Bestiario D&D y Atlas de Mapas",
+      tool: "query_bestiary_and_maps",
+      status: "done",
+      durationMs: 14,
+      summary: `Encontradas ${bestiaryCards.length} criaturas relevantes del Bestiario y ${mapCards.length} mapas interactivos del Atlas.`,
+      metrics: `${bestiaryCards.length} criaturas · ${mapCards.length} mapas`,
+    });
+  }
+
+  const extraMultimediaDigest = [
+    bestiaryContextText ? `\nCRIATURAS RELEVANTES DEL BESTIARIO OFICIAL D&D 5e/5.5e:\n${bestiaryContextText}` : "",
+    mapsContextText ? `\nMAPAS INTERACTIVOS RELEVANTES DEL ATLAS:\n${mapsContextText}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const auditDigest = (auditData
     ? `\nAUDITORÍA REAL DE LA WIKI:\n- Total tomos: ${auditData.total}\n- Sin resumen: ${auditData.missingSummary.length}\n- Sin portada: ${auditData.missingCover.length}\n- Huérfanos (0 enlaces): ${auditData.orphans.length}\n- Categorías: ${auditData.byCategory.map(([c, n]) => `${c} (${n})`).join(", ")}`
-    : "";
+    : "") + extraMultimediaDigest;
 
   // Only include the full 291-article title catalog when the user explicitly asks for lists, taxonomy, counts, or audits.
   // Dumping 290 unrelated titles on normal lore queries causes LLMs to hallucinate filler bios for names without text.
@@ -1224,6 +1297,8 @@ Tu ÚNICA tarea es ELIMINAR cualquier frase, dato, descripción, poder, origen, 
     response: finalHtml,
     agentSteps: steps,
     sources,
+    bestiaryCards,
+    mapCards,
     engineUsed,
     intentType,
     followUps,

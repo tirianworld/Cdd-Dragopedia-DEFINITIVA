@@ -5,6 +5,7 @@
 
 export interface CfEnv {
   ASSETS?: { fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> };
+  AI?: { run(model: string, input: Record<string, any>): Promise<any> };
   GROQ_API_KEY?: string;
   GROQ_API_KEY_2?: string;
   GROQ_API_KEY_3?: string;
@@ -273,6 +274,33 @@ export async function generateEdgeAI(
       return { text, engineUsed: "OpenAI · gpt-4o-mini" };
     } catch (err: any) {
       errors.push(`OpenAI: ${err?.message || err}`);
+    }
+  }
+
+  // 6. Cloudflare Workers AI (built-in edge fallback — zero external API key required!)
+  if (env.AI && typeof env.AI.run === "function") {
+    for (const cfModel of [
+      "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "@cf/meta/llama-3.1-8b-instruct-fast",
+    ]) {
+      try {
+        const res: any = await env.AI.run(cfModel, {
+          messages,
+          temperature,
+          max_tokens: 2048,
+        });
+        const text =
+          typeof res?.response === "string"
+            ? res.response.trim()
+            : typeof res?.choices?.[0]?.message?.content === "string"
+            ? res.choices[0].message.content.trim()
+            : "";
+        if (text) {
+          return { text, engineUsed: `Cloudflare AI · ${cfModel.split("/").pop()}` };
+        }
+      } catch (err: any) {
+        errors.push(`WorkersAI(${cfModel}): ${err?.message || err}`);
+      }
     }
   }
 

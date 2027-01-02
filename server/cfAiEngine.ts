@@ -191,7 +191,38 @@ export async function generateEdgeAI(
   const temperature = options?.temperature ?? 0.25;
   const errors: string[] = [];
 
-  // 1. Groq (all rotated keys)
+  // 1. Mistral FIRST (all rotated keys — primary active provider)
+  for (const key of collectKeys(env, "MISTRAL_API_KEY", 4)) {
+    for (const model of ["mistral-small-latest", "mistral-medium-latest", "mistral-large-latest"]) {
+      try {
+        const text = await callOpenAiCompatible(
+          "https://api.mistral.ai/v1/chat/completions",
+          key,
+          model,
+          messages,
+          wantsJson,
+          temperature
+        );
+        return { text, engineUsed: `Mistral · ${model}` };
+      } catch (err: any) {
+        errors.push(`Mistral(${model}): ${err?.message || err}`);
+        if (String(err?.message || "").includes("401")) break;
+      }
+    }
+  }
+
+  // 2. Gemini (only if a real AIzaSy key is set)
+  for (const key of collectKeys(env, "GEMINI_API_KEY", 2)) {
+    if (!key.startsWith("AIza")) continue;
+    try {
+      const text = await callGemini(key, "gemini-2.5-flash", messages, wantsJson, temperature);
+      return { text, engineUsed: "Gemini · 2.5 Flash" };
+    } catch (err: any) {
+      errors.push(`Gemini: ${err?.message || err}`);
+    }
+  }
+
+  // 3. Groq (all rotated keys)
   for (const key of collectKeys(env, "GROQ_API_KEY", 6)) {
     for (const model of ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]) {
       try {
@@ -211,7 +242,7 @@ export async function generateEdgeAI(
     }
   }
 
-  // 2. Cerebras (all rotated keys)
+  // 4. Cerebras (all rotated keys)
   for (const key of collectKeys(env, "CEREBRAS_API_KEY", 4)) {
     try {
       const text = await callOpenAiCompatible(
@@ -225,33 +256,6 @@ export async function generateEdgeAI(
       return { text, engineUsed: "Cerebras · llama-3.3-70b" };
     } catch (err: any) {
       errors.push(`Cerebras: ${err?.message || err}`);
-    }
-  }
-
-  // 3. Gemini
-  for (const key of collectKeys(env, "GEMINI_API_KEY", 2)) {
-    try {
-      const text = await callGemini(key, "gemini-2.5-flash", messages, wantsJson, temperature);
-      return { text, engineUsed: "Gemini · 2.5 Flash" };
-    } catch (err: any) {
-      errors.push(`Gemini: ${err?.message || err}`);
-    }
-  }
-
-  // 4. Mistral (all rotated keys)
-  for (const key of collectKeys(env, "MISTRAL_API_KEY", 4)) {
-    try {
-      const text = await callOpenAiCompatible(
-        "https://api.mistral.ai/v1/chat/completions",
-        key,
-        "mistral-large-latest",
-        messages,
-        wantsJson,
-        temperature
-      );
-      return { text, engineUsed: "Mistral · Large" };
-    } catch (err: any) {
-      errors.push(`Mistral: ${err?.message || err}`);
     }
   }
 

@@ -6300,6 +6300,18 @@ app.post("/api/bestiary/ai-search", async (req: Request, res: Response) => {
     }
 
     const allMonsters = loadBestiaryForAI();
+    let wikiSnippet = "";
+    let wikiArticleTitles: string[] = [];
+    try {
+      const artPath = path.join(process.cwd(), "public", "data", "articles.json");
+      if (fs.existsSync(artPath)) {
+        const allWiki = JSON.parse(fs.readFileSync(artPath, "utf-8"));
+        const { retrieveWikiContext } = await import("./server/cfAiEngine.ts");
+        const { contextText, sources } = retrieveWikiContext(allWiki, description, "all");
+        wikiSnippet = (contextText || "").slice(0, 6500);
+        wikiArticleTitles = sources.slice(0, 6).map((s) => s.title);
+      }
+    } catch {}
     if (allMonsters.length === 0) {
       res.status(500).json({ error: "No se encontró el catálogo del bestiario." });
       return;
@@ -6464,6 +6476,18 @@ app.post("/api/bestiary/ai-generate", async (req: Request, res: Response) => {
     }
 
     const allMonsters = loadBestiaryForAI();
+    let wikiSnippet = "";
+    let wikiArticleTitles: string[] = [];
+    try {
+      const artPath = path.join(process.cwd(), "public", "data", "articles.json");
+      if (fs.existsSync(artPath)) {
+        const allWiki = JSON.parse(fs.readFileSync(artPath, "utf-8"));
+        const { retrieveWikiContext } = await import("./server/cfAiEngine.ts");
+        const { contextText, sources } = retrieveWikiContext(allWiki, description, "all");
+        wikiSnippet = (contextText || "").slice(0, 6500);
+        wikiArticleTitles = sources.slice(0, 6).map((s) => s.title);
+      }
+    } catch {}
     const words = description
       .toLowerCase()
       .normalize("NFD")
@@ -6509,8 +6533,8 @@ app.post("/api/bestiary/ai-generate", async (req: Request, res: Response) => {
     }));
 
     const ai = getGeminiClient();
-    const systemInstruction = `Eres un diseñador oficial de monstruos de Dungeons & Dragons 5.5e (2024) en castellano.
-A partir de la descripción del usuario y de los monstruos oficiales de referencia adjuntos (para calibrar con exactitud CA, PG, dados de golpe, atributos, bonificadores al ataque, CD de salvación, daño por asalto y acciones legendarias según el VD), crea una ficha completa, fiel a las reglas de D&D 5.5e y 100% en castellano (sin asteriscos ni markdown).
+    const systemInstruction = `Eres un diseñador oficial de monstruos de Dungeons & Dragons 5.5e (2024) en castellano y archivista del universo Caldo de Dragón (Dracopedia).
+A partir de la descripción del usuario, de los artículos canónicos de la Dracopedia adjuntos (si los hay) y de los monstruos oficiales de referencia adjuntos (para calibrar con exactitud CA, PG, dados de golpe, atributos, bonificadores al ataque, CD de salvación, daño por asalto y acciones legendarias según el VD), crea una ficha completa, fiel a las reglas de D&D 5.5e, fiel al lore canónico de los artículos de la wiki proporcionados y 100% en castellano (sin asteriscos ni markdown).
 
 Devuelve ESTRICTAMENTE un objeto JSON válido con este esquema exacto:
 {
@@ -6548,6 +6572,9 @@ Devuelve ESTRICTAMENTE un objeto JSON válido con este esquema exacto:
 ${targetType ? `Tipo preferido: ${targetType}` : ""}
 ${targetCr !== null ? `Valor de Desafío (VD) objetivo: ${targetCr}` : ""}
 
+ARTÍCULOS RELEVANTES DE LA DRACOPEDIA (usa este lore canónico para el trasfondo, nombres, lugares, facciones y temática de habilidades):
+${wikiSnippet || "(Ningún artículo específico mencionado.)"}
+
 MONSTRUOS OFICIALES SIMILARES DE REFERENCIA (calibración D&D 5e/5.5e):
 ${JSON.stringify(refs)}`;
 
@@ -6579,6 +6606,7 @@ ${JSON.stringify(refs)}`;
     res.json({
       monster: parsed,
       referenceMonsters: refs.map((r) => `${r.name} (VD ${r.cr})`),
+      referenceArticles: wikiArticleTitles,
     });
   } catch (err) {
     console.error("[Bestiary AI Generate] Error:", err);

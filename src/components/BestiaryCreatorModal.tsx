@@ -98,6 +98,7 @@ export function BestiaryCreatorModal({
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiRefs, setAiRefs] = useState<string[]>([]);
+  const [aiWikiRefs, setAiWikiRefs] = useState<string[]>([]);
 
   // Form state
   const [nameEs, setNameEs] = useState("");
@@ -180,6 +181,7 @@ export function BestiaryCreatorModal({
       setReactions(editingMonster.reactions || []);
       setLegendaryActions(editingMonster.legendary_actions || []);
       setAiRefs([]);
+      setAiWikiRefs([]);
     } else {
       setMode("ai");
       setAiDesc("");
@@ -187,6 +189,7 @@ export function BestiaryCreatorModal({
       setAiCr("");
       setAiError(null);
       setAiRefs([]);
+      setAiWikiRefs([]);
       setNameEs("");
       setNameEn("");
       setTypeKey("monstrosity");
@@ -311,6 +314,7 @@ export function BestiaryCreatorModal({
       setReactions(Array.isArray(m.reactions) ? m.reactions : []);
       setLegendaryActions(Array.isArray(m.legendary_actions) ? m.legendary_actions : []);
       setAiRefs(Array.isArray(data.referenceMonsters) ? data.referenceMonsters : []);
+      setAiWikiRefs(Array.isArray(data.referenceArticles) ? data.referenceArticles : []);
       setMode("manual");
     } catch (err: any) {
       setAiError(err?.message || "No se pudo generar la criatura con Tarot AI.");
@@ -584,12 +588,24 @@ export function BestiaryCreatorModal({
             </form>
           ) : (
             <form id="bestiary-manual-form" onSubmit={handleSave} className="space-y-6">
-              {aiRefs.length > 0 && (
-                <div className="rounded-xl border border-primary/25 bg-primary/10 px-4 py-2.5 text-xs text-slate-200">
-                  <span className="font-heading uppercase tracking-wider text-primary mr-2">
-                    Calibrado con:
-                  </span>
-                  {aiRefs.join(" · ")}
+              {(aiRefs.length > 0 || aiWikiRefs.length > 0) && (
+                <div className="rounded-xl border border-primary/25 bg-primary/10 px-4 py-2.5 text-xs text-slate-200 space-y-1">
+                  {aiRefs.length > 0 && (
+                    <div>
+                      <span className="font-heading uppercase tracking-wider text-primary mr-2">
+                        Calibrado con (D&amp;D):
+                      </span>
+                      {aiRefs.join(" · ")}
+                    </div>
+                  )}
+                  {aiWikiRefs.length > 0 && (
+                    <div>
+                      <span className="font-heading uppercase tracking-wider text-primary mr-2">
+                        Lore de la Dracopedia consultado:
+                      </span>
+                      {aiWikiRefs.join(" · ")}
+                    </div>
+                  )}
                 </div>
               )}
 

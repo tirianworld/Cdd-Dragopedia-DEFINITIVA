@@ -4,6 +4,8 @@ import {
   generateEdgeAI,
   jsonResponse,
   loadBestiaryEdge,
+  loadWikiArticlesEdge,
+  retrieveWikiContext,
 } from "../../../server/cfAiEngine";
 
 function stripJsonFences(text: string): string {
@@ -41,7 +43,16 @@ export const onRequestPost = async (context: CfPagesContext): Promise<Response> 
       return jsonResponse({ error: "Describe la criatura que quieres crear (al menos una frase)." }, 400);
     }
 
-    const allMonsters = await loadBestiaryEdge(context.request, context.env);
+    const [allMonsters, wikiArticles] = await Promise.all([
+      loadBestiaryEdge(context.request, context.env),
+      loadWikiArticlesEdge(context.request, context.env),
+    ]);
+    const { contextText: wikiContextText, sources: wikiSources } = retrieveWikiContext(
+      wikiArticles,
+      description,
+      "all"
+    );
+    const wikiSnippet = wikiContextText ? wikiContextText.slice(0, 6500) : "";
     const words = description
       .toLowerCase()
       .normalize("NFD")
@@ -86,8 +97,8 @@ export const onRequestPost = async (context: CfPagesContext): Promise<Response> 
       legendary_actions: (m.legendary_actions || []).slice(0, 2),
     }));
 
-    const systemPrompt = `Eres un diseñador oficial de monstruos de Dungeons & Dragons 5.5e (2024) en castellano.
-A partir de la descripción del usuario y de los monstruos oficiales de referencia adjuntos (para calibrar con exactitud CA, PG, dados de golpe, atributos, bonificadores al ataque, CD de salvación, daño por asalto y acciones legendarias según el VD), crea una ficha completa, fiel a las reglas de D&D 5.5e y 100% en castellano (sin asteriscos ni markdown).
+    const systemPrompt = `Eres un diseñador oficial de monstruos de Dungeons & Dragons 5.5e (2024) en castellano y archivista del universo Caldo de Dragón (Dracopedia).
+A partir de la descripción del usuario, de los artículos canónicos de la Dracopedia adjuntos (si los hay) y de los monstruos oficiales de referencia adjuntos (para calibrar con exactitud CA, PG, dados de golpe, atributos, bonificadores al ataque, CD de salvación, daño por asalto y acciones legendarias según el VD), crea una ficha completa, fiel a las reglas de D&D 5.5e, fiel al lore canónico de los artículos de la wiki proporcionados y 100% en castellano (sin asteriscos ni markdown).
 
 Devuelve ESTRICTAMENTE un objeto JSON válido con este esquema exacto:
 {
@@ -125,6 +136,9 @@ Devuelve ESTRICTAMENTE un objeto JSON válido con este esquema exacto:
 ${targetType ? `Tipo preferido: ${targetType}` : ""}
 ${targetCr !== null ? `Valor de Desafío (VD) objetivo: ${targetCr}` : ""}
 
+ARTÍCULOS RELEVANTES DE LA DRACOPEDIA (usa este lore canónico para el trasfondo, nombres, lugares, facciones y temática de habilidades):
+${wikiSnippet || "(Ningún artículo específico mencionado.)"}
+
 MONSTRUOS OFICIALES SIMILARES DE REFERENCIA (calibración D&D 5e/5.5e):
 ${JSON.stringify(refs)}`;
 
@@ -145,6 +159,7 @@ ${JSON.stringify(refs)}`;
     return jsonResponse({
       monster: parsed,
       referenceMonsters: refs.map((r) => `${r.name} (VD ${r.cr})`),
+      referenceArticles: wikiSources.slice(0, 6).map((s) => s.title),
       engineUsed,
     });
   } catch (err: any) {

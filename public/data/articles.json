@@ -521,7 +521,7 @@
       "Armas"
     ],
     "related_article_ids": [],
-    "image_url": ".",
+    "image_url": "/images/covers/joyosa.webp",
     "filters": {
       "campaña": [
         "Las Doce Marcas"
@@ -1972,7 +1972,7 @@
     "id": "art-1787828465657",
     "created_date": "2026-08-27T11:01:07.714Z",
     "updated_date": "2027-01-01T10:03:09.882Z",
-    "image_url": "https://i.pinimg.com/736x/fb/7b/6f/fb7b6fd9f7cd9a574e967e723a54ccdc.jpg",
+    "image_url": "/images/covers/semiplano-del-vapor.webp",
     "image_position_x": 50,
     "image_position_y": 50,
     "gallery": [],
@@ -12762,7 +12762,7 @@
     "extra_categories": [
       "Lugares"
     ],
-    "image_url": ".",
+    "image_url": "/images/covers/la-capital.webp",
     "image_position_x": 50,
     "image_position_y": 50,
     "monsters": [],
@@ -19642,7 +19642,7 @@
     "id": "art-1783383523286",
     "created_date": "2026-07-07T00:19:04.000Z",
     "updated_date": "2027-01-01T11:26:32.222Z",
-    "image_url": "https://static.wikia.nocookie.net/caldo-de-dragon/images/9/9c/Arthorius.webp/revision/latest?cb=20250904153958&path-prefix=es",
+    "image_url": "/images/covers/arthorius.webp",
     "gallery": [],
     "related_article_ids": [
       "art-1787665020601",
@@ -22356,7 +22356,7 @@
     "id": "art-1783383166992",
     "created_date": "2026-07-07T00:12:48.538Z",
     "updated_date": "2027-01-01T10:01:27.315Z",
-    "image_url": "https://static.wikia.nocookie.net/caldo-de-dragon/images/e/eb/Plano_del_Polvo.png/revision/latest?cb=20250702102328&path-prefix=es",
+    "image_url": "/images/covers/plano-del-polvo.webp",
     "gallery": [],
     "related_article_ids": [],
     "filters": {
@@ -24614,7 +24614,7 @@
   },
   {
     "summary": "Ciudad humana y despensa agrícola y minera de Kaliria, gobernada por el rey Vendrick hasta que el complot del espejo y la Marca del Silencio la sumieron en el encierro perpetuo.",
-    "image_url": "https://static.wikia.nocookie.net/caldo-de-dragon/images/1/1a/Drangleic.png/revision/latest?cb=20250712080642&path-prefix=es",
+    "image_url": "/images/covers/drangleic.webp",
     "map_url": "/mundo#/map/6a341f5b734bd6279387d003",
     "infobox": {
       "Nombre": "Drangleic",

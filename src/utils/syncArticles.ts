@@ -185,7 +185,8 @@ function tryLoadFromIndexedDB(key: string): void {
         if (Array.isArray(val) && val.length > 0) {
           const hasFullContent = val.some((a: any) => (a.content || "").length > 500);
           if (hasFullContent) {
-            memoryArticlesCache[key] = applyDefaultArticleSubcategories(val);
+            const { merged } = mergeBundledSeedArticles(val);
+            memoryArticlesCache[key] = applyDefaultArticleSubcategories(merged);
           }
         }
       };
@@ -262,6 +263,18 @@ function mergeBundledSeedArticles(cached: WikiArticle[]): { merged: WikiArticle[
           patched?.image_url !== seed.image_url
         ) {
           patched = { ...patched, image_url: seed.image_url };
+          didPatch = true;
+        }
+        if (
+          Array.isArray(seed.gallery) &&
+          seed.gallery.length > 0 &&
+          JSON.stringify(patched?.gallery || []) !== JSON.stringify(seed.gallery)
+        ) {
+          patched = { ...patched, gallery: seed.gallery };
+          didPatch = true;
+        }
+        if (seed.summary && !patched?.summary) {
+          patched = { ...patched, summary: seed.summary };
           didPatch = true;
         }
         if (didPatch) {

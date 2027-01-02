@@ -192,9 +192,38 @@ export async function generateEdgeAI(
   const temperature = options?.temperature ?? 0.25;
   const errors: string[] = [];
 
-  // 1. Mistral FIRST (all rotated keys — primary active provider)
+  // 1. Cloudflare Workers AI FIRST (built-in edge LLM — fast, reliable, zero external 401/402/429)
+  if (env.AI && typeof env.AI.run === "function") {
+    for (const cfModel of [
+      "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "@cf/meta/llama-3.1-8b-instruct-fast",
+    ]) {
+      try {
+        const res: any = await env.AI.run(cfModel, {
+          messages,
+          temperature,
+          max_tokens: 2048,
+        });
+        const text =
+          typeof res?.response === "string"
+            ? res.response.trim()
+            : typeof res?.choices?.[0]?.message?.content === "string"
+            ? res.choices[0].message.content.trim()
+            : res?.response && typeof res.response === "object"
+            ? JSON.stringify(res.response)
+            : "";
+        if (text) {
+          return { text, engineUsed: `Cloudflare AI · ${cfModel.split("/").pop()}` };
+        }
+      } catch (err: any) {
+        errors.push(`WorkersAI(${cfModel}): ${err?.message || err}`);
+      }
+    }
+  }
+
+  // 2. Mistral (all rotated keys — secondary fallback)
   for (const key of collectKeys(env, "MISTRAL_API_KEY", 4)) {
-    for (const model of ["mistral-small-latest", "mistral-medium-latest", "mistral-large-latest"]) {
+    for (const model of ["mistral-small-latest", "mistral-medium-latest"]) {
       try {
         const text = await callOpenAiCompatible(
           "https://api.mistral.ai/v1/chat/completions",
@@ -207,12 +236,12 @@ export async function generateEdgeAI(
         return { text, engineUsed: `Mistral · ${model}` };
       } catch (err: any) {
         errors.push(`Mistral(${model}): ${err?.message || err}`);
-        if (String(err?.message || "").includes("401")) break;
+        if (String(err?.message || "").includes("401") || String(err?.message || "").includes("429")) break;
       }
     }
   }
 
-  // 2. Gemini (only if a real AIzaSy key is set)
+  // 3. Gemini (only if a real AIza key is set)
   for (const key of collectKeys(env, "GEMINI_API_KEY", 2)) {
     if (!key.startsWith("AIza")) continue;
     try {
@@ -223,7 +252,7 @@ export async function generateEdgeAI(
     }
   }
 
-  // 3. Groq (all rotated keys)
+  // 4. Groq (all rotated keys)
   for (const key of collectKeys(env, "GROQ_API_KEY", 6)) {
     for (const model of ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]) {
       try {
@@ -243,7 +272,7 @@ export async function generateEdgeAI(
     }
   }
 
-  // 4. Cerebras (all rotated keys)
+  // 5. Cerebras (all rotated keys)
   for (const key of collectKeys(env, "CEREBRAS_API_KEY", 4)) {
     try {
       const text = await callOpenAiCompatible(
@@ -260,7 +289,7 @@ export async function generateEdgeAI(
     }
   }
 
-  // 5. OpenAI
+  // 6. OpenAI
   for (const key of collectKeys(env, "OPENAI_API_KEY", 2)) {
     try {
       const text = await callOpenAiCompatible(
@@ -274,33 +303,6 @@ export async function generateEdgeAI(
       return { text, engineUsed: "OpenAI · gpt-4o-mini" };
     } catch (err: any) {
       errors.push(`OpenAI: ${err?.message || err}`);
-    }
-  }
-
-  // 6. Cloudflare Workers AI (built-in edge fallback — zero external API key required!)
-  if (env.AI && typeof env.AI.run === "function") {
-    for (const cfModel of [
-      "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-      "@cf/meta/llama-3.1-8b-instruct-fast",
-    ]) {
-      try {
-        const res: any = await env.AI.run(cfModel, {
-          messages,
-          temperature,
-          max_tokens: 2048,
-        });
-        const text =
-          typeof res?.response === "string"
-            ? res.response.trim()
-            : typeof res?.choices?.[0]?.message?.content === "string"
-            ? res.choices[0].message.content.trim()
-            : "";
-        if (text) {
-          return { text, engineUsed: `Cloudflare AI · ${cfModel.split("/").pop()}` };
-        }
-      } catch (err: any) {
-        errors.push(`WorkersAI(${cfModel}): ${err?.message || err}`);
-      }
     }
   }
 

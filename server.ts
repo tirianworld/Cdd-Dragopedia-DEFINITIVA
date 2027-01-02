@@ -6270,7 +6270,20 @@ Traduce TODOS los campos del JSON recibido al castellano natural, literario y fi
     bestiaryCastilianCache[index] = translated;
     res.json(translated);
   } catch (err) {
-    console.error("[Bestiary Translate] Error:", err);
+    console.error("[Bestiary Translate] Local AI failed, trying Cloudflare Worker fallback:", err);
+    try {
+      const cfRes = await fetch("https://caldodedragon.es/api/bestiary/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body || {}),
+      });
+      if (cfRes.ok) {
+        const cfData = await cfRes.json();
+        if (req.body?.index) bestiaryCastilianCache[req.body.index] = cfData;
+        res.json(cfData);
+        return;
+      }
+    } catch {}
     res.status(500).json({ error: "No se pudo traducir la ficha al castellano." });
   }
 });
@@ -6454,7 +6467,18 @@ Devuelve estrictamente un JSON válido con este formato (en castellano natural, 
       results: Array.isArray(parsed.results) ? parsed.results : [],
     });
   } catch (err) {
-    console.error("[Bestiary AI Search] Error:", err);
+    console.error("[Bestiary AI Search] Local AI failed, trying Cloudflare Worker fallback:", err);
+    try {
+      const cfRes = await fetch("https://caldodedragon.es/api/bestiary/ai-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body || {}),
+      });
+      if (cfRes.ok) {
+        res.json(await cfRes.json());
+        return;
+      }
+    } catch {}
     res.status(500).json({ error: "Tarot AI no pudo completar la búsqueda semántica." });
   }
 });
@@ -6609,7 +6633,18 @@ ${JSON.stringify(refs)}`;
       referenceArticles: wikiArticleTitles,
     });
   } catch (err) {
-    console.error("[Bestiary AI Generate] Error:", err);
+    console.error("[Bestiary AI Generate] Local AI failed, trying Cloudflare Worker fallback:", err);
+    try {
+      const cfRes = await fetch("https://caldodedragon.es/api/bestiary/ai-generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body || {}),
+      });
+      if (cfRes.ok) {
+        res.json(await cfRes.json());
+        return;
+      }
+    } catch {}
     res.status(500).json({ error: "Tarot AI no pudo generar la criatura." });
   }
 });
@@ -6672,6 +6707,54 @@ app.delete("/api/bestiary/monsters/:index", (req: Request, res: Response) => {
   } catch (err) {
     console.error("[Bestiary Delete] Error:", err);
     res.status(500).json({ error: "No se pudo eliminar el monstruo." });
+  }
+});
+
+// POST Bestiario -> Generar ilustración gratuita con FLUX.1 Schnell (via Cloudflare Workers AI) y guardar en public/images/bestiary/
+app.post("/api/bestiary/ai-image", async (req: Request, res: Response) => {
+  try {
+    const cfRes = await fetch("https://caldodedragon.es/api/bestiary/ai-image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body || {}),
+    });
+    const cfData: any = await cfRes.json().catch(() => ({}));
+    if (!cfRes.ok || !cfData?.imageUrl) {
+      res.status(cfRes.status || 500).json({
+        error: cfData?.error || "No se pudo generar la ilustración con IA.",
+      });
+      return;
+    }
+
+    // Save generated base64 image cleanly to public/images/bestiary/ so it never bloats JSON/localStorage
+    const dataUrl: string = cfData.imageUrl;
+    const match = dataUrl.match(/^data:image\/(\w+);base64,(.+)$/);
+    if (match) {
+      const ext = match[1] === "jpeg" ? "jpg" : match[1];
+      const base64Body = match[2];
+      const slug = String(req.body?.name || req.body?.name_es || "criatura")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "criatura";
+      const fileName = `ai-${slug}-${Date.now().toString(36)}.${ext}`;
+      const dir = path.join(process.cwd(), "public", "images", "bestiary");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, fileName), Buffer.from(base64Body, "base64"));
+      res.json({
+        imageUrl: `/images/bestiary/${fileName}`,
+        prompt: cfData.prompt,
+        model: cfData.model,
+      });
+      return;
+    }
+
+    res.json(cfData);
+  } catch (err) {
+    console.error("[Bestiary AI Image] Error:", err);
+    res.status(500).json({ error: "Error generando la ilustración con IA." });
   }
 });
 

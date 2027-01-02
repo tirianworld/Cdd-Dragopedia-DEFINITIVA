@@ -18,6 +18,7 @@ import type { BestiaryEntryItem, Dnd5eMonster } from "./BestiaryView";
 import { ArtGalleryPickerModal } from "./ArtGalleryPickerModal";
 import { DownloadsImagePickerModal } from "./DownloadsImagePickerModal";
 import { playUiClick, playUiTab } from "../utils/uiSounds";
+import { uploadImageToServerAndGitHub, readFileAsDataURL } from "../utils/localImageStorage";
 
 interface BestiaryCreatorModalProps {
   isOpen: boolean;
@@ -139,6 +140,9 @@ export function BestiaryCreatorModal({
 
   const [saving, setSaving] = useState(false);
   const [uploadingImg, setUploadingImg] = useState(false);
+  const [generatingImg, setGeneratingImg] = useState(false);
+  const [imgError, setImgError] = useState<string | null>(null);
+  const [imgModelNote, setImgModelNote] = useState<string | null>(null);
   const [showArtGallery, setShowArtGallery] = useState(false);
   const [showDownloadsPicker, setShowDownloadsPicker] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -230,33 +234,54 @@ export function BestiaryCreatorModal({
 
   const handleUploadImageFile = async (file: File) => {
     setUploadingImg(true);
+    setImgError(null);
+    setImgModelNote(null);
     try {
-      const formData = new FormData();
-      formData.append("image", file);
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.url) {
-          setImageUrl(data.url);
-          setUploadingImg(false);
-          return;
-        }
+      const dataUrl = await readFileAsDataURL(file);
+      const res = await uploadImageToServerAndGitHub(dataUrl, file.name, "covers");
+      if (res?.success && res.url) {
+        setImageUrl(res.url);
+      } else {
+        setImageUrl(dataUrl);
       }
     } catch {
-      // Static fallback: read as base64 DataURL
-    }
-    try {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          setImageUrl(reader.result);
-        }
-        setUploadingImg(false);
-      };
-      reader.onerror = () => setUploadingImg(false);
-      reader.readAsDataURL(file);
-    } catch {
+      setImgError("No se pudo procesar el archivo de imagen.");
+    } finally {
       setUploadingImg(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const handleGenerateImageAI = async () => {
+    if (generatingImg) return;
+    playUiClick();
+    setGeneratingImg(true);
+    setImgError(null);
+    setImgModelNote(null);
+    try {
+      const typeObj = TYPE_OPTIONS.find((t) => t.key === typeKey);
+      const res = await fetch("/api/bestiary/ai-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name_es: nameEs.trim() || "Criatura de fantasía oscura",
+          name: nameEn.trim() || nameEs.trim(),
+          type: typeKey,
+          type_es: typeObj?.label || typeKey,
+          size_es: sizeEs,
+          lore: lore.trim() || aiDesc.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.imageUrl) {
+        throw new Error(data?.error || `Error HTTP ${res.status}`);
+      }
+      setImageUrl(data.imageUrl);
+      if (data.model) setImgModelNote(`Generada con ${data.model}`);
+    } catch (err: any) {
+      setImgError(err?.message || "No se pudo generar la ilustración con IA.");
+    } finally {
+      setGeneratingImg(false);
     }
   };
 
@@ -669,16 +694,43 @@ export function BestiaryCreatorModal({
                       <ImageIcon className="h-3.5 w-3.5 text-primary" />
                       Galería de Arte
                     </button>
+                    <button
+                      type="button"
+                      disabled={generatingImg}
+                      onClick={handleGenerateImageAI}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/20 border border-primary/45 hover:bg-primary/30 text-xs font-medium text-primary transition-colors disabled:opacity-50"
+                    >
+                      {generatingImg ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Generando con FLUX.1…
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="h-3.5 w-3.5" />
+                          Generar con IA (Gratis)
+                        </>
+                      )}
+                    </button>
                     {imageUrl && (
                       <button
                         type="button"
-                        onClick={() => setImageUrl("")}
+                        onClick={() => {
+                          setImageUrl("");
+                          setImgModelNote(null);
+                        }}
                         className="px-2.5 py-1.5 rounded-lg border border-red-500/30 text-xs text-red-400 hover:bg-red-500/10"
                       >
                         Quitar
                       </button>
                     )}
                   </div>
+                  {imgModelNote && (
+                    <p className="text-[11px] text-primary/90">{imgModelNote}</p>
+                  )}
+                  {imgError && (
+                    <p className="text-[11px] text-red-400">{imgError}</p>
+                  )}
                   <input
                     type="text"
                     value={imageUrl}
@@ -944,8 +996,12 @@ export function BestiaryCreatorModal({
         articleTitle={nameEs || "Criatura"}
         englishName={nameEn || ""}
         currentImageUrl={imageUrl}
-        onSelectImage={(item: any) => {
-          if (item?.url) setImageUrl(item.url);
+        onSelectImage={(selectedUrl: string) => {
+          if (typeof selectedUrl === "string" && selectedUrl.trim()) {
+            setImageUrl(selectedUrl.trim());
+            setImgError(null);
+            setImgModelNote(null);
+          }
           setShowArtGallery(false);
         }}
       />

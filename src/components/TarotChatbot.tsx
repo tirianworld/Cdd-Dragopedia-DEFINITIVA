@@ -2068,10 +2068,6 @@ function TarotChatbotInner({ standalone = false }: { standalone?: boolean }) {
                 <span className="font-heading font-bold text-xs uppercase tracking-[0.14em] text-foreground">
                   Tarot AI
                 </span>
-                <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300/90 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Wiki + Grafos
-                </span>
               </div>
             </div>
 

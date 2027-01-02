@@ -4,6 +4,7 @@ import * as aiChat from "../functions/api/ai/chat";
 import * as travelEstimate from "../functions/api/cartocraft/travel-estimate";
 import * as bestiaryTranslate from "../functions/api/bestiary/translate";
 import * as bestiaryAiSearch from "../functions/api/bestiary/ai-search";
+import * as bestiaryAiGenerate from "../functions/api/bestiary/ai-generate";
 
 export default {
   async fetch(request: Request, env: CfEnv): Promise<Response> {
@@ -35,6 +36,11 @@ export default {
     if (pathname === "/api/bestiary/ai-search") {
       if (method === "OPTIONS") return bestiaryAiSearch.onRequestOptions();
       if (method === "POST") return bestiaryAiSearch.onRequestPost(ctx);
+    }
+
+    if (pathname === "/api/bestiary/ai-generate") {
+      if (method === "OPTIONS") return bestiaryAiGenerate.onRequestOptions();
+      if (method === "POST") return bestiaryAiGenerate.onRequestPost(ctx);
     }
 
     if (env.ASSETS) {

@@ -21,8 +21,13 @@ import {
   BookOpen,
   Loader2,
   Wand2,
+  Plus,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { playUiClick, playUiHover, playUiStep, playUiTab } from "../utils/uiSounds";
+import { useVisualEditor } from "../context/VisualEditorContext";
+import { BestiaryCreatorModal } from "./BestiaryCreatorModal";
 
 export interface BestiaryEntryItem {
   name: string;
@@ -74,6 +79,7 @@ export interface Dnd5eMonster {
   legendary_actions: BestiaryEntryItem[];
   image_url: string;
   fallback_image_url?: string;
+  isCustom?: boolean;
 }
 
 interface BestiaryCategoryMeta {
@@ -294,14 +300,51 @@ function MonsterPortrait({
   );
 }
 
+const CUSTOM_MONSTERS_LS_KEY = "bestiary_custom_monsters_v1";
+
+function readLocalCustomMonsters(): Dnd5eMonster[] {
+  try {
+    const raw = localStorage.getItem(CUSTOM_MONSTERS_LS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalCustomMonsters(list: Dnd5eMonster[]): void {
+  try {
+    localStorage.setItem(CUSTOM_MONSTERS_LS_KEY, JSON.stringify(list));
+  } catch {}
+}
+
 let cachedMonstersPromise: Promise<Dnd5eMonster[]> | null = null;
 
 function loadAllMonsters(): Promise<Dnd5eMonster[]> {
   if (!cachedMonstersPromise) {
-    cachedMonstersPromise = fetch("/data/dnd5e_monsters.json?v=es-lore-1")
-      .then((res) => {
+    cachedMonstersPromise = Promise.all([
+      fetch("/data/dnd5e_monsters.json?v=es-lore-1").then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
+      }),
+      fetch("/data/custom_monsters.json")
+        .then((res) => (res.ok ? res.json() : []))
+        .catch(() => []),
+    ])
+      .then(([official, diskCustom]) => {
+        const map = new Map<string, Dnd5eMonster>();
+        for (const m of Array.isArray(official) ? official : []) {
+          map.set(m.index, m);
+        }
+        for (const m of Array.isArray(diskCustom) ? diskCustom : []) {
+          if (m?.index) map.set(m.index, { ...m, isCustom: true });
+        }
+        for (const m of readLocalCustomMonsters()) {
+          if (m?.index) map.set(m.index, { ...m, isCustom: true });
+        }
+        return Array.from(map.values()).sort((a, b) =>
+          (a.name_es || a.name).localeCompare(b.name_es || b.name, "es")
+        );
       })
       .catch((err) => {
         cachedMonstersPromise = null;
@@ -312,6 +355,7 @@ function loadAllMonsters(): Promise<Dnd5eMonster[]> {
 }
 
 export function BestiaryView() {
+  const { isVisualEditMode } = useVisualEditor();
   const { index: routeMonsterIndex } = useParams<{ index?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -319,6 +363,8 @@ export function BestiaryView() {
   const [monsters, setMonsters] = useState<Dnd5eMonster[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [creatorOpen, setCreatorOpen] = useState(false);
+  const [editingMonster, setEditingMonster] = useState<Dnd5eMonster | null>(null);
 
   // Filters
   const activeTab = searchParams.get("tipo") || (routeMonsterIndex ? "" : "inicio");
@@ -581,9 +627,61 @@ export function BestiaryView() {
     }
   };
 
+  const handleSaveCustomMonster = async (monster: Dnd5eMonster) => {
+    const tagged: Dnd5eMonster = { ...monster, isCustom: true };
+    // Save to localStorage immediately (works on static caldodedragon.es too)
+    const curLocal = readLocalCustomMonsters().filter((m) => m.index !== tagged.index);
+    writeLocalCustomMonsters([tagged, ...curLocal]);
+    // Also persist to local server disk when available
+    try {
+      await fetch("/api/bestiary/monsters", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tagged),
+      });
+    } catch {}
+    cachedMonstersPromise = null;
+    setMonsters((prev) => {
+      const next = prev.filter((m) => m.index !== tagged.index);
+      next.push(tagged);
+      next.sort((a, b) => (a.name_es || a.name).localeCompare(b.name_es || b.name, "es"));
+      return next;
+    });
+    // Mark as already Spanish so auto-translate doesn't overwrite custom Spanish prose
+    setAiTranslated((prev) => ({
+      ...prev,
+      [tagged.index]: {
+        name_es: tagged.name_es,
+        lore: tagged.lore,
+        special_abilities: tagged.special_abilities,
+        actions: tagged.actions,
+        bonus_actions: tagged.bonus_actions,
+        reactions: tagged.reactions,
+        legendary_actions: tagged.legendary_actions,
+      },
+    }));
+    navigate(`/bestiario/${tagged.index}`);
+  };
+
+  const handleDeleteCustomMonster = async (monster: Dnd5eMonster) => {
+    if (!window.confirm(`¿Eliminar "${monster.name_es}" del Bestiario?`)) return;
+    playUiClick();
+    const curLocal = readLocalCustomMonsters().filter((m) => m.index !== monster.index);
+    writeLocalCustomMonsters(curLocal);
+    try {
+      await fetch(`/api/bestiary/monsters/${encodeURIComponent(monster.index)}`, {
+        method: "DELETE",
+      });
+    } catch {}
+    cachedMonstersPromise = null;
+    setMonsters((prev) => prev.filter((m) => m.index !== monster.index));
+    navigate("/bestiario");
+  };
+
   // Automatically translate opened monster's lore & statblock to Castilian Spanish (with localStorage cache)
   useEffect(() => {
     if (!selectedMonster) return;
+    if (selectedMonster.isCustom || selectedMonster.source === "CDD") return;
     if (aiTranslated[selectedMonster.index]) return;
     handleTranslateWithAI(selectedMonster);
   }, [selectedMonster?.index]);
@@ -827,6 +925,22 @@ export function BestiaryView() {
             <p className="mt-2.5 text-xs sm:text-sm text-slate-400 tracking-wide">
               {monsters.length > 0 ? `${monsters.length.toLocaleString("es-ES")} criaturas oficiales` : "3.930 criaturas oficiales"} · {availableBooks.length || 115} libros y expansiones · 14 familias
             </p>
+            {isVisualEditMode && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playUiClick();
+                    setEditingMonster(null);
+                    setCreatorOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/20 hover:bg-primary/30 border border-primary/50 text-xs font-heading uppercase tracking-[0.16em] text-primary shadow-md shadow-primary/10 transition-all"
+                >
+                  <Plus className="h-4 w-4" />
+                  Nuevo Monstruo (A mano / Tarot AI)
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -947,6 +1061,32 @@ export function BestiaryView() {
                 </button>
 
                 <div className="flex items-center gap-2">
+                  {isVisualEditMode && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playUiClick();
+                          setEditingMonster(selectedMonster);
+                          setCreatorOpen(true);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/35 bg-primary/15 text-xs font-heading uppercase tracking-wider text-primary hover:bg-primary/25 transition-all"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        Editar
+                      </button>
+                      {(selectedMonster.isCustom || selectedMonster.source === "CDD") && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCustomMonster(selectedMonster)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/35 bg-red-500/10 text-xs font-heading uppercase tracking-wider text-red-300 hover:bg-red-500/20 transition-all"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Eliminar
+                        </button>
+                      )}
+                    </>
+                  )}
                   <button
                     type="button"
                     disabled={!prevMonster}
@@ -1874,6 +2014,17 @@ export function BestiaryView() {
           </motion.div>
         )}
       </main>
+
+      {/* Secret Edit Mode: Create / Edit Monster Modal (Manual + Tarot AI) */}
+      <BestiaryCreatorModal
+        isOpen={creatorOpen}
+        onClose={() => {
+          setCreatorOpen(false);
+          setEditingMonster(null);
+        }}
+        onSaveMonster={handleSaveCustomMonster}
+        editingMonster={editingMonster}
+      />
     </div>
   );
 }

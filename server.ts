@@ -6447,6 +6447,206 @@ Devuelve estrictamente un JSON válido con este formato (en castellano natural, 
   }
 });
 
+// POST Bestiario -> Generar monstruo fiel a D&D 5.5e con Tarot AI leyendo monstruos similares
+app.post("/api/bestiary/ai-generate", async (req: Request, res: Response) => {
+  try {
+    const description = String(req.body?.description || "").trim();
+    const targetType = String(req.body?.type || "").trim().toLowerCase();
+    const targetCrRaw = req.body?.cr;
+    const targetCr =
+      targetCrRaw !== undefined && targetCrRaw !== "" && !Number.isNaN(Number(targetCrRaw))
+        ? Number(targetCrRaw)
+        : null;
+
+    if (!description || description.length < 5) {
+      res.status(400).json({ error: "Describe la criatura que quieres crear (al menos una frase)." });
+      return;
+    }
+
+    const allMonsters = loadBestiaryForAI();
+    const words = description
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3);
+
+    const scored = allMonsters.map((m) => {
+      let score = 0;
+      if (targetType && String(m.type || "").toLowerCase() === targetType) score += 35;
+      if (targetCr !== null) {
+        const diff = Math.abs((Number(m.cr) || 0) - targetCr);
+        if (diff === 0) score += 25;
+        else if (diff <= 2) score += 15;
+        else if (diff <= 4) score += 6;
+      }
+      const hay = `${m.name_es || ""} ${m.name || ""} ${m.type_es || ""} ${(m.environment_es || []).join(" ")} ${(m.lore || "").slice(0, 260)}`
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      for (const w of words) {
+        if (hay.includes(w)) score += 6;
+      }
+      if (m.edition === "5.5e") score += 4;
+      return { m, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const refs = scored.slice(0, 6).map(({ m }) => ({
+      name: m.name_es || m.name,
+      type: m.type,
+      size_es: m.size_es,
+      cr: m.cr,
+      ac: m.ac,
+      hp: m.hp,
+      hp_roll: m.hp_roll,
+      speed_es: m.speed_es,
+      stats: { str: m.str, dex: m.dex, con: m.con, int: m.int, wis: m.wis, cha: m.cha },
+      saves_es: m.saves_es,
+      actions: (m.actions || []).slice(0, 3),
+      special_abilities: (m.special_abilities || []).slice(0, 2),
+      legendary_actions: (m.legendary_actions || []).slice(0, 2),
+    }));
+
+    const ai = getGeminiClient();
+    const systemInstruction = `Eres un diseñador oficial de monstruos de Dungeons & Dragons 5.5e (2024) en castellano.
+A partir de la descripción del usuario y de los monstruos oficiales de referencia adjuntos (para calibrar con exactitud CA, PG, dados de golpe, atributos, bonificadores al ataque, CD de salvación, daño por asalto y acciones legendarias según el VD), crea una ficha completa, fiel a las reglas de D&D 5.5e y 100% en castellano (sin asteriscos ni markdown).
+
+Devuelve ESTRICTAMENTE un objeto JSON válido con este esquema exacto:
+{
+  "name_es": "Nombre evocador en castellano",
+  "name": "Nombre en inglés o igual si es propio",
+  "type": "dragon" | "aberration" | "beast" | "celestial" | "construct" | "elemental" | "fey" | "fiend" | "giant" | "humanoid" | "monstrosity" | "ooze" | "plant" | "undead",
+  "size_es": "Diminuto" | "Pequeño" | "Mediano" | "Grande" | "Enorme" | "Colosal",
+  "alignment_es": "ej. Caótico malvado",
+  "cr": 8,
+  "ac": 17,
+  "ac_desc": "armadura natural",
+  "hp": 142,
+  "hp_roll": "15d10 + 60",
+  "speed_es": "Caminar 30 pies, Vuelo 60 pies",
+  "str": 18, "dex": 14, "con": 18, "int": 12, "wis": 14, "cha": 16,
+  "saves_es": ["CON +7", "SAB +5"],
+  "skills_es": ["Percepción +8", "Sigilo +5"],
+  "vulnerabilities_es": [],
+  "resistances_es": ["frío"],
+  "immunities_es": ["veneno"],
+  "condition_immunities_es": ["Envenenado"],
+  "senses_es": "Visión en la oscuridad 120 pies, Percepción pasiva 18",
+  "languages_es": "Común, Dracónico",
+  "environment_es": ["Costa", "Submarino"],
+  "lore": "2 párrafos ricos en castellano describiendo origen, comportamiento, ecología y leyendas de la criatura.",
+  "special_abilities": [{ "name": "Nombre", "desc": "Descripción mecánica precisa en castellano." }],
+  "actions": [{ "name": "Multiataque", "desc": "..." }],
+  "bonus_actions": [{ "name": "Acción adicional", "desc": "..." }],
+  "reactions": [],
+  "legendary_actions": []
+}`;
+
+    const prompt = `DESCRIPCIÓN DE LA CRIATURA DESEADA:
+"${description}"
+${targetType ? `Tipo preferido: ${targetType}` : ""}
+${targetCr !== null ? `Valor de Desafío (VD) objetivo: ${targetCr}` : ""}
+
+MONSTRUOS OFICIALES SIMILARES DE REFERENCIA (calibración D&D 5e/5.5e):
+${JSON.stringify(refs)}`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: prompt,
+      config: { systemInstruction, responseMimeType: "application/json" },
+    });
+
+    let clean = (response?.text || "{}").trim();
+    if (clean.startsWith("```json")) clean = clean.slice(7);
+    else if (clean.startsWith("```")) clean = clean.slice(3);
+    if (clean.endsWith("```")) clean = clean.slice(0, -3);
+    const parsed = JSON.parse(clean.trim());
+
+    const crXp: Record<number, number> = {
+      0: 10, 0.125: 25, 0.25: 50, 0.5: 100,
+      1: 200, 2: 450, 3: 700, 4: 1100, 5: 1800,
+      6: 2300, 7: 2900, 8: 3900, 9: 5000, 10: 5900,
+      11: 7200, 12: 8400, 13: 10000, 14: 11500, 15: 13000,
+      16: 15000, 17: 18000, 18: 20000, 19: 22000, 20: 25000,
+      21: 33000, 22: 41000, 23: 50000, 24: 62000, 25: 75000,
+      26: 90000, 27: 105000, 28: 120000, 29: 135000, 30: 155000,
+    };
+    const crNum = Number(parsed.cr) || 1;
+    parsed.cr = crNum;
+    parsed.xp = crXp[crNum] ?? Math.round(crNum * 1000);
+
+    res.json({
+      monster: parsed,
+      referenceMonsters: refs.map((r) => `${r.name} (VD ${r.cr})`),
+    });
+  } catch (err) {
+    console.error("[Bestiary AI Generate] Error:", err);
+    res.status(500).json({ error: "Tarot AI no pudo generar la criatura." });
+  }
+});
+
+// CRUD local para monstruos personalizados (public/data/custom_monsters.json)
+const CUSTOM_MONSTERS_FILE = path.join(process.cwd(), "public", "data", "custom_monsters.json");
+
+app.get("/api/bestiary/custom", (_req: Request, res: Response) => {
+  try {
+    if (!fs.existsSync(CUSTOM_MONSTERS_FILE)) {
+      res.json([]);
+      return;
+    }
+    const list = JSON.parse(fs.readFileSync(CUSTOM_MONSTERS_FILE, "utf-8"));
+    res.json(Array.isArray(list) ? list : []);
+  } catch {
+    res.json([]);
+  }
+});
+
+app.post("/api/bestiary/monsters", (req: Request, res: Response) => {
+  try {
+    const monster = req.body;
+    if (!monster || !monster.index || !monster.name_es) {
+      res.status(400).json({ error: "Faltan datos obligatorios del monstruo (index y name_es)." });
+      return;
+    }
+    let list: any[] = [];
+    if (fs.existsSync(CUSTOM_MONSTERS_FILE)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(CUSTOM_MONSTERS_FILE, "utf-8"));
+        if (Array.isArray(parsed)) list = parsed;
+      } catch {}
+    }
+    const idx = list.findIndex((m) => m.index === monster.index);
+    const enriched = { ...monster, isCustom: true };
+    if (idx >= 0) list[idx] = enriched;
+    else list.unshift(enriched);
+    fs.writeFileSync(CUSTOM_MONSTERS_FILE, JSON.stringify(list, null, 2), "utf-8");
+    cachedBestiaryForAI = null;
+    res.json({ success: true, monster: enriched });
+  } catch (err) {
+    console.error("[Bestiary Save] Error:", err);
+    res.status(500).json({ error: "No se pudo guardar el monstruo." });
+  }
+});
+
+app.delete("/api/bestiary/monsters/:index", (req: Request, res: Response) => {
+  try {
+    const target = req.params.index;
+    if (!fs.existsSync(CUSTOM_MONSTERS_FILE)) {
+      res.json({ success: true });
+      return;
+    }
+    const parsed = JSON.parse(fs.readFileSync(CUSTOM_MONSTERS_FILE, "utf-8"));
+    const next = Array.isArray(parsed) ? parsed.filter((m: any) => m.index !== target) : [];
+    fs.writeFileSync(CUSTOM_MONSTERS_FILE, JSON.stringify(next, null, 2), "utf-8");
+    cachedBestiaryForAI = null;
+    res.json({ success: true });
+  } catch (err) {
+    console.error("[Bestiary Delete] Error:", err);
+    res.status(500).json({ error: "No se pudo eliminar el monstruo." });
+  }
+});
+
 // Endpoints para GALERÍA DE ILUSTRACIONES Y MODELOS 3D (Pinterest, Sketchfab, ArtStation, DeviantArt, D&D Oficial)
 app.get("/api/artworks/search", handleSearchArtworks);
 app.post("/api/artworks/search", handleSearchArtworks);

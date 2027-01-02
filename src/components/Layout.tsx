@@ -270,6 +270,8 @@ export function Layout({ children }: LayoutProps) {
       document.title = "Atlas de Grafos | Caldo de Dragón";
     } else if (p === "/mundo") {
       document.title = "Explorar Mundo | Caldo de Dragón";
+    } else if (p === "/bestiario" || p.startsWith("/bestiario/")) {
+      document.title = "Bestiario D&D 5e & 5.5e | Caldo de Dragón";
     } else if (p === "/spellbook" || p === "/hechizos" || p === "/libro-de-hechizos") {
       document.title = "Libro de Hechizos | Caldo de Dragón";
     } else if (p === "/buscar") {
@@ -530,6 +532,7 @@ export function Layout({ children }: LayoutProps) {
 
   const isFullWidthPage = [
     "/mundo", 
+    "/bestiario",
     "/grafo", 
     "/grafos", 
     "/spellbook", 
@@ -995,6 +998,22 @@ export function Layout({ children }: LayoutProps) {
                           textKey="nav.menu.mundo"
                           defaultValue={t("Explorar Mundo")}
                           label="Menú Mapa Mundo"
+                        />
+                      </Link>
+
+                      <Link
+                        to="/bestiario"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-3 px-3 py-2 text-xs font-heading font-medium uppercase tracking-[0.1em] rounded-lg transition-all ${
+                          location.pathname === "/bestiario" || location.pathname.startsWith("/bestiario/")
+                            ? "bg-primary/20 text-primary border border-primary/30 shadow-sm shadow-primary/5" 
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary/45"
+                        }`}
+                      >
+                        <EditableText
+                          textKey="nav.menu.bestiario"
+                          defaultValue={t("Bestiario")}
+                          label="Menú Bestiario"
                         />
                       </Link>
 

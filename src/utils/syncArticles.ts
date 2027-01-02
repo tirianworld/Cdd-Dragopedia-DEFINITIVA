@@ -277,6 +277,19 @@ function mergeBundledSeedArticles(cached: WikiArticle[]): { merged: WikiArticle[
           patched = { ...patched, summary: seed.summary };
           didPatch = true;
         }
+        if (
+          Array.isArray(seed.timeline_markers) &&
+          seed.timeline_markers.length > (Array.isArray(patched?.timeline_markers) ? patched.timeline_markers.length : 0)
+        ) {
+          patched = {
+            ...patched,
+            timeline_markers: seed.timeline_markers,
+            timeline_order: Array.isArray(seed.timeline_order)
+              ? seed.timeline_order
+              : seed.timeline_markers.map((m) => m.id),
+          };
+          didPatch = true;
+        }
         if (didPatch) {
           merged[existingIdx] = patched;
           changed = true;

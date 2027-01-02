@@ -6206,6 +6206,247 @@ app.get("/api/dnd5e-monsters/:index", async (req: Request, res: Response) => {
   }
 });
 
+// POST Bestiario D&D 5e/5.5e -> Traducción literaria completa al castellano (con caché en memoria)
+const bestiaryCastilianCache: Record<string, any> = {};
+
+app.post("/api/bestiary/translate", async (req: Request, res: Response) => {
+  try {
+    const {
+      index,
+      name,
+      name_es,
+      lore,
+      special_abilities,
+      actions,
+      bonus_actions,
+      reactions,
+      legendary_actions,
+    } = req.body || {};
+
+    if (!index || typeof index !== "string") {
+      res.status(400).json({ error: "Falta el identificador de la criatura." });
+      return;
+    }
+
+    if (bestiaryCastilianCache[index]) {
+      res.json(bestiaryCastilianCache[index]);
+      return;
+    }
+
+    const ai = getGeminiClient();
+    const payload = {
+      name_es: name_es || name || "",
+      lore: lore || "",
+      special_abilities: Array.isArray(special_abilities) ? special_abilities : [],
+      actions: Array.isArray(actions) ? actions : [],
+      bonus_actions: Array.isArray(bonus_actions) ? bonus_actions : [],
+      reactions: Array.isArray(reactions) ? reactions : [],
+      legendary_actions: Array.isArray(legendary_actions) ? legendary_actions : [],
+    };
+
+    const systemInstruction = `Eres un traductor oficial de Dungeons & Dragons 5e y 5.5e (2024) al español de España (castellano).
+Traduce TODOS los campos del JSON recibido al castellano natural, literario y fiel a la terminología oficial de D&D en castellano (CD, tirada de salvación, daño contundente/perforante/cortante, pies, cono, línea, Multiataque, Resistencia legendaria, Presencia aterradora, etc.).
+- Si "lore" está en inglés, tradúcelo íntegramente al castellano con tono enciclopédico de fantasía oscura. Si ya está en español, mejóralo ligeramente si hace falta sin inventar datos.
+- Conserva EXACTAMENTE la misma estructura JSON y el mismo número de elementos en cada array ({ "name": "...", "desc": "..." }).
+- No dejes ninguna frase ni palabra mecánica en inglés.
+- Devuelve ÚNICAMENTE el objeto JSON válido sin bloques markdown.`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: JSON.stringify(payload),
+      config: {
+        systemInstruction,
+        responseMimeType: "application/json",
+      },
+    });
+
+    let cleanText = (response?.text || "").trim();
+    if (cleanText.startsWith("```json")) cleanText = cleanText.slice(7);
+    else if (cleanText.startsWith("```")) cleanText = cleanText.slice(3);
+    if (cleanText.endsWith("```")) cleanText = cleanText.slice(0, -3);
+    cleanText = cleanText.trim();
+
+    const translated = JSON.parse(cleanText);
+    bestiaryCastilianCache[index] = translated;
+    res.json(translated);
+  } catch (err) {
+    console.error("[Bestiary Translate] Error:", err);
+    res.status(500).json({ error: "No se pudo traducir la ficha al castellano." });
+  }
+});
+
+// POST Bestiario -> Búsqueda semántica con Tarot AI leyendo las 3.930 fichas (lore, hábitats, rasgos, acciones)
+let cachedBestiaryForAI: any[] | null = null;
+function loadBestiaryForAI(): any[] {
+  if (cachedBestiaryForAI) return cachedBestiaryForAI;
+  try {
+    const p = path.join(process.cwd(), "public", "data", "dnd5e_monsters.json");
+    if (fs.existsSync(p)) {
+      cachedBestiaryForAI = JSON.parse(fs.readFileSync(p, "utf-8"));
+      return cachedBestiaryForAI || [];
+    }
+  } catch (err) {
+    console.error("[Bestiary AI Search] Error loading dataset:", err);
+  }
+  return [];
+}
+
+app.post("/api/bestiary/ai-search", async (req: Request, res: Response) => {
+  try {
+    const query = String(req.body?.query || "").trim();
+    if (!query || query.length < 3) {
+      res.status(400).json({ error: "Describe con un poco más de detalle la criatura que buscas." });
+      return;
+    }
+
+    const allMonsters = loadBestiaryForAI();
+    if (allMonsters.length === 0) {
+      res.status(500).json({ error: "No se encontró el catálogo del bestiario." });
+      return;
+    }
+
+    const ai = getGeminiClient();
+
+    // Stage 1: Extract structured intent & bilingual search terms from the user's description
+    const extractPrompt = `Consulta del usuario buscando un monstruo de D&D 5e/5.5e:
+"${query}"
+
+Extrae criterios de búsqueda en JSON estricto con este esquema:
+{
+  "types": ["dragon" | "aberration" | "beast" | "celestial" | "construct" | "elemental" | "fey" | "fiend" | "giant" | "humanoid" | "monstrosity" | "ooze" | "plant" | "undead"],
+  "environments": ["Costa", "Submarino", "Montaña", "Bosque", "Desierto", "Pantano", "Ártico", "Infraoscuridad", "Urbano", "Planar", "Colinas", "Pradera"],
+  "cr_min": null o número,
+  "cr_max": null o número,
+  "keywords_en": ["hasta 14 palabras clave en inglés que puedan aparecer en el lore, conjuros, velocidad o rasgos: ej. swim, amphibious, spellcasting, arcane, coast, sea, ocean, magic, bronze, storm, water..."],
+  "keywords_es": ["hasta 10 palabras clave en español"]
+}
+Si el usuario no especifica tipo o hábitat, deja ese array vacío []. Devuelve SOLO JSON válido.`;
+
+    const extractResp = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: extractPrompt,
+      config: { responseMimeType: "application/json" },
+    });
+
+    let intent: any = { types: [], environments: [], cr_min: null, cr_max: null, keywords_en: [], keywords_es: [] };
+    try {
+      let raw = (extractResp?.text || "{}").trim();
+      if (raw.startsWith("```json")) raw = raw.slice(7);
+      else if (raw.startsWith("```")) raw = raw.slice(3);
+      if (raw.endsWith("```")) raw = raw.slice(0, -3);
+      intent = { ...intent, ...JSON.parse(raw.trim()) };
+    } catch {}
+
+    const wantedTypes = new Set((intent.types || []).map((t: string) => String(t).toLowerCase()));
+    const wantedEnvs = new Set((intent.environments || []).map((e: string) => String(e).toLowerCase()));
+    const kws = [
+      ...(intent.keywords_en || []),
+      ...(intent.keywords_es || []),
+      ...query.toLowerCase().split(/\s+/).filter((w) => w.length >= 4),
+    ]
+      .map((w: string) => String(w).toLowerCase().trim())
+      .filter(Boolean);
+    const uniqueKws = Array.from(new Set(kws)).slice(0, 28);
+
+    // Stage 2: Score all 3,930 monsters by type, habitat, CR, lore, speed, abilities & actions
+    const scored = allMonsters.map((m) => {
+      let score = 0;
+      if (wantedTypes.size > 0) {
+        if (wantedTypes.has(String(m.type || "").toLowerCase())) score += 40;
+        else score -= 15;
+      }
+      const mEnvs = (m.environment_es || []).map((e: string) => e.toLowerCase());
+      for (const we of wantedEnvs) {
+        if (mEnvs.includes(we)) score += 22;
+      }
+      if (typeof intent.cr_min === "number" && m.cr >= intent.cr_min) score += 8;
+      if (typeof intent.cr_max === "number" && m.cr <= intent.cr_max) score += 8;
+
+      const abilitiesText = [
+        ...(m.special_abilities || []),
+        ...(m.actions || []),
+        ...(m.bonus_actions || []),
+        ...(m.legendary_actions || []),
+      ]
+        .map((a: any) => `${a.name || ""} ${(a.desc || "").slice(0, 160)}`)
+        .join(" ")
+        .toLowerCase();
+
+      const fullHay = `${m.name} ${m.name_es} ${m.subtype || ""} ${m.speed_es || ""} ${m.lore || ""} ${abilitiesText}`.toLowerCase();
+
+      for (const kw of uniqueKws) {
+        if (fullHay.includes(kw)) {
+          score += kw.length >= 6 ? 7 : 4;
+        }
+      }
+      // Slight preference for creatures that have rich lore & real official illustration
+      if (m.image_url) score += 3;
+      if (m.lore && m.lore.length > 180) score += 3;
+      return { m, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const topCandidates = scored.slice(0, 40).map(({ m }) => ({
+      index: m.index,
+      name_es: m.name_es,
+      name: m.name,
+      type_es: m.type_es,
+      cr: m.cr,
+      source: m.source_name || m.source,
+      speed_es: m.speed_es,
+      environment_es: m.environment_es || [],
+      lore: (m.lore || "").slice(0, 320),
+      abilities: [
+        ...(m.special_abilities || []).map((x: any) => x.name),
+        ...(m.actions || []).slice(0, 4).map((x: any) => x.name),
+      ].slice(0, 8),
+    }));
+
+    // Stage 3: Deep semantic reranking by Tarot AI reading each candidate's lore & traits
+    const rerankPrompt = `Eres Tarot AI, el archivista experto del Bestiario de D&D 5e y 5.5e de la Dracopedia.
+El usuario busca: "${query}"
+
+A continuación tienes los 40 monstruos preseleccionados con su lore, hábitats, velocidad y rasgos reales.
+Elige los 6 a 12 monstruos que MEJOR encajen con la petición del usuario (evita repetir 4 edades del mismo dragón si hay especies distintas relevantes; prioriza variedad y precisión).
+
+Candidatos:
+${JSON.stringify(topCandidates)}
+
+Devuelve estrictamente un JSON válido con este formato (en castellano natural, sin markdown):
+{
+  "summary": "Breve frase de 1 línea explicando qué perfil de criaturas seleccionó Tarot AI.",
+  "results": [
+    {
+      "index": "index-exacto-del-candidato",
+      "match_score": 95,
+      "reason": "1-2 frases concisas en castellano explicando por qué esta criatura encaja con lo pedido según su lore, hábitat y poderes."
+    }
+  ]
+}`;
+
+    const rerankResp = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: rerankPrompt,
+      config: { responseMimeType: "application/json" },
+    });
+
+    let clean = (rerankResp?.text || "{}").trim();
+    if (clean.startsWith("```json")) clean = clean.slice(7);
+    else if (clean.startsWith("```")) clean = clean.slice(3);
+    if (clean.endsWith("```")) clean = clean.slice(0, -3);
+    const parsed = JSON.parse(clean.trim());
+
+    res.json({
+      query,
+      summary: parsed.summary || `Resultados de Tarot AI para "${query}".`,
+      results: Array.isArray(parsed.results) ? parsed.results : [],
+    });
+  } catch (err) {
+    console.error("[Bestiary AI Search] Error:", err);
+    res.status(500).json({ error: "Tarot AI no pudo completar la búsqueda semántica." });
+  }
+});
+
 // Endpoints para GALERÍA DE ILUSTRACIONES Y MODELOS 3D (Pinterest, Sketchfab, ArtStation, DeviantArt, D&D Oficial)
 app.get("/api/artworks/search", handleSearchArtworks);
 app.post("/api/artworks/search", handleSearchArtworks);

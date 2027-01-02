@@ -12,7 +12,7 @@ import { motion, AnimatePresence, useDragControls, useScroll, useSpring } from "
 import { ArticleSkeleton } from "./WikiSkeleton";
 import { 
   ArrowLeft, Edit, Trash2, Calendar, Link2, Loader2, BookOpen, AlertCircle, Eye, Compass,
-  Play, Pause, Square, X, ChevronUp, ChevronDown, ChevronRight, Radio, SkipBack, SkipForward, Settings, MessageSquare,
+  Play, Pause, Square, X, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Radio, SkipBack, SkipForward, Settings, MessageSquare,
   Skull, Music, Lock, Shield, ZoomIn, ZoomOut, Maximize2, Minimize2, RefreshCw, Plus, Save, Image as ImageIcon, Check, Printer, Sparkles,
   Network, ExternalLink, Orbit, Wand2
 } from "lucide-react";
@@ -23,6 +23,8 @@ import { useVisualEditor } from "../context/VisualEditorContext";
 import { useFloatingMap } from "../context/FloatingMapContext";
 import { ArtGalleryPickerModal } from "./ArtGalleryPickerModal";
 import { ArticlePrintModal } from "./ArticlePrintModal";
+import { ArticlePageBackdrop, hasArticleBackdrop } from "./ArticlePageBackdrop";
+import { playUiStep } from "../utils/uiSounds";
 import { ArticleTarotScribeModal } from "./ArticleTarotScribeModal";
 import { WebBuilderCanvas } from "./webbuilder/WebBuilderCanvas";
 import { SpellbookSpell } from "../types";
@@ -1270,8 +1272,23 @@ export function ArticleView() {
     );
   }
 
+  const hasBespokeBackdrop = hasArticleBackdrop(article);
+
   return (
-    <div className={`p-6 lg:p-8 space-y-8 mx-auto transition-all duration-300 ${isZenMode ? "max-w-[980px]" : "max-w-[1100px]"}`}>
+    <div
+      className={`relative space-y-8 mx-auto transition-all duration-300 ${
+        hasBespokeBackdrop
+          ? isZenMode
+            ? "px-12 sm:px-18 py-14 sm:py-16 max-w-[1060px]"
+            : "px-12 sm:px-20 py-14 sm:py-16 max-w-[1240px]"
+          : isZenMode
+          ? "p-6 lg:p-8 max-w-[980px]"
+          : "p-6 lg:p-8 max-w-[1100px]"
+      }`}
+    >
+      {/* Bespoke Ornamental Filigree / Watermark Backdrop (e.g. Arlem Díaz draconic fleur-de-lis) */}
+      <ArticlePageBackdrop article={article} />
+
       {/* Top Luminous Reading Progress Bar */}
       <motion.div
         style={{
@@ -1537,110 +1554,138 @@ export function ArticleView() {
             </div>
           )}
 
-          {/* Interactive Timeline with Dots & Smooth Unfold Animation */}
-          {article.timeline_markers && article.timeline_markers.length > 0 && (
-            <div className="bg-gradient-to-br from-card/80 via-card/60 to-secondary/20 border border-border/70 hover:border-primary/35 rounded-2xl p-5 md:p-6 mb-2 transition-colors overflow-hidden shadow-lg shadow-black/20 ring-1 ring-inset ring-white/[0.04]">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={toggleTimelineMinimized}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleTimelineMinimized();
-                  }
-                }}
-                className="flex items-center justify-between cursor-pointer select-none group"
-                title={isTimelineMinimized ? "Desplegar Línea Temporal" : "Minimizar Línea Temporal"}
-              >
-                <div className="flex items-center gap-2.5">
-                  <div className="h-7 w-7 rounded-lg bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
-                    <Calendar className="h-4 w-4 text-primary shrink-0" />
+          {/* Modern Clean AAA Editorial Timeline */}
+          {article.timeline_markers && article.timeline_markers.length > 0 && (() => {
+            const markers = article.timeline_markers;
+            const total = markers.length;
+            const activeIdx = Math.max(0, markers.findIndex((m) => m.id === selectedTimelineId));
+            const progressPct = total > 1 ? (activeIdx / (total - 1)) * 100 : 100;
+
+            const stepTimeline = (dir: -1 | 1) => {
+              const nextIdx = Math.min(total - 1, Math.max(0, activeIdx + dir));
+              if (nextIdx !== activeIdx) {
+                playUiStep(dir);
+                setSelectedTimelineId(markers[nextIdx].id);
+              }
+            };
+
+            return (
+              <div className="relative rounded-xl border border-border/65 bg-card/55 backdrop-blur-md mb-2 transition-colors overflow-hidden ring-1 ring-inset ring-white/[0.04]">
+                {/* Subtle top specular hairline */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
+
+                {/* Clean Editorial Header */}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={toggleTimelineMinimized}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggleTimelineMinimized();
+                    }
+                  }}
+                  className="px-5 py-3.5 flex items-center justify-between gap-3 cursor-pointer select-none group"
+                  title={isTimelineMinimized ? "Desplegar cronología" : "Minimizar cronología"}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-[3px] h-4 rounded-full bg-primary shrink-0" />
+                    <span className="font-heading font-semibold text-[11px] uppercase tracking-[0.2em] text-foreground/95 group-hover:text-primary transition-colors">
+                      Cronología
+                    </span>
                   </div>
-                  <div>
-                    <span className="font-heading font-bold text-xs uppercase tracking-widest text-foreground group-hover:text-primary transition-colors block">
-                      Línea Temporal (Puntos de Interés)
-                    </span>
-                    <span className="text-[10px] text-muted-foreground">
-                      {article.timeline_markers.length} {article.timeline_markers.length === 1 ? "hito registrado" : "hitos registrados"}
-                    </span>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {!isTimelineMinimized && total > 1 && (
+                      <div
+                        className="flex items-center gap-0.5 bg-secondary/40 border border-border/60 rounded-lg p-0.5 mr-1"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <button
+                          type="button"
+                          disabled={activeIdx <= 0}
+                          onClick={() => stepTimeline(-1)}
+                          className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/80 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                          title="Hito anterior"
+                          aria-label="Hito anterior"
+                        >
+                          <ChevronLeft className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={activeIdx >= total - 1}
+                          onClick={() => stepTimeline(1)}
+                          className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary/80 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                          title="Siguiente hito"
+                          aria-label="Siguiente hito"
+                        >
+                          <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
+                    <ChevronDown
+                      className={`h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform duration-300 ${
+                        isTimelineMinimized ? "rotate-0" : "rotate-180"
+                      }`}
+                    />
                   </div>
                 </div>
-                <ChevronDown
-                  className={`h-5 w-5 text-primary shrink-0 transition-transform duration-300 ${
-                    isTimelineMinimized ? "rotate-0" : "rotate-180"
-                  }`}
-                  strokeWidth={2.5}
-                />
-              </div>
 
-              <AnimatePresence initial={false}>
-                {!isTimelineMinimized && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full overflow-hidden"
-                  >
-                    <div className="pt-6">
-                      <div className="px-4 sm:px-8 pt-2 pb-9">
-                        <div className="relative flex items-center justify-between w-full">
-                          {/* Track container strictly between first and last dot centers */}
-                          <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-0.5 bg-border rounded-full overflow-hidden">
-                            <div
-                              className="h-full bg-primary transition-all duration-300"
-                              style={{
-                                width: `${
-                                  article.timeline_markers.length > 1
-                                    ? Math.min(
-                                        100,
-                                        Math.max(
-                                          0,
-                                          (Math.max(0, article.timeline_markers.findIndex((m) => m.id === selectedTimelineId)) /
-                                            (article.timeline_markers.length - 1)) *
-                                            100
-                                        )
-                                      )
-                                    : 0
-                                }%`
-                              }}
+                <AnimatePresence initial={false}>
+                  {!isTimelineMinimized && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden border-t border-border/45"
+                    >
+                      {/* Interactive Horizontal Timeline Rail with Dots (always visible, clean & minimal) */}
+                      <div className="px-5 pt-4 pb-8 bg-secondary/15 border-b border-border/40">
+                        <div className="relative flex items-center justify-between px-1.5">
+                          <div className="absolute left-2 right-2 top-[10px] -translate-y-1/2 h-[2px] bg-border/70 rounded-full overflow-hidden">
+                            <motion.div
+                              animate={{ width: `${total > 1 ? progressPct : 0}%` }}
+                              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                              className="h-full bg-gradient-to-r from-primary/60 to-primary"
                             />
                           </div>
-
-                          {article.timeline_markers.map((marker, idx) => {
+                          {markers.map((marker, idx) => {
                             const isSelected = selectedTimelineId === marker.id;
-                            const total = article.timeline_markers!.length;
+                            const isPassed = idx <= activeIdx;
                             const isFirst = idx === 0;
                             const isLast = idx === total - 1 && total > 1;
-
                             return (
-                              <div key={marker.id} className="relative flex flex-col items-center z-10">
-                                {/* Interactive Point Button */}
+                              <div key={marker.id} className="relative z-10 flex flex-col items-center">
                                 <button
                                   type="button"
-                                  onClick={() => setSelectedTimelineId(marker.id)}
-                                  className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative focus:outline-none cursor-pointer ${
-                                    isSelected
-                                      ? "bg-background border-primary scale-125 shadow-[0_0_14px_rgba(45,212,191,0.55)]"
-                                      : "bg-secondary border-border hover:border-primary/60 hover:scale-110"
-                                  }`}
+                                  onClick={() => {
+                                    if (idx !== activeIdx) {
+                                      playUiStep(idx > activeIdx ? 1 : -1);
+                                      setSelectedTimelineId(marker.id);
+                                    }
+                                  }}
                                   title={marker.label}
+                                  aria-label={marker.label}
+                                  className="relative flex items-center justify-center w-5 h-5 cursor-pointer group focus:outline-none"
                                 >
-                                  <div
-                                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                                      isSelected ? "bg-primary" : "bg-transparent"
+                                  <span
+                                    className={`block rounded-full transition-all duration-250 ${
+                                      isSelected
+                                        ? "w-3 h-3 bg-primary ring-4 ring-primary/20 shadow-[0_0_10px_hsl(var(--primary)/0.65)]"
+                                        : isPassed
+                                        ? "w-2 h-2 bg-primary/70 group-hover:scale-125"
+                                        : "w-2 h-2 bg-border group-hover:bg-primary/50 group-hover:scale-125"
                                     }`}
                                   />
                                 </button>
-
-                                {/* Solo mostrar el texto del punto seleccionado, alineado para no salirse de la cajetilla */}
                                 {isSelected && (
-                                  <motion.div
-                                    initial={{ opacity: 0, y: 4 }}
+                                  <motion.span
+                                    key={`dot-label-${marker.id}`}
+                                    initial={{ opacity: 0, y: 3 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    transition={{ duration: 0.2 }}
-                                    className={`absolute top-8 whitespace-nowrap max-w-[220px] sm:max-w-[280px] truncate ${
+                                    transition={{ duration: 0.18 }}
+                                    className={`absolute top-6 whitespace-nowrap max-w-[200px] sm:max-w-[260px] truncate text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-primary ${
                                       isFirst
                                         ? "left-0 text-left"
                                         : isLast
@@ -1648,10 +1693,8 @@ export function ArticleView() {
                                         : "left-1/2 -translate-x-1/2 text-center"
                                     }`}
                                   >
-                                    <span className="text-[10px] md:text-[11px] font-heading font-bold uppercase tracking-wider text-primary">
-                                      {marker.label}
-                                    </span>
-                                  </motion.div>
+                                    {marker.label}
+                                  </motion.span>
                                 )}
                               </div>
                             );
@@ -1659,33 +1702,40 @@ export function ArticleView() {
                         </div>
                       </div>
 
-                      {/* Contenido del hito seleccionado en la línea temporal */}
+                      {/* Clean Active Milestone Stage (no nested box-in-box) */}
                       <AnimatePresence mode="wait">
-                        {activeTimelineMarker && activeTimelineMarker.content && (
+                        {activeTimelineMarker && (
                           <motion.div
                             key={activeTimelineMarker.id}
-                            initial={{ opacity: 0, y: 6 }}
+                            initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                            className="mt-2 p-4 rounded-xl bg-primary/[0.06] border border-primary/20 shadow-inner"
+                            exit={{ opacity: 0, y: -5 }}
+                            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                            className="px-5 py-4 flex items-start gap-3.5"
                           >
-                            <h4 className="font-heading font-bold text-xs text-primary uppercase tracking-wider mb-1.5">
-                              Hito: {activeTimelineMarker.label}
-                            </h4>
-                            <div 
-                              className="text-xs md:text-sm text-muted-foreground/95 leading-relaxed prose prose-invert max-w-none break-words"
-                              dangerouslySetInnerHTML={{ __html: processedTimelineContent }}
-                            />
+                            <span className="font-mono text-[11px] font-bold text-primary/80 pt-0.5 shrink-0">
+                              {String(activeIdx + 1).padStart(2, "0")}
+                            </span>
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <h4 className="font-heading font-bold text-xs sm:text-[13px] text-foreground tracking-[0.12em] uppercase">
+                                {activeTimelineMarker.label}
+                              </h4>
+                              {activeTimelineMarker.content && (
+                                <div
+                                  className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-light prose prose-invert max-w-none break-words"
+                                  dangerouslySetInnerHTML={{ __html: processedTimelineContent }}
+                                />
+                              )}
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })()}
 
           {/* Location Map Section - Justo debajo de la línea temporal */}
           {article.map_url && (() => {

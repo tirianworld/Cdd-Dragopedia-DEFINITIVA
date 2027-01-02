@@ -24,6 +24,7 @@ const TarotChatbot = lazy(() => import("./components/TarotChatbot").then((m) => 
 const FilterManager = lazy(() => import("./components/FilterManager").then((m) => ({ default: m.FilterManager })));
 const DiarioCazador = lazy(() => import("./components/DiarioCazador").then((m) => ({ default: m.DiarioCazador })));
 const SpellbookView = lazy(() => import("./components/SpellbookView").then((m) => ({ default: m.SpellbookView })));
+const BestiaryView = lazy(() => import("./components/BestiaryView").then((m) => ({ default: m.BestiaryView })));
 const CaldoDragonApp = lazy(() => import("./components/CaldoDragonApp").then((m) => ({ default: m.CaldoDragonApp })));
 const ForjaMapasApp = lazy(() => import("./components/ForjaMapasApp").then((m) => ({ default: m.ForjaMapasApp })));
 const DMSanctum = lazy(() => import("./components/DMSanctum").then((m) => ({ default: m.DMSanctum })));
@@ -65,6 +66,8 @@ export default function App() {
                                 <Route path="/grafo" element={<WorldGraph />} />
                                 <Route path="/grafos" element={<WorldGraph />} />
                                 <Route path="/mundo" element={<WorldMap />} />
+                                <Route path="/bestiario" element={<BestiaryView />} />
+                                <Route path="/bestiario/:index" element={<BestiaryView />} />
                                 <Route path="/spellbook" element={<SpellbookView />} />
                                 <Route path="/hechizos" element={<SpellbookView />} />
                                 <Route path="/libro-de-hechizos" element={<SpellbookView />} />
